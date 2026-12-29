@@ -1,0 +1,153 @@
+{
+  "note": "2026-12-29 v=20261229e — 셸 호출 300초 제한 때문에 test/verify.py를 20개 묶음(MD_ONLY)으로 나눠 전 테스트 함수를 중복 없이 1회씩 실행하고 합산했습니다. 각 묶음은 ALL PASS(콘솔 에러 0·실패 요청 0·외부 요청 0). 2026-12-29 v=20261229e 표시명(한국어 이름+부제)·새 주소(cool-my-brain) 기준.",
+  "passed": 1953,
+  "failed": 0,
+  "total": 1953,
+  "consoleErrors": [],
+  "failedRequests": [],
+  "externalRequests": [],
+  "failures": [],
+  "bundles": [
+    {
+      "bundle": "F1 (test_html_static·test_index_desktop·test_free_cells·test_klondike·test_spider·test_sudoku·test_mine_field·test_static_pages·test_home_records·test_guide_screenshot)",
+      "total": 194,
+      "passed": 194,
+      "failed": 0,
+      "timestamp": "2026-12-29 19:41:26"
+    },
+    {
+      "bundle": "F2 (test_dark_game·test_mobile·test_end_banner·test_desktop_onetap·test_mahjong_mobile·test_shisensho_mobile·test_gomoku_mobile·test_shisensho·test_20261227a_polish)",
+      "total": 168,
+      "passed": 168,
+      "failed": 0,
+      "timestamp": "2026-12-29 19:41:26"
+    },
+    {
+      "bundle": "F3 (test_mobile_compact·test_20261224b_icons_motion·test_20261224g_toolbar_stable)",
+      "total": 216,
+      "passed": 216,
+      "failed": 0,
+      "timestamp": "2026-12-29 19:41:26"
+    },
+    {
+      "bundle": "F4 (test_upgrades·test_upgrades_mobile·test_home_stats·test_game_page_stats·test_tabs·test_mahjong)",
+      "total": 91,
+      "passed": 91,
+      "failed": 0,
+      "timestamp": "2026-12-29 19:41:26"
+    },
+    {
+      "bundle": "F5 (test_diff_features·test_card_visibility·test_card_auto_rules)",
+      "total": 92,
+      "passed": 92,
+      "failed": 0,
+      "timestamp": "2026-12-29 19:41:26"
+    },
+    {
+      "bundle": "F6 (test_stage1_ui·test_stage1_record_tools·test_stage2_noguess·test_stage2_review)",
+      "total": 113,
+      "passed": 113,
+      "failed": 0,
+      "timestamp": "2026-12-29 19:41:26"
+    },
+    {
+      "bundle": "F7 (test_card_realism·test_onetap_polish·test_landscape_immersive·test_landscape_cards·test_new_features_20261224)",
+      "total": 122,
+      "passed": 122,
+      "failed": 0,
+      "timestamp": "2026-12-29 19:41:26"
+    },
+    {
+      "bundle": "F8 (test_sum_island·test_sum_island_mobile·test_20261224d_autosave_modal_motion)",
+      "total": 78,
+      "passed": 78,
+      "failed": 0,
+      "timestamp": "2026-12-29 19:41:26"
+    },
+    {
+      "bundle": "F9 (test_20261224f_tutorial)",
+      "total": 102,
+      "passed": 102,
+      "failed": 0,
+      "timestamp": "2026-12-29 19:41:26"
+    },
+    {
+      "bundle": "F10 (test_20261227a_tutorial_beginner)",
+      "total": 56,
+      "passed": 56,
+      "failed": 0,
+      "timestamp": "2026-12-29 19:41:26"
+    },
+    {
+      "bundle": "F11 (test_20261224e_dopamine)",
+      "total": 57,
+      "passed": 57,
+      "failed": 0,
+      "timestamp": "2026-12-29 19:41:26"
+    },
+    {
+      "bundle": "F12 (test_20261224h_dark_contrast·test_20261224i_brand·test_20261224i_home_flow·test_20261225b_toolbar_preview·test_20261225c_flip_motion)",
+      "total": 125,
+      "passed": 125,
+      "failed": 0,
+      "timestamp": "2026-12-29 19:41:26"
+    },
+    {
+      "bundle": "F13 (test_20261225c_spider_fix·test_20261225c_cleared_no_repeat·test_20261227a_viewopts·test_20261227a_hint_dedup·test_20261227a_tut_swipe)",
+      "total": 79,
+      "passed": 79,
+      "failed": 0,
+      "timestamp": "2026-12-29 19:41:26"
+    },
+    {
+      "bundle": "F14 (test_20261225d_landscape_modal·test_20261225e_icons·test_20261225f_logo)",
+      "total": 51,
+      "passed": 51,
+      "failed": 0,
+      "timestamp": "2026-12-29 19:41:26"
+    },
+    {
+      "bundle": "F15 (test_20261227a_new_games·test_20261227a_spider_set_landing·test_20261227a_foundation_stack·test_20261227a_rewards)",
+      "total": 151,
+      "passed": 151,
+      "failed": 0,
+      "timestamp": "2026-12-29 19:41:26"
+    },
+    {
+      "bundle": "F16 (test_20261227a_sum_island_stable·test_20261227a_ms_daily·test_20261227a_dp_3min_expand)",
+      "total": 53,
+      "passed": 53,
+      "failed": 0,
+      "timestamp": "2026-12-29 19:41:26"
+    },
+    {
+      "bundle": "F17 (test_20261227a_steering_fixes·test_20261227a_reverify_fixes·test_20261227a_ui_steering)",
+      "total": 48,
+      "passed": 48,
+      "failed": 0,
+      "timestamp": "2026-12-29 19:41:26"
+    },
+    {
+      "bundle": "F18 (test_20261227b_home_btn·test_20261228c_brand·test_20261228c_counter)",
+      "total": 32,
+      "passed": 32,
+      "failed": 0,
+      "timestamp": "2026-12-29 19:41:26"
+    },
+    {
+      "bundle": "F19 (test_20261228c_p0p1)",
+      "total": 27,
+      "passed": 27,
+      "failed": 0,
+      "timestamp": "2026-12-29 19:41:26"
+    },
+    {
+      "bundle": "F20 (test_20261227a_sum_island_name·test_20261228d_rename·test_20261229d_rename_docs·test_20261228d_steering·test_20261229b_gomoku_delay·test_20261229d_shisensho_bigtile)",
+      "total": 98,
+      "passed": 98,
+      "failed": 0,
+      "timestamp": "2026-12-29 19:41:26"
+    }
+  ],
+  "timestamp": "2026-12-29 19:41:26"
+}

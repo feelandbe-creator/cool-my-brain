@@ -1,0 +1,53 @@
+name: Deploy Cool My Brain to GitHub Pages
+
+# 20261228c · GitHub Pages 를 '저장소 루트 그대로 배포(legacy)'에서
+#   GitHub Actions 아티팩트 배포로 바꿉니다.
+#   → 웹 서비스에 실제로 필요한 파일(HTML 18종 · assets/ · js/ · manifest.json · sw.js · robots.txt · sitemap.xml)만
+#     올라가고, preview-*.png · README.md · CREDITS_AND_RIGHTS.md · tools/ · test/ · .github/ 는 공개되지 않습니다.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Prepare site (웹 서비스에 필요한 파일만)
+        run: |
+          set -euo pipefail
+          mkdir -p _site
+          cp ./*.html manifest.json sw.js robots.txt sitemap.xml _site/
+          cp -r assets js _site/
+          touch _site/.nojekyll
+          echo "--- _site ---"
+          ls -la _site | head -30
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
