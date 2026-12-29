@@ -15,7 +15,7 @@ BRAND = "Cool My Brain"
 SLOGAN = "뇌를 위한 건강한 휴식"
 HOME_H1 = "뇌가 좋아하는 똑똑한 쉼표"
 SITE = "https://feelandbe-creator.github.io/cool-my-brain/"
-VERSION = "20261229e"
+VERSION = "20261229f"
 MAIL = "j2doc@naver.com"
 MAIL_SUBJECT = quote(BRAND + " 문의")
 OG_IMAGE = SITE + "assets/og-cover.png"
@@ -2104,10 +2104,11 @@ PV_RED = {"H", "D"}
 
 
 def _pv_back_pattern(pid):
-    return ('<pattern id="%s-bk" width="5" height="5" patternUnits="userSpaceOnUse">'
-            '<rect width="5" height="5" fill="#2a4f96"/>'
-            '<path d="M0 0 5 5M5 0 0 5" stroke="#7d9bd6" stroke-width="0.6" opacity="0.55"/>'
-            '<circle cx="2.5" cy="2.5" r="0.7" fill="#b7c9ec" opacity="0.45"/>'
+    # 20261229f · 카드 뒷면 — 세로 실크 핀스트라이프(자체 도안 · CSS `.playing-card.back`과 같은 결)
+    return ('<pattern id="%s-bk" width="6" height="6" patternUnits="userSpaceOnUse">'
+            '<rect width="6" height="6" fill="#2a4f96"/>'
+            '<path d="M1.4 0V6M4.4 0V6" stroke="#7d9bd6" stroke-width="0.55" opacity="0.5"/>'
+            '<path d="M0 3H6" stroke="#ffffff" stroke-width="0.3" opacity="0.14"/>'
             '</pattern>') % pid
 
 
@@ -2153,7 +2154,7 @@ def _pv_card(x, y, w, h, rank, suit, lift=True):
 
 
 def _pv_back(x, y, w, h, pid, lift=True):
-    """뒷면 카드: 남색 격자 패턴 + 흰 테두리 + 가운데 다이아몬드."""
+    """뒷면 카드: 남색 세로 핀스트라이프 + 흰 테두리 + 둥근 8꽃잎 장미창 메달(자체 도안)."""
     r = round(w * 0.115, 2)
     cx, cy = x + w / 2, y + h / 2
     d = min(w, h) * 0.26
@@ -2165,10 +2166,14 @@ def _pv_back(x, y, w, h, pid, lift=True):
              % (x, y, w, h, r, pid, max(0.6, w * 0.035)))
     o.append('<rect x="%.2f" y="%.2f" width="%.2f" height="%.2f" rx="%.2f" fill="none" stroke="#e8eefb" stroke-opacity="0.6" stroke-width="0.55"/>'
              % (x + w * 0.14, y + h * 0.12, w * 0.72, h * 0.76, max(0.9, r * 0.5)))
-    o.append('<path d="M%.2f %.2fL%.2f %.2fL%.2f %.2fL%.2f %.2fZ" fill="#d9c58e" opacity="0.92"/>'
-             % (cx, cy - d, cx + d * 0.72, cy, cx, cy + d, cx - d * 0.72, cy))
-    o.append('<path d="M%.2f %.2fL%.2f %.2fL%.2f %.2fL%.2f %.2fZ" fill="#2a4f96"/>'
-             % (cx, cy - d * 0.5, cx + d * 0.36, cy, cx, cy + d * 0.5, cx - d * 0.36, cy))
+    o.append('<circle cx="%.2f" cy="%.2f" r="%.2f" fill="#223f80" stroke="#d9c58e" stroke-width="%.2f"/>'
+             % (cx, cy, d * 0.82, max(0.5, w * 0.03)))
+    for k in range(8):
+        ang = k * 45.0
+        o.append('<path d="M%.2f %.2fL%.2f %.2f" stroke="#d9c58e" stroke-width="%.2f" opacity="0.8" transform="rotate(%.0f %.2f %.2f)"/>'
+                 % (cx, cy - d * 0.30, cx, cy - d * 0.74, max(0.4, w * 0.022), ang, cx, cy))
+    o.append('<circle cx="%.2f" cy="%.2f" r="%.2f" fill="#d9c58e" opacity="0.9"/>' % (cx, cy, d * 0.30))
+    o.append('<circle cx="%.2f" cy="%.2f" r="%.2f" fill="#2a4f96"/>' % (cx, cy, d * 0.18))
     return "".join(o)
 
 
@@ -2654,14 +2659,15 @@ def _pv_sum_island():
             x = bx + c * cell; y = by + r * cell
             if (r, c) in black:
                 d, a = black[(r, c)]
-                p.append('<rect x="%.2f" y="%.2f" width="%.2f" height="%.2f" rx="3.5" fill="#1e293b"/>' % (x + 1, y + 1, cell - 2, cell - 2))
-                if d: p.append('<text x="%.2f" y="%.2f" font-size="8.4" font-weight="800" fill="#f8fafc">%s</text>' % (x + 4, y + 10.5, d))
-                if a: p.append('<text x="%.2f" y="%.2f" font-size="8.4" font-weight="800" fill="#f8fafc" text-anchor="end">%s</text>' % (x + cell - 4, y + cell - 3, a))
+                p.append('<rect x="%.2f" y="%.2f" width="%.2f" height="%.2f" rx="3.5" fill="#123f35"/>' % (x + 1, y + 1, cell - 2, cell - 2))
+                p.append('<path d="M%.2f %.2f L%.2f %.2f" stroke="#fdf6e3" stroke-opacity=".32" stroke-width=".5"/>' % (x + cell - 2.2, y + 2.2, x + 2.2, y + cell - 2.2))
+                if d: p.append('<text x="%.2f" y="%.2f" font-size="8.4" font-weight="800" fill="#fdf6e3">%s</text>' % (x + 4, y + 10.5, d))
+                if a: p.append('<text x="%.2f" y="%.2f" font-size="8.4" font-weight="800" fill="#fdf6e3" text-anchor="end">%s</text>' % (x + cell - 4, y + cell - 3, a))
             else:
                 sel = (r, c) == (2, 2)
                 p.append('<rect x="%.2f" y="%.2f" width="%.2f" height="%.2f" rx="3.5" fill="%s" stroke="%s" stroke-width="%s"/>' % (x + 1, y + 1, cell - 2, cell - 2, "#fef3c7" if sel else "#ffffff", "#f59e0b" if sel else "#cfe2dc", 1.8 if sel else 0.8))
                 if (r, c) in sol:
-                    p.append('<text x="%.2f" y="%.2f" font-size="13" font-weight="800" fill="%s" text-anchor="middle">%s</text>' % (x + cell / 2, y + cell / 2 + 4.6, "#b45309" if sel else "#1d4ed8", sol[(r, c)]))
+                    p.append('<text x="%.2f" y="%.2f" font-size="13" font-weight="800" fill="%s" text-anchor="middle">%s</text>' % (x + cell / 2, y + cell / 2 + 4.6, "#b45309" if sel else "#14532d", sol[(r, c)]))
     p.append('<text x="160" y="181" font-size="8.4" font-weight="800" fill="#0f5132" text-anchor="middle">합계에 맞게 1~9를 채우는 숫자 퍼즐</text>')
     return "".join(p)
 

@@ -1,6 +1,6 @@
 # Cool My Brain — 출처 · 라이선스 · 권리 정리 (CREDITS_AND_RIGHTS)
 
-기준일: 2026-12-29 · 대상: `projects/classic-games/` (배포: `https://feelandbe-creator.github.io/cool-my-brain/` · 저장소 `https://github.com/feelandbe-creator/cool-my-brain`) · 캐시 버전 `20261229e`
+기준일: 2026-12-29 · 대상: `projects/classic-games/` (배포: `https://feelandbe-creator.github.io/cool-my-brain/` · 저장소 `https://github.com/feelandbe-creator/cool-my-brain`) · 캐시 버전 `20261229f`
 저장소 라이선스: 루트 `LICENSE` 파일 (사이트 콘텐츠 — 무단 복제·재배포 금지 · 게임 규칙·아이디어와 구체적 표현(코드·그래픽·문구)은 구분되며 권리 범위 및 공개 알고리즘은 아래 추가 검토 참고)
 브랜드 · 슬로건: **Cool My Brain** · **뇌를 위한 건강한 휴식** (2026-12-28 이전 이름 `Hey, My Brain!`에서 교체. 주소는 아직 GitHub Pages URL 그대로 사용)
 운영 원칙: **사이트의 코드·그래픽·효과음을 관리**하고, 외부 CDN·폰트·이미지·라이브러리를 불러오지 않습니다. 사이트는 자체 작성한 코드와 그림(SVG·CSS·생성 PNG)을 사용합니다.
@@ -149,3 +149,13 @@
   - `NotoSansCJKkr-Regular.ttf` — 한글 슬로건·게임 이름 (경로: `/usr/share/fonts/pickle-hwp/NotoSansCJKkr-Regular.ttf`)
   - 두 글꼴 파일은 저장소와 사이트에 배포하지 않고 이미지 생성에만 쓰며, `tools/build_pages.py`가 2026-12-29에 `assets/og-cover.png`를 다시 생성했습니다.
 - **한계**: 위 두 글꼴 파일의 배포처·패키지 버전·라이선스 사본은 아직 확보하지 못했습니다. 파일명만으로 적용 라이선스나 상업 이용 허용을 단정하지 않으며, 확인 전에는 §1의 OG 이미지 '상업 이용 가능' 표기를 권리 확인 완료로 해석하면 안 됩니다.
+
+## 2026-12-29 v=20261229f — 모방 이슈 전수 점검·반영
+
+특정 온라인 게임 사이트의 화면·그림·연출·문구와 겹칠 수 있는 요소를 12종 전 게임에서 점검하고, 애매한 요소를 자체 도안으로 바꿨습니다.
+
+- **카드 뒷면 5종**(`assets/styles.css` `.playing-card.back`): 격자 체크 무늬와 가운데 다이아몬드 문양을 없애고, 세로 금실 핀스트라이프와 둥근 8꽃잎 메달(conic-gradient)로 다시 그렸습니다. 미리보기 카드 뒷면(`tools/build_pages.py` `_pv_back_pattern`·`_pv_back`)도 같은 도안입니다.
+- **승리 연출**(`assets/games-common.js` `startFx`): 카드를 날리는 폭포와 색종이·리본 조각 대신, 파운데이션(또는 보드 가운데)에서 둥근 빛의 고리가 번지고 별가루(4각 별·빛점)가 떠오르는 '빛꽃' 캔버스 연출로 바꿨습니다. 함수 이름(`celebrate`·`confetti`·`stopCelebrate`·`fxActive`)과 `fanfare`/`win` 합성음, 지속 시간은 유지했습니다.
+- **스파이더 덱 나누기**(`js/spider.js`): 열마다 순차 지연(60ms/16ms 시차)을 없애고, 10열에 동시에 출발해 천천히 부드럽게 자리 잡는 애니메이션(스톡 10장 780ms, 새 판 54장 980ms, 시차 0)으로 바꿨습니다.
+- **크로스 섬**(`assets/styles.css` `.kk-*`, `tools/build_pages.py` `_pv_sum_island`): 남색 단서 칸과 파랑 강조를 깊은 솔숲색(#123f35) 단서 칸 + 대각선 구분선 + 초록 강조(#15803d·#14532d)로 바꿨습니다.
+- 나머지 항목(카드 앞면 핍·에이스·J/Q/K 자체 SVG 코트, 마작·사천성 자체 SVG 패, 지뢰찾기 소프트 타일·자체 숫자 팔레트, 오목 나무판·입체 돌, 스도쿠 초록 강조, 로직 그리드 초록 채움, 기억력 카드 공통 카드)은 특정 사이트의 그림·연출을 가져오지 않은 자체 구현으로 확인되어 유지했습니다. 효과음은 Web Audio 실시간 합성(마림바 계열)이며 외부 음원이 없습니다.

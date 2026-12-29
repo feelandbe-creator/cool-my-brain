@@ -47,11 +47,12 @@
   var lastOneTap = null;
   var pendingSetFlights = [];
   var uidSeq = 0; // 복원·배우기 판에서도 카드마다 고유한 data-uid 를 만들기 위한 일련번호(20261225c)
-  // 덱 나누기 '촤라락' 순차 배급 애니메이션 상태
+  // 덱 나누기 동시 배급 애니메이션 상태 (20261229f — 열마다 시간차 없이 10열 동시에 천천히 자리 잡음)
   var dealing = false;
   var dealTimers = [];
-  var DEAL_FLY_MS = 340;       // 카드 한 장이 날아 안착하는 시간(320~360ms)
-  var DEAL_STAGGER_MS = 60;    // 1열→10열 순차 시차(55~75ms)
+  var DEAL_FLY_MS = 780;       // 스톡 10장: 10열이 같은 순간 출발해 780ms 동안 천천히 부드럽게 안착
+  var DEAL_STAGGER_MS = 0;     // 열마다 시간차 0 — 순차 지연 없음
+  var DEAL_EASE = 'cubic-bezier(0.22, 0.61, 0.36, 1)'; // 천천히 감속하며 자리 잡는 곡선
   // K→A 13장 완성 2단계 연출(20261225g)
   //   ① 착지 — 마지막 카드(더미)가 목표 줄 아래로 날아와 K~A 13장이 한 줄로 완성된 모습을 잠시 보여 줍니다.
   //   ② 걷어가기 — 그 다음 완성된 13장이 완성 슬롯으로 차례로 날아갑니다.
@@ -59,8 +60,8 @@
   var SET_SWEEP_STAGGER_MS = 14;      // ② 걷어가기 카드 간 시차
   var setSweepBusy = false;           // 2단계 연출 동안 입력을 잠급니다
   var setSweepTimers = [];
-  var INITIAL_FLY_MS = 340;    // 새 게임 초기 54장 배분 — 카드 한 장 비행(320~360ms)
-  var INITIAL_STAGGER_MS = 16; // 초기 54장은 1→10열 라운드 로빈으로 16ms 간격 → 전체 약 1.2초에 시원하게 펼침
+  var INITIAL_FLY_MS = 980;    // 새 게임 초기 54장: 10열 전체가 같은 순간 출발해 980ms 동안 천천히 자리 잡음
+  var INITIAL_STAGGER_MS = 0;  // 열마다 시간차 0 — 순차 지연 없음
   var suitPref = [1, 2, 4].indexOf(MD.get('spider:suits', 1)) !== -1 ? MD.get('spider:suits', 1) : 1;
   var SUIT_NAMES = { 1: '1수트 (쉬움)', 2: '2수트 (보통)', 4: '4수트 (어려움)' };
 
@@ -404,8 +405,8 @@
     for (var c = 0; c < 10; c++) if (isCompleteRun(state.tab[c])) out.push(c);
     return out;
   }
-  // 덱 나누기 후 10장이 다 날아 꽂힐 때까지의 시간(착지 기준)
-  function dealAnimMs(n) { return (n - 1) * DEAL_STAGGER_MS + DEAL_FLY_MS + 80; }
+  // 덱 나누기 후 10장이 모두 날아 꽂힐 때까지의 시간(착지 기준 — 10장이 동시에 출발해 같은 시간에 안착)
+  function dealAnimMs(n) { return DEAL_FLY_MS + 130; }
 
   function removeCompleteSets(starts) {
     var removed = 0;
@@ -526,9 +527,9 @@
     dealing = false;
   }
 
-  // 새 게임 시작: 54장이 상단 덱 위치에서 출발해 1→10열 라운드 로빈(왼쪽에서 오른쪽으로 행마다)으로 샤라락 날아 꽂힙니다.
-  //  · 각 카드 출발 지연 16ms(54장 전체 약 1.2초) · 비행 340ms · 앞면 10장은 안착 순서에 맞춰 '톡톡' 배분음
-  //  · 배분 중에는 dealing = true 로 카드 조작·덱 클릭을 잠급니다.
+  // 새 게임 시작: 54장이 상단 덱 위치에서 출발해 모든 열(1~10열)에 동시에, 천천히 부드럽게 자리 잡습니다.
+  //  · 열마다 시간차 0 — 54장 모두 같은 순간 출발해 980ms 동안 천천히 감속하며 안착
+  //  · 앞면 10장이 자리 잡는 순간 부드러운 '톡' 한 번 · 배분 중에는 dealing = true 로 카드 조작·덱 클릭을 잠급니다.
   function startInitialDealAnimation() {
     if (suppressDealAnim) return;
     if (MD.prefersReducedMotion()) return;
@@ -549,7 +550,7 @@
     items.sort(function (a, b) { return a.order - b.order; });
     dealing = true;
     var dur = INITIAL_FLY_MS, stagger = INITIAL_STAGGER_MS;
-    var ease = MD.FLIP_EASE || 'cubic-bezier(0.3, 0.55, 0.22, 1)';
+    var ease = DEAL_EASE;
     for (var k = 0; k < items.length; k++) {
       var node = items[k].el;
       var dr = node.getBoundingClientRect();
@@ -573,14 +574,9 @@
       node2.style.transform = 'translate3d(0,0,0) rotate(0deg) scale(1)';
       node2.style.opacity = '1';
     }
-    // 앞면 카드 10장(마지막 라운드)은 안착 순서대로 부드러운 '톡톡' 배분음
-    for (var k3 = 0; k3 < items.length; k3++) {
-      if (!items[k3].faceUp) continue;
-      (function (ord) {
-        dealTimers.push(setTimeout(function () { MD.sound('dealcard'); }, ord * stagger + 30));
-      })(items[k3].order);
-    }
-    dealTimers.push(setTimeout(function () { clearDealAnimation(); }, (items.length - 1) * stagger + dur + 100));
+    // 열마다 시간차 없이 한꺼번에 자리 잡으므로, 안착 무렵 부드러운 '톡' 한 번만 냅니다.
+    dealTimers.push(setTimeout(function () { MD.sound('dealcard'); }, Math.max(80, dur - 150)));
+    dealTimers.push(setTimeout(function () { clearDealAnimation(); }, dur + 120));
   }
 
   function startDealAnimation(dealt, stockRect) {
@@ -600,7 +596,7 @@
     if (!items.length) return;
     dealing = true;
     var dur = DEAL_FLY_MS, stagger = DEAL_STAGGER_MS;
-    var ease = MD.FLIP_EASE || 'cubic-bezier(0.3, 0.55, 0.22, 1)';
+    var ease = DEAL_EASE;
     // 1) 좌상단 덱 위치에서 각 열의 도착 위치로 출발점을 잡습니다(살짝 기울고 작게).
     for (var k = 0; k < items.length; k++) {
       var node = items[k].el, order = items[k].order;
@@ -617,18 +613,17 @@
       node.style.opacity = '0';
     }
     void inner.offsetWidth; // 강제 리플로우 — 출발 위치를 먼저 그린 뒤 전환을 겁니다.
-    // 2) 60ms 시차를 두고 1열 → 10열 순서로 도착 위치까지 촤라락 날아갑니다.
+    // 2) 시차 없이 10열이 동시에 출발해, 780ms 동안 천천히 감속하며 제자리에 부드럽게 놓입니다.
     for (var k2 = 0; k2 < items.length; k2++) {
-      var node2 = items[k2].el, order2 = items[k2].order;
-      var delay = order2 * stagger;
+      var node2 = items[k2].el;
+      var delay = 0;
       node2.style.transition = 'transform ' + dur + 'ms ' + ease + ' ' + delay + 'ms, opacity ' + Math.round(dur * 0.5) + 'ms ease ' + delay + 'ms';
       node2.style.transform = 'translate3d(0,0,0) rotate(0deg) scale(1)';
       node2.style.opacity = '1';
-      (function (idx) {
-        dealTimers.push(setTimeout(function () { MD.sound('dealcard'); }, idx * stagger + 20));
-      })(order2);
     }
-    dealTimers.push(setTimeout(function () { clearDealAnimation(); }, (items.length - 1) * stagger + dur + 100));
+    // 10장이 동시에 자리 잡으므로 안착 무렵 부드러운 '톡' 한 번만 냅니다.
+    dealTimers.push(setTimeout(function () { MD.sound('dealcard'); }, Math.max(80, dur - 130)));
+    dealTimers.push(setTimeout(function () { clearDealAnimation(); }, dur + 120));
   }
 
   function dealStock(opts) {

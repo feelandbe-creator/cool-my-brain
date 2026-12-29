@@ -614,16 +614,18 @@ a { color: inherit; }
 .playing-card .cv-frame-in { fill: none; stroke: var(--court-gold); stroke-width: 0.75; stroke-linejoin: round; stroke-opacity: 0.9; }
 .playing-card .cv-frame-soft { fill: none; stroke: currentColor; stroke-width: 1.15; stroke-opacity: 0.42; stroke-linejoin: round; }
 .playing-card .cv-frame-softer { fill: none; stroke: var(--court-gold); stroke-width: 0.65; stroke-opacity: 0.75; stroke-linejoin: round; }
+/* 20261229f · 카드 뒷면 — 세로 '실크 핀스트라이프' + 둥근 장미창 메달 (자체 도안)
+   2026-12-29 모방 점검: 격자 체크 무늬와 가운데 다이아몬드 문양을 없애고,
+   세로 금실 줄무늬 · 둥근 8꽃잎 메달로 다시 그렸습니다. */
 .playing-card.back, .playing-card .card-flip-cover {
   background-color: var(--back-2);
   background-image:
     radial-gradient(circle at 50% 50%, rgba(120, 170, 255, 0.30) 0 24%, transparent 42%),
     radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.16) 0 6%, transparent 7%),
-    repeating-linear-gradient(45deg, rgba(217, 188, 114, 0.62) 0 0.8px, transparent 0.8px calc(var(--cw) * 0.17)),
-    repeating-linear-gradient(-45deg, rgba(217, 188, 114, 0.62) 0 0.8px, transparent 0.8px calc(var(--cw) * 0.17)),
-    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.05) 0 calc(var(--cw) * 0.085), transparent calc(var(--cw) * 0.085) calc(var(--cw) * 0.17)),
-    linear-gradient(150deg, var(--back-1) 0%, var(--back-2) 100%);
-  background-size: 100% 100%, calc(var(--cw) * 0.17) calc(var(--cw) * 0.17), calc(var(--cw) * 0.17) calc(var(--cw) * 0.17), calc(var(--cw) * 0.17) calc(var(--cw) * 0.17), calc(var(--cw) * 0.17) calc(var(--cw) * 0.17), 100% 100%;
+    repeating-linear-gradient(90deg, rgba(217, 188, 114, 0.50) 0 1px, transparent 1px calc(var(--cw) * 0.085)),
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.06) 0 1px, transparent 1px calc(var(--cw) * 0.085)),
+    linear-gradient(160deg, var(--back-1) 0%, var(--back-2) 100%);
+  background-size: 100% 100%, calc(var(--cw) * 0.17) calc(var(--cw) * 0.17), auto, auto, 100% 100%;
   border: calc(var(--cw) * 0.05) solid #f7f3e6;
   box-shadow:
     inset 0 0 0 1px rgba(255, 255, 255, 0.35),
@@ -638,12 +640,12 @@ a { color: inherit; }
   box-shadow: inset 0 0 0 1.5px rgba(8, 18, 48, 0.4), inset 0 0 0 2.5px rgba(217, 188, 114, 0.7);
 }
 .playing-card.back::after, .playing-card .card-flip-cover::after {
-  content: ""; position: absolute; left: 50%; top: 50%; width: 27%; height: 27%;
-  transform: translate(-50%, -50%) rotate(45deg);
+  content: ""; position: absolute; left: 50%; top: 50%; width: 34%; height: 34%;
+  transform: translate(-50%, -50%);
   background:
-    radial-gradient(circle at 34% 28%, rgba(255, 255, 255, 0.85), transparent 52%),
-    linear-gradient(135deg, var(--back-gold) 0%, rgba(255, 248, 220, 0.95) 52%, var(--back-gold) 100%);
-  border-radius: 16%;
+    radial-gradient(circle at 50% 50%, rgba(255, 248, 220, 0.98) 0 15%, var(--back-gold) 16% 26%, transparent 27%),
+    repeating-conic-gradient(from 0deg, var(--back-gold) 0 14deg, rgba(255, 248, 220, 0.35) 14deg 22.5deg, rgba(8, 18, 48, 0.35) 22.5deg 45deg);
+  border-radius: 50%;
   box-shadow:
     0 0 0 1.5px rgba(255, 255, 255, 0.55),
     0 0 0 3px rgba(8, 18, 48, 0.5),
@@ -739,7 +741,7 @@ a { color: inherit; }
     0 2px 3px rgba(0, 0, 0, 0.22);
 }
 
-/* 스파이더 덱 나누기 — 좌상단 덱에서 각 열로 촤라락 날아 안착하는 카드의 은은한 그림자 */
+/* 스파이더 덱 나누기 — 좌상단 덱에서 10열로 동시에 출발해 천천히 부드럽게 안착하는 카드의 은은한 그림자 */
 .playing-card.deal-fly {
   pointer-events: none;
   will-change: transform, opacity;
@@ -831,7 +833,7 @@ a { color: inherit; }
 }
 .foundation-pile.drop-ok, .foundation-pile.drop-hover { border-radius: calc(var(--cw) * 0.1); }
 
-/* ---- 승리 연출 캔버스 (콘페티 + 카드 폭포) ---- */
+/* ---- 승리 연출 캔버스 (빛꽃 — 빛의 고리 + 별가루 · 2026-12-29 개편) ---- */
 .fx-canvas {
   position: fixed; inset: 0; z-index: 45; pointer-events: none;
   width: 100vw; height: 100vh;
@@ -4030,8 +4032,8 @@ body.tut-active .game-toolbar:has(.tut-target) { opacity: 1; }
     radial-gradient(circle at 50% 50%, rgba(166, 124, 61, 0.30) 0 24%, transparent 42%),
     radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.60) 0 6%, transparent 7%),
     repeating-linear-gradient(0deg, rgba(120, 86, 40, 0.16) 0 1px, transparent 1px calc(var(--cw) * 0.11)),
-    repeating-linear-gradient(90deg, rgba(120, 86, 40, 0.13) 0 1px, transparent 1px calc(var(--cw) * 0.11)),
-    linear-gradient(150deg, #f7efdb 0%, #dccdaa 100%);
+    repeating-linear-gradient(90deg, rgba(120, 86, 40, 0.07) 0 1px, transparent 1px calc(var(--cw) * 0.22)),
+    linear-gradient(160deg, #f7efdb 0%, #dccdaa 100%);
   background-size: 100% 100%, calc(var(--cw) * 0.17) calc(var(--cw) * 0.17), auto, auto, 100% 100%;
   border-color: #fffaf0;
   box-shadow:
@@ -4047,10 +4049,10 @@ body.tut-active .game-toolbar:has(.tut-target) { opacity: 1; }
   background-image:
     radial-gradient(circle at 50% 50%, rgba(110, 231, 183, 0.28) 0 24%, transparent 42%),
     radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.18) 0 6%, transparent 7%),
-    repeating-linear-gradient(45deg, rgba(226, 197, 122, 0.62) 0 0.8px, transparent 0.8px calc(var(--cw) * 0.17)),
-    repeating-linear-gradient(-45deg, rgba(226, 197, 122, 0.62) 0 0.8px, transparent 0.8px calc(var(--cw) * 0.17)),
-    linear-gradient(150deg, #128a6a 0%, #043526 100%);
-  background-size: 100% 100%, calc(var(--cw) * 0.17) calc(var(--cw) * 0.17), calc(var(--cw) * 0.17) calc(var(--cw) * 0.17), calc(var(--cw) * 0.17) calc(var(--cw) * 0.17), 100% 100%;
+    repeating-linear-gradient(90deg, rgba(226, 197, 122, 0.55) 0 1px, transparent 1px calc(var(--cw) * 0.085)),
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.05) 0 1px, transparent 1px calc(var(--cw) * 0.085)),
+    linear-gradient(160deg, #128a6a 0%, #043526 100%);
+  background-size: 100% 100%, calc(var(--cw) * 0.17) calc(var(--cw) * 0.17), auto, auto, 100% 100%;
 }
 :root[data-cardback="nightsky"] { --back-1: #1b2a70; --back-2: #070b24; --back-gold: #fbbf24; }
 :root[data-cardback="nightsky"] .playing-card.back,
@@ -4071,10 +4073,10 @@ body.tut-active .game-toolbar:has(.tut-target) { opacity: 1; }
   background-image:
     radial-gradient(circle at 50% 50%, rgba(255, 224, 138, 0.34) 0 24%, transparent 44%),
     radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.24) 0 6%, transparent 7%),
-    repeating-linear-gradient(45deg, rgba(255, 224, 138, 0.72) 0 0.8px, transparent 0.8px calc(var(--cw) * 0.17)),
-    repeating-linear-gradient(-45deg, rgba(255, 224, 138, 0.72) 0 0.8px, transparent 0.8px calc(var(--cw) * 0.17)),
-    linear-gradient(150deg, #7a5a16 0%, #2c1e06 100%);
-  background-size: 100% 100%, calc(var(--cw) * 0.17) calc(var(--cw) * 0.17), calc(var(--cw) * 0.17) calc(var(--cw) * 0.17), calc(var(--cw) * 0.17) calc(var(--cw) * 0.17), 100% 100%;
+    repeating-linear-gradient(90deg, rgba(255, 224, 138, 0.55) 0 1px, transparent 1px calc(var(--cw) * 0.085)),
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.05) 0 1px, transparent 1px calc(var(--cw) * 0.085)),
+    linear-gradient(160deg, #7a5a16 0%, #2c1e06 100%);
+  background-size: 100% 100%, calc(var(--cw) * 0.17) calc(var(--cw) * 0.17), auto, auto, 100% 100%;
 }
 
 /* ---- 화면·테마 팝오버: 잠긴 스워치 & 카드 뒷면 스워치 ---- */
@@ -4086,11 +4088,11 @@ body.tut-active .game-toolbar:has(.tut-target) { opacity: 1; }
 .sw-dot.emerald { background: linear-gradient(135deg, #0f8a68, #032a20); }
 .sw-dot.sky { background: linear-gradient(135deg, #2b3a8c, #070b24); }
 .sw-dot.gold { background: linear-gradient(135deg, #a37a20, #33260b); }
-.sw-dot.cb-classic { background: repeating-linear-gradient(45deg, #2a4aa8 0 4px, #14235e 4px 8px); }
+.sw-dot.cb-classic { background: repeating-linear-gradient(90deg, #2a4aa8 0 3px, #d9bc72 3px 4px, #14235e 4px 7px); }
 .sw-dot.cb-hanji { background: repeating-linear-gradient(0deg, #f3ead2 0 3px, #d9c9a4 3px 5px); }
-.sw-dot.cb-emerald { background: repeating-linear-gradient(45deg, #128a6a 0 4px, #043526 4px 8px); }
+.sw-dot.cb-emerald { background: repeating-linear-gradient(90deg, #128a6a 0 3px, #e2c57a 3px 4px, #043526 4px 7px); }
 .sw-dot.cb-nightsky { background: radial-gradient(1px 1px at 30% 30%, #fff 50%, transparent 52%), radial-gradient(1px 1px at 70% 66%, #fde68a 50%, transparent 52%), linear-gradient(135deg, #1b2a70, #070b24); }
-.sw-dot.cb-gold { background: repeating-linear-gradient(45deg, #a37a20 0 4px, #2c1e06 4px 8px); }
+.sw-dot.cb-gold { background: repeating-linear-gradient(90deg, #a37a20 0 3px, #ffe08a 3px 4px, #2c1e06 4px 7px); }
 
 /* ---- 홈 두뇌 점수·티어 칩 ---- */
 .quick-chip.tier { background: linear-gradient(135deg, var(--gold-soft), var(--surface)); border-color: rgba(180, 83, 9, 0.38); color: var(--ink-strong); gap: 6px; }
@@ -4403,17 +4405,19 @@ html[data-lefthand="on"] .game-toolbar .tb-main { flex-direction: row-reverse; }
   display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: inset 0 0 0 1px #cfe2dc;
   -webkit-tap-highlight-color: transparent; touch-action: manipulation;
 }
-.kk-cell.peer { background: #dbeafe; }
-.kk-cell.same { background: #bfdbfe; }
-.kk-cell.sel { outline: 3px solid #2563eb; outline-offset: -1px; z-index: 1; }
-.kk-cell.user { color: #1d4ed8; }
+.kk-cell.peer { background: #e3f1e9; }
+.kk-cell.same { background: #c4e3cf; }
+.kk-cell.sel { outline: 3px solid #15803d; outline-offset: -1px; z-index: 1; }
+.kk-cell.user { color: #14532d; }
 .kk-cell.wrong { color: #dc2626; background: #fee2e2; }
 .kk-cell.bad { box-shadow: inset 0 0 0 2px #f87171; }
 .kk-cell.hint { box-shadow: inset 0 0 0 3px #f59e0b, 0 0 0 3px rgba(253, 224, 71, 0.7); z-index: 1; }
 .kk-cell.run-hi { background: #fef3c7; }
 .kk-cell .kn { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; width: 100%; height: 100%; padding: 1px; align-items: center; justify-items: center; font-size: calc(var(--kk-cell, 44px) * 0.2); font-weight: 700; color: #64748b; line-height: 1; }
 .kk-cell .kn i { font-style: normal; }
-.kk-clue { position: relative; width: var(--kk-cell, 44px); height: var(--kk-cell, 44px); border-radius: 6px; background: #1e293b; color: #f8fafc; font-weight: 800; font-size: calc(var(--kk-cell, 44px) * 0.3); cursor: pointer; }
+/* 20261229f · 단서 칸 — 깊은 솔숲색 바탕 + 대각선 구분선(이쪽/아래쪽 힌트를 가르는 자체 도안)과 크림색 숫자 */
+.kk-clue { position: relative; width: var(--kk-cell, 44px); height: var(--kk-cell, 44px); border-radius: 6px; background: #123f35; color: #fdf6e3; font-weight: 800; font-size: calc(var(--kk-cell, 44px) * 0.3); cursor: pointer; overflow: hidden; }
+.kk-clue::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to bottom right, transparent calc(50% - 0.7px), rgba(253, 246, 227, 0.32) 50%, transparent calc(50% + 0.7px)); }
 .kk-clue-a { position: absolute; right: 4px; bottom: 2px; }
 .kk-clue-d { position: absolute; left: 4px; top: 2px; }
 .kk-clue.related { box-shadow: 0 0 0 2px #fbbf24; }

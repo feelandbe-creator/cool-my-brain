@@ -96,7 +96,7 @@ projects/classic-games/
 │   ├── make_icons.py     PWA 아이콘 PNG 생성 (icon-source-1024.png → 512·192·180 LANCZOS)
 │   └── icon-source-1024.png  PWA 아이콘 원본 도안 (2026-12-25 3안 · 아이보리 타일 & 스페이드)
 ├── test/
-│   ├── verify.py         Playwright 전수 검증 스크립트(v=20261229e · test_20261229b_gomoku_delay · test_20261229d_rename_docs · test_20261229d_shisensho_bigtile 포함)
+│   ├── verify.py         Playwright 전수 검증 스크립트(v=20261229f · test_20261229b_gomoku_delay · test_20261229d_rename_docs · test_20261229d_shisensho_bigtile · test_20261229f_imitation_fix 포함)
 │   └── verify-result.json
 └── preview-*.png         검증 스크린샷
 ```
@@ -110,7 +110,7 @@ PYTHONPATH=/workspace/.build-tools/pylib \
 python3 projects/classic-games/test/verify.py
 ```
 
-- 전체 실행은 약 20분이 걸려 셸 호출 제한(300초)에 걸리므로, `MD_ONLY=test_a,test_b`와 `MD_RESULT_JSON=...`으로 묶음을 나눠 실행한 뒤 `test/verify-result.json`에 합산 기록합니다(2026-12-29 v=20261229e: 20개 묶음 · 1,953개 항목).
+- 전체 실행은 약 20분이 걸려 셸 호출 제한(300초)에 걸리므로, `MD_ONLY=test_a,test_b`와 `MD_RESULT_JSON=...`으로 묶음을 나눠 실행한 뒤 `test/verify-result.json`에 합산 기록합니다(2026-12-29 v=20261229f: 20개 묶음 · 1,958개 항목).
 
 - 데스크톱(1440×900) · 모바일(390×844) · 라이트/다크 모드
 - 12개 페이지 HTTP 200, 콘솔 에러 0, 요청 실패 0, 외부 요청 0
@@ -140,6 +140,8 @@ python3 projects/classic-games/test/verify.py
 - 2026-12-29 `v=20261229d` — 2단계: 이름·식별자 전면 정리와 디자인 개편. ① **크로스 섬**: 주소·파일명·ID를 `sum-island.html`·`js/sum-island.js`·`js/sum-island-puzzles.js`·`tools/build_sum_island_puzzles.py`·ID `sum-island`·저장 키 `md:sum-island:*`로 통일, 화면 표시명은 '크로스 섬'만 사용(영문 병기 제거), 퍼즐 뱅크 변수 `MD_SUM_ISLAND_BANK`. ② **로직 그리드**: 표시명을 '로직 그리드'로 바꾸고 `logic-grid` ID·`md:logic-grid:*` 키로 통일, 도안 106종은 `tools/build_logic_grid_daily.py`로 자체 생성·검증한 사실을 권리 문서에 기록. ③ **스도쿠 공략 데모**: `js/guides.js`의 규칙 위반 데모 배열을 자체 생성한 유효한 스도쿠(힌트 32개·해답 유일·가운데 칸 후보 3·4·6·9, 정답 6)로 교체. ④ **지뢰찾기·프리셀**: `mine-field.html`·`js/mine-field.js`·`js/mine-field-pool.js`·ID `mine-field`·`md:mine-field:*` / `free-cells.html`·`js/free-cells.js`·ID `free-cells`·`md:free-cells:*`로 통일, 표시명은 '지뢰찾기'·'프리셀'만 사용. 지뢰찾기는 웃는 얼굴 단추 → 새 판 순환 화살표 단추(`#ms-new`), 뾰족한 지뢰 → 레이더 핑 심볼, 입체 회색 버튼 → 소프트 타일, 전통 숫자 색 → 자체 팔레트로 개편(홈 미리보기 SVG도 같은 도안). ⑤ **오목**: 금수 규칙 명칭·ID를 정리해 `#btn-forbidden`·`forbiddenMoveCheck`·`gomoku:forbidden`·공유 토큰 `forbidden`, 화면 문구 '금수 규칙 (3·3·4·4·장목 금지)'. ⑥ **생성·문서·테스트**: `tools/build_pages.py`가 HTML 18종과 `sitemap.xml`·`sw.js`·`manifest.json`·`assets/og-cover.png`를 재생성(캐시 버전 `20261229d`), 절대 표현('100% 자체 제작', '모든 판 해법 보장' 등) 완화, `CREDITS_AND_RIGHTS.md`·`LICENSE`·`RIGHTS_REVIEW_2026-12-29.md`·`RIGHTS_INVENTORY.csv`(68개 파일 현재 blob) 갱신, `test/verify.py`·`test/verify_live.py`·`test/live_shots_20261224.py` 새 이름·ID로 수정, 미추적 `preview-*.png`와 `test/__pycache__/*.pyc` 삭제, Cloudflare Worker `cmb-game-counter` 허용 ID를 새 4종 ID로 갱신.
 
 - 2026-12-29 `v=20261229e` — 4단계: 운영자 확정 표시명 통일 · 새 저장소 `cool-my-brain` 이전. ① **표시명**: 12종 모두 한국어 이름과 부제로 통일 — 프리셀 (빈칸 카드 옮기기) · 클론다이크 (종류별 카드 쌓기) · 스파이더 (카드 한 종류 잇기) · 피라미드 (카드 2장 더해 13 지우기) · 스도쿠 (숫자 채우기) · 지뢰찾기 (숫자로 지뢰 찾기) · 마작 솔리테어 (같은 짝 찾기) · 사천성 (선 이어 짝 지우기) · 오목 (바둑알 5개 연결하기) · 크로스 섬 (합 맞추기) · 로직 그리드 (칸 칠해 그림 찾기) · 기억력 카드 (뒤집어 짝 찾기). 영문 병기(`(Sudoku)`·`(Gomoku)`·`(Shisen-Sho)`·`(Mahjong Solitaire)`·`(Pyramid Solitaire)`·`(Klondike)`·`(Spider)` 등)와 `거북이(Turtle)·성(Fortress)·피라미드(Pyramid)` 표기를 화면·제목(`<title>`·`og:title`·JSON-LD)·설명·공략·홈 목록·사이드바·푸터에서 모두 제거하고, 게임 머리 H1과 `<title>`은 `이름 (부제)`로, 홈 카드 부제(`.gc-sub`)는 부제로 표시합니다(`.gb-sub`). ② **새 주소**: `SITE` · `canonical` · `og:url` · `sitemap.xml` · `robots.txt` · `manifest.json` · `sw.js` · `LICENSE` · `CREDITS_AND_RIGHTS.md` · `README.md` · `RIGHTS_REVIEW_2026-12-29.md` · 공유 URL을 `https://feelandbe-creator.github.io/cool-my-brain/`·`github.com/feelandbe-creator/cool-my-brain`으로 통일. ③ **테스트**: `test/verify.py`의 로컬 서버가 `/cool-my-brain/` 요청을 `projects/classic-games`로 연결하고, 새 표시명·새 URL·캐시 버전 `20261229e`에 맞게 단언을 갱신. ④ **저장소**: 최종 추적 파일 68개만으로 새 공개 저장소 `feelandbe-creator/cool-my-brain`에 히스토리 없는 단일 첫 커밋을 만들어 푸시하고 GitHub Pages(`main` 루트)를 연결했습니다. 옛 저장소 `classic-games`는 그대로 두었습니다.
+
+- 2026-12-29 `v=20261229f` — 모방 이슈 전수 점검·수정: ① **스파이더 덱 나누기**: 순차 지연(60ms/16ms)을 없애고 10열에 동시에 출발해 천천히 부드럽게 자리 잡는 애니메이션(스톡 10장 780ms, 새 판 54장 980ms, 시차 0, `cubic-bezier(0.22, 0.61, 0.36, 1)`)으로 변경 — 안착 무렵 배분음 한 번. ② **카드 뒷면 5종**: 격자 체크·가운데 다이아몬드 문양을 없애고 세로 금실 핀스트라이프 + 둥근 8꽃잎 메달 자체 도안으로 교체(미리보기 SVG `_pv_back` 포함). ③ **승리 연출**: 카드 폭포·색종이 조각 대신 파운데이션에서 번지는 둥근 빛의 고리와 떠오르는 별가루(4각 별·빛점)의 '빛꽃' 캔버스 연출로 교체(함수 이름·합성음·지속 시간 유지). ④ **크로스 섬**: 단서 칸을 깊은 솔숲색(#123f35)+대각선 구분선, 강조를 초록 계열(#15803d·#14532d)로 변경. ⑤ 그 밖의 12종 그림·연출·문구는 비교 사이트와 겹치지 않는 자체 구현으로 확인해 유지(게임별 표는 최종 보고 참고). ⑥ `tools/build_pages.py` `VERSION="20261229f"`로 18개 HTML·`sw.js`·`manifest.json`·`sitemap.xml`·`og-cover.png` 재생성, `test/verify.py`의 스파이더 배분·미리보기 단언 갱신.
 
 ## 배포
 

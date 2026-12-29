@@ -2706,10 +2706,13 @@
   }
 
   // =========================================================================
-  // 승리 세리머니 — 콘페티 + 카드 폭포 (canvas, 자체 코드)
+  // 승리 세리머니 — '빛꽃' (canvas, 자체 코드 · 2026-12-29 개편)
+  //  · 카드를 날리거나 색종이·리본 조각을 뿌리는 대신, 파운데이션(또는 보드 가운데)에서
+  //    둥근 빛의 고리(파동)가 잔잔히 번지고, 별가루(4각 별 · 작은 빛점)가 천천히 떠오르며 반짝입니다.
+  //  · 그리는 조각은 별과 빛점 두 가지뿐입니다(카드·종이 사각형 없음).
   // =========================================================================
   var fxState = null;
-  var FX_COLORS = ['#f94144', '#f3722c', '#f8961e', '#f9c74f', '#90be6d', '#43aa8b', '#4cc9f0', '#4361ee', '#c084fc', '#f472b6', '#fde047', '#34d399'];
+  var FX_TINTS = ['#fde68a', '#fbbf24', '#fcd34d', '#86efac', '#6ee7b7', '#7dd3fc', '#c4b5fd', '#f9a8d4'];
 
   function finishFx() {
     if (!fxState) return;
@@ -2752,210 +2755,175 @@
     var winDur = opts.duration != null ? opts.duration : (cascade ? 1950 : 1250);
     var endAt = t0 + winDur;
     var onDone = opts.onDone || null;
-    var pieces = [];
-    var cards = [];
+    var count = opts.count || 150;
+    var burst = !!opts.burst;
 
-    function addPiece(x, y, vx, vy, extra) {
-      var p = {
-        x: x, y: y, vx: vx, vy: vy,
-        w: 5 + Math.random() * 6, h: 8 + Math.random() * 8,
-        rot: Math.random() * Math.PI * 2, vr: (Math.random() - 0.5) * 0.35,
-        color: FX_COLORS[Math.floor(Math.random() * FX_COLORS.length)],
-        shape: Math.random() < 0.28 ? 'circle' : (Math.random() < 0.38 ? 'ribbon' : 'rect'),
-        life: 0, ttl: 1.6 + Math.random() * 1.1,
-        sway: 0.6 + Math.random() * 1.4, ph: Math.random() * Math.PI * 2
-      };
-      if (extra) for (var k in extra) p[k] = extra[k];
-      pieces.push(p);
-    }
-    function cannon(ox, oy, ang, n, power) {
-      for (var i = 0; i < n; i++) {
-        var a = ang + (Math.random() - 0.5) * 0.55;
-        var sp = power * (0.55 + Math.random() * 0.65);
-        addPiece(ox, oy, Math.cos(a) * sp, Math.sin(a) * sp);
-      }
-    }
-    var count = opts.count || 170;
-    if (opts.burst) {
-      // 한가운데서 사방으로 터지는 작은 축하
-      cannon(W * 0.5, H * 0.42, -Math.PI / 2, Math.round(count * 0.5), 520);
-      cannon(W * 0.5, H * 0.42, Math.PI / 2, Math.round(count * 0.5), 420);
-    } else {
-      cannon(W * 0.06, H * 0.78, -Math.PI / 3.1, Math.round(count * 0.34), 760);
-      cannon(W * 0.94, H * 0.78, -Math.PI + Math.PI / 3.1, Math.round(count * 0.34), 760);
-      for (var ri = 0; ri < Math.round(count * 0.4); ri++) {
-        addPiece(Math.random() * W, -20 - Math.random() * H * 0.25,
-          (Math.random() - 0.5) * 90, 120 + Math.random() * 160, { ttl: 1.9 + Math.random() * 0.9 });
-      }
-    }
-
-    // ---- 카드 폭포 ----
-    var cardW = 46, cardH = 64;
-    var firstCard = document.querySelector('#board .playing-card');
-    if (firstCard) {
-      var cr = firstCard.getBoundingClientRect();
-      if (cr.width > 20) { cardW = Math.max(30, Math.min(64, cr.width * 0.92)); cardH = cardW * 1.4; }
-    } else if (W < 500) { cardW = 34; cardH = 48; }
-
-    var sources = opts.sources;
-    if (!sources) {
-      sources = [];
-      if (cascade) {
+    // ---- 빛이 피어나는 자리: 카드 승리는 파운데이션(또는 넘겨받은 sources), 그 밖은 보드 가운데 ----
+    var centers = [];
+    if (cascade) {
+      var sources = opts.sources;
+      if (sources && sources.length) {
+        for (var si = 0; si < sources.length; si++) centers.push({ x: sources[si].x, y: sources[si].y });
+      } else {
         var srcEls = document.querySelectorAll('#board .foundation-pile, #board .sp-sets .set-slot.filled');
-        for (var si = 0; si < srcEls.length; si++) {
-          var rr = srcEls[si].getBoundingClientRect();
-          if (rr.width > 0 && rr.height > 0) sources.push({ x: rr.left + rr.width / 2, y: rr.top + rr.height / 2 });
+        for (var sj = 0; sj < srcEls.length; sj++) {
+          var rr = srcEls[sj].getBoundingClientRect();
+          if (rr.width > 0 && rr.height > 0) centers.push({ x: rr.left + rr.width / 2, y: rr.top + rr.height / 2 });
         }
-        if (!sources.length) sources.push({ x: W / 2, y: H * 0.3 });
+      }
+      if (!centers.length) centers.push({ x: W / 2, y: H * 0.32 });
+    } else {
+      centers.push({ x: W / 2, y: H * 0.44 });
+    }
+
+    // ---- 둥근 빛의 고리(파동) 준비 ----
+    var rings = [];
+    var ringBase = Math.min(W, H) * (cascade ? 0.15 : 0.22);
+    for (var ci = 0; ci < centers.length; ci++) {
+      var cc = centers[ci];
+      var ringN = cascade ? 3 : 2;
+      for (var rk = 0; rk < ringN; rk++) {
+        rings.push({
+          x: cc.x, y: cc.y, delay: rk * 250 + ci * 30, life: 1150,
+          R: ringBase * (1 + rk * 0.45), color: rk % 2 ? '#a7f3d0' : '#fde68a', width: rk === 0 ? 2.6 : 1.8
+        });
       }
     }
-    var deck = makeDeck(1);
-    var spawnEvery = cascade ? 26 : 1e9;
-    var nextSpawn = t0 + 120;
-    var spawnIdx = 0;
-    var cardSeq = 0;
-    var totalCascade = cascade ? 52 : 0;
-    var floorY = H - 10;
 
-    function spawnCard() {
-      var src = sources[spawnIdx % sources.length];
-      spawnIdx++;
-      var card = deck[cardSeq % deck.length];
-      cardSeq++;
-      var dir = (spawnIdx % 2 === 0) ? 1 : -1;
-      cards.push({
-        x: src.x + (Math.random() - 0.5) * 10,
-        y: src.y + (Math.random() - 0.5) * 8,
-        vx: dir * (60 + Math.random() * 170),
-        vy: -(360 + Math.random() * 260),
-        rot: (Math.random() - 0.5) * 0.8,
-        vr: dir * (2.2 + Math.random() * 3.2),
-        card: card, bounced: 0, rest: false
-      });
+    // ---- 별가루 준비: 별(4각) 또는 작은 빛점 ----
+    var sparks = [];
+    function addSpark(s) { sparks.push(s); }
+    function rand(a, b) { return a + Math.random() * (b - a); }
+    function pickTint() { return FX_TINTS[Math.floor(Math.random() * FX_TINTS.length)]; }
+    function makeSpark(x, y, vx, vy, delay, life, r) {
+      return {
+        x: x, y: y, vx: vx, vy: vy, delay: delay, life: life, r: r,
+        kind: Math.random() < 0.5 ? 'star' : 'dot',
+        color: pickTint(), rot: Math.random() * Math.PI, vr: (Math.random() - 0.5) * 1.6,
+        sway: rand(0.5, 1.3), ph: Math.random() * Math.PI * 2, amp: rand(4, 16), tw: rand(2.2, 5.2),
+        alphaMax: rand(0.55, 0.95)
+      };
     }
-    function rrPath(c, x, y, w, h, r) {
-      c.beginPath();
-      c.moveTo(x + r, y);
-      c.arcTo(x + w, y, x + w, y + h, r);
-      c.arcTo(x + w, y + h, x, y + h, r);
-      c.arcTo(x, y + h, x, y, r);
-      c.arcTo(x, y, x + w, y, r);
-      c.closePath();
+    if (cascade) {
+      // 파운데이션마다: 위로 천천히 떠오르는 별가루
+      var perC = Math.max(12, Math.round(count * 0.62 / centers.length));
+      for (var c1 = 0; c1 < centers.length; c1++) {
+        for (var k1 = 0; k1 < perC; k1++) {
+          addSpark(makeSpark(
+            centers[c1].x + rand(-26, 26), centers[c1].y + rand(-20, 22),
+            rand(-34, 34), -rand(34, 96), rand(0, 1250), rand(900, 1500), rand(3.4, 8.6)
+          ));
+        }
+      }
+      // 화면 아래에서 잔잔히 떠오르는 별가루
+      var rest = Math.max(10, count - perC * centers.length);
+      for (var k2 = 0; k2 < rest; k2++) {
+        addSpark(makeSpark(
+          rand(0, W), H * rand(0.72, 0.98),
+          rand(-22, 22), -rand(46, 120), rand(150, 1350), rand(950, 1600), rand(3, 7.2)
+        ));
+      }
+    } else {
+      // 퍼즐 승리 · 작은 축하: 가운데에서 둥글게 퍼지는 별가루
+      var ox = centers[0].x, oy = centers[0].y;
+      for (var k3 = 0; k3 < count; k3++) {
+        var ang = rand(0, Math.PI * 2);
+        var sp = burst ? rand(70, 320) : rand(45, 240);
+        addSpark(makeSpark(
+          ox + Math.cos(ang) * rand(0, 12), oy + Math.sin(ang) * rand(0, 12),
+          Math.cos(ang) * sp, Math.sin(ang) * sp * 0.82 - rand(10, 70),
+          rand(0, burst ? 90 : 320), rand(780, burst ? 1500 : 1350), rand(3.2, burst ? 8.6 : 9.6)
+        ));
+      }
     }
-    function drawCard(cd, alpha) {
-      ctx.save();
-      ctx.globalAlpha = alpha;
-      ctx.translate(cd.x, cd.y);
-      ctx.rotate(cd.rot);
-      ctx.shadowColor = 'rgba(0,0,0,0.28)';
-      ctx.shadowBlur = 8;
-      ctx.shadowOffsetY = 3;
-      ctx.fillStyle = '#fffdf7';
-      rrPath(ctx, -cardW / 2, -cardH / 2, cardW, cardH, cardW * 0.1);
-      ctx.fill();
-      ctx.shadowColor = 'transparent';
-      ctx.strokeStyle = 'rgba(15,23,42,0.25)';
-      ctx.lineWidth = 1;
-      rrPath(ctx, -cardW / 2, -cardH / 2, cardW, cardH, cardW * 0.1);
-      ctx.stroke();
-      var red = cd.card.s === 1 || cd.card.s === 2;
-      // 4색 카드 옵션이 켜져 있으면 카드 폭포의 ♦·♣도 파랑·초록으로 그립니다.
-      ctx.fillStyle = fourColorOn()
-        ? (cd.card.s === 2 ? '#1d4ed8' : cd.card.s === 3 ? '#15803d' : red ? '#c81e3a' : '#172033')
-        : (red ? '#c81e3a' : '#172033');
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.font = '800 ' + Math.round(cardW * 0.42) + 'px system-ui, -apple-system, sans-serif';
-      ctx.fillText(RANK[cd.card.r], 0, -cardH * 0.16);
-      ctx.font = Math.round(cardW * 0.5) + 'px system-ui, -apple-system, sans-serif';
-      ctx.fillText(['♠', '♥', '♦', '♣'][cd.card.s], 0, cardH * 0.22);
-      ctx.restore();
-    }
+
+    function easeOutCubic(p) { return 1 - Math.pow(1 - p, 3); }
 
     fxState = { canvas: canvas, raf: 0 };
     var lastT = t0;
     function frame(t) {
       if (!fxState) return;
-      var dt = Math.min(0.05, Math.max(0, (t - lastT) / 1000));
       lastT = t;
       ctx.clearRect(0, 0, W, H);
+      var outFade = winDur > 0 ? Math.max(0, Math.min(1, (endAt - t) / 320)) : 1;
+      var TAU = Math.PI * 2;
 
-      // 카드 생성 (홈 셀에서 차례로 튀어 오름)
-      while (cascade && t >= nextSpawn && cardSeq < totalCascade) {
-        spawnCard();
-        nextSpawn += spawnEvery;
+      // 1) 가운데가 부드럽게 번지는 빛무리
+      for (var bi = 0; bi < centers.length; bi++) {
+        var bp = (t - t0) / 720;
+        if (bp < 0 || bp >= 1) continue;
+        var bc = centers[bi];
+        var br = ringBase * (0.35 + bp * 0.9);
+        var g = ctx.createRadialGradient(bc.x, bc.y, 0, bc.x, bc.y, br);
+        var ga = (1 - bp) * 0.42 * outFade;
+        g.addColorStop(0, 'rgba(253, 230, 138, ' + ga.toFixed(3) + ')');
+        g.addColorStop(0.55, 'rgba(167, 243, 208, ' + (ga * 0.45).toFixed(3) + ')');
+        g.addColorStop(1, 'rgba(167, 243, 208, 0)');
+        ctx.fillStyle = g;
+        ctx.beginPath(); ctx.arc(bc.x, bc.y, br, 0, TAU); ctx.fill();
       }
 
-      // 카드 물리 + 그리기
-      var remain = endAt - t;
-      var cardAlpha = remain < 420 ? Math.max(0, remain / 420) : 1;
-      for (var ci = 0; ci < cards.length; ci++) {
-        var cd = cards[ci];
-        if (!cd.rest) {
-          cd.vy += 1500 * dt;
-          cd.x += cd.vx * dt;
-          cd.y += cd.vy * dt;
-          cd.rot += cd.vr * dt;
-          if (cd.x < cardW * 0.5) { cd.x = cardW * 0.5; cd.vx = Math.abs(cd.vx) * 0.75; }
-          if (cd.x > W - cardW * 0.5) { cd.x = W - cardW * 0.5; cd.vx = -Math.abs(cd.vx) * 0.75; }
-          if (cd.y > floorY - cardH / 2 && cd.vy > 0) {
-            cd.y = floorY - cardH / 2;
-            cd.vy = -cd.vy * 0.56;
-            cd.vx *= 0.9;
-            cd.vr = -cd.vr * 0.6;
-            cd.bounced++;
-            if (Math.abs(cd.vy) < 70 || cd.bounced > 6) { cd.rest = true; cd.vx = 0; cd.vy = 0; }
-          }
-        } else {
-          cd.vr *= 0.9;
-          cd.rot += cd.vr * dt;
-        }
-        drawCard(cd, cardAlpha);
-      }
-      ctx.globalAlpha = 1;
-
-      // 색종이 꽃가루
-      for (var pi = pieces.length - 1; pi >= 0; pi--) {
-        var p = pieces[pi];
-        p.life += dt;
-        if (p.life > p.ttl) { pieces.splice(pi, 1); continue; }
-        p.vy += 520 * dt;
-        p.vx *= (1 - 0.9 * dt);
-        p.vy *= (1 - 0.25 * dt);
-        p.x += p.vx * dt + Math.sin(p.life * 5 * p.sway + p.ph) * 18 * dt;
-        p.y += p.vy * dt;
-        p.rot += p.vr * (1 + Math.abs(p.vx) * 0.002);
-        var fade = (p.ttl - p.life) < 0.35 ? Math.max(0, (p.ttl - p.life) / 0.35) : 1;
+      // 2) 빛의 고리 — 둥글게 번지며 잦아드는 파동
+      for (var ri = 0; ri < rings.length; ri++) {
+        var rg = rings[ri];
+        var rp = (t - t0 - rg.delay) / rg.life;
+        if (rp < 0 || rp >= 1) continue;
+        var re = easeOutCubic(rp);
+        var rrad = 12 + (rg.R - 12) * re;
         ctx.save();
-        ctx.globalAlpha = fade;
-        ctx.translate(p.x, p.y);
-        ctx.rotate(p.rot);
-        ctx.fillStyle = p.color;
-        if (p.shape === 'circle') {
-          ctx.beginPath();
-          ctx.arc(0, 0, p.w * 0.55, 0, Math.PI * 2);
-          ctx.fill();
-        } else if (p.shape === 'ribbon') {
-          ctx.fillRect(-p.w * 0.35, -p.h * 0.9, p.w * 0.7, p.h * 1.8);
-        } else {
-          var sq = Math.abs(Math.cos(p.rot * 1.7));
-          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h * (0.25 + 0.75 * sq));
-        }
+        ctx.globalAlpha = (1 - rp) * 0.62 * outFade;
+        ctx.strokeStyle = rg.color;
+        ctx.lineWidth = Math.max(0.6, rg.width * (1 - rp * 0.55));
+        ctx.beginPath(); ctx.arc(rg.x, rg.y, rrad, 0, TAU); ctx.stroke();
         ctx.restore();
       }
 
-      // 결과 모달 콜백 (카드 폭포가 펼쳐진 뒤)
+      // 3) 별가루 — 천천히 떠오르며 반짝이다 잦아듭니다
+      for (var pi = 0; pi < sparks.length; pi++) {
+        var sp2 = sparks[pi];
+        var age = t - t0 - sp2.delay;
+        if (age < 0 || age >= sp2.life) continue;
+        var p = age / sp2.life;
+        var sec = age / 1000;
+        var x = sp2.x + sp2.vx * sec + Math.sin(sp2.ph + sec * sp2.sway) * sp2.amp;
+        var y = sp2.y + sp2.vy * sec;
+        var env = Math.sin(Math.PI * p);
+        var tw = 0.55 + 0.45 * Math.sin(sp2.ph + sec * sp2.tw);
+        var alpha = env * tw * sp2.alphaMax * outFade;
+        if (alpha <= 0.01) continue;
+        if (sp2.kind === 'star') {
+          ctx.save();
+          ctx.globalAlpha = alpha;
+          ctx.translate(x, y);
+          ctx.rotate(sp2.rot + sec * sp2.vr);
+          ctx.fillStyle = sp2.color;
+          var r0 = sp2.r * (0.7 + 0.3 * env);
+          ctx.beginPath();
+          for (var k = 0; k < 8; k++) {
+            var rr2 = (k % 2 === 0) ? r0 : r0 * 0.30;
+            var aa = k * Math.PI / 4;
+            if (k === 0) ctx.moveTo(Math.cos(aa) * rr2, Math.sin(aa) * rr2);
+            else ctx.lineTo(Math.cos(aa) * rr2, Math.sin(aa) * rr2);
+          }
+          ctx.closePath(); ctx.fill();
+          ctx.restore();
+        } else {
+          // 작은 빛점 + 은은한 둥근 번짐
+          ctx.save();
+          ctx.globalAlpha = alpha * 0.22;
+          ctx.fillStyle = sp2.color;
+          ctx.beginPath(); ctx.arc(x, y, sp2.r * 1.5, 0, TAU); ctx.fill();
+          ctx.globalAlpha = alpha;
+          ctx.beginPath(); ctx.arc(x, y, sp2.r * 0.5, 0, TAU); ctx.fill();
+          ctx.restore();
+        }
+      }
+
+      // 결과 모달 콜백 (빛꽃이 한창 핀 뒤)
       if (onDone && t >= endAt) {
         var cb = onDone;
         onDone = null;
         try { cb(); } catch (e) { /* noop */ }
-      }
-      // 폭포 시간이 끝나면 카드 정리(서서히 사라진 뒤)
-      if (t >= endAt) cards.length = 0;
-      // 다 정리되면 캔버스 제거
-      if (t > endAt + 800 && !cards.length && !pieces.length) {
-        finishFx();
-        return;
       }
       if (t > endAt + (winDur > 0 ? 700 : 2200)) { finishFx(); return; }
       fxState.raf = requestAnimationFrame(frame);
@@ -2965,7 +2933,7 @@
     return true;
   }
 
-  // 카드 게임 승리: 콘페티 + 카드 폭포 → onDone (결과 모달)
+  // 카드 게임 승리: 빛꽃(파동 + 별가루) → onDone (결과 모달)
   function celebrate(opts) {
     opts = opts || {};
     var o = {};
@@ -2974,7 +2942,7 @@
     if (o.duration == null) o.duration = o.cascade ? 1950 : 1250;
     return startFx(o);
   }
-  // 작은 축하(세트 완성 등): 짧은 콘페티만
+  // 작은 축하(세트 완성 등): 짧은 빛꽃 한 번
   function confetti(opts) {
     opts = opts || {};
     var o = {
