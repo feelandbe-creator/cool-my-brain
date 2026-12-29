@@ -552,7 +552,7 @@
         onReplay: function () { if (state === wonState) replaySame(wonState); }
       });
     };
-    if (MD.celebrate) MD.celebrate({ cascade: false, count: 110, duration: 1200, onDone: showModal });
+    if (MD.celebrate) MD.celebrate({ lightBloom: false, count: 110, duration: 1200, onDone: showModal });
     else showModal();
   }
 

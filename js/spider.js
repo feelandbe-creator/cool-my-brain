@@ -293,7 +293,7 @@
   }
   function progressInfo() {
     if (!state || state.won || state.moves < 1) return null;
-    var label = (state.daily ? MD.dailyTag(state.dailyKey) + ' #' : '게임 #') + state.seed + ' · ' + SUIT_NAMES[state.suits];
+    var label = (state.daily ? MD.dailyTag(state.dailyKey) + ' #' : '판 #') + state.seed + ' · ' + SUIT_NAMES[state.suits];
     return { title: '스파이더', note: label + ' · ' + state.moves + '수 · ' + MD.fmtTime(getElapsed()), state: serializeSave() };
   }
   // 진행 상태를 localStorage(md:spider:save)에 자동 저장 (+ 홈 '하던 게임 이어하기' 진행 정보)
@@ -628,7 +628,7 @@
 
   function dealStock(opts) {
     var animate = !(opts && opts.animate === false) && !MD.prefersReducedMotion();
-    if ((dealing && animate) || setSweepBusy) return; // 촤라락 배급·세트 걷어가기 연출 중 중복 탭 무시
+    if ((dealing && animate) || setSweepBusy) return; // 카드 배급·세트 걷어가기 연출 중 중복 탭 무시
     if (state.won) return;
     if (!state.stock.length) { MD.toast('덱에 남은 카드가 없습니다.'); return; }
     for (var i = 0; i < 10; i++) {
@@ -869,7 +869,7 @@
         onReplay: function () { replaySame(); }
       });
     };
-    MD.celebrate({ cascade: true, onDone: showModal });
+    MD.celebrate({ lightBloom: true, onDone: showModal });
   }
 
   // ---------- 렌더링 ----------
@@ -1097,7 +1097,7 @@
 
   function stats() {
     if (!state) return;
-    if (elGame) elGame.textContent = (state.daily ? MD.dailyTag(state.dailyKey) + ' #' : '게임 #') + state.seed;
+    if (elGame) elGame.textContent = (state.daily ? MD.dailyTag(state.dailyKey) + ' #' : '판 #') + state.seed;
     if (elMode) elMode.textContent = SUIT_NAMES[state.suits];
     if (elMoves) elMoves.textContent = String(state.moves);
     if (elTime) elTime.textContent = MD.fmtTime(getElapsed());
@@ -1199,7 +1199,7 @@
 
   var DROP_SEL = '#tabRow .col';
   inner.addEventListener('pointerdown', function (e) {
-    if (dealing || setSweepBusy) return; // 덱 나누기 촤라락·세트 걷어가기 연출 중에는 카드 조작을 잠시 잠급니다.
+    if (dealing || setSweepBusy) return; // 덱 나누기·세트 걷어가기 연출 중에는 카드 조작을 잠시 잠급니다.
     if (!state || state.won) return; // 끝난 판(승리·시간 초과)은 카드 조작을 받지 않습니다
     if (e.button != null && e.button !== 0 && e.pointerType === 'mouse') return;
     var cardEl = e.target.closest ? e.target.closest('.playing-card') : null;
@@ -1280,7 +1280,7 @@
     autoMove({ z: 't', c: c, i: i });
   });
 
-  function newRandom() { deal(1 + Math.floor(Math.random() * 1000000), false); }
+  function newRandom() { deal(1 + Math.floor(Math.random() * 99999), false); }
   // '이 게임 한 번 더' — 방금 끝낸 판과 같은 시드·모드(수트 수·오늘의 도전 포함)로 초기 배치부터 다시 시작
   function replaySame() {
     if (!state) return;
@@ -1291,7 +1291,7 @@
   function goSeed() {
     if (!seedInput) return;
     var n = parseInt(seedInput.value, 10);
-    if (!isFinite(n) || n < 1 || n > 1000000) { MD.toast('게임 번호는 1~1,000,000 사이의 숫자로 입력해 주세요.'); return; }
+    if (!isFinite(n) || n < 1 || n > 99999) { MD.toast('판 번호는 1~99,999 사이의 숫자로 입력해 주세요.'); return; }
     deal(n, n === MD.dailyNumber('spider'));
   }
   var btnNew = document.getElementById('btn-new');
@@ -1384,7 +1384,7 @@
   // 막힌 장면 저장 · 공유 링크 제공자
   MD.setSceneProvider(function () {
     if (!state || state.won) return null;
-    var label = (state.daily ? MD.dailyTag(state.dailyKey) + ' #' : '게임 #') + state.seed + ' · ' + SUIT_NAMES[state.suits];
+    var label = (state.daily ? MD.dailyTag(state.dailyKey) + ' #' : '판 #') + state.seed + ' · ' + SUIT_NAMES[state.suits];
     return { game: 'spider', title: '스파이더', note: label + ' · ' + state.moves + '수 · ' + MD.fmtTime(getElapsed()), state: sceneState() };
   });
   MD.setShareInfo(function () {

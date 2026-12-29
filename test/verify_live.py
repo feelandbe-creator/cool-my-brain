@@ -213,14 +213,14 @@ def check_20261227b_home_btn(browser):
     G12 = ["free-cells", "klondike", "spider", "pyramid", "sudoku", "mine-field", "mahjong", "shisensho", "gomoku", "sum-island", "logic-grid", "memory"]
     GREEN = "rgb(26, 160, 78)"
     WHITE = "rgb(255, 255, 255)"
-    # ---- 정적(라이브): CSS 규칙 · v=20261229f · sw.js VERSION ----
-    _, _, css_b = http_get(LIVE + "assets/styles.css?v=20261229f"); lcss = css_b.decode("utf-8", "replace")
+    # ---- 정적(라이브): CSS 규칙 · v=20261229g · sw.js VERSION ----
+    _, _, css_b = http_get(LIVE + "assets/styles.css?v=20261229g"); lcss = css_b.decode("utf-8", "replace")
     _, _, sw_b = http_get(LIVE + "sw.js"); lsw = sw_b.decode("utf-8", "replace")
-    last_bad = [g for g in G12 if "v=20261229f" not in http_get(LIVE + gfile(g) + "")[2].decode("utf-8", "replace")]
-    check(cat, "정적(라이브): styles.css에 초록 [홈] 규칙(min-width 68px · 모바일 64px · linear-gradient #1aa04e→#15803d · 다크 모드) · 12종 HTML v=20261229f · sw.js VERSION '20261229f'",
+    last_bad = [g for g in G12 if "v=20261229g" not in http_get(LIVE + gfile(g) + "")[2].decode("utf-8", "replace")]
+    check(cat, "정적(라이브): styles.css에 초록 [홈] 규칙(min-width 68px · 모바일 64px · linear-gradient #1aa04e→#15803d · 다크 모드) · 12종 HTML v=20261229g · sw.js VERSION '20261229g'",
           ".game-toolbar .btn.game-home-btn {" in lcss and "min-width: 68px;" in lcss and ".game-toolbar .btn.game-home-btn { min-width: 64px;" in lcss
           and "background: linear-gradient(180deg, #1aa04e 0%, #15803d 100%);" in lcss and ':root[data-theme="dark"] .game-toolbar .btn.game-home-btn {' in lcss
-          and not last_bad and "const VERSION = '20261229f';" in lsw, str(last_bad)[:120])
+          and not last_bad and "const VERSION = '20261229g';" in lsw, str(last_bad)[:120])
 
     # ---- 데스크톱 1440 12종 ----
     c1 = browser.new_context(viewport={"width": 1440, "height": 900}); p1 = c1.new_page(); attach(p1, "live-20261227b-des"); p1.set_default_timeout(9000)
@@ -305,8 +305,8 @@ def check_20261228c_brand(browser):
             pages_txt[pth or "index.html"] = b.decode("utf-8", "replace")
         except Exception as ex:
             http_bad.append((pth, str(ex)))
-    check(cat, "정적(라이브): 18개 페이지 HTTP 200 · 옛 브랜드/옛 슬로건/옛 태그라인 0건 · v=20261229f",
-          not http_bad and len(pages_txt) == 18 and all(not any(o in x for o in OLD) for x in pages_txt.values()) and all("v=20261229f" in x for x in pages_txt.values()), str(http_bad)[:200])
+    check(cat, "정적(라이브): 18개 페이지 HTTP 200 · 옛 브랜드/옛 슬로건/옛 태그라인 0건 · v=20261229g",
+          not http_bad and len(pages_txt) == 18 and all(not any(o in x for o in OLD) for x in pages_txt.values()) and all("v=20261229g" in x for x in pages_txt.values()), str(http_bad)[:200])
     head_bad = []
     for n, x in pages_txt.items():
         head = x.split("</head>")[0]
@@ -324,9 +324,9 @@ def check_20261228c_brand(browser):
     _, _, site_b = http_get(LIVE + "assets/site.js"); site_t = site_b.decode("utf-8", "replace")
     _, _, gc_b = http_get(LIVE + "assets/games-common.js"); gc_t = gc_b.decode("utf-8", "replace")
     _, _, dp_b = http_get(LIVE + "js/daily-puzzle.js"); dp_t = dp_b.decode("utf-8", "replace")
-    check(cat, "정적(라이브): manifest name/short_name · sw.js VERSION '20261229f' · OG 1200×630 PNG · site.js MD_BRAND · 공유 문구 Cool My Brain · 옛 표기 0건",
+    check(cat, "정적(라이브): manifest name/short_name · sw.js VERSION '20261229g' · OG 1200×630 PNG · site.js MD_BRAND · 공유 문구 Cool My Brain · 옛 표기 0건",
           man.get("name") == f"{NB} — {NS}" and man.get("short_name") == NB and "뇌를 위한 건강한 휴식. " in man.get("description", "")
-          and "const VERSION = '20261229f';" in sw_t and "CACHE_PREFIX = 'minddeck-static-';" in sw_t
+          and "const VERSION = '20261229g';" in sw_t and "CACHE_PREFIX = 'minddeck-static-';" in sw_t
           and og_b[:4] == b"\x89PNG" and int.from_bytes(og_b[16:20], "big") == 1200 and int.from_bytes(og_b[20:24], "big") == 630
           and "var BRAND = 'Cool My Brain';" in site_t and "Cool My Brain " in gc_t and "Cool My Brain 오늘의 3분 한 수" in dp_t
           and all(o not in sw_t and o not in site_t and o not in gc_t and o not in dp_t for o in OLD), "")
@@ -537,7 +537,7 @@ def main():
         check("라이브 실제 카드", "프리셀 52장: 2~10 핍 개수 일치(합 216개) · J/Q/K 프레임+180° 대칭 인물화 · A 카르투슈 · 우하단 인덱스 침범 0",
               cr["n"] == 52 and cr["badPip"] == 0 and cr["badCourt"] == 0 and cr["badAce"] == 0 and cr["overlapBr"] == 0 and cr["totalPip"] == 216, str(cr))
         pref0 = page.evaluate("() => ({ af: MD.autoFoundOn(), ac: MD.autoCompleteOn(), ot: MD.oneTapOn(), btn: document.getElementById('btn-onetap').getAttribute('aria-pressed') })")
-        check("라이브 자동 도우미", "기본값: 원탭 이동(데스크톱 포함)·안전 카드 자동 올리기·자동 완성 자동 시작 모두 ON", pref0 == {"af": True, "ac": True, "ot": True, "btn": "true"}, str(pref0))
+        check("라이브 자동 도우미", "기본값: 원탭 이동(데스크톱 포함)·안전 카드 자동 올리기·마무리 자동 정리 자동 시작 모두 ON", pref0 == {"af": True, "ac": True, "ot": True, "btn": "true"}, str(pref0))
         page.locator("#btn-settings").click(); page.wait_for_timeout(120)
         tog = page.evaluate("() => ({ af: document.getElementById('opt-autofound') ? document.getElementById('opt-autofound').getAttribute('aria-pressed') : null, ac: document.getElementById('opt-autocomplete') ? document.getElementById('opt-autocomplete').getAttribute('aria-pressed') : null })")
         page.keyboard.press("Escape"); page.wait_for_timeout(80)
@@ -569,7 +569,7 @@ def main():
                    hints: document.querySelectorAll('#topRow .slot-hint').length, sound: !!document.getElementById('btn-sound'),
                    pressed: document.getElementById('btn-sound').getAttribute('aria-pressed'), svg: document.querySelectorAll('#btn-sound svg').length };
         }""")
-        check("라이브 업그레이드", "캐시 버스팅 v=20261229f 배포 반영", "v=20261229f" in up["css"] and "v=20261229f" in up["js"], up["css"][:80])
+        check("라이브 업그레이드", "캐시 버스팅 v=20261229g 배포 반영", "v=20261229g" in up["css"] and "v=20261229g" in up["js"], up["css"][:80])
         check("라이브 업그레이드", "펄트 그라데이션 · 모서리 인덱스 · 빈 슬롯(A·빈칸)", "gradient" in up["bg"] and up["felt"] == "#1d7a53" and up["tl"] == 52 and up["br"] == 52 and up["hints"] == 8, up["felt"])
         check("라이브 업그레이드", "⋯ 안 효과음 토글 기본 켜짐(자체 SVG 아이콘)", up["sound"] and up["pressed"] == "true" and up["svg"] == 1)
         open_more(page)
@@ -600,14 +600,14 @@ def main():
         check("라이브 업그레이드", "날아가는 이동(FLIP) 애니메이션", flip >= 1, f"flip={flip}")
         page.wait_for_timeout(300)
         page.screenshot(path=str(PROJECT / "preview-live-upgraded-free-cells.png"))
-        # 승리 연출(테스트 훅): 콘페티·카드 폭포 캔버스 → 잠시 뒤 결과 모달(점수)
+        # 승리 연출(테스트 훅): 콘페티·빛꽃 캔버스 → 잠시 뒤 결과 모달(점수)
         resp = page.goto(LIVE + "free-cells.html?test=1", wait_until="load"); page.wait_for_timeout(500)
         page.evaluate("() => window.__mdTest && window.__mdTest.win()")
         page.wait_for_timeout(140)
         w0 = page.evaluate("() => ({ fx: MD.fxActive(), canvas: !!document.querySelector('.fx-canvas'), overlay: !document.getElementById('overlay').hidden })")
         page.wait_for_timeout(1950)
         w1 = page.evaluate("() => ({ overlay: !document.getElementById('overlay').hidden, text: document.getElementById('overlay').textContent || '' })")
-        check("라이브 업그레이드", "승리: 콘페티·카드 폭포 캔버스 → 결과 모달(점수·새 판)",
+        check("라이브 업그레이드", "승리: 콘페티·빛꽃 캔버스 → 결과 모달(점수·새 판)",
               w0["fx"] and w0["canvas"] and not w0["overlay"] and w1["overlay"] and "점수" in w1["text"] and "새 판" in w1["text"], f"{w0} / {w1['text'][:30]}")
         # 종료 모달 3버튼(새 판 · 이 게임 한 번 더 · 취소) → 취소 → 종료 배너 3버튼 → 이 게임 한 번 더
         fbtns = page.evaluate("() => Array.from(document.querySelectorAll('#overlay button')).map(b => b.textContent.trim())")
@@ -649,7 +649,7 @@ def main():
         wh = page.evaluate("() => getComputedStyle(document.getElementById('board')).getPropertyValue('--felt-1').trim()")
         page.locator('.theme-swatch[data-table-theme="green"]').click(); page.wait_for_timeout(140)
         g1 = page.evaluate("() => getComputedStyle(document.getElementById('board')).getPropertyValue('--felt-1').trim()")
-        check("라이브 차별화", "테이블 테마 4종 전환(원목 우드·미드나잇 네이비·미니멀 화이트·클래식 그린)",
+        check("라이브 차별화", "테이블 테마 4종 전환(한옥 마당·바다·미니멀 화이트·솔숲)",
               w1 == "#9a6634" and n1 == "#24437f" and wh == "#ffffff" and g1 == "#1d7a53", f"{w1}/{n1}/{wh}/{g1}")
         page.locator('.ambient-opt[data-ambient="rain"]').click(); page.wait_for_timeout(200)
         am = page.evaluate("() => ({ mode: MD.ambientMode(), active: MD.ambientActive(), store: JSON.parse(localStorage.getItem('md:ambient') || 'null') })")
@@ -1432,7 +1432,7 @@ def main():
         page.locator("#hintBubble .hb-next").click(); page.wait_for_timeout(160)
         lms2 = page.evaluate("() => { const hb = document.getElementById('hintBubble'); const hl = document.querySelector('#msBoard .ms-cell.hint, #msBoard .ms-cell.hint-mine'); return { bubbleText: hb ? hb.textContent : '', step: hb ? Number(hb.dataset.step || 0) : 0, hl: hl ? +hl.dataset.i : -1 }; }")
         lms["bubbleText"] = lms2["bubbleText"]; lms["step2"] = lms2["step"]; lms["hl2"] = lms2["hl"]
-        check("라이브 2단계", "지뢰찾기 '추측 없는 판' 설정 기본 ON · 첫 클릭에 제약 풀이 검증된 No-Guess 보드 생성 · 논리 풀이 완주 가능",
+        check("라이브 2단계", "지뢰찾기 '추측 없는 판' 설정 기본 ON · 첫 클릭에 제약 풀이 검증된 추측 없는 판 보드 생성 · 논리 풀이 완주 가능",
               ng0["exists"] and ng0["pressed"] == "true" and ng0["row"] != "none" and "추측 없는 판" in ng0["label"]
               and lms["ng"] and lms["solved"] and lms["revealed"] >= 9 and lms["genMs"] <= 2600 and lms["sw"] <= 1441, str({k: lms[k] for k in ("ng", "genMs", "attempts", "solved")}))
         check("라이브 2단계", "💡 단계별 확정 추론 힌트: 1단계 위치 강조 → 2단계 ‘왜 확정인지’ 이유 말풍선",
@@ -1445,7 +1445,7 @@ def main():
         page.wait_for_timeout(200)
         lex2 = page.evaluate("""() => { const t0 = performance.now(); document.querySelector('#msBoard .ms-cell[data-i="240"]').click(); const st = window.__mdTest.state(); const v = window.__mdTest.verifyNoGuess();
           return { cells: document.querySelectorAll('#msBoard .ms-cell').length, ms: Math.round(performance.now() - t0), genMs: st.genMs, attempts: st.genAttempts, ng: st.noguess, solved: v && v.solved }; }""")
-        check("라이브 2단계", "지뢰찾기 고급 30×16 No-Guess: 빠른 생성(상한 안) · 논리만으로 완주 가능",
+        check("라이브 2단계", "지뢰찾기 고급 30×16 추측 없는 판: 빠른 생성(상한 안) · 논리만으로 완주 가능",
               lex2["cells"] == 480 and lex2["ng"] and lex2["solved"] and lex2["genMs"] <= 2600, str(lex2))
 
         # 오목 복기 (2인 대전 · 패착/대안 마커)
@@ -1666,7 +1666,7 @@ def main():
         mp.screenshot(path=str(PROJECT / "preview-live-mobile-landscape-klondike.png"))
         mp.set_viewport_size({"width": 390, "height": 844}); mp.wait_for_timeout(600)
 
-        # 2026-12-23g: 라이브 모바일 가로 스파이더 — 카드 크기 조정 + 덱 '촤라락' 순차 배분 (20261223h: 왼쪽 사이드 덱·완성 슬롯 2×4 → 20261223i: 꽉 채우기·미니 칩 구석)
+        # 2026-12-23g: 라이브 모바일 가로 스파이더 — 카드 크기 조정 + 덱 '동시' 순차 배분 (20261223h: 왼쪽 사이드 덱·완성 슬롯 2×4 → 20261223i: 꽉 채우기·미니 칩 구석)
         mp.goto(LIVE + "spider.html", wait_until="load"); mp.wait_for_timeout(500)
         mp.set_viewport_size({"width": 844, "height": 390}); mp.wait_for_timeout(700)
         LS_SP_JS = """() => {
@@ -1715,7 +1715,7 @@ def main():
         spf = mp.evaluate("""() => Array.from(document.querySelectorAll('#tabRow .playing-card.deal-fly')).map(e => ({
           d: Math.round(parseFloat(getComputedStyle(e).transitionDelay) * 1000), dur: Math.round(parseFloat(getComputedStyle(e).transitionDuration) * 1000) }))""")
         sp_delays = sorted(x["d"] for x in spf)
-        check("라이브 모바일 가로", "스파이더 덱 탭 → 10장이 60ms 시차(0→540ms) · 340ms 비행으로 촤라락 배분",
+        check("라이브 모바일 가로", "스파이더 덱 탭 → 10장이 60ms 시차(0→540ms) · 340ms 비행으로 동시 배분",
               len(spf) == 10 and sp_delays == [0, 60, 120, 180, 240, 300, 360, 420, 480, 540] and all(x["dur"] == 340 for x in spf), str(sp_delays))
         mp.wait_for_timeout(1200)
         sp1 = mp.evaluate(LS_SP_JS)
@@ -2159,12 +2159,12 @@ def main():
         check("라이브 20261224e", "홈 배너 ‘바로 시작’ 1탭 → 추천 게임 페이지로 이동해 판이 바로 깔림",
               e_pick in e_land["path"] and e_land["tab"] == "play" and e_land["board"] >= 1, str(e_land) + " pick=" + e_pick)
 
-        # 2) 프리셀 승리 폭포·팡파레·첫 기록 배너 → 같은 판 더 빠르게 → 최고 기록 갱신 배너
+        # 2) 프리셀 승리 빛꽃·팡파레·첫 기록 배너 → 같은 판 더 빠르게 → 최고 기록 갱신 배너
         ep.goto(LIVE + "free-cells.html?test=1", wait_until="load"); ep.wait_for_timeout(600)
         e_fx = ep.evaluate("""() => { MD.clearSoundLog(); const s = window.__mdTest.state(); s.elapsed = 30; s.moves = 40; window.__mdTest.win();
             const cv = document.querySelector('.fx-canvas'); const cs = cv ? getComputedStyle(cv) : null;
             return { active: MD.fxActive(), canvas: !!cv, pe: cs ? cs.pointerEvents : '', log: MD.getSoundLog().map(x => x.name), ov: !document.getElementById('overlay').hidden }; }""")
-        check("라이브 20261224e", "프리셀 승리 → 카드 폭포 캔버스(pointer-events:none · 팡파레 'fanfare') · 모달은 뒤에",
+        check("라이브 20261224e", "프리셀 승리 → 빛꽃 캔버스(pointer-events:none · 팡파레 'fanfare') · 모달은 뒤에",
               e_fx["active"] and e_fx["canvas"] and e_fx["pe"] == "none" and "fanfare" in e_fx["log"] and (not e_fx["ov"]), str(e_fx))
         ep.wait_for_timeout(520)
         ep.screenshot(path=str(PROJECT / "preview-live-20261224e-victory-cascade.png"))
@@ -2472,8 +2472,8 @@ def main():
             return { wrap: !!document.querySelector('.game-toolbar .tb-main') && !!document.querySelector('.game-toolbar .tb-extra-panel'), nowrap: cs ? cs.flexWrap : null, minH: cs ? cs.minHeight : null,
               tabular: cb ? cb.fontVariantNumeric : null, timeMin: cb ? parseFloat(cb.minWidth) : 0, cssRule: css.indexOf('flex-wrap: nowrap') >= 0 && css.indexOf('tabular-nums') >= 0,
               vers: Array.from(document.querySelectorAll('link[rel=stylesheet],script[src]')).map(e => e.getAttribute('href') || e.getAttribute('src')).join(' ') }; }""")
-        check(g_cat, "라이브 CSS·구조: v=20261229f · .tb-main/.tb-extra-panel 래퍼 · .tb-stats nowrap+min-height 34px · .stat-pill b tabular-nums + 자리수 고정폭(min-width)",
-              ("v=20261229f" in g_live["vers"]) and g_live["wrap"] and g_live["nowrap"] == "nowrap" and g_live["minH"] == "34px"
+        check(g_cat, "라이브 CSS·구조: v=20261229g · .tb-main/.tb-extra-panel 래퍼 · .tb-stats nowrap+min-height 34px · .stat-pill b tabular-nums + 자리수 고정폭(min-width)",
+              ("v=20261229g" in g_live["vers"]) and g_live["wrap"] and g_live["nowrap"] == "nowrap" and g_live["minH"] == "34px"
               and g_live["tabular"] == "tabular-nums" and g_live["timeMin"] > 20 and g_live["cssRule"], str(g_live))
         for gg in ("free-cells", "sudoku", "mine-field", "mahjong", "gomoku"):
             gp.goto(LIVE + gg + ".html?test=1", wait_until="load"); gp.wait_for_timeout(460)
@@ -2513,7 +2513,7 @@ def main():
         _g_moves(g2, "free-cells")
         g2.wait_for_timeout(900)
         b1 = g2.evaluate(GSNAP)
-        g2.evaluate("""() => { const set = (id, t) => { const e = document.getElementById(id); if (e) e.textContent = t; }; set('stat-time', '59:59'); set('stat-moves', '999'); set('stat-game', '게임 #1000000'); }""")
+        g2.evaluate("""() => { const set = (id, t) => { const e = document.getElementById(id); if (e) e.textContent = t; }; set('stat-time', '59:59'); set('stat-moves', '999'); set('stat-game', '판 #99999'); }""")
         g2.wait_for_timeout(60)
         b2 = g2.evaluate(GSNAP)
         db01 = _g_delta(b0, b1); db12 = _g_delta(b1, b2, horizontal=False)
@@ -2546,8 +2546,8 @@ def main():
         hp.evaluate("() => { try { localStorage.setItem('md:theme', 'dark'); } catch (e) {} }")
         hp.goto(LIVE + "daily-puzzle.html", wait_until="load"); hp.wait_for_timeout(600)
         hdp = hp.evaluate(HCELL)
-        check(h_cat, "라이브 daily-puzzle 다크: v=20261229f 배포 · 판·빈칸 배경 rgb(19,28,46) · 주어진 숫자 흰 글자(rgb(241,245,249)) 대비 최소 ≥7:1 · 흰 배경 아님",
-              ("v=20261229f" in hdp["vers"]) and hdp["theme"] == "dark" and hdp["body"] == "rgb(11, 18, 32)" and hdp["boardBg"] == "rgb(19, 28, 46)"
+        check(h_cat, "라이브 daily-puzzle 다크: v=20261229g 배포 · 판·빈칸 배경 rgb(19,28,46) · 주어진 숫자 흰 글자(rgb(241,245,249)) 대비 최소 ≥7:1 · 흰 배경 아님",
+              ("v=20261229g" in hdp["vers"]) and hdp["theme"] == "dark" and hdp["body"] == "rgb(11, 18, 32)" and hdp["boardBg"] == "rgb(19, 28, 46)"
               and hdp["n"] == 81 and hdp["givens"] >= 22 and hdp["minG"] >= 7.0 and hdp["gBg"] == "rgb(24, 35, 58)" and hdp["gFg"] == "rgb(241, 245, 249)"
               and hdp["eBg"] == "rgb(19, 28, 46)" and hdp["eCr"] >= 7.0 and hdp["gBorder"] in ("rgb(51, 69, 106)", "rgb(203, 213, 225)") and hdp["sw"] <= 1441,
               str(hdp)[:420])
@@ -2647,10 +2647,10 @@ def main():
                      vis: !!(t && cs.display !== 'none' && r.width > 0), old: document.body.innerText.indexOf('잠깐 쉬어가는 한 판') >= 0,
                      vers: Array.from(document.querySelectorAll('link[rel=stylesheet],script[src]')).map(e => e.getAttribute('href') || e.getAttribute('src')).join(' '),
                      kicker: (document.getElementById('quickKicker') || {}).textContent || '', sw: document.documentElement.scrollWidth }; }""")
-        check(t_cat, "라이브 1440 홈: 태그라인 ‘부담 없는 한 판, 가볍게 머리를 식히며 쉬어 가는 12종 게임.’ 표시·잘림 없음 · 옛 태그라인 0건 · v=20261229f 반영 · ‘지금 바로 한 판’ 유지",
-              td["tag"] == TAG_NEW and td["vis"] and not td["clip"] and td["right"] <= 1440 and not td["old"] and "v=20261229f" in td["vers"] and "지금 바로 한 판" in td["kicker"] and td["sw"] <= 1441, str(td))
+        check(t_cat, "라이브 1440 홈: 태그라인 ‘부담 없는 한 판, 가볍게 머리를 식히며 쉬어 가는 12종 게임.’ 표시·잘림 없음 · 옛 태그라인 0건 · v=20261229g 반영 · ‘지금 바로 한 판’ 유지",
+              td["tag"] == TAG_NEW and td["vis"] and not td["clip"] and td["right"] <= 1440 and not td["old"] and "v=20261229g" in td["vers"] and "지금 바로 한 판" in td["kicker"] and td["sw"] <= 1441, str(td))
         sw_txt = tp.evaluate("() => fetch('sw.js').then(r => r.text())")
-        check(t_cat, "라이브 sw.js 캐시 버전 20261228c", "const VERSION = '20261229f'" in sw_txt, sw_txt[:80])
+        check(t_cat, "라이브 sw.js 캐시 버전 20261228c", "const VERSION = '20261229g'" in sw_txt, sw_txt[:80])
         og_bytes = tp.evaluate("() => fetch('assets/og-cover.png', {cache: 'no-store'}).then(r => r.blob()).then(b => b.size)")
         check(t_cat, "라이브 OG 이미지(og-cover.png) 재생성 반영 · 1200×630 PNG", isinstance(og_bytes, int) and og_bytes > 20000, str(og_bytes))
         tp.evaluate("() => window.scrollTo(0, 0)"); tp.wait_for_timeout(150)
@@ -2871,7 +2871,7 @@ def main():
         import hashlib, io, struct
         from PIL import Image
         e_cat = "라이브 20261225e 아이콘 3안"
-        E_VER = "20261229f"
+        E_VER = "20261229g"
         PNG_SIG = b"\x89PNG\r\n\x1a\n"
         icon_files = [("assets/icon-512.png", (512, 512), "image/png"), ("assets/icon-192.png", (192, 192), "image/png"),
                       ("assets/apple-touch-icon.png", (180, 180), "image/png"), ("assets/favicon.svg", None, "image/svg+xml")]
@@ -2939,7 +2939,7 @@ def main():
             check(e_cat, f"18개 페이지 라이브: favicon.svg · apple-touch-icon.png · manifest.json 링크 ?v={E_VER} · 이전 ?v=20261225d 잔여 0",
                   not bad_pages, str(bad_pages))
         except Exception as ex:
-            check(e_cat, "18개 페이지 라이브 아이콘 링크 ?v=20261229f", False, str(ex))
+            check(e_cat, "18개 페이지 라이브 아이콘 링크 ?v=20261229g", False, str(ex))
         try:
             st, hd, ogb = http_get(LIVE + "assets/og-cover.png?v=" + E_VER)
             logb = (PROJECT / "assets" / "og-cover.png").read_bytes()
@@ -2956,11 +2956,11 @@ def main():
             egp.goto(LIVE, wait_until="load"); egp.wait_for_timeout(600)
             eginfo = egp.evaluate("""async () => {
               const link = document.querySelector('link[rel="icon"]'), apple = document.querySelector('link[rel="apple-touch-icon"]'), man = document.querySelector('link[rel="manifest"]');
-              const urls = ['assets/favicon.svg?v=20261229f', 'assets/icon-192.png?v=20261229f', 'assets/icon-512.png?v=20261229f', 'assets/apple-touch-icon.png?v=20261229f'];
+              const urls = ['assets/favicon.svg?v=20261229g', 'assets/icon-192.png?v=20261229g', 'assets/icon-512.png?v=20261229g', 'assets/apple-touch-icon.png?v=20261229g'];
               const res = {};
               for (const u of urls) { const r = await fetch(u, {cache: 'no-store'}); res[u] = { status: r.status, type: (r.headers.get('content-type') || '').split(';')[0], len: (await r.blob()).size }; }
-              const svg = await fetch('assets/favicon.svg?v=20261229f').then(r => r.text());
-              const img = new Image(); img.src = 'assets/favicon.svg?v=20261229f'; await img.decode();
+              const svg = await fetch('assets/favicon.svg?v=20261229g').then(r => r.text());
+              const img = new Image(); img.src = 'assets/favicon.svg?v=20261229g'; await img.decode();
               const c = document.createElement('canvas'); c.width = 64; c.height = 64; const cx = c.getContext('2d'); cx.drawImage(img, 0, 0, 64, 64);
               const d = cx.getImageData(0, 0, 64, 64).data; let ivory = 0, green = 0, gold = 0;
               for (let i = 0; i < d.length; i += 4) { const r = d[i], g = d[i+1], b = d[i+2];
@@ -2970,9 +2970,9 @@ def main():
             }""")
             tc = {u: v["type"] for u, v in eginfo["res"].items()}
             ok_res = all(v["status"] == 200 and v["len"] > 500 for v in eginfo["res"].values())
-            check(e_cat, "라이브 홈 브라우저: <link rel=icon>·apple-touch-icon·manifest href = ?v=20261229f · 아이콘 4종 fetch 200 · SVG 64×64 디코드",
-                  eginfo["icon"] == "assets/favicon.svg?v=20261229f" and eginfo["apple"] == "assets/apple-touch-icon.png?v=20261229f"
-                  and eginfo["manifest"] == "manifest.json?v=20261229f" and ok_res and tc.get("assets/favicon.svg?v=20261229f") == "image/svg+xml"
+            check(e_cat, "라이브 홈 브라우저: <link rel=icon>·apple-touch-icon·manifest href = ?v=20261229g · 아이콘 4종 fetch 200 · SVG 64×64 디코드",
+                  eginfo["icon"] == "assets/favicon.svg?v=20261229g" and eginfo["apple"] == "assets/apple-touch-icon.png?v=20261229g"
+                  and eginfo["manifest"] == "manifest.json?v=20261229g" and ok_res and tc.get("assets/favicon.svg?v=20261229g") == "image/svg+xml"
                   and all(tc.get(u) == "image/png" for u in tc if u.endswith(".png"))
                   and eginfo["img"] == {"w": 64, "h": 64} and eginfo["spade"] and not eginfo["old"],
                   str({"icon": eginfo["icon"], "res": eginfo["res"], "img": eginfo["img"]}))
@@ -3064,8 +3064,8 @@ def main():
             vers: Array.from(document.querySelectorAll('link[rel=stylesheet],script[src]')).map(e => e.getAttribute('href') || e.getAttribute('src')).join(' '),
             newCards: ['pyramid', 'logic-grid', 'memory'].filter(g => !!document.querySelector('.game-card[data-game-card="' + g + '"]')),
             sw: document.documentElement.scrollWidth })""")
-        check(g3_cat, "라이브 홈: 게임 카드 12개(피라미드·로직 그리드·기억력 카드 포함) · 태그라인 12종 · v=20261229f · 가로 넘침 0",
-              g3home["cards"] == 12 and len(g3home["newCards"]) == 3 and "쉬어 가는 12종 게임" in g3home["tag"] and "v=20261229f" in g3home["vers"] and g3home["sw"] <= 1441, str(g3home)[:240])
+        check(g3_cat, "라이브 홈: 게임 카드 12개(피라미드·로직 그리드·기억력 카드 포함) · 태그라인 12종 · v=20261229g · 가로 넘침 0",
+              g3home["cards"] == 12 and len(g3home["newCards"]) == 3 and "쉬어 가는 12종 게임" in g3home["tag"] and "v=20261229g" in g3home["vers"] and g3home["sw"] <= 1441, str(g3home)[:240])
         g3p.screenshot(path=str(PROJECT / "preview-live-20261227a-home-desktop.png"))
 
         # 피라미드
@@ -3074,8 +3074,8 @@ def main():
             const vers = Array.from(document.querySelectorAll('link[rel=stylesheet],script[src]')).map(e => e.getAttribute('href') || e.getAttribute('src')).join(' ');
             return { cards: s.pyramid.filter(Boolean).length, open: document.querySelectorAll('#pyramid .playing-card').length, stock: s.stock.length, mode: document.getElementById('stat-mode').textContent,
               title: document.title, vers: vers, boardIn: b.top >= 0 && b.bottom <= 900, g2048: !!window.__mdTest.state().pyramid }; }""")
-        check(g3_cat, "라이브 피라미드: 28장 7줄 피라미드(맨 아래 7장 열림) · 덱 24장 · v=20261229f · 보드 화면 안",
-              g3py["cards"] == 28 and g3py["open"] == 28 and g3py["stock"] == 24 and "v=20261229f" in g3py["vers"] and g3py["boardIn"] and g3py["g2048"] and "피라미드" in g3py["title"], str(g3py)[:240])
+        check(g3_cat, "라이브 피라미드: 28장 7줄 피라미드(맨 아래 7장 열림) · 덱 24장 · v=20261229g · 보드 화면 안",
+              g3py["cards"] == 28 and g3py["open"] == 28 and g3py["stock"] == 24 and "v=20261229g" in g3py["vers"] and g3py["boardIn"] and g3py["g2048"] and "피라미드" in g3py["title"], str(g3py)[:240])
         g3p.locator("#btn-hint").click(); g3p.wait_for_timeout(360)
         g3pyh = g3p.evaluate("""() => { const b = document.getElementById('hintBubble'); return { show: b.classList.contains('show'), step: +b.dataset.step, text: (b.querySelector('.hb-text') || {}).textContent || '',
             marks: document.querySelectorAll('#pyramid .playing-card.hint-from, .py-stock.hint-to, .py-waste.hint-to').length }; }""")
@@ -3096,8 +3096,8 @@ def main():
         g3ng = g3p.evaluate("""() => { const s = window.__mdTest.state(); const vers = Array.from(document.querySelectorAll('link[rel=stylesheet],script[src]')).map(e => e.getAttribute('href') || e.getAttribute('src')).join(' ');
             const cells = document.querySelectorAll('.ng-cell').length; const first = document.querySelectorAll('.ng-cell')[0]; const r = first ? first.getBoundingClientRect() : null;
             return { cells: cells, vers: vers, title: document.title, filled: document.getElementById('stat-filled').textContent, inView: !!r && r.top >= 0 && r.bottom <= 900 && r.left >= 0 && r.right <= 1440 }; }""")
-        check(g3_cat, "라이브 로직 그리드: 10×10 기본 퍼즐 100칸 · 숫자 단서 · v=20261229f · 화면 안",
-              g3ng["cells"] == 100 and "logic-grid" in g3ng["vers"] and "v=20261229f" in g3ng["vers"] and g3ng["inView"] and "로직 그리드" in g3ng["title"] and g3ng["filled"].startswith("0/"), str(g3ng)[:220])
+        check(g3_cat, "라이브 로직 그리드: 10×10 기본 퍼즐 100칸 · 숫자 단서 · v=20261229g · 화면 안",
+              g3ng["cells"] == 100 and "logic-grid" in g3ng["vers"] and "v=20261229g" in g3ng["vers"] and g3ng["inView"] and "로직 그리드" in g3ng["title"] and g3ng["filled"].startswith("0/"), str(g3ng)[:220])
         g3p.locator(".ng-cell[data-i='0']").click(); g3p.wait_for_timeout(220)
         g3ngc = g3p.evaluate("() => ({ filled: document.getElementById('stat-filled').textContent, has: document.querySelector(\".ng-cell[data-i='0']\").classList.contains('filled') })")
         check(g3_cat, "라이브 로직 그리드 조작: 첫 칸 클릭 → 채움(1/100) · 칸 수 표시 갱신", g3ngc["has"] and g3ngc["filled"].startswith("1/"), str(g3ngc))
@@ -3114,9 +3114,9 @@ def main():
             const b = document.getElementById('memBoard').getBoundingClientRect(); return { cards: document.querySelectorAll('#memBoard .mem-card').length, cols: s.cols, rows: s.rows, pairs: s.pairs, daily: s.daily,
               stat: document.getElementById('stat-pairs').textContent.trim(), vers: vers, title: document.title,
               inView: b.top >= 0 && b.bottom <= 900 && b.left >= 0 && b.right <= 1440, sw: document.documentElement.scrollWidth }; }""")
-        check(g3_cat, "라이브 기억력 카드: 오늘의 도전 4×4 16장(8쌍) · 카드 뒷면 16장 · v=20261229f · 화면 안 · 넘침 0",
+        check(g3_cat, "라이브 기억력 카드: 오늘의 도전 4×4 16장(8쌍) · 카드 뒷면 16장 · v=20261229g · 화면 안 · 넘침 0",
               g3g["cards"] == 16 and g3g["cols"] == 4 and g3g["rows"] == 4 and g3g["pairs"] == 8 and g3g["stat"] == "0 / 8" and g3g["inView"] and g3g["sw"] <= 1441
-              and "memory" in g3g["vers"] and "v=20261229f" in g3g["vers"] and "기억력" in g3g["title"], str(g3g)[:260])
+              and "memory" in g3g["vers"] and "v=20261229g" in g3g["vers"] and "기억력" in g3g["title"], str(g3g)[:260])
         wsel = g3p.evaluate("""() => { const s = window.__mdTest.state(); const a = 0; let b = -1; for (let i = 1; i < s.cards.length; i++) if (s.cards[i].r !== s.cards[a].r || s.cards[i].s !== s.cards[a].s) { b = i; break; } return [a, b]; }""")
         g3p.locator(f".mem-card[data-i='{wsel[0]}']").click(); g3p.wait_for_timeout(200)
         g3p.locator(f".mem-card[data-i='{wsel[1]}']").click(); g3p.wait_for_timeout(220)
@@ -3177,7 +3177,7 @@ def main():
         hp.evaluate("() => { MD.recordWin('free-cells', { time: 100, mode: 'standard' }); MD.recordWin('free-cells', { time: 100, mode: 'standard' }); }")
         hp.wait_for_timeout(250)
         h_mid = hp.evaluate("() => ({ text: MD.unlockTextFor('themes', 'navy'), u: MD.getUnlocked().themes.indexOf('navy') !== -1 })")
-        check(h_cat, "라이브 2승 시점: 미드나잇 네이비 잠김 유지 · ‘누적 3승 시 해금 · 현재 2/3’", h_mid["text"] == "누적 3승 시 해금 · 현재 2/3" and not h_mid["u"], str(h_mid))
+        check(h_cat, "라이브 2승 시점: 바다 잠김 유지 · ‘누적 3승 시 해금 · 현재 2/3’", h_mid["text"] == "누적 3승 시 해금 · 현재 2/3" and not h_mid["u"], str(h_mid))
         hp.evaluate("() => { MD.recordWin('free-cells', { time: 100, mode: 'standard' }); }")
         h_ut = None
         try:
@@ -3186,7 +3186,7 @@ def main():
         except Exception:
             pass
         h_u3 = hp.evaluate("() => ({ u: MD.getUnlocked() })")
-        check(h_cat, "라이브 3승 → ‘새 테마 해금! … 바로 적용해 보세요!’ 안내 토스트 + 미드나잇 네이비·한지 아이보리 해금 저장",
+        check(h_cat, "라이브 3승 → ‘새 테마 해금! … 바로 적용해 보세요!’ 안내 토스트 + 바다·한지 아이보리 해금 저장",
               h_ut is not None and "새 테마 해금!" in h_ut["txt"] and "바로 적용해 보세요!" in h_ut["txt"] and "unlock" in h_ut["cls"]
               and "navy" in h_u3["u"]["themes"] and "hanji" in h_u3["u"]["backs"], str(h_ut))
         hp.locator("#btn-settings").click(); hp.wait_for_timeout(260)
@@ -3207,12 +3207,12 @@ def main():
         hp.wait_for_timeout(340)
         h_ov = hp.evaluate("""() => { const f = document.querySelector('.md-float.overtake'); const sh = document.querySelector('.overtake-shine');
             return { float: f ? f.textContent : '', ico: f ? !!f.querySelector('.mf-ico svg') : false, shine: !!sh, log: MD.getSoundLog().map(x => x.name) }; }""")
-        check(h_cat, "라이브 더 빠른 클리어(45초→20초): 크라운 플로팅 배지 ‘내 최고 기록보다 25초 빨라졌어요! 🔥’ + 보드 반짝임 + overtake 사운드",
+        check(h_cat, "라이브 더 빠른 클리어(45초→20초): 쉼표 플로팅 배지 ‘내 최고 기록보다 25초 빨라졌어요! 🔥’ + 보드 반짝임 + overtake 사운드",
               "내 최고 기록보다 25초 빨라졌어요! 🔥" in h_ov["float"] and h_ov["ico"] and h_ov["shine"] and "overtake" in h_ov["log"], str(h_ov))
         hp.screenshot(path=str(PROJECT / "preview-live-20261227a-overtake.png"))
         hp.wait_for_timeout(2250)
         h_ob = hp.evaluate("() => { const b = document.querySelector('#overlay .ov-best'); return b ? { txt: b.textContent, crown: b.classList.contains('crown'), svg: !!b.querySelector('svg') } : null; }")
-        check(h_cat, "라이브 결과 모달 크라운 배너(.ov-best.crown): ‘신기록 갱신! 내 최고 기록보다 25초 빨라졌어요! 🔥 · (+…점) …’",
+        check(h_cat, "라이브 결과 모달 쉼표 배너(.ov-best.crown): ‘신기록 갱신! 내 최고 기록보다 25초 빨라졌어요! 🔥 · (+…점) …’",
               h_ob is not None and h_ob["crown"] and h_ob["svg"] and "신기록 갱신!" in h_ob["txt"] and "내 최고 기록보다 25초 빨라졌어요! 🔥" in h_ob["txt"], str(h_ob))
         hp.locator("#overlay button", has_text="취소").click(); hp.wait_for_timeout(260)
         hp.evaluate("() => { window.__mdTest.newRandom(); const s = window.__mdTest.state(); s._t0 = Date.now() - 5200; }")

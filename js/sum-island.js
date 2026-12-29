@@ -434,7 +434,7 @@
       var wasDaily = state.daily;
       MD.markEnded({ daily: wasDaily, onNew: function () { startGame(state.daily ? diffPref : state.mode, newSeed()); }, onReplay: function () { replaySame(); } });
     };
-    MD.celebrate({ cascade: false, onDone: showModal });
+    MD.celebrate({ lightBloom: false, onDone: showModal });
   }
 
   function newSeed() {

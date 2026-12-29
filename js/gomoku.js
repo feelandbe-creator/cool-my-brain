@@ -4,8 +4,8 @@
 //  · 흑/백 선택(기본: 플레이어 흑 선공) · 금수 규칙 옵션(흑 3-3 · 4-4 · 장목 금지)
 //  · 100% 자체 구현 AI 엔진: 패턴 가중치 평가(5목·열린 4·막힌 4·열린 3·막힌 3·열린 2)
 //    + 위협 차단(승리/4목/열린 3) + 2~3수 미니맥스(후보수 정렬) · 연산 50~150ms
-//  · 원목 바둑판 질감(테마 7종·다크 모드) · 입체 흑돌·백돌 · 마지막 착수 표시 점
-//  · 찰진 바둑알 소리(MD.sound('stone')) · 무르기 · 전략 힌트(#hintBubble) · 5목 줄 하이라이트
+//  · 원목 바둑판 질감(테마 7종·다크 모드) · 입체 흑돌·백돌 · 마지막 착수 브랜드 청록색 고리
+//  · 찰진 바둑알 소리(MD.sound('stone')) · 무르기 · 전략 힌트(#hintBubble) · 5목 청록색 선 + 쉼표 마커
 //  · 승리 콘페티(MD.celebrate) + 결과 모달 · 100% 자체 코드 · 외부 이미지/라이브러리 없음
 // =========================================================================
 (function () {
@@ -505,6 +505,7 @@
   var goBoard = document.getElementById('goBoard');
   var goPoints = document.getElementById('goPoints');
   var goLines = document.getElementById('goLines');
+  var goWinSvg = document.getElementById('goWinLine');
   var overlay = document.getElementById('overlay');
   var elMsg = document.getElementById('status-msg');
   var elMode = document.getElementById('stat-mode');
@@ -607,7 +608,7 @@
     var playerColor = modePref === 'two' ? BLACK : colorPref;
     state = {
       mode: modePref, level: levelPref, playerColor: playerColor, forbidden: forbiddenPref,
-      daily: !!dailyMode, dailyKey: dailyMode ? (dKey || MD.dateKey()) : null, seed: (opts.seed != null ? (opts.seed >>> 0) : MD.freshSeed('gomoku', 1000000)), grid: new Uint8Array(SIZE * SIZE),
+      daily: !!dailyMode, dailyKey: dailyMode ? (dKey || MD.dateKey()) : null, seed: (opts.seed != null ? (opts.seed >>> 0) : MD.freshSeed('gomoku')), grid: new Uint8Array(SIZE * SIZE),
       turn: BLACK, history: [], lastMove: null,
       moves: 0, elapsed: 0, _t0: null, over: false, winner: 0, winLine: [],
       thinking: false, hint: null, preview: null, aiMs: 0
@@ -735,6 +736,20 @@
     }
   }
 
+  // 20261229g · 5목 완성 표시 — 브랜드 청록색 선 + 쉼표 마커(SVG). 금빛 링·빨간 점은 쓰지 않습니다.
+  var COMMA_D = 'M8.58 12.42 A5.4 5.4 0 1 1 16.22 12.42 C17.0 16.8 13.6 20.4 5.4 21.8 C10.0 19.2 8.4 15.8 8.58 12.42 Z';
+  function drawWinLine(line) {
+    if (!goWinSvg) return;
+    if (!line || line.length < 5) { goWinSvg.innerHTML = ''; return; }
+    var a = line[0], b = line[line.length - 1];
+    var html = '<line class="go-win-line" x1="' + (a[1] + 0.5).toFixed(2) + '" y1="' + (a[0] + 0.5).toFixed(2) +
+      '" x2="' + (b[1] + 0.5).toFixed(2) + '" y2="' + (b[0] + 0.5).toFixed(2) + '" />';
+    for (var i = 0; i < line.length; i++) {
+      html += '<path class="go-win-comma" d="' + COMMA_D + '" transform="translate(' + (line[i][1] + 0.5) + ' ' + (line[i][0] + 0.5) + ') scale(0.022) translate(-10.8 -12.6)" />';
+    }
+    goWinSvg.innerHTML = html;
+  }
+
   // ---------- 화면 그리기 ----------
   function render() {
     if (!state) return;
@@ -763,6 +778,7 @@
       el.setAttribute('aria-label', coordName(r, c) + (p ? ' · ' + stoneName(p) + '돌' : ' · 빈 교차점'));
       el.setAttribute('aria-pressed', p ? 'true' : 'false');
     }
+    drawWinLine(state.winLine);
     stats();
   }
   function turnLabel() {
@@ -963,7 +979,7 @@
     MD.sound('select');
     var reason = hintReason(state.grid, mv.r, mv.c, state.turn);
     var cn = coordName(mv.r, mv.c);
-    var where = cn + ' 교차점(청록색 고리를 두른 자리)을 보세요.';
+    var where = cn + ' 교차점(하늘색 고리를 두른 자리)을 보세요.';
     var answer = cn + '에 ' + (state.turn === BLACK ? '흑' : '백') + '돌을 놓으세요.';
     MD.hintFlow({
       where: where, why: reason, answer: answer,
@@ -1056,7 +1072,7 @@
         onReview: function () { openReview(); }
       });
     };
-    if (humanWin) MD.celebrate({ cascade: false, onDone: showModal });
+    if (humanWin) MD.celebrate({ lightBloom: false, onDone: showModal });
     else showModal();
   }
 

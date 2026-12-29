@@ -5,7 +5,7 @@
 //  · 토스트 · 결과 오버레이 · 시간 표기 · 점수 계산
 //  · 드래그 고스트(60fps 추적 · scale(1.03) · 깊은 그림자) · 드롭 스냅 하이라이트
 //  · FLIP 날아가는 이동 애니메이션 · 카드 뒤집힘 공개 애니메이션
-//  · Web Audio 효과음 합성(음소거 토글) · 승리 콘페티 + 카드 폭포(canvas)
+//  · Web Audio 효과음 합성(음소거 토글) · 승리 빛꽃(canvas)
 // =========================================================================
 (function () {
   'use strict';
@@ -98,8 +98,9 @@
     pyramid: '<path d="M12 3.4 3.4 20.6h17.2L12 3.4Z"/><path d="M8.6 12.6h6.8M6.6 16.6h10.8M10.6 8.6h2.8"/>',
     'logic-grid': '<rect x="3" y="3" width="18" height="18" rx="2.2"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/><rect x="4.2" y="4.2" width="3.6" height="3.6" rx=".5" fill="currentColor" stroke="none"/><rect x="16.2" y="16.2" width="3.6" height="3.6" rx=".5" fill="currentColor" stroke="none"/>',
     memory: '<rect x="3" y="5" width="11" height="14" rx="2"/><rect x="10" y="4" width="11" height="14" rx="2" transform="rotate(8 15.5 11)"/><path d="M14.6 12.2c-.8-1-2.3-.7-2.3.6 0 1.2 2.3 2.6 2.3 2.6s2.3-1.4 2.3-2.6c0-1.3-1.5-1.6-2.3-.6Z" fill="currentColor" stroke="none"/>',
-    // 20261225h · 도파민 보상 4종(크라운·두뇌·도감·백업 파일)
-    crown: '<path d="M4 8.4 8.2 12 12 5.6 15.8 12 20 8.4l-1.6 10H5.6L4 8.4Z"/><path d="M6.4 21h11.2"/>',
+    // 20261225h · 도파민 보상 4종(쉼표 배지·두뇌·도감·백업 파일)
+    // 20261229g · 왕관 모양 대신 우리 브랜드 표식인 쉼표(쉼표 배지)로 교체
+    comma: '<path d="M8.58 12.42 A5.4 5.4 0 1 1 16.22 12.42 C17.0 16.8 13.6 20.4 5.4 21.8 C10.0 19.2 8.4 15.8 8.58 12.42 Z"/>',
     brain: '<path d="M12 5.4A3.1 3.1 0 0 0 6.6 6.6 3.2 3.2 0 0 0 4.8 12.4 3.3 3.3 0 0 0 8.2 18.6 3.1 3.1 0 0 0 12 19.6V5.4Z"/><path d="M12 5.4a3.1 3.1 0 0 1 5.4 1.2 3.2 3.2 0 0 1 1.8 5.8 3.3 3.3 0 0 1-3.4 6.2A3.1 3.1 0 0 1 12 19.6"/>',
     gallery: '<rect x="3.4" y="4.6" width="17.2" height="14.8" rx="2.4"/><circle cx="8.4" cy="9.4" r="1.5"/><path d="m4.6 17.2 4.6-4.4 3.2 3 2.6-2.4 4.4 4.2"/>',
     download: '<path d="M12 4.4v10.8"/><path d="m7.6 11 4.4 4.4 4.4-4.4"/><path d="M4.6 19.6h14.8"/>',
@@ -116,7 +117,7 @@
     '🏆': 'trophy', '🎉': 'sparkle', '🕷️': 'spider', '🕷': 'spider', '😎': 'trophy', '😵': 'mine', '🙂': 'faceHappy',
     '🤝': 'draw', '⚫': 'stoneBlack', '⚪': 'stoneWhite', '😢': 'faceSad', '💥': 'mine', '📤': 'share', '🔍': 'search',
     '🔄': 'refresh', '📌': 'pin', '🔗': 'link', '⚡': 'bolt', '📅': 'calendar', '📖': 'book', '💡': 'bulb', '↩': 'undo', '↶': 'undo',
-    '🖼️': 'gallery', '🖼': 'gallery', '💾': 'download', '📂': 'upload', '👑': 'crown', '🧠': 'brain'
+    '🖼️': 'gallery', '🖼': 'gallery', '💾': 'download', '📂': 'upload', '👑': 'comma', '🧠': 'brain'
   };
   // '📤 결과 공유' 처럼 이모지로 시작하는 버튼 라벨을 자체 SVG + 글자로 바꿉니다.
   function iconLabelHtml(label) {
@@ -524,7 +525,7 @@
   }
   function dailyNumber(game, dk) {
     dk = dk || dateKey();
-    return (hashStr('minddeck:' + game + ':' + dk) % 1000000) + 1;
+    return (hashStr('minddeck:' + game + ':' + dk) % 99999) + 1;  // 20261229g · 판 번호 구간 1~99,999 (자체 시드)
   }
   function dailySeedInt(game, dk) {
     dk = dk || dateKey();
@@ -861,7 +862,7 @@
   }
   // 새 무작위 시드 — 이미 클리어한 시드·오늘의 도전 시드(이미 깼을 때)를 피해 고릅니다.
   function freshSeed(game, max) {
-    max = max || 1000000;
+    max = max || 99999;  // 20261229g · 자체 시드 기본 구간 1~99,999
     var dn = dailyNumber(game) >>> 0;
     var dd = (isDailyDone(game) || seedWasCleared(game, dn)) ? dn : null;
     for (var i = 0; i < 60; i++) {
@@ -1236,7 +1237,8 @@
   // 환경 설정 — 큰 글씨 모드 · 테이블 테마 7종 · 집중 사운드(Web Audio 합성)
   // =========================================================================
   var TABLE_THEMES = ['green', 'navy', 'emerald', 'wood', 'sky', 'white', 'gold'];
-  var TABLE_THEME_LABEL = { green: '클래식 그린', navy: '미드나잇 네이비', emerald: '다크 에메랄드', wood: '원목 우드', sky: '밤하늘', white: '미니멀 화이트', gold: '로얄 골드' };
+  // 20261229g · 테이블 테마 표시명을 한국 소재 이름으로 통일(내부 키 green·navy·emerald·wood·sky·white·gold 와 저장 값은 그대로)
+  var TABLE_THEME_LABEL = { green: '솔숲', navy: '바다', emerald: '눈 덮인 산', wood: '한옥 마당', sky: '밤하늘', white: '미니멀 화이트', gold: '단풍' };
   // ---- 20261225h · 보상 해금형 테마 & 카드 뒷면 ----
   var CARD_BACKS = ['classic', 'hanji', 'emerald', 'nightsky', 'gold'];
   var CARD_BACK_LABEL = { classic: '클래식 블루', hanji: '한지 아이보리', emerald: '다크 에메랄드', nightsky: '밤하늘', gold: '로얄 골드' };
@@ -1419,7 +1421,7 @@
       document.body.appendChild(el);
     }
     var sub = info.next ? (info.next + '까지 ' + info.remaining + '점 남았어요') : '최고 티어 달성!'; 
-    el.innerHTML = '<span class="tub-ico" aria-hidden="true">' + icon('crown', 24) + '</span>' +
+    el.innerHTML = '<span class="tub-ico" aria-hidden="true">' + icon('comma', 24) + '</span>' +
       '<span class="tub-text"><b>티어 승급! ' + escHtml(tierUp.toName) + '</b><span>플레이 점수 ' + commaNum(info.xp) + '점 · ' + escHtml(sub) + '</span></span>';
     el.dataset.tier = BRAIN_TIERS[tierUp.to].id;
     el.classList.remove('show');
@@ -1597,7 +1599,7 @@
     ambientStarting = false;
   }
   // ---- 자동 도우미 설정 (프리셀·클론다이크) ----
-  // 안전한 카드 자동 파운데이션 이동 / 자동 완성 자동 시작 — 둘 다 기본 ON.
+  // 안전한 카드 자동 파운데이션 이동 / 마무리 자동 정리 자동 시작 — 둘 다 기본 ON.
   function autoFoundOn() {
     var v = get('autofound', null);
     return !(v === false || v === 0 || v === '0' || v === 'off');
@@ -1743,7 +1745,7 @@
       var next = !autoCompleteOn();
       setAutoComplete(next);
       syncSettingsUI();
-      toast(next ? '⚡ 자동 완성 자동 시작 켜짐 — 정리할 수 있게 되면 자동으로 완성합니다.' : '자동 완성 자동 시작 꺼짐.');
+      toast(next ? '⚡ 마무리 자동 정리 켜짐 — 남은 카드를 모두 정리할 수 있게 되면 저절로 정리합니다.' : '마무리 자동 정리 꺼짐.');
     });
     var fc = document.getElementById('opt-fourcolor');
     if (fc) fc.addEventListener('click', function () {
@@ -1840,8 +1842,8 @@
     if (opts.text) html += '<p>' + opts.text + '</p>';
     if (opts.encourage) html += '<p class="ov-encourage">' + escHtml(opts.encourage) + '</p>';
     if (opts.best && opts.best.text) {
-      var bestCrown = !!opts.best.crown;
-      html += '<div class="ov-best' + (bestCrown ? ' crown' : '') + '" role="status">' + icon(bestCrown ? 'crown' : 'trophy', 16) + '<span><b>' + escHtml(opts.best.label || '새 최고 기록!') + '</b> ' + escHtml(opts.best.text) + '</span></div>';
+      var bestCrown = !!opts.best.crown;  // 결과 모달 '신기록 갱신!' 쉼표 배너
+      html += '<div class="ov-best' + (bestCrown ? ' crown' : '') + '" role="status">' + icon(bestCrown ? 'comma' : 'trophy', 16) + '<span><b>' + escHtml(opts.best.label || '새 최고 기록!') + '</b> ' + escHtml(opts.best.text) + '</span></div>';
     }
     if (opts.stats && opts.stats.length) {
       html += '<div class="overlay-stats">';
@@ -2396,12 +2398,12 @@
           woodTone(ctx, { f: f, vol: 0.064, dur: 0.22, t0: t + i * 0.072, h2: 0.09 });
         });
       } else if (name === 'clear') {
-        // 블록 퍼즐 1줄 완성 — 맑은 마림바 ‘톡톡’ 화음
+        // 1줄 완성 — 맑은 마림바 ‘톡톡’ 화음
         woodTone(ctx, { f: 659.25, vol: 0.066, dur: 0.16, t0: t, h2: 0.09, h4: 0.03 });
         woodTone(ctx, { f: 783.99, vol: 0.052, dur: 0.18, t0: t + 0.05, h2: 0.08 });
         woodTone(ctx, { f: 987.77, vol: 0.04, dur: 0.2, t0: t + 0.1, h2: 0.06, body: false });
       } else if (name === 'combo') {
-        // 블록 퍼즐 2줄 이상 콤보 클리어 — 더 풍성한 ‘톡톡’ 마림바 화음
+        // 2줄 이상 콤보 클리어 — 더 풍성한 ‘톡톡’ 마림바 화음
         [523.25, 659.25, 783.99, 1046.5, 1318.51].forEach(function (f, i) {
           woodTone(ctx, { f: f, vol: 0.062, dur: 0.24, t0: t + i * 0.058, h2: 0.09, h4: 0.03, body: i % 2 === 0 });
           woodTone(ctx, { f: f / 2, vol: 0.03, dur: 0.26, t0: t + i * 0.058, h2: 0.04, body: false });
@@ -2581,7 +2583,7 @@
   // =========================================================================
   // FLIP — 카드가 궤적을 따라 부드럽게 날아 안착하는 이동 애니메이션 (2026-12-24d · 20261225c 완화)
   //  · 개별 비행 720ms · cubic-bezier(0.3, 0.55, 0.22, 1) 완만한 가속 + 긴 감속 — 눈으로 궤적을 따라가기 편한 '사라락'
-  //  · 연속 자동 이동(안전 카드 자동 파운데이션·자동 완성)은 320ms 간격으로 다음 카드가 뒤따라 출발
+  //  · 연속 자동 이동(안전 카드 자동 파운데이션·마무리 자동 정리)은 320ms 간격으로 다음 카드가 뒤따라 출발
   //  · 뒷면 → 앞면 공개는 2단계 3D rotateY(±90°) + 뒷면 커버(.card-flip-cover) 로 진짜 뒤집히는 연출(360ms)
   //  · opts.stagger(ms) 를 주면 여러 장이 한 번에 움직일 때도 순차적으로 출발합니다.
   // =========================================================================
@@ -2750,9 +2752,10 @@
     canvas.style.height = H + 'px';
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-    var cascade = opts.cascade !== false;
+    // 20261229g · 승리 연출 옵션 이름을 lightBloom 으로 정리(옛 이름 cascade 는 호환용으로 계속 읽습니다)
+    var lightBloom = opts.lightBloom != null ? opts.lightBloom !== false : (opts.cascade !== false);
     var t0 = (window.performance && performance.now) ? performance.now() : Date.now();
-    var winDur = opts.duration != null ? opts.duration : (cascade ? 1950 : 1250);
+    var winDur = opts.duration != null ? opts.duration : (lightBloom ? 1950 : 1250);
     var endAt = t0 + winDur;
     var onDone = opts.onDone || null;
     var count = opts.count || 150;
@@ -2760,7 +2763,7 @@
 
     // ---- 빛이 피어나는 자리: 카드 승리는 파운데이션(또는 넘겨받은 sources), 그 밖은 보드 가운데 ----
     var centers = [];
-    if (cascade) {
+    if (lightBloom) {
       var sources = opts.sources;
       if (sources && sources.length) {
         for (var si = 0; si < sources.length; si++) centers.push({ x: sources[si].x, y: sources[si].y });
@@ -2778,10 +2781,10 @@
 
     // ---- 둥근 빛의 고리(파동) 준비 ----
     var rings = [];
-    var ringBase = Math.min(W, H) * (cascade ? 0.15 : 0.22);
+    var ringBase = Math.min(W, H) * (lightBloom ? 0.15 : 0.22);
     for (var ci = 0; ci < centers.length; ci++) {
       var cc = centers[ci];
-      var ringN = cascade ? 3 : 2;
+      var ringN = lightBloom ? 3 : 2;
       for (var rk = 0; rk < ringN; rk++) {
         rings.push({
           x: cc.x, y: cc.y, delay: rk * 250 + ci * 30, life: 1150,
@@ -2804,7 +2807,7 @@
         alphaMax: rand(0.55, 0.95)
       };
     }
-    if (cascade) {
+    if (lightBloom) {
       // 파운데이션마다: 위로 천천히 떠오르는 별가루
       var perC = Math.max(12, Math.round(count * 0.62 / centers.length));
       for (var c1 = 0; c1 < centers.length; c1++) {
@@ -2928,7 +2931,7 @@
       if (t > endAt + (winDur > 0 ? 700 : 2200)) { finishFx(); return; }
       fxState.raf = requestAnimationFrame(frame);
     }
-    if (opts.winSound !== false) playSound(opts.cascade ? 'fanfare' : 'win');
+    if (opts.winSound !== false) playSound(lightBloom ? 'fanfare' : 'win');
     fxState.raf = requestAnimationFrame(frame);
     return true;
   }
@@ -2938,15 +2941,17 @@
     opts = opts || {};
     var o = {};
     for (var k in opts) o[k] = opts[k];
-    if (o.cascade == null) o.cascade = true;
-    if (o.duration == null) o.duration = o.cascade ? 1950 : 1250;
+    if (o.lightBloom == null && o.cascade != null) o.lightBloom = o.cascade;  // 옛 옵션 이름 호환
+    delete o.cascade;
+    if (o.lightBloom == null) o.lightBloom = true;
+    if (o.duration == null) o.duration = o.lightBloom ? 1950 : 1250;
     return startFx(o);
   }
   // 작은 축하(세트 완성 등): 짧은 빛꽃 한 번
   function confetti(opts) {
     opts = opts || {};
     var o = {
-      cascade: false, count: opts.count || 70, duration: 0,
+      lightBloom: false, count: opts.count || 70, duration: 0,
       winSound: false, burst: true, onDone: null
     };
     return startFx(o);
@@ -4395,7 +4400,7 @@
     return { kinds: kinds, text: parts.join(' · '), float: floatParts.join(' · ') };
   }
   var OVERTAKE_BOARD_SEL = '#board, .game-board, .sudoku-grid, #sudokuGrid, .sudoku-board-card, .ms-board, #msBoard, .mj-board, #mjBoard, .ss-board, #ssBoard, .go-board, #goBoard, .kk-grid, #kkGrid, .ng-board-card, #ngCard, .mem-board, #memBoard';
-  // 직전 기록 추월 연출: 전용 크라운 플로팅 배지 + 보드 테두리 반짝임 + 특별 사운드
+  // 직전 기록 추월 연출: 전용 쉼표 플로팅 배지 + 보드 테두리 반짝임 + 특별 사운드
   function overtakeFx(info, game) {
     var ov = info && (info.overtake || overtakeInfo(info));
     if (!ov || !ov.text) return null;
@@ -4403,7 +4408,7 @@
     playSound('overtake');
     vibrate(30);
     var c = centerOfSelector(OVERTAKE_BOARD_SEL) || { x: (window.innerWidth || 1024) / 2, y: (window.innerHeight || 768) / 3 };
-    var el = floatBadge(ov.float || ov.text, c.x, c.y, { icon: 'crown', ttl: 1900, overtake: true });
+    var el = floatBadge(ov.float || ov.text, c.x, c.y, { icon: 'comma', ttl: 1900, overtake: true });
     try {
       var boards = document.querySelectorAll(OVERTAKE_BOARD_SEL);
       for (var i = 0; i < boards.length; i++) {

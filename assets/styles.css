@@ -1547,7 +1547,7 @@ a { color: inherit; }
    차별화 기능 — 큰 글씨 모드 · 테이블 테마 7종 · 집중 사운드 · 전략 힌트 말풍선
    ========================================================================= */
 
-/* ---- 테이블 테마 7종 (기본: 클래식 그린 = 기존 펠트 변수 그대로) ---- */
+/* ---- 테이블 테마 7종 (기본: 솔숲 = 기존 펠트 변수 그대로 · 20261229g 한국 소재 이름) ---- */
 :root[data-table-theme="navy"] {
   --felt-1: #24437f; --felt-2: #13264f; --felt-3: #081430;
   --felt-glow: rgba(132, 186, 255, 0.22); --felt-line: rgba(255, 255, 255, 0.24); --felt-ink: #eef4ff;
@@ -1810,26 +1810,27 @@ a { color: inherit; }
 }
 .ss-tile.ss-shake .ss-face { animation: mjShake 260ms ease-in-out; }
 
-/* 꺾은선 빔(SVG) — 잠깐 번쩍하고 사라지는 연결 경로 */
+/* 꺾은선 빔(SVG) — 잠깐 번쩍하고 사라지는 연결 경로 (20261229g · 브랜드 청록색 계열) */
 .ss-beam-svg { position: absolute; left: 0; top: 0; pointer-events: none; z-index: 9300; overflow: visible; }
 .ss-beam-svg polyline { fill: none; stroke-linecap: round; stroke-linejoin: round; }
-.ss-beam-glow { stroke: rgba(250, 204, 21, 0.72); stroke-width: calc(var(--tw) * 0.34); filter: blur(3px); opacity: 0; }
+.ss-beam-glow { stroke: rgba(20, 184, 166, 0.72); stroke-width: calc(var(--tw) * 0.36); filter: blur(3px); opacity: 0; }
 .ss-beam-svg.on .ss-beam-glow { animation: ssBeamFade 0.5s ease-out forwards; }
 .ss-beam-line {
-  stroke: #fffbe6; stroke-width: calc(var(--tw) * 0.13);
-  filter: drop-shadow(0 0 4px rgba(250, 204, 21, 0.95)) drop-shadow(0 0 2px rgba(255, 255, 255, 0.9));
+  stroke: #ccfbf1; stroke-width: calc(var(--tw) * 0.16);
+  filter: drop-shadow(0 0 4px rgba(13, 148, 136, 0.95)) drop-shadow(0 0 2px rgba(255, 255, 255, 0.9));
   stroke-dasharray: 2000; stroke-dashoffset: 2000;
 }
 .ss-beam-svg.on .ss-beam-line { animation: ssBeamDraw 0.24s ease-out forwards; }
-.ss-beam-dot { fill: #fde047; filter: drop-shadow(0 0 5px rgba(250, 204, 21, 0.95)); opacity: 0; }
+.ss-beam-dot { fill: #5eead4; filter: drop-shadow(0 0 5px rgba(20, 184, 166, 0.95)); opacity: 0; }
 .ss-beam-svg.on .ss-beam-dot { animation: ssBeamFade 0.5s ease-out forwards; }
 @keyframes ssBeamDraw { to { stroke-dashoffset: 0; } }
 @keyframes ssBeamFade { 0% { opacity: 0; } 18% { opacity: 1; } 70% { opacity: 1; } 100% { opacity: 0; } }
+/* 힌트 미리보기 — 가늘고 옅은 하늘색 점선(굵고 진한 청록색 실선 빔과 스타일·농도로 구분) */
 .ss-path-preview {
-  fill: none; stroke: #38bdf8; stroke-width: calc(var(--tw) * 0.11);
-  stroke-dasharray: calc(var(--tw) * 0.28) calc(var(--tw) * 0.22);
-  stroke-linecap: round; stroke-linejoin: round; opacity: 0.92;
-  filter: drop-shadow(0 0 3px rgba(56, 189, 248, 0.85));
+  fill: none; stroke: #38bdf8; stroke-width: calc(var(--tw) * 0.095);
+  stroke-dasharray: calc(var(--tw) * 0.26) calc(var(--tw) * 0.24);
+  stroke-linecap: round; stroke-linejoin: round; opacity: 0.8;
+  filter: drop-shadow(0 0 3px rgba(56, 189, 248, 0.7));
   animation: ssPreviewDash 0.9s linear infinite;
 }
 @keyframes ssPreviewDash { to { stroke-dashoffset: calc(var(--tw) * -0.5); } }
@@ -1883,6 +1884,8 @@ a { color: inherit; }
   --cell: 32px;
   --go-1: #edc36d; --go-2: #dba245; --go-3: #b97a2b;
   --go-line: rgba(64, 33, 6, 0.78); --go-star: #3c1f03; --go-coord: #4a2c0c;
+  /* 20261229g · 오목 표시는 브랜드 청록색 계열만 사용(마지막 착수 고리 · 5목 선·쉼표 마커) */
+  --go-mark: #0f766e; --go-mark-2: #14b8a6; --go-mark-glow: rgba(20, 184, 166, 0.55);
   display: grid; grid-template-columns: auto auto auto; grid-template-rows: auto auto auto;
   grid-template-areas: ". gt ." "gl gb gr" ". gd .";
   align-items: center; justify-items: center; width: fit-content; margin: 0 auto;
@@ -1919,7 +1922,7 @@ a { color: inherit; }
   position: absolute; display: block; padding: 0; margin: 0; border: 0; background: transparent;
   cursor: pointer; outline: none; -webkit-tap-highlight-color: transparent; border-radius: 50%;
 }
-.go-pt:focus-visible { box-shadow: inset 0 0 0 2.5px #fde047; }
+.go-pt:focus-visible { box-shadow: inset 0 0 0 2.5px var(--go-mark-2); }
 .go-pt .go-stone {
   position: absolute; inset: 9%; border-radius: 50%; pointer-events: none;
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.45), 0 3px 6px rgba(0, 0, 0, 0.35);
@@ -1937,33 +1940,43 @@ a { color: inherit; }
   content: ""; position: absolute; inset: 14%; border-radius: 50%;
   background: rgba(20, 12, 4, 0.12); box-shadow: inset 0 0 0 1.5px rgba(20, 12, 4, 0.35);
 }
-/* 마지막 착수 위치 표시 점 */
+/* 마지막 착수 위치 — 브랜드 청록색 고리(돌 가장자리 안쪽을 두르는 원) */
 .go-pt.last .go-stone::after {
-  content: ""; position: absolute; left: 50%; top: 50%; width: 28%; height: 28%;
-  transform: translate(-50%, -50%); border-radius: 50%; background: #ef4444;
-  box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.85);
+  content: ""; position: absolute; left: 50%; top: 50%; width: 54%; height: 54%;
+  transform: translate(-50%, -50%); border-radius: 50%; background: transparent; box-sizing: border-box;
+  border: 2.5px solid var(--go-mark-2);
+  box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.92), inset 0 0 0 1.5px rgba(255, 255, 255, 0.92), 0 0 8px var(--go-mark-glow);
 }
 /* 두 번 탭 확인 미리보기 커서 */
 .go-pt.preview::before {
   content: ""; position: absolute; inset: 12%; border-radius: 50%;
-  background: rgba(20, 12, 4, 0.42); box-shadow: 0 0 0 2.5px #fde047, 0 0 12px rgba(250, 204, 21, 0.8);
+  background: rgba(20, 12, 4, 0.42); box-shadow: 0 0 0 2.5px var(--go-mark-2), 0 0 12px var(--go-mark-glow);
   animation: goPreview 1s ease-in-out infinite alternate;
 }
-/* 전략 힌트 추천 자리 */
+/* 전략 힌트 추천 자리 — 하늘색 고리(마지막 착수 고리·5목 선과 다른 색·진동으로 구분) */
 .go-pt.hint::before {
   content: ""; position: absolute; inset: 6%; border-radius: 50%; z-index: 2;
   box-shadow: 0 0 0 2.5px #22d3ee, 0 0 14px rgba(34, 211, 238, 0.85);
   animation: goHint 0.8s ease-in-out infinite alternate;
 }
-/* 5목 완성 줄 하이라이트 */
+/* 5목 완성 줄 — 브랜드 청록색 선 + 쉼표 마커(#goWinLine SVG). 금빛 링·펄스는 쓰지 않습니다 */
 .go-pt.win .go-stone {
-  box-shadow: 0 0 0 2.5px #facc15, 0 0 16px rgba(250, 204, 21, 0.95), 0 3px 7px rgba(0, 0, 0, 0.4);
-  animation: goWin 0.75s ease-in-out infinite alternate;
+  box-shadow: 0 0 0 2px var(--go-mark-2), 0 0 12px var(--go-mark-glow), 0 3px 7px rgba(0, 0, 0, 0.4);
+  animation: goWin 1.1s ease-in-out infinite alternate;
 }
+.go-winline { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; z-index: 4; overflow: visible; }
+.go-win-line {
+  stroke: var(--go-mark); stroke-width: 0.22; stroke-linecap: round;
+  filter: drop-shadow(0 0 0.32px var(--go-mark-glow));
+  animation: goWinLine 1.1s ease-in-out infinite alternate;
+}
+.go-win-comma { fill: var(--go-mark-2); stroke: #ffffff; stroke-width: 1.5; paint-order: stroke; stroke-linejoin: round; filter: drop-shadow(0 0 0.4px var(--go-mark-glow)); }
 .go-pt.go-shake { animation: mjShake 280ms ease-in-out; }
 @keyframes goPreview { from { transform: scale(0.92); opacity: 0.7; } to { transform: scale(1.02); opacity: 1; } }
 @keyframes goHint { from { transform: scale(0.92); opacity: 0.75; } to { transform: scale(1.05); opacity: 1; } }
-@keyframes goWin { from { transform: scale(1); } to { transform: scale(1.07); } }
+@keyframes goWin { from { transform: scale(1); } to { transform: scale(1.05); } }
+@keyframes goWinLine { from { stroke-opacity: 0.72; } to { stroke-opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .go-pt.win .go-stone, .go-win-line { animation: none; } }
 
 .go-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 8px; font-size: 12.5px; color: var(--muted); font-weight: 600; }
 .go-wrap .game-overlay { border-radius: 18px; }
@@ -1992,6 +2005,10 @@ a { color: inherit; }
 :root[data-theme="dark"] .go-lines line { stroke-width: 0.04; }
 :root[data-theme="dark"][data-table-theme="navy"] .go-frame { --go-1: #2f4f86; --go-2: #1c335e; --go-3: #0a1830; }
 :root[data-theme="dark"][data-table-theme="white"] .go-frame { --go-1: #e8edf3; --go-2: #d5dde7; --go-3: #bac6d4; }
+/* 진한 남색 판 테마에서는 청록 표시를 밝은 민트빛 청록으로 올려 대비를 지킵니다 */
+:root[data-table-theme="navy"] .go-frame {
+  --go-mark: #5eead4; --go-mark-2: #2dd4bf; --go-mark-glow: rgba(94, 234, 212, 0.55);
+}
 
 /* 큰 글씨 모드 — 사천성 패 문양 · 오목 좌표 고대비 확대 */
 :root[data-bigfont="on"] .ss-tile .ss-face svg { transform: scale(1.16); transform-origin: 50% 50%; }
@@ -2276,7 +2293,7 @@ details[open] > summary .gf-hint::after { content: " ▴"; }
 body[data-page="free-cells"] .sp-cardonly,
 body[data-page="klondike"] .sp-cardonly,
 body[data-page="spider"] .sp-cardonly { display: flex !important; }
-/* 20261228d · 자동 도우미(자동 올리기·자동 완성)는 프리셀·클론다이크에서만 씁니다 */
+/* 20261228d · 자동 도우미(자동 올리기·마무리 자동 정리)는 프리셀·클론다이크에서만 씁니다 */
 .sp-autoonly { display: none !important; }
 body[data-page="free-cells"] .sp-autoonly,
 body[data-page="klondike"] .sp-autoonly { display: flex !important; }
@@ -2418,7 +2435,7 @@ body[data-page="klondike"] .sp-autoonly { display: flex !important; }
 
 /* =========================================================================
    Cool My Brain 2단계 (20261223d)
-   · 지뢰찾기: 추측 없는 판(No-Guess) 토글 · 확정 지뢰 힌트
+   · 지뢰찾기: 추측 없는 판 토글 · 확정 지뢰 힌트
    · 한 판 되짚기(복기) 공통 패널 · 오목 패착/대안 · 마작·사천성 고립/죽은 짝
    ========================================================================= */
 
@@ -2852,8 +2869,8 @@ body[data-page="mine-field"] .sp-mineonly { display: flex !important; }
 .dp-go-pt.white::after { background: radial-gradient(circle at 35% 30%, #ffffff, #cbd5e1 70%); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35); }
 .dp-go-pt.pv::after { opacity: 0.55; }
 .dp-go-pt.pv { pointer-events: none; }
-.dp-go-pt.win::before { box-shadow: 0 0 0 2px var(--gold); }
-.dp-go-pt.win::after { outline: 4px solid var(--gold); outline-offset: -4px; }
+.dp-go-pt.win::before { box-shadow: 0 0 0 2px var(--teal); }
+.dp-go-pt.win::after { outline: 4px solid var(--teal); outline-offset: -4px; }
 .dp-go-pt.wrong { animation: dp-shake 0.3s; }
 .dp-go-pt.wrong::before { box-shadow: 0 0 0 2px var(--danger); }
 .dp-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 12px; }
@@ -3029,168 +3046,6 @@ body[data-page="mine-field"] .sp-mineonly { display: flex !important; }
   .playing-card.flipping, .playing-card.deal-fly { transition-duration: 1ms !important; transition-delay: 0ms !important; }
   .playing-card.card-reveal, .playing-card.card-flip-draw { animation: none !important; }
   .playing-card .card-flip-cover { display: none; }
-}
-
-/* =========================================================================
-   블록 퍼즐 (Block Puzzle) — 10×10 / 12×12 격자 블록 맞추기 (2026-12-24c)
-   · 모든 조각·색상·판·미리보기는 CSS 그라데이션 (외부 이미지 없음)
-   · 테이블 테마 7종은 판 바탕 색(클래식 그린·미드나잇 네이비·다크 에메랄드·원목 우드·밤하늘·미니멀 화이트·로얄 골드)으로 반영
-   ========================================================================= */
-:root {
-  --bp-f1: #1a6b4d; --bp-f2: #0e4a34;
-  --bp-well: rgba(255, 255, 255, 0.075); --bp-well-line: rgba(255, 255, 255, 0.10);
-}
-:root[data-theme="dark"] { --bp-f1: #124c35; --bp-f2: #082a1d; --bp-well: rgba(255, 255, 255, 0.055); --bp-well-line: rgba(255, 255, 255, 0.09); }
-:root[data-table-theme="navy"] { --bp-f1: #2c4a80; --bp-f2: #14264a; }
-:root[data-table-theme="wood"] { --bp-f1: #8a5a2c; --bp-f2: #4a2a10; }
-:root[data-table-theme="white"] { --bp-f1: #f8fafc; --bp-f2: #e2e8f0; --bp-well: rgba(15, 23, 42, 0.07); --bp-well-line: rgba(15, 23, 42, 0.14); }
-
-.bp-c1 { --bp-k1: #8fc0a3; --bp-k2: #67a184; }
-.bp-c2 { --bp-k1: #8fb0d8; --bp-k2: #6a8dbb; }
-.bp-c3 { --bp-k1: #e0b579; --bp-k2: #c2924f; }
-.bp-c4 { --bp-k1: #d69cb0; --bp-k2: #b2778e; }
-.bp-c5 { --bp-k1: #a9c17f; --bp-k2: #86a35b; }
-.bp-c6 { --bp-k1: #aa9fd8; --bp-k2: #887cc0; }
-.bp-c7 { --bp-k1: #e2a08a; --bp-k2: #c47d65; }
-
-.bp-layout {
-  --bp-cell: 40px; --bp-gap: 3px; --bp-tcell: 20px;
-  position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
-  gap: 12px; padding-bottom: 4px;
-}
-.bp-board-card {
-  position: relative; flex: none; padding: 6px; border-radius: 20px;
-  background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow);
-}
-.bp-board {
-  position: relative; display: grid; grid-template-columns: repeat(var(--bp-n, 10), var(--bp-cell));
-  grid-auto-rows: var(--bp-cell); gap: var(--bp-gap); padding: 6px; border-radius: 14px;
-  background-color: var(--bp-f2);
-  background-image: radial-gradient(120% 90% at 50% 0%, var(--bp-f1) 0%, var(--bp-f2) 100%);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08), inset 0 12px 30px rgba(0, 0, 0, 0.18), 0 6px 16px rgba(2, 24, 14, 0.18);
-  user-select: none; -webkit-user-select: none; touch-action: none; cursor: pointer;
-}
-.bp-cells { display: contents; }
-.bp-cell {
-  border-radius: calc(var(--bp-cell) * 0.2); background: var(--bp-well);
-  box-shadow: inset 0 0 0 1px var(--bp-well-line);
-}
-.bp-cell.filled {
-  background: linear-gradient(180deg, var(--bp-k1) 0%, var(--bp-k2) 100%);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), inset 0 -2px 0 rgba(0, 0, 0, 0.18), 0 1px 2px rgba(0, 0, 0, 0.18);
-}
-.bp-cell.pop { animation: bpPop 0.2s cubic-bezier(0.2, 0.9, 0.3, 1.2) both; }
-@keyframes bpPop { 0% { transform: scale(0.72); filter: brightness(1.25); } 100% { transform: scale(1); filter: brightness(1); } }
-.bp-cell.clearing {
-  animation: bpClear 0.34s ease forwards;
-  background: linear-gradient(180deg, #fff7d6 0%, var(--bp-k1) 100%);
-  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.85), 0 0 12px rgba(253, 224, 71, 0.85);
-}
-@keyframes bpClear {
-  0% { transform: scale(1); filter: brightness(1.1); }
-  35% { transform: scale(1.14); filter: brightness(1.8); }
-  100% { transform: scale(0.18); opacity: 0; filter: brightness(2.2); }
-}
-.bp-cell.bp-hint {
-  box-shadow: inset 0 0 0 3px #fbbf24, 0 0 12px rgba(251, 191, 36, 0.85);
-  animation: bpHint 0.85s ease-in-out infinite alternate; position: relative; z-index: 2;
-}
-@keyframes bpHint {
-  from { box-shadow: inset 0 0 0 2px #fbbf24, 0 0 6px rgba(251, 191, 36, 0.5); }
-  to { box-shadow: inset 0 0 0 3.5px #fde047, 0 0 16px rgba(253, 224, 71, 0.95); }
-}
-
-/* 반투명 미리보기(고스트) · 줄 완성 예정 하이라이트 */
-.bp-preview {
-  position: absolute; left: 6px; top: 6px; display: grid;
-  grid-template-columns: repeat(var(--bp-n, 10), var(--bp-cell)); grid-auto-rows: var(--bp-cell);
-  gap: var(--bp-gap); pointer-events: none;
-}
-.bp-pv { border-radius: calc(var(--bp-cell) * 0.2); }
-.bp-pv.on {
-  background: linear-gradient(180deg, var(--bp-k1) 0%, var(--bp-k2) 100%); opacity: 0.7;
-  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.75);
-}
-.bp-pv.on.line, .bp-pv.line {
-  background: rgba(253, 224, 71, 0.34); box-shadow: inset 0 0 0 1.5px rgba(253, 224, 71, 0.95), 0 0 8px rgba(253, 224, 71, 0.55);
-}
-.bp-pv.on.line { opacity: 0.86; background: linear-gradient(180deg, var(--bp-k1) 0%, var(--bp-k2) 100%); }
-.bp-pv.bad { background: rgba(248, 113, 113, 0.58); box-shadow: inset 0 0 0 2px rgba(254, 202, 202, 0.95); }
-
-.bp-board-card .game-overlay { border-radius: 14px; overflow-y: auto; }
-
-/* 아래 조각대 — 3개 슬롯 */
-.bp-tray {
-  display: flex; align-items: center; justify-content: center; gap: 10px; padding: 8px 10px;
-  border-radius: 18px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow);
-}
-.bp-piece {
-  display: grid; place-items: center; width: calc(var(--bp-tcell) * 5 + 16px); height: calc(var(--bp-tcell) * 3 + 16px);
-  padding: 6px; border-radius: 14px; border: 1px solid var(--line-strong); background: var(--surface-2);
-  cursor: grab; touch-action: none; -webkit-tap-highlight-color: transparent; transition: border-color 0.12s ease, background 0.12s ease, box-shadow 0.12s ease, opacity 0.12s ease;
-}
-.bp-piece:hover { border-color: var(--brand); background: var(--brand-hover-bg); }
-.bp-piece:focus-visible { outline: 3px solid rgba(21, 128, 61, 0.4); outline-offset: 2px; }
-.bp-piece:active { cursor: grabbing; }
-.bp-piece.sel {
-  border-color: var(--brand); background: var(--brand-soft);
-  box-shadow: 0 0 0 2px rgba(21, 128, 61, 0.35), 0 6px 14px rgba(21, 128, 61, 0.2);
-}
-.bp-piece.hint-piece {
-  border-color: var(--gold);
-  box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.55), 0 0 14px rgba(245, 158, 11, 0.45);
-  animation: bpHint 0.85s ease-in-out infinite alternate;
-}
-.bp-piece.dragging { opacity: 0.32; }
-.bp-piece.empty { cursor: default; background: transparent; border-style: dashed; border-color: var(--line); box-shadow: none; opacity: 0.7; }
-.bp-pgrid { display: grid; grid-template-columns: repeat(var(--pc, 1), var(--bp-tcell)); grid-auto-rows: var(--bp-tcell); gap: 1px; }
-.bp-pb {
-  display: block; border-radius: calc(var(--bp-tcell) * 0.24);
-  background: linear-gradient(180deg, var(--bp-k1) 0%, var(--bp-k2) 100%);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), inset 0 -2px 0 rgba(0, 0, 0, 0.16);
-}
-
-/* 드래그 중 손가락·커서 위로 떠 있는 조각 */
-.bp-ghost {
-  position: fixed; left: 0; top: 0; z-index: 220; pointer-events: none;
-  display: grid; grid-template-columns: repeat(var(--pc, 1), var(--bp-cell)); grid-auto-rows: var(--bp-cell);
-  gap: var(--bp-gap); filter: drop-shadow(0 10px 16px rgba(0, 0, 0, 0.38)); opacity: 0.95;
-}
-.bp-gb {
-  display: block; border-radius: calc(var(--bp-cell) * 0.2);
-  background: linear-gradient(180deg, var(--bp-k1) 0%, var(--bp-k2) 100%);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), inset 0 -2px 0 rgba(0, 0, 0, 0.18);
-}
-
-/* 블록 퍼즐의 ⋯ 더 보기 안: 게임 번호를 쓰지 않습니다 */
-.game-toolbar .tb-more .ui-svg { vertical-align: -2.5px; }
-
-@media (max-width: 720px) {
-  /* JS 레이아웃 전 첫 페인트에서도 판이 화면을 넘지 않도록 기본 칸 크기를 화면 폭에 맞춥니다 */
-  .bp-layout { gap: 8px; --bp-cell: calc((100vw - 60px) / 10); --bp-tcell: calc((100vw - 60px) / 20); }
-  .bp-board-card { padding: 4px; border-radius: 16px; }
-  .bp-board { padding: 4px; border-radius: 12px; }
-  .bp-preview { left: 4px; top: 4px; }
-  .bp-board-card .game-overlay { border-radius: 12px; }
-  .bp-tray { gap: 6px; padding: 6px; border-radius: 14px; }
-  .bp-piece { border-radius: 12px; }
-}
-
-/* 모바일 가로 몰입 뷰: 판은 화면 높이에 맞추고 조각대는 오른쪽 세로로 */
-@media (orientation: landscape) and (max-height: 540px) {
-  body[data-page="block-puzzle"] .bp-layout {
-    position: fixed; inset: 0; z-index: 20; flex-direction: row; align-items: center; justify-content: center;
-    gap: 10px; padding: 4px;
-  }
-  body[data-page="block-puzzle"] .bp-board-card { padding: 4px; border-radius: 12px; }
-  body[data-page="block-puzzle"] .bp-board { padding: 4px; border-radius: 10px; }
-  body[data-page="block-puzzle"] .bp-preview { left: 4px; top: 4px; }
-  body[data-page="block-puzzle"] .bp-tray { flex-direction: column; gap: 5px; padding: 5px; border-radius: 12px; }
-  body[data-page="block-puzzle"] .bp-board-card .game-overlay { position: fixed; inset: 0; z-index: 60; border-radius: 0; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .bp-cell.pop, .bp-cell.clearing, .bp-cell.bp-hint, .bp-piece.hint-piece { animation-duration: 1ms !important; animation-iteration-count: 1 !important; }
 }
 
 /* =========================================================================
@@ -3616,8 +3471,7 @@ body.tut-active .game-toolbar:has(.tut-target) { opacity: 1; }
 @media (orientation: landscape) and (max-height: 540px) {
   /* ---- 결과 모달(클리어 · 게임오버) ---- */
   .board-wrap .game-overlay,
-  .sudoku-board-card .game-overlay,
-  .bp-board-card .game-overlay {
+  .sudoku-board-card .game-overlay {
     padding: 4px 8px;
     padding-bottom: calc(4px + env(safe-area-inset-bottom, 0px));
     overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
@@ -3851,111 +3705,6 @@ body.tut-active .game-toolbar:has(.tut-target) { opacity: 1; }
   .ng-cell.ng-hint, .ng-cell.pop { animation-duration: 1ms !important; animation-iteration-count: 1 !important; }
 }
 
-/* =========================================================================
-   2048 (숫자 합치기) — 2026-12-25g
-   · 타일은 transform 으로 부드럽게 미끄러지고, 합쳐진 타일은 톡 튀어 오릅니다.
-   ========================================================================= */
-:root {
-  --g-bg1: #1a6b4d; --g-bg2: #0e4a34; --g-well: rgba(255, 255, 255, 0.085);
-  --g-text: #6b5f52; --g-text-light: #ffffff;
-}
-:root[data-theme="dark"] { --g-bg1: #124c35; --g-bg2: #082a1d; --g-well: rgba(255, 255, 255, 0.06); }
-
-.g2048-layout { --g-cell: 84px; --g-gap: 10px; --g-n: 4; display: flex; flex-direction: column; align-items: center; gap: 12px; padding-bottom: 4px; }
-.g2048-card { position: relative; padding: 10px; border-radius: 20px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); flex: none; }
-.g2048-board {
-  position: relative; border-radius: 14px; box-sizing: border-box;
-  width: calc(var(--g-n) * var(--g-cell) + (var(--g-n) - 1) * var(--g-gap) + 16px);
-  height: calc(var(--g-n) * var(--g-cell) + (var(--g-n) - 1) * var(--g-gap) + 16px);
-  padding: 8px; background-color: var(--g-bg2);
-  background-image: radial-gradient(120% 90% at 50% 0%, var(--g-bg1) 0%, var(--g-bg2) 100%);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08), inset 0 12px 30px rgba(0, 0, 0, 0.18);
-  user-select: none; -webkit-user-select: none; touch-action: none;
-}
-.g2048-bg { position: absolute; left: 8px; top: 8px; display: grid; grid-template-columns: repeat(var(--g-n), var(--g-cell)); grid-auto-rows: var(--g-cell); gap: var(--g-gap); pointer-events: none; }
-.g2048-bg i { display: block; border-radius: calc(var(--g-cell) * 0.16); background: var(--g-well); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06); }
-.g2048-tiles { position: absolute; left: 8px; top: 8px; width: calc(var(--g-n) * var(--g-cell) + (var(--g-n) - 1) * var(--g-gap)); height: calc(var(--g-n) * var(--g-cell) + (var(--g-n) - 1) * var(--g-gap)); }
-.g-tile {
-  position: absolute; left: 0; top: 0; width: var(--g-cell); height: var(--g-cell);
-  display: grid; place-items: center; border-radius: calc(var(--g-cell) * 0.16);
-  font-weight: 800; font-size: calc(var(--g-cell) * 0.44); line-height: 1; letter-spacing: -0.04em;
-  transform: translate(calc(var(--c) * (var(--g-cell) + var(--g-gap))), calc(var(--r) * (var(--g-cell) + var(--g-gap))));
-  transition: transform 0.12s ease-out;
-  background: linear-gradient(180deg, var(--t1), var(--t2));
-  color: var(--tc, var(--g-text-light));
-  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.38), inset 0 -3px 0 rgba(0, 0, 0, 0.16), 0 3px 8px rgba(0, 0, 0, 0.2);
-  will-change: transform;
-}
-.g-tile.d3 { font-size: calc(var(--g-cell) * 0.36); }
-.g-tile.d4 { font-size: calc(var(--g-cell) * 0.29); }
-.g-tile.d5 { font-size: calc(var(--g-cell) * 0.23); }
-.g-tile.t2 { --t1: #f3ece2; --t2: #d8cbb8; --tc: #6b5f52; }
-.g-tile.t4 { --t1: #f0e2c8; --t2: #d5bf99; --tc: #6b5f52; }
-.g-tile.t8 { --t1: #f6bd86; --t2: #e09555; }
-.g-tile.t16 { --t1: #f79a68; --t2: #dd7040; }
-.g-tile.t32 { --t1: #f88062; --t2: #d95538; }
-.g-tile.t64 { --t1: #f4623f; --t2: #c93b1c; }
-.g-tile.t128 { --t1: #f0d27a; --t2: #d3a93f; }
-.g-tile.t256 { --t1: #efcf6c; --t2: #d0a237; }
-.g-tile.t512 { --t1: #eecb5a; --t2: #cb9a2a; }
-.g-tile.t1024 { --t1: #edc648; --t2: #c0901e; }
-.g-tile.t2048 { --t1: #f3cf2e; --t2: #c99a0c; box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.45), inset 0 -3px 0 rgba(0, 0, 0, 0.18), 0 0 22px rgba(253, 224, 71, 0.75); }
-.g-tile.tsuper { --t1: #3d3a34; --t2: #23211c; }
-.g-tile.new { animation: gAppear 0.18s ease-out both; }
-.g-tile.merged { animation: gMerge 0.22s cubic-bezier(0.2, 0.9, 0.3, 1.35) both; }
-.g-tile.dying { z-index: 0; opacity: 0; transition: transform 0.12s ease-out, opacity 0.12s ease-out; }
-.g-tile.lifted { z-index: 2; }
-@keyframes gAppear { 0% { transform: translate(calc(var(--c) * (var(--g-cell) + var(--g-gap))), calc(var(--r) * (var(--g-cell) + var(--g-gap)))) scale(0.2); opacity: 0; } 100% { opacity: 1; } }
-@keyframes gMerge { 0% { filter: brightness(1.35); } 45% { } 100% { filter: brightness(1); } }
-.g-tile.mergepop { animation: gPop 0.24s cubic-bezier(0.2, 0.9, 0.3, 1.4) both; }
-@keyframes gPop { 0% { transform: translate(calc(var(--c) * (var(--g-cell) + var(--g-gap))), calc(var(--r) * (var(--g-cell) + var(--g-gap)))) scale(0.82); } 100% { transform: translate(calc(var(--c) * (var(--g-cell) + var(--g-gap))), calc(var(--r) * (var(--g-cell) + var(--g-gap)))) scale(1); } }
-.g-tile.milestone { box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.5), 0 0 0 2px #fde047, 0 0 20px rgba(253, 224, 71, 0.9); animation: gPop 0.24s cubic-bezier(0.2, 0.9, 0.3, 1.4) both; }
-
-.g2048-side { display: flex; flex-direction: column; align-items: center; gap: 8px; }
-.g2048-pad { display: grid; grid-template-columns: repeat(3, 54px); grid-template-rows: repeat(3, 50px); gap: 6px; }
-.g2048-pad[hidden] { display: none; }
-.g2048-dir {
-  border-radius: 14px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--brand-text);
-  display: grid; place-items: center; cursor: pointer; box-shadow: var(--shadow-sm, 0 2px 8px rgba(15, 23, 42, 0.08));
-  -webkit-tap-highlight-color: transparent; touch-action: manipulation;
-}
-.g2048-dir:hover { background: var(--brand-hover-bg); border-color: var(--brand); }
-.g2048-dir:active { transform: scale(0.96); }
-.g2048-dir.ng-hint, .g2048-dir.hint-dir { border-color: #f59e0b; background: rgba(251, 191, 36, 0.22); animation: pyHint 0.85s ease-in-out infinite alternate; }
-.g2048-up { grid-column: 2; grid-row: 1; }
-.g2048-left { grid-column: 1; grid-row: 2; }
-.g2048-right { grid-column: 3; grid-row: 2; }
-.g2048-down { grid-column: 2; grid-row: 3; }
-.g2048-keys { font-size: 11.5px; color: var(--muted); font-weight: 600; text-align: center; margin: 0; }
-.g2048-keys kbd { font-family: inherit; font-weight: 800; background: var(--surface-2, var(--surface)); border: 1px solid var(--line); border-radius: 5px; padding: 0 4px; }
-.g2048-card .game-overlay { position: fixed; inset: 0; z-index: 60; border-radius: 0; overflow-y: auto; }
-.g2048-layout.hint-up .g2048-up, .g2048-layout.hint-down .g2048-down, .g2048-layout.hint-left .g2048-left, .g2048-layout.hint-right .g2048-right { border-color: #f59e0b; background: rgba(251, 191, 36, 0.22); }
-
-@media (max-width: 720px) {
-  .g2048-layout { gap: 8px; }
-  .g2048-card { padding: 6px; border-radius: 16px; }
-  .g2048-board { padding: 6px; border-radius: 12px; }
-  .g2048-bg, .g2048-tiles { left: 6px; top: 6px; }
-  .g2048-pad { grid-template-columns: repeat(3, 50px); grid-template-rows: repeat(3, 44px); }
-  .g2048-keys { display: none; }
-}
-
-@media (orientation: landscape) and (max-height: 540px) {
-  body[data-page="game-2048"] .g2048-layout {
-    position: fixed; inset: 0; z-index: 20; flex-direction: row; align-items: center; justify-content: center; gap: 14px; padding: 4px;
-  }
-  body[data-page="game-2048"] .g2048-card { padding: 4px; border-radius: 12px; }
-  body[data-page="game-2048"] .g2048-board { padding: 5px; border-radius: 10px; }
-  body[data-page="game-2048"] .g2048-bg, body[data-page="game-2048"] .g2048-tiles { left: 5px; top: 5px; }
-  body[data-page="game-2048"] .g2048-pad { grid-template-columns: repeat(3, 44px); grid-template-rows: repeat(3, 38px); }
-  body[data-page="game-2048"] .g2048-keys { display: none; }
-  body[data-page="game-2048"] .g2048-card .game-overlay { position: fixed; inset: 0; z-index: 60; border-radius: 0; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .g-tile, .g-tile.new, .g-tile.merged, .g-tile.mergepop, .g-tile.milestone, .g2048-dir.hint-dir { animation-duration: 1ms !important; transition-duration: 1ms !important; animation-iteration-count: 1 !important; }
-}
-
 /* 인터랙티브 공략 — 12종 게임 공략 목록 */
 .guides-all { margin-top: 22px; padding: 16px 18px; border-radius: 18px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); }
 .guides-all-title { margin: 0 0 10px; font-size: 17px; font-weight: 800; color: var(--ink-strong); }
@@ -3964,29 +3713,12 @@ body.tut-active .game-toolbar:has(.tut-target) { opacity: 1; }
 .guides-all-list a { color: var(--brand-text); font-weight: 800; text-decoration: none; }
 .guides-all-list a:hover { text-decoration: underline; }
 
-/* 2048 힌트 방향 화살표 — 힌트 단계 동안 보드 가운데 위에 뜨는 방향 안내 칩 */
-.g2048-hint-arrow {
-  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 30;
-  display: flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: 999px;
-  background: rgba(8, 30, 20, 0.88); border: 2px solid #fbbf24; color: #fde68a; font-weight: 800; font-size: 15px;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35), 0 0 20px rgba(251, 191, 36, 0.5);
-  pointer-events: none; white-space: nowrap; animation: gHintArrow 0.9s ease-in-out infinite alternate;
-}
-.g2048-hint-arrow[hidden] { display: none; }
-.g2048-hint-arrow .gha-arrow { display: inline-block; font-size: 26px; line-height: 1; }
-.g2048-hint-arrow.dir-up .gha-arrow { transform: translateY(-2px); }
-.g2048-hint-arrow.dir-down .gha-arrow { transform: translateY(2px); }
-.g2048-hint-arrow.final { border-color: #fde047; background: rgba(120, 82, 6, 0.94); color: #fef3c7; box-shadow: 0 0 0 3px rgba(253, 224, 71, 0.55), 0 8px 24px rgba(0, 0, 0, 0.4); }
-@keyframes gHintArrow { from { transform: translate(-50%, -50%) scale(0.97); } to { transform: translate(-50%, -50%) scale(1.05); } }
-@media (max-width: 720px) { .g2048-hint-arrow { font-size: 13px; padding: 6px 12px; } .g2048-hint-arrow .gha-arrow { font-size: 22px; } }
-@media (prefers-reduced-motion: reduce) { .g2048-hint-arrow { animation-duration: 1ms !important; animation-iteration-count: 1 !important; } }
-
 /* =========================================================================
    20261225h · 🏆 Cool My Brain 도파민 보상 4종 + 백업 파일(.json) 통합
    — 두뇌 점수·티어 · 보상 해금 테마/카드 뒷면 · 로직 그리드 그림 도감 · 직전 기록 추월 · 실시간 페이스
    ========================================================================= */
 
-/* ---- 보드 테마 추가 3종 (다크 에메랄드 · 밤하늘 · 로얄 골드) ---- */
+/* ---- 보드 테마 추가 3종 (눈 덮인 산 · 밤하늘 · 단풍) ---- */
 :root[data-table-theme="emerald"] {
   --felt-1: #0f8a68; --felt-2: #064a38; --felt-3: #032a20;
   --felt-glow: rgba(110, 231, 183, 0.20); --felt-line: rgba(209, 250, 229, 0.28); --felt-ink: #ecfdf5;
@@ -4153,7 +3885,7 @@ body.tut-active .game-toolbar:has(.tut-target) { opacity: 1; }
   .tierup-banner .tub-text span { font-size: 11px; }
 }
 
-/* ---- 직전 기록 추월: 크라운 플로팅 배지 · 결과 모달 크라운 배너 · 보드 테두리 반짝임 ---- */
+/* ---- 직전 기록 추월: 쉼표 플로팅 배지 · 결과 모달 쉼표 배너 · 보드 테두리 반짝임 ---- */
 .md-float.overtake {
   color: #3b1f00; background: linear-gradient(180deg, #fef3c7, #f59e0b);
   box-shadow: 0 12px 28px rgba(180, 83, 9, 0.38), 0 0 0 1px rgba(255, 255, 255, 0.5) inset;
@@ -4326,10 +4058,10 @@ body.hint-open #toast { bottom: calc(92px + env(safe-area-inset-bottom, 0px)); }
 }
 
 /* ③ 보드 줌 — 보드만 75~200% (넘치면 보드 영역 안에서 가로 스크롤) */
-#board, #mjBoard, #ssBoard, #msBoard, .sudoku-board-card, .go-frame, .bp-board-card, .ng-board-card, .g2048-card {
+#board, #mjBoard, #ssBoard, #msBoard, .sudoku-board-card, .go-frame, .ng-board-card {
   zoom: var(--board-zoom, 1);
 }
-.sudoku-layout, .go-wrap, .bp-layout, .ng-layout, .g2048-layout { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.sudoku-layout, .go-wrap, .ng-layout { overflow-x: auto; -webkit-overflow-scrolling: touch; }
 .mj-scroll, .ss-scroll, .ms-scroll, .board-scroll { -webkit-overflow-scrolling: touch; }
 
 /* ③ 큰 보드 모드(기본 켜짐) — 데스크톱에서 게임 화면 폭을 넓혀 보드를 더 크게 */

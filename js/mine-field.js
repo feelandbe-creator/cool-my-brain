@@ -49,7 +49,7 @@
   var tickTimer = null;
   var SAVE_KEY = 'mine-field:save';
 
-  // 🧭 추측 없는 판(No-Guess) — 기본 ON (localStorage md:mine-field:noguess)
+  // 🧭 추측 없는 판 — 기본 ON (localStorage md:mine-field:noguess)
   var ngRaw = MD.get('mine-field:noguess', null);
   var noGuessOn = !(ngRaw === false || ngRaw === 0 || ngRaw === '0' || ngRaw === 'off');
   var optNoGuess = document.getElementById('opt-noguess');
@@ -94,7 +94,7 @@
     for (var i = 0; i < cfg.w * cfg.h; i++) cells.push({ mine: false, adj: 0, revealed: false, flagged: false });
     state = {
       mode: baseMode, w: cfg.w, h: cfg.h, mines: cfg.mines, cells: cells,
-      seed: (opts.seed != null ? (opts.seed >>> 0) : MD.freshSeed('mine-field', 1000000)),
+      seed: (opts.seed != null ? (opts.seed >>> 0) : MD.freshSeed('mine-field')),
       daily: isDaily, dailyKey: isDaily ? (opts.dailyKey || MD.dateKey()) : null,
       started: false, over: false, won: false, flags: 0, revealedCount: 0,
       exploded: -1, elapsed: 0, _t0: null, flagMode: state ? state.flagMode : false, hint: -1, hintAction: 'safe',
@@ -107,7 +107,7 @@
     render();
     stats();
     var baseMsg = '첫 칸을 누르면 지뢰가 배치됩니다. 첫 클릭(주변 8칸 포함)은 항상 안전합니다.';
-    if (noGuessOn) baseMsg += ' 🧭 추측 없는 판(No-Guess): 운에 맡기는 50:50 없이 논리만으로 끝까지 풀 수 있는 배치만 냅니다.';
+    if (noGuessOn) baseMsg += ' 🧭 추측 없는 판: 운에 맡기는 50:50 없이 논리만으로 끝까지 풀 수 있는 배치만 냅니다.';
     if (isRotated()) setMsg('고급 30×16 보드를 세로 화면에 맞게 16열 × 30행 세로 배치로 자동 회전했습니다. ' + baseMsg);
     else setMsg(baseMsg);
     syncButtons();
@@ -487,7 +487,7 @@
     return { mine: mine, adj: adj };
   }
 
-  // ---------- 사전 생성 무추측(No-Guess) 풀 (js/mine-field-pool.js · tools/build_noguess_pool.py) ----------
+  // ---------- 사전 생성 무추측 풀 (js/mine-field-pool.js · tools/build_noguess_pool.py) ----------
   //  · 정사각 보드(초급 9×9·중급 16×16)는 회전·대칭 8가지, 직사각(고급 30×16)은 상하·좌우·180° 4가지
   //  · 풀은 "대표 칸(orbit 최소 인덱스)"을 첫 클릭으로 검증한 판만 담습니다. 클릭한 칸과 같은 대칭 궤도의 풀 판을
   //    뒤집어(대칭 변환) 열린 칸을 클릭한 칸으로 옮기면 — 주변 8칸 인접 구조가 그대로 보존되므로 — 반드시 추측 없이 끝까지 풀립니다.
@@ -740,7 +740,7 @@
       MD.markEnded({ daily: wasDaily, onNew: function () { newGame(wasDaily ? modePref : state.mode); }, onReplay: function () { replaySame(); } });
     };
     // 콘페티가 터진 뒤 결과 모달
-    MD.celebrate({ cascade: false, onDone: showModal });
+    MD.celebrate({ lightBloom: false, onDone: showModal });
   }
 
   function lose() {

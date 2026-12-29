@@ -460,7 +460,7 @@
   }
   function progressInfo() {
     if (!state || state.won || state.moves < 1) return null;
-    var label = (state.daily ? MD.dailyTag(state.dailyKey) + ' #' : '게임 #') + state.seed + ' · ' + LAYOUTS[state.layout].name;
+    var label = (state.daily ? MD.dailyTag(state.dailyKey) + ' #' : '판 #') + state.seed + ' · ' + LAYOUTS[state.layout].name;
     return { title: '마작 솔리테어', note: label + ' · ' + state.remaining + '패 남음 · ' + state.moves + '매치 · ' + MD.fmtTime(getElapsed()), state: serializeSave() };
   }
   // 진행 상태를 localStorage(md:mahjong:save)에 자동 저장 (+ 홈 '하던 게임 이어하기' 진행 정보)
@@ -657,7 +657,7 @@
 
   function stats() {
     if (!state) return;
-    if (elGame) elGame.textContent = state.daily ? MD.dailyTag(state.dailyKey) + ' #' + state.seed : '게임 #' + state.seed;
+    if (elGame) elGame.textContent = state.daily ? MD.dailyTag(state.dailyKey) + ' #' + state.seed : '판 #' + state.seed;
     if (elLayout) elLayout.textContent = LAYOUTS[state.layout].name + ' · ' + state.remaining + '패';
     if (elLeft) elLeft.textContent = String(state.remaining);
     if (elPairs) elPairs.textContent = String(state.pairs.length);
@@ -1068,7 +1068,7 @@
       MD.showOverlay(overlay, {
         icon: 'trophy',
         title: '클리어!',
-        text: (state.daily ? MD.dailyTag(state.dailyKey) + ' #' + state.seed : '게임 #' + state.seed) + ' · ' + LAYOUTS[state.layout].name +
+        text: (state.daily ? MD.dailyTag(state.dailyKey) + ' #' + state.seed : '판 #' + state.seed) + ' · ' + LAYOUTS[state.layout].name +
           ' 판의 144패를 모두 제거했습니다.',
         best: best,
         stats: [
@@ -1099,7 +1099,7 @@
         onReview: function () { openReviewMahjong(); }
       });
     };
-    MD.celebrate({ cascade: false, onDone: showModal });
+    MD.celebrate({ lightBloom: false, onDone: showModal });
   }
 
   // ---------- 패 클릭 ----------
@@ -1155,7 +1155,7 @@
 
   // ---------- 새 게임 · 시드 · 레이아웃 ----------
   function newRandom() {
-    var n = 1 + Math.floor(Math.random() * 1000000);
+    var n = 1 + Math.floor(Math.random() * 99999);
     deal(n, false);
   }
   function newDaily() { deal(MD.dailyNumber('mahjong'), true); }
@@ -1169,8 +1169,8 @@
   function goSeed() {
     if (!seedInput) return;
     var n = parseInt(seedInput.value, 10);
-    if (!isFinite(n) || n < 1 || n > 1000000) {
-      MD.toast('게임 번호는 1~1,000,000 사이의 숫자로 입력해 주세요.');
+    if (!isFinite(n) || n < 1 || n > 99999) {
+      MD.toast('판 번호는 1~99,999 사이의 숫자로 입력해 주세요.');
       return;
     }
     deal(n, n === MD.dailyNumber('mahjong'));
@@ -1303,7 +1303,7 @@
   // 막힌 장면 저장 · 공유 링크 제공자
   MD.setSceneProvider(function () {
     if (!state || state.won) return null;
-    var label = (state.daily ? MD.dailyTag(state.dailyKey) + ' #' : '게임 #') + state.seed + ' · ' + LAYOUTS[state.layout].name;
+    var label = (state.daily ? MD.dailyTag(state.dailyKey) + ' #' : '판 #') + state.seed + ' · ' + LAYOUTS[state.layout].name;
     return { game: 'mahjong', title: '마작 솔리테어', note: label + ' · ' + state.remaining + '패 남음 · ' + state.moves + '매치 · ' + MD.fmtTime(getElapsed()), state: sceneState() };
   });
   MD.setShareInfo(function () {

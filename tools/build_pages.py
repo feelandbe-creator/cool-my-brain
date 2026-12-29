@@ -15,7 +15,7 @@ BRAND = "Cool My Brain"
 SLOGAN = "뇌를 위한 건강한 휴식"
 HOME_H1 = "뇌가 좋아하는 똑똑한 쉼표"
 SITE = "https://feelandbe-creator.github.io/cool-my-brain/"
-VERSION = "20261229f"
+VERSION = "20261229g"
 MAIL = "j2doc@naver.com"
 MAIL_SUBJECT = quote(BRAND + " 문의")
 OG_IMAGE = SITE + "assets/og-cover.png"
@@ -185,7 +185,7 @@ def plain_ui(text):
         ("🔀 섞기", "섞기"), ("↶ 되돌리기", "되돌리기"), ("↶ 무르기", "무르기"), ("🔍 한 판 되짚기", "한 판 되짚기"),
         ("🔄 한 게임 더", "한 게임 더"), ("📌 이 장면 저장", "이 장면 저장"), ("🔗 이 판 공유하기", "이 판 공유하기"),
         ("📖 규칙 · 공략 · FAQ", "규칙 · 공략 · FAQ"), ("💾 기록 백업·복원", "기록 백업·복원"), ("📅 지난 도전", "지난 도전"),
-        ("⚡ 자동 완성", "자동 완성"), ("⚡ 오늘의 3분 한 수 시작", "오늘의 3분 한 수 시작"), ("⚡ 오늘의 3분 한 수", "오늘의 3분 한 수"),
+        ("⚡ 마무리 자동 정리", "마무리 자동 정리"), ("⚡ 오늘의 3분 한 수 시작", "오늘의 3분 한 수 시작"), ("⚡ 오늘의 3분 한 수", "오늘의 3분 한 수"),
         ("🚩 깃발 모드", "깃발 모드"), ("🔤 좌표", "좌표"), ("👆 두 번 탭 확인", "두 번 탭 확인"), ("✨ 열린 패 강조", "열린 패 강조"),
         ("🎯 같은 패 표시", "같은 패 표시"), ("✏️ 메모(연필)", "메모(연필)"), ("📱 엄지 조작 바", "엄지 조작 바"),
         ("🔢 스도쿠", "스도쿠"), ("⚫ 오목", "오목"), ("🎨 4색 카드", "4색 카드"), ("🧭 추측 없는 판", "추측 없는 판"),
@@ -233,8 +233,8 @@ GAMES = [
         "title": "프리셀", "short": "프리셀", "ico": "free-cells", "icoClass": "",
         "sub": "빈칸 카드 옮기기",
         "lead": "빈칸 4개와 8개 열로 52장 카드를 정리하는 카드 게임이에요. 카드가 모두 앞면이라 운보다 수 읽기와 빈칸 활용이 중요해요.",
-        "desc": "프리셀을 브라우저에서 무료로 즐기세요. 4개 프리셀·4개 파운데이션·8개 캐스케이드, 클릭·더블클릭·드래그 이동, 무제한 되돌리기, 힌트, 자동 완성, 게임 번호와 오늘의 도전을 지원합니다.",
-        "chips": [("green", "🔒 설치·회원가입 없음"), ("gold", "✓ 풀리는 판 확인"), ("", "무제한 되돌리기"), ("", "힌트 · 자동 완성"), ("plain", "오늘의 도전")],
+        "desc": "프리셀을 브라우저에서 무료로 즐기세요. 4개 프리셀·4개 파운데이션·8개 캐스케이드, 클릭·더블클릭·드래그 이동, 무제한 되돌리기, 힌트, 마무리 자동 정리, 판 번호와 오늘의 도전을 지원합니다.",
+        "chips": [("green", "🔒 설치·회원가입 없음"), ("gold", "✓ 풀리는 판 확인"), ("", "무제한 되돌리기"), ("", "힌트 · 마무리 자동 정리"), ("plain", "오늘의 도전")],
         "cardDesc": "빈칸 4개와 8개 열로 52장을 정리해요. 카드가 모두 앞면이라 수 읽기와 빈칸 활용이 핵심이에요.",
         "tags": ["전략", "52장", "난이도 중상"],
         "cardIcoClass": "",
@@ -244,8 +244,8 @@ GAMES = [
         "title": "클론다이크", "short": "클론다이크", "ico": "klondike", "icoClass": "gold",
         "sub": "종류별 카드 쌓기",
         "lead": "가장 사랑받는 고전 솔리테어예요. 1장 뽑기와 3장 뽑기를 자유롭게 오가며 7개 열의 카드를 A부터 K까지 정리해 보세요.",
-        "desc": "클론다이크를 무료로 즐기세요. 1장 뽑기와 3장 뽑기 전환, 클릭·더블클릭·드래그 이동, 무제한 되돌리기, 힌트, 자동 완성, 오늘의 도전을 지원합니다.",
-        "chips": [("green", "🔒 설치·회원가입 없음"), ("gold", "✓ 풀리는 판 확인"), ("gold", "1장 / 3장 뽑기"), ("", "무제한 되돌리기"), ("plain", "자동 완성")],
+        "desc": "클론다이크를 무료로 즐기세요. 1장 뽑기와 3장 뽑기 전환, 클릭·더블클릭·드래그 이동, 무제한 되돌리기, 힌트, 마무리 자동 정리, 오늘의 도전을 지원합니다.",
+        "chips": [("green", "🔒 설치·회원가입 없음"), ("gold", "✓ 풀리는 판 확인"), ("gold", "1장 / 3장 뽑기"), ("", "무제한 되돌리기"), ("plain", "마무리 자동 정리")],
         "cardDesc": "7개 열과 4개 홈칸으로 카드를 정리하는 대표 솔리테어예요. 1장 뽑기와 3장 뽑기를 오갈 수 있어요.",
         "tags": ["고전", "52장", "1장 / 3장"],
         "cardIcoClass": "gold",
@@ -299,7 +299,7 @@ GAMES = [
         "title": "마작 솔리테어", "short": "마작 솔리테어", "ico": "mahjong", "icoClass": "gold",
         "sub": "같은 짝 찾기",
         "lead": "144장 마작패가 층층이 쌓인 판에서 같은 패 두 장을 맞춰 모두 없애는 퍼즐이에요. 거북이·성·피라미드 세 가지 모양이고, 없앨 순서를 거꾸로 정해 패를 놓아 해법이 있는 배치로 준비했어요.",
-        "desc": "마작 솔리테어를 무료로 즐기세요. 전통 마작패 144장(만수·통수·삭수·바람·삼원·화패·계절), 거북이·성·피라미드 레이아웃, 역산으로 만든 풀리는 배치, 무제한 되돌리기, 힌트, 섞기, 게임 번호와 오늘의 도전을 지원합니다.",
+        "desc": "마작 솔리테어를 무료로 즐기세요. 전통 마작패 144장(만수·통수·삭수·바람·삼원·화패·계절), 거북이·성·피라미드 레이아웃, 역산으로 만든 풀리는 배치, 무제한 되돌리기, 힌트, 섞기, 판 번호와 오늘의 도전을 지원합니다.",
         "chips": [("green", "🔒 설치·회원가입 없음"), ("gold", "✓ 해법 있는 배치"), ("gold", "144패 · 3가지 레이아웃"), ("", "역산 배치 생성"), ("plain", "힌트 · 섞기 · 되돌리기")],
         "cardDesc": "144장 마작패에서 열린 같은 패 두 장을 맞춰 모두 없애요. 거북이·성·피라미드 모양이고, 해법이 있는 배치로 준비했어요.",
         "tags": ["매칭", "144패", "3가지 레이아웃"],
@@ -310,7 +310,7 @@ GAMES = [
         "title": "사천성", "short": "사천성", "ico": "shisensho", "icoClass": "red",
         "sub": "선 이어 짝 지우기",
         "lead": "144장 마작패를 18×8 판(모바일은 9×16)에 펼쳐, 같은 패 두 장을 두 번 이하로 꺾이는 선으로 이어 모두 없애는 퍼즐이에요. 보드 바깥 여백으로도 이을 수 있고, 해법이 있는 배치로 준비했어요.",
-        "desc": "사천성을 무료로 즐기세요. 전통 마작패 144장, 같은 패를 직선·1번 꺾임·2번 꺾임으로 이어 제거하는 꺾은선 빔 연출, 해법이 있는 배치로 출제, 무제한 되돌리기, 힌트, 남은 패 섞기, 게임 번호와 오늘의 도전을 지원합니다.",
+        "desc": "사천성을 무료로 즐기세요. 전통 마작패 144장, 같은 패를 직선·1번 꺾임·2번 꺾임으로 이어 제거하는 꺾은선 빔 연출, 해법이 있는 배치로 출제, 무제한 되돌리기, 힌트, 남은 패 섞기, 판 번호와 오늘의 도전을 지원합니다.",
         "chips": [("green", "🔒 설치·회원가입 없음"), ("gold", "✓ 해법 있는 배치"), ("red", "144패 · 36종"), ("", "직선·2번 꺾임 연결"), ("plain", "힌트 · 섞기 · 되돌리기")],
         "cardDesc": "144장 마작패에서 같은 패 두 장을 두 번 이하로 꺾이는 선으로 이어 없애요. 보드 바깥 여백으로도 이을 수 있고, 해법이 있는 배치로 준비했어요.",
         "tags": ["연결", "144패", "꺾은선 퍼즐"],
@@ -596,7 +596,7 @@ def guide_panel(sections, lead):
         parts.append(f'<section><h2><span class="h-ico" aria-hidden="true">{ui(UI_EMOJI_TO_NAME.get(icon_ch, "book"), 18)}</span>{title}</h2>{body}</section>')
     parts.append(f'<section><h2><span class="h-ico" aria-hidden="true">{ui("gear", 18)}</span>화면·테마·힌트</h2>'
                  '<ul class="tip-list"><li><b>⚙️ 화면·테마</b> — 툴바의 ‘⚙️ 화면·테마’ 버튼에서 <b>큰 글씨 모드</b>(카드·숫자·마작패·사천성 패·오목 좌표를 더 크고 굵게), '
-                 '<b>테이블 테마 7종</b>(클래식 그린·미드나잇 네이비·다크 에메랄드·원목 우드·밤하늘·미니멀 화이트·로얄 골드)·<b>카드 뒷면 5종</b>, '
+                 '<b>테이블 테마 7종</b>(솔숲·바다·눈 덮인 산·한옥 마당·밤하늘·미니멀 화이트·단풍)·<b>카드 뒷면 5종</b>, '
                  '<b>집중 사운드</b>(Web Audio로 직접 합성한 🌧️ 빗소리 · 🔥 화이트노이즈)를 켜고 끌 수 있어요. 설정은 이 브라우저에 저장돼요.</li>'
                  '<li><b>💡 단계별 힌트</b> — 힌트를 누르면 <b>① 어디를 볼지 → ② 왜 그런지(규칙·논리 이유) → ③ 정답 실행</b> 순서로 말풍선의 <b>다음 단계</b> 버튼과 함께 안내해요. 3단계에서는 스도쿠·크로스 섬·지뢰찾기·로직 그리드·기억력·오목·스파이더·프리셀·클론다이크는 정답을 바로 실행하고, 피라미드·마작·사천성은 고를 카드·패를 강조해요. 크로스 섬·지뢰찾기에서 논리로 확정되지 않으면 정답을 단정하지 않고 후보만 좁혀 안내해요. 말풍선의 ✕로 언제든 닫을 수 있어요.</li>'
                  '<li><b>📌 이 장면 저장 · 🔗 이 판 공유하기</b> — ⋯(더 보기) 안의 ‘📌 이 장면 저장’은 지금 장면을 저장해 홈의 ‘막힌 장면 다시 풀기’에서 다시 도전하게 하고, ‘🔗 이 판 공유하기’는 문제 번호·난이도·규칙·생성 버전(<code>gen=1</code>)을 URL에 고정한 링크를 복사해 친구에게 같은 판을 보내 줍니다. 큰 글씨 모드를 켜면 카드·패·숫자와 버튼 터치 영역, 간격, 대비까지 함께 커집니다.</li></ul></section>')
@@ -669,7 +669,7 @@ GUIDE["free-cells"] = [
   <li><b>같은 색 카드를 겹치지 않도록</b> 배열하세요. ♥6 위에 ♥5를 놓으면 서로 이어질 수 없어 나중에 막히기 쉽습니다.</li>
   <li><b>내림차순 묶음</b>은 한 번에 옮길 수 있으므로, 큰 카드부터 차근차근 정리하며 묶음을 키워 가세요.</li>
   <li>막혔을 때는 <b>되돌리기(무제한)</b>로 이전 수로 돌아가 다른 선택을 시도하거나 <b>힌트</b>로 가능한 수를 확인해 보세요.</li>
-  <li>A·2처럼 더 이상 받침으로 쓰이지 않는 <b>안전한 카드</b>는 다음 수를 두면 파운데이션으로 자동으로 올라가고, 모든 카드가 파운데이션으로 올라갈 수 있는 상태가 되면 <b>자동 완성</b>이 자동으로 시작됩니다. (⚙️ 화면·테마 → 🪄 자동 도우미에서 끄고 켤 수 있습니다)</li>
+  <li>A·2처럼 더 이상 받침으로 쓰이지 않는 <b>안전한 카드</b>는 다음 수를 두면 파운데이션으로 자동으로 올라가고, 모든 카드가 파운데이션으로 올라갈 수 있는 상태가 되면 <b>마무리 자동 정리</b>가 저절로 시작됩니다. (⚙️ 화면·테마 → 🪄 자동 도우미에서 끄고 켤 수 있습니다)</li>
 </ul>
 """),
     ("🖱️", "조작 방법", """
@@ -678,7 +678,7 @@ GUIDE["free-cells"] = [
   <li><b>클릭 이동</b> — 원탭 이동을 끈 상태에서는 옮길 카드(또는 묶음의 맨 위 카드)를 클릭해 선택한 뒤, 목적지 줄·프리셀·파운데이션을 클릭합니다.</li>
   <li><b>더블클릭</b> — 원탭 이동을 끈 상태에서 카드를 두 번 누르면 파운데이션 → 이어 붙일 수 있는 열 → 빈 프리셀 순으로 자동 이동합니다. (원탭 이동이 켜져 있으면 첫 클릭에서 이미 이동합니다)</li>
   <li><b>드래그 앤 드롭</b> — 카드를 꾹 누른 채 목적지까지 끌어 놓습니다. 마우스와 터치 모두 지원합니다.</li>
-  <li><b>게임 번호</b> — 1부터 1,000,000 사이의 번호를 입력하면 같은 번호에서 항상 같은 카드 배치가 나옵니다.</li>
+  <li><b>판 번호</b> — 1부터 99,999 사이의 번호를 입력하면 같은 번호에서 항상 같은 카드 배치가 나옵니다. 판 번호는 이 사이트가 직접 만든 자체 시드에서 뽑은 번호예요.</li>
   <li><b>오늘의 도전</b> — 매일 자정에 바뀌는 오늘의 번호로 시작합니다. 완료하면 ‘지난 도전’ 달력과 게임 전적에 ✓로 표시됩니다.</li>
 </ol>
 <p class="note-text">승수·연승·최고 기록은 이 브라우저의 로컬 저장소에만 저장되며 서버로 전송되지 않습니다.</p>
@@ -688,8 +688,8 @@ FAQ["free-cells"] = [
     ("프리셀과 클론다이크의 차이는 무엇인가요?", "클론다이크는 뒤집힌 카드를 하나씩 열어 가며 덱에서 카드를 뽑는 방식이고, 프리셀은 처음부터 52장 전부가 앞면으로 공개되어 4개의 임시 공간(프리셀)을 활용해 카드를 정리하는 퍼즐형 게임입니다. 프리셀은 거의 모든 판이 이론적으로 풀 수 있는 것으로 알려져 있습니다."),
     ("한 번에 여러 장의 카드 묶음을 옮길 수 있나요?", "네. 빨간색과 검정색이 번갈아 가며 내림차순으로 놓인 묶음(예: ♠8 ♥7 ♣6)이면 한 번에 목적지까지 옮길 수 있습니다. 한 번에 옮길 수 있는 장수는 (빈 프리셀 수 + 1) × 2^(빈 열 수)이며, 목적지가 빈 열이면 그 열은 2배 계산에서 빠집니다. 묶음의 맨 위 카드를 클릭하거나 드래그하면 묶음 전체가 움직입니다."),
     ("힌트는 어떤 기준으로 알려 주나요?", "① 파운데이션으로 바로 올릴 수 있는 카드, ② 프리셀에 있는 카드를 캐스케이드로 옮기는 수, ③ 캐스케이드 사이의 유효한 이동 순으로 찾고, 그중 앞면 카드를 드러내거나 빈 줄을 만들기 유리한 수를 우선 추천합니다."),
-    ("자동 완성은 언제 동작하나요?", "남은 카드를 모두 파운데이션에 순서대로 올릴 수 있는 상태가 되면 별도 버튼 없이 자동으로 시작됩니다. 또 A·2처럼 안전한 카드(반대 색 두 수트의 바로 아래 숫자가 이미 파운데이션에 올라가 더 이상 받침으로 쓰이지 않는 카드)는 다음 수를 두면 파운데이션으로 자동으로 올라갑니다. ⚙️ 화면·테마의 🪄 자동 도우미에서 두 기능을 각각 끌 수 있고, ‘⋯’(더 보기) 안의 ‘⚡ 자동 완성’ 버튼으로 직접 시작할 수도 있습니다. 자동 이동 전 상태로는 되돌리기 한 번으로 돌아갈 수 있습니다."),
-    ("게임 번호와 오늘의 도전은 어떻게 다른가요?", "게임 번호는 1~1,000,000 사이의 숫자로 카드 배치를 정하는 시드입니다. 같은 번호는 항상 같은 배치가 나옵니다. 오늘의 도전은 날짜를 기준으로 매일 새 번호가 정해지는 공용 게임 번호입니다."),
+    ("마무리 자동 정리는 언제 동작하나요?", "남은 카드를 모두 파운데이션에 순서대로 올릴 수 있는 상태가 되면 별도 버튼 없이 자동으로 시작됩니다. 또 A·2처럼 안전한 카드(반대 색 두 수트의 바로 아래 숫자가 이미 파운데이션에 올라가 더 이상 받침으로 쓰이지 않는 카드)는 다음 수를 두면 파운데이션으로 자동으로 올라갑니다. ⚙️ 화면·테마의 🪄 자동 도우미에서 두 기능을 각각 끌 수 있고, ‘⋯’(더 보기) 안의 ‘⚡ 마무리 자동 정리’ 버튼으로 직접 시작할 수도 있습니다. 자동 이동 전 상태로는 되돌리기 한 번으로 돌아갈 수 있습니다."),
+    ("판 번호와 오늘의 도전은 어떻게 다른가요?", "판 번호는 1~99,999 사이의 숫자로 카드 배치를 정하는 시드입니다. 이 사이트가 직접 만든 자체 시드 번호에서 배치를 새로 만들어 내며, 같은 번호는 항상 같은 배치가 나옵니다. 오늘의 도전은 날짜를 기준으로 매일 새 번호가 정해지는 공용 판 번호입니다."),
     ("게임 기록은 어디에 저장되나요?", "승수·연승·최고 기록·최근 기록은 서버가 아니라 지금 사용 중인 브라우저의 로컬 저장소(localStorage)에만 저장됩니다. 브라우저의 사이트 데이터를 지우면 기록도 함께 사라집니다. 다만 게임 화면의 ‘⚙️ 화면·테마’ 설정 안 ‘기록 백업·복원’에서 받은 기록 백업 코드를 저장해 두셨다면 언제든 복원할 수 있습니다."),
     ("풀 수 있는 판만 나오나요?", "자체 해법 검증기로 끝까지 풀 수 있다고 확인한 판만 냅니다. 입력한 번호가 확인을 통과하지 못하면 미리 확인해 둔 판 목록에서 풀리는 판을 대신 불러오고, 같은 번호는 같은 판이 나와요. 다만 검증기는 이 사이트에서 만든 탐색 기준이며 모든 풀이 경로를 보증하는 것은 아니에요."),
     ("힌트의 말풍선은 무엇인가요?", "힌트를 누르면 옮길 카드·자리를 반짝이며 보여 주고, 말풍선과 상태 줄에 ‘왜 이 수가 좋은지’ 한 줄 전략 이유(예: 스페이드 A를 홈(파운데이션)으로 바로 올릴 수 있어요, 아래 카드를 드러내면 홈으로 올릴 수 있어요, 빈 프리셀을 활용해 막힌 열을 풀 수 있어요)를 함께 알려 줍니다."),
@@ -723,7 +723,7 @@ GUIDE["klondike"] = [
   <li><b>빈 줄은 K를 위해 아끼세요.</b> 빈 타블로 줄이 생기면 다른 열의 카드를 잠시 옮겨 새 카드를 드러내는 데 쓸 수도 있습니다.</li>
   <li><b>3장 뽑기</b>는 덱을 한 바퀴 도는 데 3장씩 소비되므로 운의 비중이 커집니다. 안정적인 전략을 선호한다면 1장 뽑기부터 시작해 보세요.</li>
   <li>덱이 비었을 때는 <b>버린 카드 더미를 다시 덱으로</b> 되돌릴 수 있으므로, 뽑기 전에 파운데이션으로 올릴 카드를 정리해 두면 순환이 쉬워집니다.</li>
-  <li>막히면 <b>되돌리기</b>와 <b>힌트</b>를 활용하세요. 모든 타블로 카드가 앞면이 되면 남은 카드를 모두 파운데이션에 올릴 수 있는지 판단해 <b>자동 완성</b>이 저절로 시작됩니다.</li>
+  <li>막히면 <b>되돌리기</b>와 <b>힌트</b>를 활용하세요. 모든 타블로 카드가 앞면이 되면 남은 카드를 모두 파운데이션에 올릴 수 있는지 판단해 <b>마무리 자동 정리</b>가 저절로 시작됩니다.</li>
 </ul>
 """),
     ("🖱️", "조작 방법", """
@@ -743,7 +743,7 @@ FAQ["klondike"] = [
     ("빈 타블로 줄에는 어떤 카드를 놓을 수 있나요?", "K(킹)만 놓을 수 있습니다. K 위에는 Q, J, 10처럼 빨간색과 검정색이 번갈아 가며 내림차순으로 이어지는 카드를 쌓을 수 있습니다."),
     ("덱이 비면 어떻게 하나요?", "버린 카드 더미가 남아 있으면 빈 덱 자리를 누르는 것만으로 버린 카드를 뒤집어 다시 덱으로 되돌립니다. 몇 번이든 반복할 수 있습니다."),
     ("더블클릭하면 어떻게 되나요?", "파운데이션에 올릴 수 있는 카드면 파운데이션으로 올라가고, 그렇지 않으면 옮길 수 있는 타블로 줄이 있는 경우 그곳으로 자동 이동합니다. 이동할 곳이 없으면 아무 일도 일어나지 않습니다."),
-    ("자동 완성은 언제 시작되나요?", "모든 타블로 카드가 앞면으로 공개되면, 덱을 넘기며 가장 낮은 카드부터 올리는 것으로 남은 카드를 모두 정리할 수 있는지 판단해 별도 버튼 없이 자동으로 시작됩니다. A·2처럼 안전한 카드는 다음 수를 두면 파운데이션으로 자동으로 올라갑니다. ⚙️ 화면·테마의 🪄 자동 도우미에서 두 기능을 각각 끌 수 있고, ‘자동 완성’ 버튼으로 직접 시작할 수도 있습니다."),
+    ("마무리 자동 정리는 언제 시작되나요?", "모든 타블로 카드가 앞면으로 공개되면, 덱을 넘기며 가장 낮은 카드부터 올리는 것으로 남은 카드를 모두 정리할 수 있는지 판단해 별도 버튼 없이 자동으로 시작됩니다. A·2처럼 안전한 카드는 다음 수를 두면 파운데이션으로 자동으로 올라갑니다. ⚙️ 화면·테마의 🪄 자동 도우미에서 두 기능을 각각 끌 수 있고, ‘마무리 자동 정리’ 버튼으로 직접 시작할 수도 있습니다."),
     ("파운데이션에 올린 카드를 다시 내릴 수 있나요?", "네. 파운데이션 맨 위 카드를 클릭(또는 드래그)하면 타블로의 이어 붙일 수 있는 열로 내려옵니다. K는 빈 열로 내릴 수 있습니다."),
     ("기록은 어디에 저장되나요?", "승수·연승·최고 기록은 서버가 아니라 지금 쓰는 브라우저의 로컬 저장소에만 저장됩니다. 브라우저 데이터를 지우면 기록이 사라지며, 다른 기기와 자동으로 동기화되지 않습니다. 다만 게임 화면의 ‘⚙️ 화면·테마’ 설정 안 ‘기록 백업·복원’에서 받은 기록 백업 코드를 저장해 두셨다면 언제든 복원할 수 있습니다."),
     ("풀 수 있는 판만 나오나요?", "1장 뽑기·3장 뽑기 모두 자체 해법 검증기로 해답이 있다고 확인한 판만 출제합니다. 검증을 통과하지 못한 번호는 미리 검증해 둔 시드 풀의 판으로 대체합니다. 다만 이는 이 사이트의 검증기 기준 결과입니다."),
@@ -878,7 +878,7 @@ GUIDE["mine-field"] = [
   <li><b>가장자리와 모서리</b> — 주변 칸이 적은 곳은 숫자만으로 확정하기 쉬우니, 가장자리부터 차례대로 추리해 나가세요.</li>
   <li><b>확실할 때만 깃발</b>을 꽂으세요. 추측으로 깃발을 꽂으면 남은 지뢰 수가 어긋나 추리가 꼬일 수 있습니다.</li>
   <li><b>추측을 줄이세요.</b> 확정할 수 있는 칸을 모두 열고 나서도 막히면 다른 곳에서 새 정보를 얻은 뒤 돌아오세요.</li>
-  <li><b>🧭 추측 없는 판(No-Guess · 기본 켜짐)</b> — 첫 클릭 안전 구역 뒤로는 운에 맡겨 찍어야 하는 50:50 구역 없이, 주변 숫자만으로 끝까지 풀 수 있는 배치만 냅니다. ⚙️ 화면·테마에서 끄면 일반 무작위 배치로 진행합니다.</li>
+  <li><b>🧭 추측 없는 판(기본 켜짐)</b> — 첫 클릭 안전 구역 뒤로는 운에 맡겨 찍어야 하는 50:50 구역 없이, 주변 숫자만으로 끝까지 풀 수 있는 배치만 냅니다. ⚙️ 화면·테마에서 끄면 일반 무작위 배치로 진행합니다.</li>
   <li><b>💡 확정 추론 힌트</b> — 아무 칸이나 찍지 않고, 주변 숫자와 남은 지뢰 수를 함께 따져서 안전하거나 지뢰가 확정된 칸을 찾아 이유를 말해 줘요. 여러 숫자를 겹쳐 보거나 남은 지뢰 수까지 따진 결과도 알려 줘요.</li>
 </ul>
 """),
@@ -900,7 +900,7 @@ FAQ["mine-field"] = [
     ("고급 난이도는 화면이 작은 기기에서도 되나요?", "네. 고급(30×16) 보드는 화면 폭이 좁은 모바일·세로 화면에서 가로로 잘리지 않도록 16열 × 30행 세로 배치로 자동 회전해 보여 줍니다. 가로 화면·PC에서는 30×16 그대로 보이고, 가로로 스크롤할 수도 있습니다."),
     ("기록은 어디에 저장되나요?", "승리 횟수와 난이도별 최고 기록이 브라우저의 로컬 저장소에 저장됩니다. 서버로 전송되지 않으며 브라우저 데이터를 지우면 사라집니다. 다만 게임 화면의 ‘⚙️ 화면·테마’ 설정 안 ‘기록 백업·복원’에서 받은 기록 백업 코드를 저장해 두셨다면 언제든 복원할 수 있습니다."),
     ("힌트 버튼은 어떤 칸을 알려 주나요?", "‘💡 힌트’를 누르면 ① 어디를 볼지(칸 강조) → ② 왜 그런지(주변 숫자와 깃발, 남은 지뢰 수를 따져 안전이나 지뢰가 확정된 이유) → ③ 정답 실행(안전이면 그 칸을 바로 열고, 지뢰면 깃발을 바로 꽂아요) 순서로 말풍선의 ‘다음 단계’ 버튼과 함께 단계별로 안내합니다. 첫 클릭 전에는 ‘첫 클릭은 항상 안전해요’를 안내합니다."),
-    ("추측 없는 판(No-Guess)은 추측 없이 풀리나요?", "추측 없는 판을 켜면 첫 클릭 안전 구역(첫 클릭 칸과 주변 8칸)을 피해 지뢰를 배치하고, 숫자만으로 끝까지 풀 수 있는지 계산으로 확인한 판만 냅니다. 빠른 탐색에서 좋은 배치를 찾지 못하면 미리 만들어 검증해 둔 무추측 배치 풀(대칭 변환으로 클릭한 칸에 맞춤)에서 가져오므로, 일반 무작위 판으로 넘어가지 않고 추측 없는 판으로 시작합니다."),
+    ("추측 없는 판은 추측 없이 풀리나요?", "추측 없는 판을 켜면 첫 클릭 안전 구역(첫 클릭 칸과 주변 8칸)을 피해 지뢰를 배치하고, 숫자만으로 끝까지 풀 수 있는지 계산으로 확인한 판만 냅니다. 빠른 탐색에서 좋은 배치를 찾지 못하면 미리 만들어 검증해 둔 무추측 배치 풀(대칭 변환으로 클릭한 칸에 맞춤)에서 가져오므로, 일반 무작위 판으로 넘어가지 않고 추측 없는 판으로 시작합니다."),
 ]
 
 
@@ -939,8 +939,8 @@ GUIDE["mahjong"] = [
   <li><b>힌트</b> — ‘💡 힌트’를 누르면 지금 바로 맞출 수 있는 두 패가 반짝입니다.</li>
   <li><b>되돌리기</b> — 제거한 패를 몇 번이든 되돌릴 수 있습니다. (<b>Ctrl+Z</b>, 모바일에서는 ‘⋯’ 안의 ↶ 되돌리기)</li>
   <li><b>섞기</b> — ‘🔀 섞기’는 남은 패만 다시 섞어 <b>해법이 있는 배치</b>로 재구성합니다. 섞기도 되돌리기로 취소할 수 있습니다.</li>
-  <li><b>레이아웃 3종</b> — ‘거북이(144패 기본)’, ‘성’, ‘피라미드’ 단추로 판 모양을 바꿉니다. 같은 게임 번호로 새 판이 시작됩니다.</li>
-  <li><b>게임 번호 · 오늘의 도전</b> — 1~1,000,000 사이의 번호를 넣으면 같은 번호에서 항상 같은 패 배치가 나옵니다. ‘오늘의 도전’은 매일 자정에 새로 정해지는 공용 번호입니다.</li>
+  <li><b>레이아웃 3종</b> — ‘거북이(144패 기본)’, ‘성’, ‘피라미드’ 단추로 판 모양을 바꿉니다. 같은 판 번호로 새 판이 시작됩니다.</li>
+  <li><b>판 번호 · 오늘의 도전</b> — 1~99,999 사이의 번호를 넣으면 같은 번호에서 항상 같은 패 배치가 나옵니다. 판 번호는 이 사이트가 직접 만든 자체 시드에서 뽑은 번호입니다. ‘오늘의 도전’은 매일 자정에 새로 정해지는 공용 번호입니다.</li>
 </ol>
 <p class="note-text">승리 횟수·연승·최고 기록·오늘의 도전 완료 여부는 이 브라우저의 로컬 저장소에만 저장됩니다.</p>
 """),
@@ -948,12 +948,12 @@ GUIDE["mahjong"] = [
 FAQ["mahjong"] = [
     ("어떤 패 두 장을 맞출 수 있나요?", "같은 모양의 패 두 장(예: 만수 3과 만수 3, 동풍과 동풍)을 맞출 수 있습니다. 화패(매·난·국·죽)는 화패끼리, 계절패(봄·여름·가을·겨울)는 계절패끼리 내용이 달라도 서로 짝이 됩니다."),
     ("‘열린 패’는 무슨 뜻인가요?", "위에 다른 패가 덮여 있지 않고, 같은 층에서 바로 왼쪽과 오른쪽이 둘 다 막혀 있지 않은 패입니다. 즉 한쪽 옆면이라도 비어 있으면 열린 패입니다. 밝게 빛나는 패가 지금 고를 수 있는 열린 패입니다."),
-    ("풀 수 있는 판만 나오나요?", "빈 판에 패를 놓는 대신, 없앨 수 있는 두 패를 차례로 비워 나가며 72쌍의 순서를 먼저 정하고 그 순서대로 패를 배치해요. 그 순서를 따라가면 끝까지 없앨 수 있는 배치가 됩니다. 게임 번호가 같으면 같은 모양에서 같은 판이 나오고, 오늘의 도전도 날짜마다 같은 방식으로 만들어져요."),
+    ("풀 수 있는 판만 나오나요?", "빈 판에 패를 놓는 대신, 없앨 수 있는 두 패를 차례로 비워 나가며 72쌍의 순서를 먼저 정하고 그 순서대로 패를 배치해요. 그 순서를 따라가면 끝까지 없앨 수 있는 배치가 됩니다. 판 번호가 같으면 같은 모양에서 같은 판이 나오고, 오늘의 도전도 날짜마다 같은 방식으로 만들어져요."),
     ("힌트는 무엇을 알려 주나요?", "지금 제거할 수 있는 쌍 중 윗층 패를 우선으로 골라 두 패를 반짝이며 보여 주고, ‘윗층을 누르고 있거나 좌우가 열려 다음 패들을 풀어주는 우선 패예요.’ 같은 한 줄 전략 이유를 말풍선으로 함께 알려 줍니다."),
     ("막혔을 때는 어떻게 하나요?", "‘💡 힌트’로 지금 맞출 수 있는 쌍을 확인하거나, ‘↶ 되돌리기’로 이전 상태로 돌아가세요. 그때도 선택지가 없다면 ‘🔀 섞기’를 누르세요. 섞기는 남은 패만 다시 배치하며, 바뀐 배치도 항상 풀 수 있도록 재구성됩니다. 섞기 자체도 되돌리기로 취소할 수 있습니다. 막힌 상태에서는 ‘🔍 한 판 되짚기’ 버튼이 나타나 수순을 한 수씩 되짚으며 어느 수에서 짝이 고립됐는지 보여 줍니다."),
     ("레이아웃은 무엇이 다른가요?", "‘거북이’는 가장 널리 쓰이는 144패 클래식 판(87+36+16+4+1), ‘성’은 12×8 아래층(96패) 위에 8×6 성벽(48패)이 올라간 2층 판, ‘피라미드’는 9×8부터 3×2까지 계단을 쌓고 반 칸 어긋난 2×2 꼭대기를 올린 5층 판입니다. 세 레이아웃 모두 144패입니다."),
     ("기록은 어디에 저장되나요?", "승리 횟수·연승·최고 기록·최근 플레이·오늘의 도전 완료 여부는 서버가 아니라 지금 사용 중인 브라우저의 로컬 저장소(localStorage)에만 저장됩니다. 브라우저의 사이트 데이터를 지우면 기록도 함께 사라집니다. 다만 게임 화면의 ‘⚙️ 화면·테마’ 설정 안 ‘기록 백업·복원’에서 받은 기록 백업 코드를 저장해 두셨다면 언제든 복원할 수 있습니다."),
-    ("큰 글씨 모드와 집중 사운드는 어디에서 켜나요?", "툴바의 ‘⚙️ 화면·테마’에서 큰 글씨 모드, 테이블 테마 7종(클래식 그린·미드나잇 네이비·다크 에메랄드·원목 우드·밤하늘·미니멀 화이트·로얄 골드), 카드 뒷면 5종, 집중 사운드(빗소리·화이트노이즈)와 화면 보기 옵션(큰 보드 모드·보드 줌·전체화면·왼손잡이 모드)을 켜고 끌 수 있습니다. 설정은 이 브라우저에 저장됩니다."),
+    ("큰 글씨 모드와 집중 사운드는 어디에서 켜나요?", "툴바의 ‘⚙️ 화면·테마’에서 큰 글씨 모드, 테이블 테마 7종(솔숲·바다·눈 덮인 산·한옥 마당·밤하늘·미니멀 화이트·단풍), 카드 뒷면 5종, 집중 사운드(빗소리·화이트노이즈)와 화면 보기 옵션(큰 보드 모드·보드 줌·전체화면·왼손잡이 모드)을 켜고 끌 수 있습니다. 설정은 이 브라우저에 저장됩니다."),
 ]
 
 
@@ -994,7 +994,7 @@ GUIDE["shisensho"] = [
   <li><b>섞기</b> — ‘🔀 섞기’는 남은 패만 다시 섞어 <b>해법이 있는 배치</b>로 재구성합니다. 섞기도 되돌리기로 취소할 수 있습니다.</li>
   <li><b>판 모양</b> — 컴퓨터에서는 가로 18×8, 모바일(가로 720px 이하)에서는 세로 9×16 격자로 자동 전환되어 좁은 화면에 꼭 맞습니다.</li>
   <li><b>큰 패 보기</b> — 모바일 화면 아래 <b>큰 패</b> 버튼(또는 ⋯ 더 보기의 ‘큰 패’)을 누르면 패가 약 1.5~1.8배(60px)로 커집니다. 판을 손가락으로 밀어 옮겨 보고, 오른쪽 아래 작은 전체 지도로 현재 위치를 확인하세요. 한 장을 고르면 같은 패 후보에 파란 테두리, 고른 패에는 굵은 금색 테두리가 표시됩니다.</li>
-  <li><b>게임 번호 · 오늘의 도전</b> — 1~1,000,000 사이의 번호를 넣으면 같은 번호에서 항상 같은 패 배치가 나옵니다. ‘오늘의 도전’은 매일 자정에 새로 정해지는 공용 번호입니다.</li>
+  <li><b>판 번호 · 오늘의 도전</b> — 1~99,999 사이의 번호를 넣으면 같은 번호에서 항상 같은 패 배치가 나옵니다. 판 번호는 이 사이트가 직접 만든 자체 시드에서 뽑은 번호입니다. ‘오늘의 도전’은 매일 자정에 새로 정해지는 공용 번호입니다.</li>
   <li><b>큰 글씨 · 테마 · 사운드 · 화면 보기</b> — ‘⚙️ 화면·테마’에서 큰 글씨 모드, 테이블 테마 7종, 카드 뒷면 5종, 집중 사운드와 함께 큰 보드 모드(기본 켜짐)·보드 줌(75~200%)·전체화면·왼손잡이 모드를 켜고 끌 수 있습니다.</li>
 </ol>
 <p class="note-text">승리 횟수·연승·최고 기록·오늘의 도전 완료 여부는 이 브라우저의 로컬 저장소에만 저장됩니다.</p>
@@ -1003,7 +1003,7 @@ GUIDE["shisensho"] = [
 FAQ["shisensho"] = [
     ("사천성은 어떤 규칙의 게임인가요?", "144장의 마작패를 격자에 펼쳐 놓고 같은 패 두 장을 빈 길로 이어 제거하는 퍼즐입니다. 선은 직선·1번 꺾임·2번 꺾임(최대 2회 꺾기)까지 가능하며, 보드 테두리 바깥의 외곽 여백을 지나는 연결도 허용됩니다."),
     ("왜 점선 경로와 빔이 보이다가 패가 사라지나요?", "두 패가 연결되면 그 경로를 따라 잠시 꺾은선 빔이 번쩍 그려지고, 곧 두 패가 사라집니다. 힌트를 누르면 추천 쌍의 연결 경로를 점선으로 미리 보여 줍니다."),
-    ("풀 수 있는 판만 나오나요?", "빈 판에 패를 채우는 대신, 없앨 수 있는 두 패를 차례로 비워 나가며 72쌍의 순서를 먼저 정하고 그 순서대로 패를 배치해요. 그 순서를 따라가면 끝까지 없앨 수 있는 배치가 됩니다. 게임 번호가 같으면 같은 판 모양에서 같은 배치가 나와요."),
+    ("풀 수 있는 판만 나오나요?", "빈 판에 패를 채우는 대신, 없앨 수 있는 두 패를 차례로 비워 나가며 72쌍의 순서를 먼저 정하고 그 순서대로 패를 배치해요. 그 순서를 따라가면 끝까지 없앨 수 있는 배치가 됩니다. 판 번호가 같으면 같은 판 모양에서 같은 배치가 나와요."),
     ("힌트는 무엇을 알려 주나요?", "지금 이을 수 있는 쌍 중에서 꺾임 횟수가 적고, 그 쌍을 지웠을 때 이을 수 있는 쌍이 가장 많이 늘어나는 수를 골라 두 패를 반짝이고 점선 경로로 보여 주며, ‘1번 꺾임으로 바로 지워 막힌 길을 여는 쌍이에요’ 같은 이유를 말풍선으로 알려 줍니다."),
     ("막혔을 때는 어떻게 하나요?", "‘💡 힌트’로 지금 이을 수 있는 쌍을 확인하거나 ‘↶ 되돌리기’로 이전 상태로 돌아가세요. 그래도 선택지가 없다면 ‘🔀 섞기’를 누르세요. 섞기는 남은 패만 다시 배치하며, 바뀐 배치도 항상 풀 수 있도록 재구성됩니다. 섞기 자체도 되돌리기로 취소할 수 있습니다. 막힌 상태에서는 ‘🔍 한 판 되짚기’ 버튼이 나타나 수순을 한 수씩 되짚으며 어느 수에서 남은 짝이 고립됐는지 보여 줍니다."),
     ("모바일에서 판 모양은 어떻게 되나요?", "컴퓨터에서는 가로 18×8 격자, 모바일(720px 이하)에서는 세로 9×16 격자로 자동 전환됩니다. 두 판 모두 144장이며, 화면 폭에 맞춰 타일 크기가 자동으로 조절되어 가로 스크롤이 생기지 않습니다. 패가 작아 보이면 화면 아래 ‘큰 패’ 버튼으로 패를 크게 보고 판을 밀어 옮길 수 있습니다."),
@@ -1042,7 +1042,7 @@ GUIDE["gomoku"] = [
 """),
     ("🖱️", "조작 방법 · 모드 설정", """
 <ol class="guide-steps">
-  <li><b>착수</b> — 빈 교차점을 클릭(탭)하면 현재 차례의 돌이 놓이고, 찰진 바둑알 소리와 함께 마지막 착수 위치에 빨간 점이 표시됩니다.</li>
+  <li><b>착수</b> — 빈 교차점을 클릭(탭)하면 현재 차례의 돌이 놓이고, 찰진 바둑알 소리와 함께 마지막 착수 위치의 돌에 브랜드 청록색 고리가 둘러집니다.</li>
   <li><b>두 번 탭 확인</b> — ‘👆 두 번 탭 확인’을 켜면 한 번 누를 때 미리보기 돌만 보이고, 같은 자리를 다시 누르면 착수합니다. 손가락 오터치가 걱정될 때 켜 보세요.</li>
   <li><b>모드 · 난이도 · 돌 색</b> — 툴바에서 ‘AI 대전 / 2인 대전’, ‘초급 / 중급 / 고급’, ‘흑 선공 / 백 후공’을 고를 수 있습니다. 돌 색을 바꾸면 같은 설정으로 새 대국이 시작됩니다.</li>
   <li><b>오늘의 대결</b> — 매일 같은 조건(AI 중급 · 플레이어 흑 선공)으로 겨루는 오늘의 한 판입니다. 이기면 오늘의 대결 완료로 기록됩니다.</li>
@@ -1057,8 +1057,8 @@ FAQ["gomoku"] = [
     ("금수 규칙은 무엇인가요?", "국제 금수 규칙에서 흑에게만 적용되는 반칙입니다. 한 수로 열린 3을 두 개 만들면 3-3, 4목을 두 개 만들면 4-4, 6목 이상을 이으면 장목이 되어 흑은 그 자리에 둘 수 없습니다. 이 사이트는 기본적으로 자유 오목(금수 없음)이며, ‘금수 규칙’ 버튼으로 켜고 끌 수 있습니다."),
     ("흑과 백을 바꿔서 둘 수 있나요?", "네. 툴바의 ‘흑 선공 / 백 후공’에서 고를 수 있습니다. 백을 고르면 AI(흑)가 먼저 첫 수를 둔 뒤 플레이어가 응수합니다. 2인 대전에서는 흑부터 번갈아 둡니다."),
     ("무르기는 어떻게 동작하나요?", "AI 대전에서는 내 최근 한 수와 그에 대한 AI의 응수를 함께 되돌리고 다시 내 차례로 돌아갑니다. 2인 대전에서는 직전 한 수만 되돌립니다."),
-    ("힌트는 무엇을 알려 주나요?", "고급 AI 분석으로 지금 가장 좋은 자리 하나를 골라 청록색 고리로 표시하고, ‘상대의 열린 3을 막으면서 동시에 내 3줄을 잇는 자리예요’ 같은 이유를 말풍선으로 알려 줍니다."),
-    ("마지막 착수와 5목은 어떻게 표시되나요?", "마지막으로 놓은 돌 중앙에 빨간 점이 표시되고, 5목이 완성되면 그 5개의 돌이 금빛으로 반짝입니다. 승리하면 색종이 연출과 함께 결과 모달(수·시간·점수·전적)이 뜨고, 보드의 ‘🔄 한 게임 더’ 배너로 바로 새 대국을 시작할 수 있습니다."),
+    ("힌트는 무엇을 알려 주나요?", "고급 AI 분석으로 지금 가장 좋은 자리 하나를 골라 하늘색 고리로 표시하고, ‘상대의 열린 3을 막으면서 동시에 내 3줄을 잇는 자리예요’ 같은 이유를 말풍선으로 알려 줍니다."),
+    ("마지막 착수와 5목은 어떻게 표시되나요?", "마지막으로 놓은 돌에는 브랜드 청록색 고리가 둘러지고, 5목이 완성되면 그 5개의 돌을 가로지르는 청록색 선과 돌마다 쉼표 마커가 나타납니다. 승리하면 빛꽃 연출과 함께 결과 모달(수·시간·점수·전적)이 뜨고, 보드의 ‘🔄 한 게임 더’ 배너로 바로 새 대국을 시작할 수 있습니다."),
     ("한 판 되짚기(복기)는 무엇인가요?", "대국이 끝나면 결과 모달이나 ‘🔄 한 게임 더’ 배너의 ‘🔍 한 판 되짚기’로 수순을 한 수씩(또는 슬라이더로) 되짚어 볼 수 있습니다. 기록된 수순을 기존 평가 엔진으로 다시 계산해 가장 크게 형세가 기운 ‘패착’ 수와 그때 더 좋았던 ‘대안 자리’를 보드 위에 표시하고, 왜 그 자리가 좋았는지 한 줄로 설명합니다."),
     ("기록은 어디에 저장되나요?", "AI 대전의 승리·패배 횟수, 최고 기록, 최근 플레이, 오늘의 대결 완료 여부는 서버가 아니라 지금 사용 중인 브라우저의 로컬 저장소(localStorage)에만 저장됩니다. 다만 게임 화면의 ‘⚙️ 화면·테마’ 설정 안 ‘기록 백업·복원’에서 받은 기록 백업 코드를 저장해 두셨다면 언제든 복원할 수 있습니다."),
 ]
@@ -1270,7 +1270,7 @@ SHARE_SCENE_GROUP = f"""<div class="toolbar-group tb-extra">
 
 SETTINGS_POP = f"""<div class="settings-pop" id="settingsPop" hidden role="dialog" aria-label="화면·테마 설정">
         <div class="sp-row sp-mineonly">
-          <div class="sp-label">{ui('compass', 14)} 추측 없는 판 (No-Guess)</div>
+          <div class="sp-label">{ui('compass', 14)} 추측 없는 판</div>
           <button type="button" class="toggle-btn sp-noguess" id="opt-noguess" aria-pressed="true">{ui('compass', 14)} 추측 없는 판</button>
           <p class="sp-desc">첫 클릭 안전 구역 뒤로는 운에 맡겨 찍어야 하는 50:50 구역 없이, 논리만으로 끝까지 풀 수 있는 지뢰 배치만 냅니다. 끄면 일반 무작위 배치로 진행합니다.</p>
         </div>
@@ -1312,8 +1312,8 @@ SETTINGS_POP = f"""<div class="settings-pop" id="settingsPop" hidden role="dialo
         <div class="sp-row sp-autoonly">
           <div class="sp-label">{ui('wand', 14)} 자동 도우미 (프리셀·클론다이크)</div>
           <button type="button" class="toggle-btn sp-autofound" id="opt-autofound" aria-pressed="true">{ui('sparkle', 14)} 안전한 카드 자동 올리기</button>
-          <button type="button" class="toggle-btn sp-autocomplete" id="opt-autocomplete" aria-pressed="true">{ui('bolt', 14)} 자동 완성 자동 시작</button>
-          <p class="sp-desc">A·2처럼 더 이상 받침으로 쓰이지 않는 안전한 카드는 파운데이션으로 자동으로 올라가고, 남은 카드를 모두 정리할 수 있게 되면 자동 완성이 시작됩니다.</p>
+          <button type="button" class="toggle-btn sp-autocomplete" id="opt-autocomplete" aria-pressed="true">{ui('bolt', 14)} 마무리 자동 정리 자동 시작</button>
+          <p class="sp-desc">A·2처럼 더 이상 받침으로 쓰이지 않는 안전한 카드는 파운데이션으로 자동으로 올라가고, 남은 카드를 모두 정리할 수 있게 되면 마무리 자동 정리가 시작됩니다.</p>
         </div>
         <div class="sp-row sp-cardonly">
           <div class="sp-label">{ui('palette', 14)} 4색 카드 (♠검 ♥빨 ♦파 ♣초)</div>
@@ -1328,15 +1328,15 @@ SETTINGS_POP = f"""<div class="settings-pop" id="settingsPop" hidden role="dialo
         <div class="sp-row">
           <div class="sp-label">{ui('palette', 14)} 테이블 테마 <span class="sp-sub">(승리·연속 달성으로 해금)</span></div>
           <div class="theme-swatches" role="radiogroup" aria-label="테이블 테마">
-            <button type="button" class="theme-swatch" data-table-theme="green" data-label="클래식 그린" role="radio" aria-checked="true"><span class="sw-dot green"></span>클래식 그린</button>
-            <button type="button" class="theme-swatch" data-table-theme="navy" data-label="미드나잇 네이비" role="radio" aria-checked="false"><span class="sw-dot navy"></span>미드나잇 네이비</button>
-            <button type="button" class="theme-swatch" data-table-theme="emerald" data-label="다크 에메랄드" role="radio" aria-checked="false"><span class="sw-dot emerald"></span>다크 에메랄드</button>
-            <button type="button" class="theme-swatch" data-table-theme="wood" data-label="원목 우드" role="radio" aria-checked="false"><span class="sw-dot wood"></span>원목 우드</button>
+            <button type="button" class="theme-swatch" data-table-theme="green" data-label="솔숲" role="radio" aria-checked="true"><span class="sw-dot green"></span>솔숲</button>
+            <button type="button" class="theme-swatch" data-table-theme="navy" data-label="바다" role="radio" aria-checked="false"><span class="sw-dot navy"></span>바다</button>
+            <button type="button" class="theme-swatch" data-table-theme="emerald" data-label="눈 덮인 산" role="radio" aria-checked="false"><span class="sw-dot emerald"></span>눈 덮인 산</button>
+            <button type="button" class="theme-swatch" data-table-theme="wood" data-label="한옥 마당" role="radio" aria-checked="false"><span class="sw-dot wood"></span>한옥 마당</button>
             <button type="button" class="theme-swatch" data-table-theme="sky" data-label="밤하늘" role="radio" aria-checked="false"><span class="sw-dot sky"></span>밤하늘</button>
             <button type="button" class="theme-swatch" data-table-theme="white" data-label="미니멀 화이트" role="radio" aria-checked="false"><span class="sw-dot white"></span>미니멀 화이트</button>
-            <button type="button" class="theme-swatch" data-table-theme="gold" data-label="로얄 골드" role="radio" aria-checked="false"><span class="sw-dot gold"></span>로얄 골드</button>
+            <button type="button" class="theme-swatch" data-table-theme="gold" data-label="단풍" role="radio" aria-checked="false"><span class="sw-dot gold"></span>단풍</button>
           </div>
-          <p class="sp-desc">기본 ‘클래식 그린’은 바로 쓸 수 있고, 나머지 테마는 누적 승리·3일 연속·5종 클리어·골드 티어를 달성하면 해금됩니다. 잠긴 테마에는 해금 조건과 현재 진행도가 보여요.</p>
+          <p class="sp-desc">기본 ‘솔숲’은 바로 쓸 수 있고, 나머지 테마는 누적 승리·3일 연속·5종 클리어·골드 티어를 달성하면 해금됩니다. 잠긴 테마에는 해금 조건과 현재 진행도가 보여요.</p>
         </div>
         <div class="sp-row sp-cardback-row">
           <div class="sp-label">{ui('sparkle', 14)} 카드 뒷면 <span class="sp-sub">(보상 해금)</span></div>
@@ -1376,18 +1376,18 @@ PLAY["free-cells"] = f"""
         {SETTINGS_BTN}
         {MORE_BTN}
         <div class="toolbar-group tb-extra">
-          <button type="button" class="btn small" id="btn-auto">{ui('bolt', 14)} 자동 완성</button>
+          <button type="button" class="btn small" id="btn-auto">{ui('bolt', 14)} 마무리 자동 정리</button>
           <button type="button" class="toggle-btn onetap-toggle" id="btn-onetap" aria-pressed="true" title="카드를 한 번만 탭하면 알맞은 곳으로 자동 이동합니다">{ui('tap', 14)} 원탭 이동</button>
           <button type="button" class="btn small icon-btn sound-toggle" id="btn-sound" aria-pressed="true" aria-label="효과음 끄기" title="효과음 끄기">{ui('soundOn', 16)}</button>
         </div>
         <div class="toolbar-group tb-extra">
-          <label class="sr-only" for="seed-input">게임 번호 (1~1,000,000)</label>
-          <input class="num-input" id="seed-input" type="number" min="1" max="1000000" inputmode="numeric" placeholder="게임 번호">
+          <label class="sr-only" for="seed-input">판 번호 (1~99,999)</label>
+          <input class="num-input" id="seed-input" type="number" min="1" max="99999" inputmode="numeric" placeholder="판 번호" title="1~99,999 사이의 판 번호 — 이 사이트 자체 시드로 같은 번호는 항상 같은 배치가 됩니다">
           <button type="button" class="btn small ghost" id="btn-seed">번호로 시작</button>
         </div>
         <div class="toolbar-spacer"></div>
         <div class="toolbar-group tb-stats">
-          <span class="stat-pill green tb-wide" id="stat-game">게임 #</span>
+          <span class="stat-pill green tb-wide" id="stat-game">판 #</span>
           <span class="stat-pill tb-core">이동 <b id="stat-moves">0</b></span>
           <span class="stat-pill tb-core">시간 <b id="stat-time">00:00</b></span>
           <span class="stat-pill gold tb-wide" id="stat-streak">0승 · 연승 0</span>
@@ -1411,7 +1411,7 @@ PLAY["klondike"] = f"""
         {SETTINGS_BTN}
         {MORE_BTN}
         <div class="toolbar-group tb-extra">
-          <button type="button" class="btn small" id="btn-auto">{ui('bolt', 14)} 자동 완성</button>
+          <button type="button" class="btn small" id="btn-auto">{ui('bolt', 14)} 마무리 자동 정리</button>
           <button type="button" class="toggle-btn onetap-toggle" id="btn-onetap" aria-pressed="true" title="카드를 한 번만 탭하면 알맞은 곳으로 자동 이동합니다">{ui('tap', 14)} 원탭 이동</button>
           <button type="button" class="btn small icon-btn sound-toggle" id="btn-sound" aria-pressed="true" aria-label="효과음 끄기" title="효과음 끄기">{ui('soundOn', 16)}</button>
         </div>
@@ -1422,13 +1422,13 @@ PLAY["klondike"] = f"""
           </div>
         </div>
         <div class="toolbar-group tb-extra">
-          <label class="sr-only" for="seed-input">게임 번호 (1~1,000,000)</label>
-          <input class="num-input" id="seed-input" type="number" min="1" max="1000000" inputmode="numeric" placeholder="게임 번호">
+          <label class="sr-only" for="seed-input">판 번호 (1~99,999)</label>
+          <input class="num-input" id="seed-input" type="number" min="1" max="99999" inputmode="numeric" placeholder="판 번호" title="1~99,999 사이의 판 번호 — 이 사이트 자체 시드로 같은 번호는 항상 같은 배치가 됩니다">
           <button type="button" class="btn small ghost" id="btn-seed">번호로 시작</button>
         </div>
         <div class="toolbar-spacer"></div>
         <div class="toolbar-group tb-stats">
-          <span class="stat-pill green tb-wide" id="stat-game">게임 #</span>
+          <span class="stat-pill green tb-wide" id="stat-game">판 #</span>
           <span class="stat-pill tb-core">이동 <b id="stat-moves">0</b></span>
           <span class="stat-pill tb-core">시간 <b id="stat-time">00:00</b></span>
           <span class="stat-pill gold tb-wide" id="stat-wins">0승 · 연승 0</span>
@@ -1463,14 +1463,14 @@ PLAY["spider"] = f"""
           </div>
         </div>
         <div class="toolbar-group tb-extra">
-          <label class="sr-only" for="seed-input">게임 번호 (1~1,000,000)</label>
-          <input class="num-input" id="seed-input" type="number" min="1" max="1000000" inputmode="numeric" placeholder="게임 번호">
+          <label class="sr-only" for="seed-input">판 번호 (1~99,999)</label>
+          <input class="num-input" id="seed-input" type="number" min="1" max="99999" inputmode="numeric" placeholder="판 번호" title="1~99,999 사이의 판 번호 — 이 사이트 자체 시드로 같은 번호는 항상 같은 배치가 됩니다">
           <button type="button" class="btn small ghost" id="btn-seed">번호로 시작</button>
         </div>
         <div class="toolbar-spacer"></div>
         <div class="toolbar-group tb-stats">
           <span class="stat-pill green tb-wide" id="stat-mode">1수트 (쉬움)</span>
-          <span class="stat-pill green tb-wide" id="stat-game">게임 #</span>
+          <span class="stat-pill green tb-wide" id="stat-game">판 #</span>
           <span class="stat-pill tb-core">이동 <b id="stat-moves">0</b></span>
           <span class="stat-pill tb-core">시간 <b id="stat-time">00:00</b></span>
           <span class="stat-pill tb-wide">세트 <b id="stat-sets">0 / 8</b></span>
@@ -1604,14 +1604,14 @@ PLAY["mahjong"] = f"""
           <button type="button" class="btn small icon-btn sound-toggle" id="btn-sound" aria-pressed="true" aria-label="효과음 끄기" title="효과음 끄기">{ui('soundOn', 16)}</button>
         </div>
         <div class="toolbar-group tb-extra">
-          <label class="sr-only" for="seed-input">게임 번호 (1~1,000,000)</label>
-          <input class="num-input" id="seed-input" type="number" min="1" max="1000000" inputmode="numeric" placeholder="게임 번호">
+          <label class="sr-only" for="seed-input">판 번호 (1~99,999)</label>
+          <input class="num-input" id="seed-input" type="number" min="1" max="99999" inputmode="numeric" placeholder="판 번호" title="1~99,999 사이의 판 번호 — 이 사이트 자체 시드로 같은 번호는 항상 같은 배치가 됩니다">
           <button type="button" class="btn small ghost" id="btn-seed">번호로 시작</button>
         </div>
         <div class="toolbar-spacer"></div>
         <div class="toolbar-group tb-stats">
           <span class="stat-pill green tb-wide" id="stat-layout">거북이 · 144패</span>
-          <span class="stat-pill green tb-wide" id="stat-game">게임 #</span>
+          <span class="stat-pill green tb-wide" id="stat-game">판 #</span>
           <span class="stat-pill tb-wide">쌍 <b id="stat-pairs">0</b></span>
           <span class="stat-pill tb-core tb-m-hide"><span class="tb-hide">남은 </span>패 <b id="stat-left">144</b></span>
           <span class="stat-pill tb-core">시간 <b id="stat-time">00:00</b></span>
@@ -1651,14 +1651,14 @@ PLAY["shisensho"] = f"""
           <button type="button" class="btn small icon-btn sound-toggle" id="btn-sound" aria-pressed="true" aria-label="효과음 끄기" title="효과음 끄기">{ui('soundOn', 16)}</button>
         </div>
         <div class="toolbar-group tb-extra">
-          <label class="sr-only" for="seed-input">게임 번호 (1~1,000,000)</label>
-          <input class="num-input" id="seed-input" type="number" min="1" max="1000000" inputmode="numeric" placeholder="게임 번호">
+          <label class="sr-only" for="seed-input">판 번호 (1~99,999)</label>
+          <input class="num-input" id="seed-input" type="number" min="1" max="99999" inputmode="numeric" placeholder="판 번호" title="1~99,999 사이의 판 번호 — 이 사이트 자체 시드로 같은 번호는 항상 같은 배치가 됩니다">
           <button type="button" class="btn small ghost" id="btn-seed">번호로 시작</button>
         </div>
         <div class="toolbar-spacer"></div>
         <div class="toolbar-group tb-stats">
           <span class="stat-pill green tb-wide" id="stat-shape">가로 18×8 · 144패</span>
-          <span class="stat-pill green tb-wide" id="stat-game">게임 #</span>
+          <span class="stat-pill green tb-wide" id="stat-game">판 #</span>
           <span class="stat-pill tb-wide">쌍 <b id="stat-pairs">0</b></span>
           <span class="stat-pill tb-core tb-m-hide"><span class="tb-hide">남은 </span>패 <b id="stat-left">144</b></span>
           <span class="stat-pill tb-core">시간 <b id="stat-time">00:00</b></span>
@@ -1739,6 +1739,7 @@ PLAY["gomoku"] = f"""
           <div class="go-board" id="goBoard" role="group" aria-label="오목 바둑판 15×15">
             <svg class="go-lines" id="goLines" viewBox="0 0 15 15" preserveAspectRatio="none" aria-hidden="true"></svg>
             <div class="go-points" id="goPoints"></div>
+            <svg class="go-winline" id="goWinLine" viewBox="0 0 15 15" aria-hidden="true"></svg>
           </div>
           <div class="go-coord go-coord-right" id="goCoordRight" aria-hidden="true"></div>
           <div class="go-coord go-coord-bottom" id="goCoordBottom" aria-hidden="true"></div>
@@ -1768,14 +1769,14 @@ PLAY["pyramid"] = f"""
           <button type="button" class="btn small icon-btn sound-toggle" id="btn-sound" aria-pressed="true" aria-label="효과음 끄기" title="효과음 끄기">{ui('soundOn', 16)}</button>
         </div>
         <div class="toolbar-group tb-extra">
-          <label class="sr-only" for="seed-input">게임 번호 (1~1,000,000)</label>
-          <input class="num-input" id="seed-input" type="number" min="1" max="1000000" inputmode="numeric" placeholder="게임 번호">
+          <label class="sr-only" for="seed-input">판 번호 (1~99,999)</label>
+          <input class="num-input" id="seed-input" type="number" min="1" max="99999" inputmode="numeric" placeholder="판 번호" title="1~99,999 사이의 판 번호 — 이 사이트 자체 시드로 같은 번호는 항상 같은 배치가 됩니다">
           <button type="button" class="btn small ghost" id="btn-seed">번호로 시작</button>
         </div>
         <div class="toolbar-spacer"></div>
         <div class="toolbar-group tb-stats">
           <span class="stat-pill green tb-wide" id="stat-mode">기본</span>
-          <span class="stat-pill green tb-wide" id="stat-game">게임 #</span>
+          <span class="stat-pill green tb-wide" id="stat-game">판 #</span>
           <span class="stat-pill tb-core tb-m-hide">피라미드 <b id="stat-pyramid">28</b></span>
           <span class="stat-pill tb-core">전체 남은 카드 <b id="stat-left">52</b></span>
           <span class="stat-pill tb-core">이동 <b id="stat-moves">0</b></span>
@@ -1987,7 +1988,7 @@ for _k in list(PLAY.keys()):
 # 2026-12-24g · PC 툴바 두 줄 고정 구조
 #  `.game-toolbar` 안의 직계 자식을 세 무리로 나눕니다.
 #   · .tb-main         — 핵심 조작 버튼(새 판·되돌리기·힌트·오늘의 도전·화면·테마·⋯·여백)
-#   · .tb-extra-panel  — '⋯ 더 보기' 부가 조작(자동 완성·원탭·효과음·게임 번호·레이아웃 등)
+#   · .tb-extra-panel  — '⋯ 더 보기' 부가 조작(마무리 자동 정리·원탭·효과음·판 번호·레이아웃 등)
 #   · .tb-stats        — 시간·이동·점수 등 동적 통계 줄(그대로 직계 자식)
 #  데스크톱(>720px)에서는 1행 = .tb-main / 2행 = .tb-stats 로 고정해 숫자가 바뀌어도 줄바꿈이
 #  오가지 않게 하고, .tb-extra-panel 은 툴바 아래에 겹쳐 뜨는 팝오버로 띄웁니다.
@@ -2920,20 +2921,17 @@ def build_home():
               <span class="ud-arrow" aria-hidden="true">{ui('next', 14)}</span>
             </summary>
             <ul class="update-list">
+              <li><b>2026-12-29</b><span>표시·이름 다듬기 — 오목 마지막 착수는 브랜드 청록색 고리, 5목 완성은 청록색 선과 쉼표 마커로, 사천성 연결 빔도 브랜드 청록색으로 바꿨어요. 테이블 테마 이름을 솔숲·한옥 마당·바다·단풍·밤하늘·눈 덮인 산·미니멀 화이트로 통일하고, 판 번호는 1~99,999의 자체 시드로 정리했어요.</span></li>
               <li><b>2026-12-29</b><span>표시명 통일 — 12종 게임 이름을 한국어 이름과 짧은 부제로 통일했어요(예: 프리셀 <em>(빈칸 카드 옮기기)</em>, 스도쿠 <em>(숫자 채우기)</em>, 기억력 카드 <em>(뒤집어 짝 찾기)</em>). 영어 이름 병기는 쓰지 않고, 홈 목록·게임 제목·설명·공략까지 같은 이름으로 맞췄어요.</span></li>
               <li><b>2026-12-29</b><span>이름·주소 정리 — 크로스 섬은 <code>sum-island.html</code>, 로직 그리드는 <code>logic-grid.html</code>, 지뢰찾기는 <code>mine-field.html</code>, 프리셀은 <code>free-cells.html</code>로 주소를 다듬고 게임 이름은 한글만 쓰도록 정리했어요. 크로스 섬·로직 그리드·지뢰찾기·프리셀은 새 주소와 새 기록으로 시작하며, 지뢰찾기 화면도 자체 디자인(레이더 아이콘·소프트 타일)으로 새로 꾸몄어요.</span></li>
               <li><b>2026-12-28</b><span>전면 점검 반영 — 탭 제목·상단 부제·소개·업데이트 소식의 대표 슬로건을 ‘뇌를 위한 건강한 휴식’으로 하나로 맞추고, 홈 제목의 ‘뇌가 좋아하는 똑똑한 쉼표’는 홈 전용 표현으로 남겼어요. 크로스 섬 퍼즐 뱅크를 새로 준비해 모든 퍼즐의 정답이 하나뿐임을 확인했고, 힌트는 확정된 칸만 정답을 알려 주며 후보가 여럿이면 후보만 좁혀 안내해요. 로직 그리드 힌트는 칠할 칸과 X 칸을 다른 색으로 구분하고, 스파이더·클론다이크·지뢰찾기·오목 등 자잘한 불편도 함께 고쳤어요.</span></li>
               <li><b>2026-12-28</b><span>브랜드·문구 새 단장 — 사이트 이름을 ‘Cool My Brain’, 슬로건을 ‘뇌를 위한 건강한 휴식’으로 바꾸고 홈 제목은 ‘뇌가 좋아하는 똑똑한 쉼표’로, 홈 부제와 소개 문구도 새로 다듬었어요. 게임에 들어가면 멈췄던 판을 자동으로 이어서 엽니다.</span></li>
-              <li><b>2026-12-26</b><span>게임 교체 — 2048과 블록 퍼즐을 빼고 <b>크로스 섬</b>과 <b>기억력 카드</b>를 새로 넣었어요. 크로스 섬은 입문 5×5·보통 7×7·어려움 9×9(유일해·논리 풀이 검증), 기억력 카드는 쉬움 4×3·보통 4×4·어려움 6×4이며 둘 다 3단계 이유 힌트·배우기 튜토리얼·오늘의 도전·자동 저장을 갖췄어요.</span></li>
+              <li><b>2026-12-26</b><span>새 게임 — <b>크로스 섬</b>과 <b>기억력 카드</b>를 새로 넣었어요. 크로스 섬은 입문 5×5·보통 7×7·어려움 9×9(유일해·논리 풀이 검증), 기억력 카드는 쉬움 4×3·보통 4×4·어려움 6×4이며 둘 다 3단계 이유 힌트·배우기 튜토리얼·오늘의 도전·자동 저장을 갖췄어요.</span></li>
               <li><b>2026-12-26</b><span>뮤즈 점검 반영 — 힌트 안내를 보드 아래 안내바로 내리고 토스트를 화면 위로 옮겨 게임판을 가리지 않게 했어요. 문구·조사(을/를·이/가) 전수 교정, 스파이더 힌트 품질 개선, 피라미드 수 세기 정확성 점검, 스도쿠 ‘지우기’ 중복 정리, 모바일 지뢰찾기·사천성 칸 확대(줌·가로 스크롤), 큰 보드 모드(기본 켜짐)·보드 줌·전체화면·왼손잡이 모드, 판 번호·카카오톡 공유 버튼, 12종 ‘배우기’ 초보자 눈높이 개편을 담았어요.</span></li>
-              <li><b>2026-12-25</b><span>도파민 보상 4종 — 🧠 플레이 점수·티어 승급(브론즈→실버→골드→플래티넘→마스터), 승리·연속 달성으로 여는 카드 뒷면·보드 테마 12종 해금, 로직 그리드 완성 그림 도감(106종), 직전 기록을 넘어서면 ‘신기록 갱신! 👑’ 크라운 배지·보드 반짝임·실시간 페이스 비교까지 더했어요. 기록 백업에 플레이 점수·해금 테마·도감을 모두 담고, 백업 파일(.json) 저장·불러오기도 추가했어요.</span></li>
-              <li><b>2026-12-25</b><span>새 게임 3종 — 피라미드(합이 13이 되는 짝 맞추기), 로직 그리드(숫자 단서로 픽셀 그림 완성), 2048(숫자 타일 합치기)을 더해 카드 게임 4종·두뇌 퍼즐 8종, 모두 12종이 되었어요.</span></li>
+              <li><b>2026-12-25</b><span>도파민 보상 4종 — 🧠 플레이 점수·티어 승급(브론즈→실버→골드→플래티넘→마스터), 승리·연속 달성으로 여는 카드 뒷면·보드 테마 12종 해금, 로직 그리드 완성 그림 도감(106종), 직전 기록을 넘어서면 ‘신기록 갱신!’ 쉼표 배지·보드 반짝임·실시간 페이스 비교까지 더했어요. 기록 백업에 플레이 점수·해금 테마·도감을 모두 담고, 백업 파일(.json) 저장·불러오기도 추가했어요.</span></li>
               <li><b>2026-12-25</b><span>문구 다듬기 — 홈 태그라인을 새 문구로 바꾸고, 사이트 곳곳의 안내 문구를 더 쉽고 간단하게 다듬었어요. 휴대폰 가로 화면에서도 공략·소개·문의·개인정보 페이지를 그대로 볼 수 있어요.</span></li>
-              <li><b>2026-12-24</b><span>도파민 업그레이드 — 승리 카드 폭포·팡파레, 콤보 음정 상승·플로팅 점수(+스도쿠 숫자 9칸 완성 반짝임·‘숫자 N 완성!’ 배지), 연속 달성(스트릭)·배지 12종, 새 최고 기록 강조·‘아깝다’ 격려, 선택형 무힌트 챌린지·3분 타임어택.</span></li>
-              <li><b>2026-12-24</b><span>새 게임 — 9번째 게임 ‘블록 퍼즐(10×10)’: 3조각 세트·줄 지우기·동시 콤보 보너스, 일반 10×10·넓은 판 12×12·도전·오늘의 도전, 드래그·누르기 배치, 3단계 힌트.</span></li>
+              <li><b>2026-12-24</b><span>도파민 업그레이드 — 승리 빛꽃·팡파레, 콤보 음정 상승·플로팅 점수(+스도쿠 숫자 9칸 완성 반짝임·‘숫자 N 완성!’ 배지), 연속 달성(스트릭)·배지 12종, 새 최고 기록 강조·‘아깝다’ 격려, 선택형 무힌트 챌린지·3분 타임어택.</span></li>
               <li><b>2026-12-24</b><span>새 기능 — 오늘의 3분 한 수, 이유를 보여주는 단계별 힌트, 막힌 장면 저장 · 같은 판 공유 링크, 스도쿠 자동 저장, 게임별 ‘배우기’ 튜토리얼.</span></li>
-                            <li><b>2026-12-23</b><span>실감 트럼프 카드 아트, 모바일 가로 꽉 채우기, 열별 간격 압축, 스파이더 촤라락 배분.</span></li>
-              <li><b>2026-12-22</b><span>4색 카드, 테이블 테마, 집중 사운드, 한 판 되짚기(복기), 지뢰찾기 무추측 판.</span></li>
             </ul>
           </details>
         </section>
@@ -2975,9 +2973,9 @@ def build_about():
               <li><b>설치·회원가입 없음</b> — 페이지를 열면 바로 게임이 시작돼요. 계정도, 입력할 정보도 필요 없어요.</li>
               <li><b>기록은 내 기기 안에</b> — 승리 횟수, 연승, 최고 기록, 최근 기록, 오늘의 도전 완료 여부는 서버가 아니라 내 브라우저에만 저장돼요.</li>
               <li><b>전면 동영상 광고 · 하트/에너지 제한 없음</b> — 게임 사이에 전면 동영상 광고를 끼워 넣거나, 하트·에너지가 떨어지면 멈추는 제한이 없어요. 하고 싶을 때 얼마든지 즐길 수 있어요.</li>
-              <li><b>눈이 편한 화면</b> — 기기 설정을 따르는 라이트·다크 테마, <b>큰 글씨 모드</b>, 테이블 테마 7종(클래식 그린·미드나잇 네이비·다크 에메랄드·원목 우드·밤하늘·미니멀 화이트·로얄 골드), 카드 뒷면 5종(클래식 블루·한지 아이보리·다크 에메랄드·밤하늘·로얄 골드), 직접 합성한 빗소리·화이트노이즈 <b>집중 사운드</b>, 큰 보드 모드(기본 켜짐)·보드 줌(75~200%)·전체화면·왼손잡이 모드, 휴대폰 화면에 맞춘 반응형 화면을 갖췄어요.</li>
+              <li><b>눈이 편한 화면</b> — 기기 설정을 따르는 라이트·다크 테마, <b>큰 글씨 모드</b>, 테이블 테마 7종(솔숲·바다·눈 덮인 산·한옥 마당·밤하늘·미니멀 화이트·단풍), 카드 뒷면 5종(클래식 블루·한지 아이보리·다크 에메랄드·밤하늘·로얄 골드), 직접 합성한 빗소리·화이트노이즈 <b>집중 사운드</b>, 큰 보드 모드(기본 켜짐)·보드 줌(75~200%)·전체화면·왼손잡이 모드, 휴대폰 화면에 맞춘 반응형 화면을 갖췄어요.</li>
               <li><b>해법·정답 검증 범위</b> — 프리셀·클론다이크·스파이더는 자체 해법 검증기를 통과한 판만 내고, 지뢰찾기는 ‘추측 없는 판’을 켰을 때만 숫자만으로 풀리는지 계산으로 확인한 배치를 냅니다(일반 모드는 무작위 배치라 추측이 필요할 수 있어요). 마작·사천성은 없앨 순서를 거꾸로 정해 패를 놓은 ‘해법이 있는 배치’이고, 스도쿠는 정답이 하나뿐인지 계산으로 확인한 문제만, 크로스 섬과 로직 그리드는 수록한 퍼즐의 정답이 하나뿐이고 논리만으로 풀린다는 것을 솔버로 확인한 문제만 냅니다. 판이 끝나면 <b>한 게임 더</b>로 바로 다음 판을 시작할 수 있어요.</li>
-              <li><b>보상과 기록</b> — 승리하면 플레이 점수가 쌓여 브론즈→실버→골드→플래티넘→마스터 티어로 오르고, 승리·연속 달성으로 테마 7종·카드 뒷면 5종이 열려요. 배지 12종, 로직 그리드 완성 그림 도감 106종, 직전 기록 추월 크라운·실시간 페이스 비교도 있어요. 기록은 서버 없이 브라우저에만 저장되고, 백업 코드·백업 파일(.json)로 옮길 수 있습니다.</li>
+              <li><b>보상과 기록</b> — 승리하면 플레이 점수가 쌓여 브론즈→실버→골드→플래티넘→마스터 티어로 오르고, 승리·연속 달성으로 테마 7종·카드 뒷면 5종이 열려요. 배지 12종, 로직 그리드 완성 그림 도감 106종, 직전 기록 추월 쉼표 배지·실시간 페이스 비교도 있어요. 기록은 서버 없이 브라우저에만 저장되고, 백업 코드·백업 파일(.json)로 옮길 수 있습니다.</li>
               <li><b>매일 가볍게 · 이어하기</b> — <b>오늘의 3분 한 수</b>에서 매일 바뀌는 스도쿠·오목·사천성 한 판을 1~3분 안에 풀어 볼 수 있어요. 스도쿠는 입력할 때마다 자동 저장되고, 다른 게임도 다시 들어오면 하던 판을 그대로 이어서 열어요. <b>이 장면 저장</b>으로 막힌 장면을 다시 도전하거나, <b>이 판 공유하기</b>로 같은 판 링크를 보낼 수도 있어요.</li>
               <li><b>인터랙티브 공략</b> — 자주 막히는 네 가지(프리셀 여러 장 이동, 스도쿠 메모, 사천성 바깥 연결, 오목 3-3 금수)를 작은 데모 보드에서 직접 눌러 보며 익히는 <a href="guides.html">공략 페이지</a>가 있어요.</li>
               <li><b>오프라인 실행</b> — 한 번 방문해 서비스 워커 캐시가 준비된 뒤에는 인터넷 연결이 끊겨도 페이지와 게임 파일을 브라우저 캐시에서 열어 게임을 즐길 수 있어요(처음 방문과 캐시 갱신에는 인터넷이 필요합니다).</li>
@@ -2985,9 +2983,9 @@ def build_about():
 
             <h2>수록 게임 12종</h2>
             <h3>프리셀 (빈칸 카드 옮기기)</h3>
-            <p>빈칸 4개(프리셀)와 8개 열, 홈칸 4개로 52장 카드를 정리하는 카드 게임이에요. 카드가 모두 앞면이라 수 읽기와 빈칸 활용이 핵심이에요. 자체 해법 검증기를 통과한 <b>해법 있는 판</b>만 내고, 클릭·더블클릭·드래그 이동, 무제한 되돌리기, 이유까지 알려 주는 전략 힌트, 자동 완성, 게임 번호와 오늘의 도전, 승수·연승 기록이 있어요.</p>
+            <p>빈칸 4개(프리셀)와 8개 열, 홈칸 4개로 52장 카드를 정리하는 카드 게임이에요. 카드가 모두 앞면이라 수 읽기와 빈칸 활용이 핵심이에요. 자체 해법 검증기를 통과한 <b>해법 있는 판</b>만 내고, 클릭·더블클릭·드래그 이동, 무제한 되돌리기, 이유까지 알려 주는 전략 힌트, 마무리 자동 정리, 판 번호와 오늘의 도전, 승수·연승 기록이 있어요.</p>
             <h3>클론다이크 (종류별 카드 쌓기)</h3>
-            <p>7개 열과 홈칸 4개로 카드를 정리하는 가장 널리 알려진 솔리테어예요. 1장 뽑기·3장 뽑기 모두 자체 해법 검증기를 통과한 판만 내고, 두 방식을 오갈 수 있어요. 클릭·더블클릭·드래그, 무제한 되돌리기, 전략 힌트, 자동 완성, 오늘의 도전이 있어요.</p>
+            <p>7개 열과 홈칸 4개로 카드를 정리하는 가장 널리 알려진 솔리테어예요. 1장 뽑기·3장 뽑기 모두 자체 해법 검증기를 통과한 판만 내고, 두 방식을 오갈 수 있어요. 클릭·더블클릭·드래그, 무제한 되돌리기, 전략 힌트, 마무리 자동 정리, 오늘의 도전이 있어요.</p>
             <h3>스파이더 (카드 한 종류 잇기)</h3>
             <p>104장 카드로 같은 무늬 K→A 세트 8개를 완성하는 게임이에요. 1수트(쉬움)·2수트(보통)·4수트(어려움) 모두 자체 해법 검증기를 통과한 <b>해법 있는 판</b>만 내요. 같은 무늬의 내림차순 묶음만 옮길 수 있고, 무제한 되돌리기와 전략 힌트가 있어요.</p>
             <h3>스도쿠 (숫자 채우기)</h3>
@@ -2995,11 +2993,11 @@ def build_about():
             <h3>지뢰찾기 (숫자로 지뢰 찾기)</h3>
             <p>숫자 단서를 모아 지뢰를 피하고 모든 안전한 칸을 여는 추리 게임이에요. 초급(9×9·지뢰 10개), 중급(16×16·40개), 고급(30×16·99개) 난이도가 있고 첫 클릭은 항상 안전해요. 안전·지뢰 칸을 짚어 주는 <b>전략 힌트</b>, 우클릭 깃발, 모바일용 깃발 모드, 타이머·남은 지뢰 수 표시가 있어요.</p>
             <h3>마작 솔리테어 (같은 짝 찾기)</h3>
-            <p>144장 마작패가 층층이 쌓인 판에서 열린 패 두 장을 맞춰 모두 없애는 퍼즐이에요. 거북이·성·피라미드 세 가지 모양이고, 없앨 순서를 거꾸로 정해 패를 놓은 해법이 있는 배치로 준비했어요. 무제한 되돌리기, 이유까지 알려 주는 전략 힌트, 남은 패 섞기, 열린 패 강조, 게임 번호와 오늘의 도전이 있어요.</p>
+            <p>144장 마작패가 층층이 쌓인 판에서 열린 패 두 장을 맞춰 모두 없애는 퍼즐이에요. 거북이·성·피라미드 세 가지 모양이고, 없앨 순서를 거꾸로 정해 패를 놓은 해법이 있는 배치로 준비했어요. 무제한 되돌리기, 이유까지 알려 주는 전략 힌트, 남은 패 섞기, 열린 패 강조, 판 번호와 오늘의 도전이 있어요.</p>
             <h3>사천성 (선 이어 짝 지우기)</h3>
-            <p>144장 마작패(36종 × 4장)를 18×8 판(모바일은 9×16)에 펼쳐, 같은 패 두 장을 <b>두 번 이하로 꺾이는 선</b>으로 이어 모두 없애는 퍼즐이에요. 보드 바깥 여백으로도 이을 수 있고, 해법이 있는 배치로 준비했어요. 꺾은선 빔 연출, 무제한 되돌리기, 꺾임 수와 이유를 알려 주는 전략 힌트, 남은 패 섞기, 게임 번호와 오늘의 도전이 있어요.</p>
+            <p>144장 마작패(36종 × 4장)를 18×8 판(모바일은 9×16)에 펼쳐, 같은 패 두 장을 <b>두 번 이하로 꺾이는 선</b>으로 이어 모두 없애는 퍼즐이에요. 보드 바깥 여백으로도 이을 수 있고, 해법이 있는 배치로 준비했어요. 꺾은선 빔 연출, 무제한 되돌리기, 꺾임 수와 이유를 알려 주는 전략 힌트, 남은 패 섞기, 판 번호와 오늘의 도전이 있어요.</p>
             <h3>오목 (바둑알 5개 연결하기)</h3>
-            <p>15×15 바둑판(화점 5개)에서 가로·세로·대각선으로 다섯 알을 먼저 이으면 이기는 보드 게임이에요. <b>초급·중급·고급 AI 대전</b>과 2인 대전, 흑·백 선택, 금수 규칙(3-3·4-4·장목 금지) 옵션이 있어요. 직접 만든 AI, 원목 바둑판과 테이블 테마 7종, 입체 흑·백 돌, 마지막 착수 표시와 5목 줄 강조, 바둑알 소리, 무르기, 전략 힌트, ‘오늘의 대결’이 있어요.</p>
+            <p>15×15 바둑판(화점 5개)에서 가로·세로·대각선으로 다섯 알을 먼저 이으면 이기는 보드 게임이에요. <b>초급·중급·고급 AI 대전</b>과 2인 대전, 흑·백 선택, 금수 규칙(3-3·4-4·장목 금지) 옵션이 있어요. 직접 만든 AI, 원목 바둑판과 테이블 테마 7종, 입체 흑·백 돌, 마지막 착수 청록색 고리와 5목 청록색 선·쉼표 마커, 바둑알 소리, 무르기, 전략 힌트, ‘오늘의 대결’이 있어요.</p>
             <h3>크로스 섬 (합 맞추기)</h3>
             <p>검은 단서 칸에 적힌 합계 숫자에 맞춰 흰 칸에 1~9를 채우는 고전 숫자 퍼즐이에요. 한 구간 안에서는 같은 숫자를 두 번 쓸 수 없고, 합계를 넘거나 숫자가 겹치면 바로 경고가 떠요. 입문 5×5·보통 7×7·어려움 9×9 모든 퍼즐은 화면에 보이는 단서만으로 정답이 하나이고 논리만으로 풀린다는 것을 파이썬 솔버로 미리 확인했고, 숫자 패드·메모(후보 숫자)·3단계 이유 힌트·배우기 튜토리얼·오늘의 도전·자동 저장을 지원해요.</p>
             <h3>피라미드 (카드 2장 더해 13 지우기)</h3>
@@ -3055,11 +3053,11 @@ def build_privacy():
             <h2>2. 브라우저에 저장되는 정보</h2>
             <p>게임 편의를 위해 아래 정보가 이용자의 브라우저 로컬 저장소(localStorage)에만 저장됩니다. 이 정보는 외부로 전송되지 않으며, 이용자가 브라우저의 사이트 데이터를 삭제하면 함께 지워집니다.</p>
             <ul>
-              <li>화면 테마 설정 (라이트·다크 · 저장 전에는 기기 설정을 따름), 큰 글씨 모드 설정, 테이블 테마 7종(클래식 그린·미드나잇 네이비·다크 에메랄드·원목 우드·밤하늘·미니멀 화이트·로얄 골드), 집중 사운드(끔·빗소리·화이트노이즈) 설정</li>
+              <li>화면 테마 설정 (라이트·다크 · 저장 전에는 기기 설정을 따름), 큰 글씨 모드 설정, 테이블 테마 7종(솔숲·바다·눈 덮인 산·한옥 마당·밤하늘·미니멀 화이트·단풍), 집중 사운드(끔·빗소리·화이트노이즈) 설정</li>
               <li>게임별 승리 횟수, 연승, 최고 기록, 최근 플레이 기록</li>
               <li>오늘의 도전 완료 여부, 오늘의 3분 한 수 완료 기록</li>
               <li>진행 중인 게임의 자동 저장(스도쿠 퍼즐 입력·메모·시간)과 이어하기 진행 상태, 📌 저장해 둔 막힌 장면</li>
-              <li>클론다이크 뽑기 방식(1장/3장), 스파이더 수트 수, 스도쿠 난이도, 지뢰찾기 난이도, 마작 레이아웃·열린 패 강조, 사천성 판 모양·게임 번호, 오목 모드·난이도·돌 색·금수 규칙, 크로스 섬·기억력 카드 난이도 같은 최근 선택한 설정</li>
+              <li>클론다이크 뽑기 방식(1장/3장), 스파이더 수트 수, 스도쿠 난이도, 지뢰찾기 난이도, 마작 레이아웃·열린 패 강조, 사천성 판 모양·판 번호, 오목 모드·난이도·돌 색·금수 규칙, 크로스 섬·기억력 카드 난이도 같은 최근 선택한 설정</li>
             </ul>
             <h2>3. 서비스 워커와 오프라인 캐시</h2>
             <p>오프라인에서도 게임을 이용할 수 있도록 서비스 워커가 페이지·스타일시트·스크립트·아이콘 파일을 브라우저 캐시에 저장합니다. 캐시에는 개인정보가 포함되지 않으며, 브라우저의 사이트 데이터 삭제로 언제든 제거할 수 있습니다.</p>

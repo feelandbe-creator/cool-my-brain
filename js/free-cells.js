@@ -1,7 +1,7 @@
 // =========================================================================
 // Cool My Brain — 프리셀
 // 4개 프리셀 · 4개 파운데이션 · 8개 캐스케이드 / 클릭 · 더블클릭 · 드래그
-// 무제한 Undo · 힌트 · 자동 완성 · 게임 번호(시드) · 오늘의 도전 · 승수/연승 저장
+// 무제한 Undo · 힌트 · 마무리 자동 정리 · 판 번호(시드) · 오늘의 도전 · 승수/연승 저장
 // =========================================================================
 (function () {
   'use strict';
@@ -171,7 +171,7 @@
   var VERIFIED_POOL = [ /* __FC_POOL__ */ 1, 2, 3, 4, 6, 8, 9, 13, 14, 15, 16, 17, 18, 19, 20, 22, 24, 25, 26, 27, 28, 29, 30, 31, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 70, 72, 73, 74, 75, 76 ];
   function verifiedFcDeal(seed) {
     for (var c = 0; c < 40; c++) {
-      var cand = c === 0 ? seed : ((MD.hashStr('fc:' + seed + ':' + c) % 1000000) + 1);
+      var cand = c === 0 ? seed : ((MD.hashStr('fc:' + seed + ':' + c) % 99999) + 1);
       var tab = buildFcCols(cand);
       var cols = tab.map(function (col) { return col.map(fcCode); });
       for (var a = 0; a < 3; a++) {
@@ -238,7 +238,7 @@
   }
   function progressInfo() {
     if (!state || state.won || state.moves < 1) return null;
-    var label = state.daily ? MD.dailyTag(state.dailyKey) + ' #' + state.seed : '게임 #' + state.seed;
+    var label = state.daily ? MD.dailyTag(state.dailyKey) + ' #' + state.seed : '판 #' + state.seed;
     return { title: '프리셀', note: label + ' · ' + state.moves + '수 · ' + MD.fmtTime(getElapsed()), state: serializeSave() };
   }
   // 진행 상태를 localStorage(md:free-cells:save)에 자동 저장 (+ 홈 '하던 게임 이어하기' 진행 정보)
@@ -575,7 +575,7 @@
     });
   }
 
-  // ---------- 자동 도우미: 안전한 카드 자동 파운데이션 · 자동 완성 ----------
+  // ---------- 자동 도우미: 안전한 카드 자동 파운데이션 · 마무리 자동 정리 ----------
   function stopAuto() {
     autoSeq++;
     if (autoTimer) { clearInterval(autoTimer); autoTimer = null; }
@@ -605,7 +605,7 @@
     out.sort(function (a, b) { return a.card.r - b.card.r || a.card.s - b.card.s; });
     return out;
   }
-  // 이동이 끝날 때마다: ① 안전한 카드는 파운데이션으로 자동 이동 → ② 다 정리 가능하면 자동 완성
+  // 이동이 끝날 때마다: ① 안전한 카드는 파운데이션으로 자동 이동 → ② 다 정리 가능하면 마무리 자동 정리
   function afterMove() {
     if (!state || state.won) return;
     if (maybeAutoFound()) return;
@@ -664,12 +664,12 @@
     return found[0] === 13 && found[1] === 13 && found[2] === 13 && found[3] === 13;
   }
   function maybeAuto() {
-    if (state.tut) return; // 배우기 판에서는 자동 완성을 멈춥니다
+    if (state.tut) return; // 배우기 판에서는 마무리 자동 정리을 멈춥니다
     if (state.won || autoTimer) return;
     if (!MD.autoCompleteOn()) return;
     if (!isAutoCompletable()) return;
     if (MD.autoFoundOn() && safeCandidates().length) return; // 안전한 카드부터 먼저
-    setMsg('자동 완성 가능! 카드를 모두 정리합니다…');
+    setMsg('마무리 자동 정리 시작! 카드를 모두 정리합니다…');
     var seq = ++autoSeq;
     setTimeout(function () {
       if (seq !== autoSeq || !state || state.won || autoTimer) return;
@@ -718,7 +718,7 @@
         MD.sound('place');
         render();
         if (MD.autoFoundComboFx) MD.autoFoundComboFx(best.card.s);
-        setMsg('자동 완성 중… (' + moved + '장 정리)');
+        setMsg('마무리 자동 정리 중… (' + moved + '장 정리)');
         persistSave();
       }
     }, MD.AUTO_STEP_MS || 180);
@@ -740,14 +740,14 @@
     var st = MD.getStats()['free-cells'];
     var score = MD.calcScore(t, state.moves);
     var best = MD.bestSummary(winInfo);
-    setMsg('축하합니다! 게임 #' + state.seed + ' 클리어 — ' + MD.fmtTime(t) + ' · ' + state.moves + '수');
+    setMsg('축하합니다! 판 #' + state.seed + ' 클리어 — ' + MD.fmtTime(t) + ' · ' + state.moves + '수');
     stats();
     var showModal = function () {
       if (!state || state !== wonState || !state.won) return;
       MD.showOverlay(overlay, {
         icon: 'trophy',
         title: '클리어!',
-        text: (state.daily ? MD.dailyTag(state.dailyKey) : '게임 #' + state.seed) + MD.josa(state.daily ? String(state.dailyKey || '').slice(-2) : String(state.seed), '을') + ' 해결했습니다.',
+        text: (state.daily ? MD.dailyTag(state.dailyKey) : '판 #' + state.seed) + MD.josa(state.daily ? String(state.dailyKey || '').slice(-2) : String(state.seed), '을') + ' 해결했습니다.',
         best: best,
         stats: [
           { label: '점수', value: MD.commaNum(score) + '점', cls: 'gold' },
@@ -775,8 +775,8 @@
         onReplay: function () { replaySame(); }
       });
     };
-    // 콘페티 + 카드 폭포가 펼쳐진 뒤 결과 모달
-    MD.celebrate({ cascade: true, onDone: showModal });
+    // 빛꽃이 한창 핀 뒤 결과 모달
+    MD.celebrate({ lightBloom: true, onDone: showModal });
   }
 
   // ---------- 렌더링 ----------
@@ -952,7 +952,7 @@
 
   function stats() {
     if (!state) return;
-    if (elGame) elGame.textContent = state.daily ? MD.dailyTag(state.dailyKey) + ' #' + state.seed : '게임 #' + state.seed;
+    if (elGame) elGame.textContent = state.daily ? MD.dailyTag(state.dailyKey) + ' #' + state.seed : '판 #' + state.seed;
     if (elMoves) elMoves.textContent = String(state.moves);
     if (elTime) elTime.textContent = MD.fmtTime(getElapsed());
     if (elStreak) {
@@ -1148,7 +1148,7 @@
 
   // ---------- 새 게임 · 시드 ----------
   function newRandom() {
-    var n = 1 + Math.floor(Math.random() * 1000000);
+    var n = 1 + Math.floor(Math.random() * 99999);
     deal(n, false);
   }
   // '이 게임 한 번 더' — 방금 끝낸 판과 같은 시드·모드(오늘의 도전 포함)로 초기 배치부터 다시 시작
@@ -1162,8 +1162,8 @@
   function goSeed() {
     if (!seedInput) return;
     var n = parseInt(seedInput.value, 10);
-    if (!isFinite(n) || n < 1 || n > 1000000) {
-      MD.toast('게임 번호는 1~1,000,000 사이의 숫자로 입력해 주세요.');
+    if (!isFinite(n) || n < 1 || n > 99999) {
+      MD.toast('판 번호는 1~99,999 사이의 숫자로 입력해 주세요.');
       return;
     }
     deal(n, n === MD.dailyNumber('free-cells'));
@@ -1263,7 +1263,7 @@
   // 막힌 장면 저장 · 공유 링크 제공자
   MD.setSceneProvider(function () {
     if (!state || state.won) return null;
-    var label = state.daily ? MD.dailyTag(state.dailyKey) + ' #' + state.seed : '게임 #' + state.seed;
+    var label = state.daily ? MD.dailyTag(state.dailyKey) + ' #' + state.seed : '판 #' + state.seed;
     return { game: 'free-cells', title: '프리셀', note: label + ' · ' + state.moves + '수 · ' + MD.fmtTime(getElapsed()), state: sceneState() };
   });
   MD.setShareInfo(function () {

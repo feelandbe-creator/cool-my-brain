@@ -6,7 +6,7 @@
 //  · 열린 카드: 아직 남아 있고, 아래 두 칸(왼쪽·오른쪽)이 모두 비어 있는 카드.
 //  · 덱은 한 장씩 뽑아 버린 카드 더미(웨이스트) 맨 위 카드와도 짝을 지을 수 있고,
 //    덱이 비면 버린 카드 더미를 뒤집어 재활용합니다(기본 2회 · 설정으로 5회).
-//  · 피라미드 28장을 모두 없애면 승리 → 카드 폭포 + 팡파레 + 결과 창(새 게임 · 이 게임 한 번 더 · 결과 공유 · 취소).
+//  · 피라미드 28장을 모두 없애면 승리 → 빛꽃 + 팡파레 + 결과 창(새 게임 · 이 게임 한 번 더 · 결과 공유 · 취소).
 //  · 100% 자체 코드 · 자체 카드 아트(MD.createCardEl) · 외부 라이브러리/이미지 없음
 // =========================================================================
 (function () {
@@ -83,12 +83,13 @@
   var recyclePref = MD.get(PREFS_KEY, 2) === 5 ? 5 : 2;
   var vanishTimer = 0;
 
+  // 20261229g · 새 판 시드도 판 번호 구간(1~99,999) 안에서 자체 생성합니다.
   function newSeed() {
     for (var i = 0; i < 40; i++) {
-      var s = (Math.floor(Math.random() * 0x7FFFFFFF) | 1) >>> 0;
+      var s = 1 + Math.floor(Math.random() * 99999);
       if (!MD.seedWasCleared('pyramid', s)) return s;
     }
-    return (Math.floor(Math.random() * 0x7FFFFFFF) | 1) >>> 0;
+    return 1 + Math.floor(Math.random() * 99999);
   }
 
   function modeLabel(st) {
@@ -485,7 +486,7 @@
       if (!state || state !== wonState || !state.won) return;
       MD.showOverlay(overlay, {
         icon: 'trophy', title: '클리어!',
-        text: (state.daily ? MD.dailyTag(state.dailyKey) : '게임 #' + state.seed) + ' — 피라미드 28장을 모두 없앴습니다.',
+        text: (state.daily ? MD.dailyTag(state.dailyKey) : '판 #' + state.seed) + ' — 피라미드 28장을 모두 없앴습니다.',
         best: best,
         stats: [
           { label: '점수', value: MD.commaNum(score) + '점', cls: 'gold' },
@@ -512,7 +513,7 @@
         onReplay: function () { replaySame(wonState); }
       });
     };
-    if (MD.celebrate) MD.celebrate({ cascade: true, sources: sources, onDone: showModal });
+    if (MD.celebrate) MD.celebrate({ lightBloom: true, sources: sources, onDone: showModal });
     else showModal();
   }
   function stuck() {
@@ -739,7 +740,7 @@
     if (!state) return;
     var st = MD.getStats().pyramid || { wins: 0, streak: 0, bestTime: null };
     if (elMode) elMode.textContent = modeLabel(state);
-    if (elGame) elGame.textContent = state.daily ? MD.dailyTag(state.dailyKey) : ('게임 #' + state.seed);
+    if (elGame) elGame.textContent = state.daily ? MD.dailyTag(state.dailyKey) : ('판 #' + state.seed);
     if (elLeft) elLeft.textContent = String(totalLeft());
     if (elPyramid) elPyramid.textContent = String(state.pyramid.filter(Boolean).length);
     if (elMoves) elMoves.textContent = String(state.moves);
@@ -863,9 +864,9 @@
 
   if (btnSeed && seedInput) btnSeed.addEventListener('click', function () {
     var v = parseInt(seedInput.value, 10);
-    if (!isFinite(v) || v < 1 || v > 1000000) { MD.toast('게임 번호는 1~1,000,000 사이의 숫자로 넣어 주세요.'); return; }
+    if (!isFinite(v) || v < 1 || v > 99999) { MD.toast('판 번호는 1~99,999 사이의 숫자로 넣어 주세요.'); return; }
     newGame({ seed: v, recycleLimit: recyclePref });
-    MD.toast('게임 #' + v + ' — 같은 번호는 항상 같은 카드 배치가 나옵니다.');
+    MD.toast('판 #' + v + ' — 자체 시드 번호로, 같은 번호는 항상 같은 카드 배치가 나옵니다.');
     seedInput.value = '';
   });
 

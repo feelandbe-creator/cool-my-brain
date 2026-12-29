@@ -434,7 +434,7 @@
       });
     };
     // 콘페티가 터진 뒤 결과 모달
-    MD.celebrate({ cascade: false, onDone: showModal });
+    MD.celebrate({ lightBloom: false, onDone: showModal });
   }
 
   function newSeed() {

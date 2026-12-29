@@ -1,6 +1,6 @@
 // =========================================================================
 // Cool My Brain — 클론다이크
-// 1장 뽑기 / 3장 뽑기 · 클릭 · 더블클릭 · 드래그 · 무제한 Undo · 자동 완성 · 힌트
+// 1장 뽑기 / 3장 뽑기 · 클릭 · 더블클릭 · 드래그 · 무제한 Undo · 마무리 자동 정리 · 힌트
 // =========================================================================
 (function () {
   'use strict';
@@ -258,7 +258,7 @@
   }
   function progressInfo() {
     if (!state || state.won || state.moves < 1) return null;
-    var label = (state.daily ? MD.dailyTag(state.dailyKey) + ' #' : '게임 #') + state.seed + ' · ' + state.drawMode + '장';
+    var label = (state.daily ? MD.dailyTag(state.dailyKey) + ' #' : '판 #') + state.seed + ' · ' + state.drawMode + '장';
     return { title: '클론다이크', note: label + ' · ' + state.moves + '수 · ' + MD.fmtTime(getElapsed()), state: serializeSave() };
   }
   // 진행 상태를 localStorage(md:klondike:save)에 자동 저장 (+ 홈 '하던 게임 이어하기' 진행 정보)
@@ -655,7 +655,7 @@
     });
   }
 
-  // ---------- 자동 도우미: 안전한 카드 자동 파운데이션 · 자동 완성 ----------
+  // ---------- 자동 도우미: 안전한 카드 자동 파운데이션 · 마무리 자동 정리 ----------
   function stopAuto() { autoSeq++; if (autoTimer) { clearInterval(autoTimer); autoTimer = null; } }
 
   // '안전한 카드' 판정 — A·2는 무조건, 그 외에는 반대 색 두 수트의 (숫자-1) 카드가
@@ -732,7 +732,7 @@
     for (var c = 0; c < 7; c++) for (var k = 0; k < state.tab[c].length; k++) if (!state.tab[c][k].faceUp) return false;
     return true;
   }
-  // 자동 완성 가능 여부 — 모든 타블로 카드가 앞면이고, 덱을 넘기며 가장 낮은 카드부터 올리면 52장이 모두 정리되는지 시뮬레이션
+  // 마무리 자동 정리 가능 여부 — 모든 타블로 카드가 앞면이고, 덱을 넘기며 가장 낮은 카드부터 올리면 52장이 모두 정리되는지 시뮬레이션
   function isAutoCompletable() {
     if (!noFaceDown()) return false;
     var found = state.found.slice();
@@ -769,19 +769,19 @@
     return false;
   }
   function maybeAuto() {
-    if (state.tut) return; // 배우기 판에서는 자동 완성을 멈춥니다
+    if (state.tut) return; // 배우기 판에서는 마무리 자동 정리을 멈춥니다
     if (state.won || autoTimer) return;
     if (!MD.autoCompleteOn()) return;
     if (!isAutoCompletable()) return;
     if (MD.autoFoundOn() && safeCandidates().length) return;
-    setMsg('자동 완성 가능! 카드를 모두 정리합니다…');
+    setMsg('마무리 자동 정리 시작! 카드를 모두 정리합니다…');
     var seq = ++autoSeq;
     setTimeout(function () {
       if (seq !== autoSeq || !state || state.won || autoTimer) return;
       if (MD.autoCompleteOn() && isAutoCompletable()) autoComplete();
     }, 320);
   }
-  // 자동 완성용 뽑기(또는 버린 카드 되돌리기) — 기록·이동 수는 호출부에서 처리
+  // 마무리 자동 정리용 뽑기(또는 버린 카드 되돌리기) — 기록·이동 수는 호출부에서 처리
   function autoDrawStep() {
     if (state.stock.length) {
       var n = Math.min(state.drawMode, state.stock.length);
@@ -820,7 +820,7 @@
         state.moves++; startTimer(); moved++; idle = 0; sel = null; hint = null;
         if (state.found[0] === 13 && state.found[1] === 13 && state.found[2] === 13 && state.found[3] === 13) {
           clearInterval(autoTimer); autoTimer = null; win();
-        } else { MD.sound('place'); render(); if (MD.autoFoundComboFx) MD.autoFoundComboFx(best.card.s); setMsg('자동 완성 중… (' + moved + '장 정리)'); persistSave(); }
+        } else { MD.sound('place'); render(); if (MD.autoFoundComboFx) MD.autoFoundComboFx(best.card.s); setMsg('마무리 자동 정리 중… (' + moved + '장 정리)'); persistSave(); }
         return;
       }
       // 2) 올릴 카드가 없으면, 모든 타블로 카드가 앞면일 때만 덱을 넘겨 다음 카드를 찾습니다
@@ -830,7 +830,7 @@
         state.moves++; startTimer(); idle++; sel = null; hint = null;
         if (idle > 160) { clearInterval(autoTimer); autoTimer = null; if (!moved) MD.toast('지금 바로 올릴 수 있는 카드가 없습니다.'); return; }
         MD.sound('draw'); render(); stats();
-        setMsg('자동 완성 중… 덱을 넘겨 올릴 카드를 찾습니다.');
+        setMsg('마무리 자동 정리 중… 덱을 넘겨 올릴 카드를 찾습니다.');
         persistSave();
         return;
       }
@@ -852,13 +852,13 @@
     var st = MD.getStats().klondike;
     var score = MD.calcScore(t, state.moves);
     var best = MD.bestSummary(winInfo);
-    setMsg('축하합니다! 게임 #' + state.seed + ' 클리어 — ' + MD.fmtTime(t) + ' · ' + state.moves + '수');
+    setMsg('축하합니다! 판 #' + state.seed + ' 클리어 — ' + MD.fmtTime(t) + ' · ' + state.moves + '수');
     stats();
     var showModal = function () {
       if (!state || state !== wonState || !state.won) return;
       MD.showOverlay(overlay, {
         icon: 'trophy', title: '클리어!',
-        text: (state.daily ? MD.dailyTag(state.dailyKey) : '게임 #' + state.seed) + MD.josa(state.daily ? String(state.dailyKey || '').slice(-2) : String(state.seed), '을') + ' 해결했습니다.',
+        text: (state.daily ? MD.dailyTag(state.dailyKey) : '판 #' + state.seed) + MD.josa(state.daily ? String(state.dailyKey || '').slice(-2) : String(state.seed), '을') + ' 해결했습니다.',
         best: best,
         stats: [
           { label: '점수', value: MD.commaNum(score) + '점', cls: 'gold' },
@@ -886,7 +886,7 @@
         onReplay: function () { replaySame(); }
       });
     };
-    MD.celebrate({ cascade: true, onDone: showModal });
+    MD.celebrate({ lightBloom: true, onDone: showModal });
   }
 
   // ---------- 렌더링 ----------
@@ -1115,7 +1115,7 @@
 
   function stats() {
     if (!state) return;
-    if (elGame) elGame.textContent = (state.daily ? MD.dailyTag(state.dailyKey) + ' #' : '게임 #') + state.seed;
+    if (elGame) elGame.textContent = (state.daily ? MD.dailyTag(state.dailyKey) + ' #' : '판 #') + state.seed;
     if (elMoves) elMoves.textContent = String(state.moves);
     if (elTime) elTime.textContent = MD.fmtTime(getElapsed());
     if (elWins) {
@@ -1309,7 +1309,7 @@
     }
   });
 
-  function newRandom() { deal(1 + Math.floor(Math.random() * 1000000), false); }
+  function newRandom() { deal(1 + Math.floor(Math.random() * 99999), false); }
   // '이 게임 한 번 더' — 방금 끝낸 판과 같은 시드·모드(뽑기 장수·오늘의 도전 포함)로 초기 배치부터 다시 시작
   function replaySame() {
     if (!state) return;
@@ -1320,7 +1320,7 @@
   function goSeed() {
     if (!seedInput) return;
     var n = parseInt(seedInput.value, 10);
-    if (!isFinite(n) || n < 1 || n > 1000000) { MD.toast('게임 번호는 1~1,000,000 사이의 숫자로 입력해 주세요.'); return; }
+    if (!isFinite(n) || n < 1 || n > 99999) { MD.toast('판 번호는 1~99,999 사이의 숫자로 입력해 주세요.'); return; }
     deal(n, n === MD.dailyNumber('klondike'));
   }
   var btnNew = document.getElementById('btn-new');
@@ -1415,7 +1415,7 @@
   // 막힌 장면 저장 · 공유 링크 제공자
   MD.setSceneProvider(function () {
     if (!state || state.won) return null;
-    var label = (state.daily ? MD.dailyTag(state.dailyKey) + ' #' : '게임 #') + state.seed + ' · ' + state.drawMode + '장';
+    var label = (state.daily ? MD.dailyTag(state.dailyKey) + ' #' : '판 #') + state.seed + ' · ' + state.drawMode + '장';
     return { game: 'klondike', title: '클론다이크', note: label + ' · ' + state.moves + '수 · ' + MD.fmtTime(getElapsed()), state: sceneState() };
   });
   MD.setShareInfo(function () {
