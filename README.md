@@ -92,11 +92,11 @@ projects/classic-games/
 │   ├── daily-puzzle.js · guides.js  오늘의 3분 한 수 · 인터랙티브 공략
 │   └── home.js           홈(게임 카드 하단 기록 요약) — 게임 id·저장 키도 sum-island·logic-grid·mine-field·free-cells로 통일
 ├── tools/
-│   ├── build_pages.py    공통 레이아웃 + 게임별 규칙·FAQ로 HTML 18종·`sitemap.xml`·`sw.js`·`manifest.json`·`assets/og-cover.png` 재생성 (헤더·사이드바 브랜드 로고 `logo_mark` 3안 인라인 SVG 포함)
+│   ├── build_pages.py    공통 레이아웃 + 게임별 규칙·FAQ로 HTML 18종·`sitemap.xml`·`sw.js`·`manifest.json`·`assets/og-cover.png` 재생성 (헤더·사이드바 브랜드 로고 `logo_mark` 단순 흰 스페이드 인라인 SVG 포함)
 │   ├── make_icons.py     PWA 아이콘 PNG 생성 (icon-source-1024.png → 512·192·180 LANCZOS)
-│   └── icon-source-1024.png  PWA 아이콘 원본 도안 (2026-12-30 v2 확정 · 뇌 + 스페이드 두 카드 SVG → 1024 PNG)
+│   └── icon-source-1024.png  PWA 아이콘 원본 도안 (2026-12-30 v=20261230b · 딥그린 둥근 사각 + 흰 스페이드 SVG → 1024 PNG)
 ├── test/
-│   ├── verify.py         Playwright 전수 검증 스크립트(v=20261230a · test_20261229b_gomoku_delay · test_20261229d_rename_docs · test_20261229d_shisensho_bigtile · test_20261229f_imitation_fix · test_20261229g_residue_cleanup · test_20261230a_muse_fixes 포함)
+│   ├── verify.py         Playwright 전수 검증 스크립트(v=20261230b · test_20261229b_gomoku_delay · test_20261229d_rename_docs · test_20261229d_shisensho_bigtile · test_20261229f_imitation_fix · test_20261229g_residue_cleanup · test_20261230a_muse_fixes · test_20261230b_simple_spade 포함)
 │   └── verify-result.json
 └── preview-*.png         검증 스크린샷
 ```
@@ -145,6 +145,7 @@ python3 projects/classic-games/test/verify.py
 
 - 2026-12-29 `v=20261229g` — 모방 잔존 항목 정리: ① **오목**: 마지막 착수 빨간 점(`#ef4444`)을 브랜드 청록색 고리로, 5목 금빛(`#facc15`) 링·펄스를 청록색 선 + 돌마다 쉼표 마커(SVG `#goWinLine`, `drawWinLine`)로 교체(미리보기·포커스도 청록색 계열). ② **사천성**: 금빛 연결 빔(노랑 글로우+크림 선)을 브랜드 청록색 계열(`#ccfbf1` 선·청록 글로우·`#5eead4` 점)로 교체, 힌트 미리보기는 가늘고 옅은 하늘색 점선으로 차별 유지. ③ **테이블 테마 표시명**: 솔숲·바다·눈 덮인 산·한옥 마당·밤하늘·미니멀 화이트·단풍으로 통일(내부 키 green·navy·emerald·wood·sky·white·gold 유지). ④ **연상 문구 정리**: 승리 연출 '빛꽃', '쉼표 배지'(아이콘 `comma`), '추측 없는 판'(영문 병기 제거), '마무리 자동 정리'(옛 이름 대체), 승리 연출 옵션 `lightBloom`(옛 `cascade` 호환), 지뢰찾기 리셋 안내를 순환 화살표 아이콘 기준으로 정리. ⑤ **판 번호**: 프리셀·클론다이크·마작 솔리테어·피라미드·사천성·스파이더의 옛 번호 입력을 '판 번호'·1~99,999 자체 시드로 변경(`dailyNumber`·`freshSeed`·새 판 생성·입력 검증 모두 99,999 구간, 설명·FAQ에 자체 시드임을 명시), 상태 알약 `판 #`. ⑥ **업데이트 소식**: 최근 항목(12-24~12-29) 위주로 정리하고 제거된 게임 이름·옛 표현 제거, 사이트에서 빠진 게임의 남은 CSS 블록 삭제. ⑦ `tools/build_pages.py` `VERSION="20261229g"`로 18개 HTML·`sw.js`·`manifest.json`·`sitemap.xml`·`og-cover.png` 재생성, `test/verify.py`·`test/verify_live.py` 단언 갱신, `RIGHTS_INVENTORY.csv` 재계산.
 - 2026-12-30 `v=20261230a` — Muse 종합 지시 1~7번: ① 3단계 힌트 문구·단계 라벨 교체(단계별 풀이 힌트 (3단계) · 1단계 살펴볼 자리 → 2단계 풀이 근거 → 3단계 바로 놓기), ② 지뢰찾기 추측 없는 판 설명 문장 자체 재작성, ③ 크로스 섬 우측 패널 순서 재배열(기록 카드 → 조작·메모 → 숫자 패드 → 키보드 안내), ④ 로직 그리드 픽셀 그림 문구를 중립 표현 ‘픽셀 그림 도안’으로 교체, ⑤ 설정 패널·안내에서 게임 무관 문구 제거(게임별 필요한 행만 렌더링), ⑥ 스파이더 난이도 표기 한 종류·두 종류·네 종류, ⑦ 확정 아이콘(뇌 + 스페이드 두 카드 SVG) 반영(favicon·PWA·헤더/사이드바 로고·OG·출처 기록).
+- 2026-12-30 `v=20261230b` — 운영자 결정으로 브랜드 아이콘을 **단순 흰 스페이드**로 교체: 딥그린 둥근 사각 배경(`#0e3a2f→#071f19`) 위에 큰 흰색 스페이드(`#ffffff`) 하나만 있는 100% 자체 제작 SVG(`assets/favicon.svg`, 128×128 · 금색 테두리·그라데이션 없음). ① `tools/icon-source-1024.png`를 새 SVG 기준으로 재렌더해 `tools/make_icons.py`로 `assets/icon-512.png`·`icon-192.png`·`apple-touch-icon.png`(180×180) 재생성, ② `tools/build_pages.py` `logo_mark(sfx)` 인라인 로고 교체(그라데이션 id `hmb-logo-{h,s}-bg` 유지, 18개 HTML 재빌드), ③ `tools/make_og.py`로 `assets/og-cover.png`(1200×630) 재생성, ④ 캐시 버전 `v=20261230b`·`sw.js`·`sitemap.xml` 갱신, ⑤ `CREDITS_AND_RIGHTS.md`·`RIGHTS_INVENTORY.csv`(68개 파일 SHA·bytes 재계산)·`RIGHTS_REVIEW_2026-12-29.md`·`README.md` 갱신, ⑥ `test/verify.py` 아이콘·로고 단언을 새 단순 흰 스페이드 기준으로 갱신하고 `test_20261230b_simple_spade` 추가.
 
 ## 배포
 
@@ -155,7 +156,7 @@ GitHub Pages(`main` 브랜치 루트)로 `https://feelandbe-creator.github.io/co
 1. `tools/build_pages.py`의 `BRAND`, `SLOGAN`, `SITE`(사이트 URL), `MAIL` 후 재실행: `python3 projects/classic-games/tools/build_pages.py`
 2. `manifest.json`의 `name` / `short_name`
 3. `tools/build_pages.py`의 `VERSION`과 `sw.js`의 `VERSION`(캐시 갱신용)을 함께 올림, `CACHE_PREFIX`
-4. `assets/favicon.svg`, `assets/icon-*.png`(또는 `tools/make_icons.py` 수정 후 재생성), `assets/og-cover.png`(`tools/make_og.py` 수정 후 재생성), `tools/build_pages.py`의 `logo_mark()`(헤더·사이드바 인라인 브랜드 로고 — 확정 아이콘 v2 128×128 벡터)
+4. `assets/favicon.svg`, `assets/icon-*.png`(또는 `tools/make_icons.py` 수정 후 재생성), `assets/og-cover.png`(`tools/make_og.py` 수정 후 재생성), `tools/build_pages.py`의 `logo_mark()`(헤더·사이드바 인라인 브랜드 로고 — 단순 흰 스페이드 128×128 벡터)
    - `localStorage` 키(`md:` 접두사)·백업 코드 접두사(`MD1.`)·`sw.js` 캐시 접두사(`minddeck-static-`)·시드 해시(`minddeck:`)는 내부 기술 키이므로 브랜드가 바뀌어도 그대로 둡니다.
 5. `robots.txt` · `sitemap.xml`의 URL
 

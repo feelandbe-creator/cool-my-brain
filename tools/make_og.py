@@ -76,7 +76,7 @@ def chips(draw, labels, x0, y0):
 
 
 def paste_brand_icon(img, x, y, size, radius):
-    """확정 브랜드 아이콘(assets/icon-192.png, 뇌 + 스페이드 두 카드)을 둥근 모서리로 합성합니다."""
+    """브랜드 아이콘(assets/icon-192.png, 딥그린 둥근 사각 + 흰 스페이드)을 둥근 모서리로 합성합니다."""
     if not ICON.exists():
         return
     ic = Image.open(ICON).convert("RGBA").resize((size, size), Image.LANCZOS)
@@ -86,13 +86,13 @@ def paste_brand_icon(img, x, y, size, radius):
 
 
 def suits(draw):
-    # 2026-12-30 · 우측 아래 트럼프 카드 4장 → 확정 브랜드 아이콘(뇌 + 스페이드 두 카드)으로 교체
+    # 2026-12-30 v=20261230b · 우측 아래 트럼프 카드 4장 → 단순 흰 스페이드 브랜드 아이콘으로 교체
     paste_brand_icon(draw._image, 962, 404, 176, 30)
 
 
 def main():
     img = bg().convert("RGBA")
-    # 아이콘 (자체 제작 확정 아이콘 → assets/icon-192.png)
+    # 아이콘 (자체 제작 단순 스페이드 아이콘 → assets/icon-192.png)
     if ICON.exists():
         ic = Image.open(ICON).convert("RGBA").resize((92, 92), Image.LANCZOS)
         mask0 = Image.new("L", (92, 92), 0)

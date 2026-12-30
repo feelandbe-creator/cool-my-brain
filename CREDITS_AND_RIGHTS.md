@@ -1,6 +1,6 @@
 # Cool My Brain — 출처 · 라이선스 · 권리 정리 (CREDITS_AND_RIGHTS)
 
-기준일: 2026-12-29 · 대상: `projects/classic-games/` (배포: `https://feelandbe-creator.github.io/cool-my-brain/` · 저장소 `https://github.com/feelandbe-creator/cool-my-brain`) · 캐시 버전 `20261230a`
+기준일: 2026-12-29 · 대상: `projects/classic-games/` (배포: `https://feelandbe-creator.github.io/cool-my-brain/` · 저장소 `https://github.com/feelandbe-creator/cool-my-brain`) · 캐시 버전 `20261230b`
 저장소 라이선스: 루트 `LICENSE` 파일 (사이트 콘텐츠 — 무단 복제·재배포 금지 · 게임 규칙·아이디어와 구체적 표현(코드·그래픽·문구)은 구분되며 권리 범위 및 공개 알고리즘은 아래 추가 검토 참고)
 브랜드 · 슬로건: **Cool My Brain** · **뇌를 위한 건강한 휴식** (2026-12-28 이전 이름 `Hey, My Brain!`에서 교체. 주소는 아직 GitHub Pages URL 그대로 사용)
 운영 원칙: **사이트의 코드·그래픽·효과음을 관리**하고, 외부 CDN·폰트·이미지·라이브러리를 불러오지 않습니다. 사이트는 자체 작성한 코드와 그림(SVG·CSS·생성 PNG)을 사용합니다.
@@ -23,8 +23,8 @@
 | 게임 구현 코드 (HTML/CSS/JS) | 12종 게임·홈·오늘의 3분 한 수·공략 데모·PWA(service worker) | 자체 작성 (2026-12-21 ~ 12-25 · 2026-12-29 이름·디자인 정리) | 소유·운영: 사이트 운영자. 외부 라이브러리 MIT/Apache/GPL 코드 없음 | 자체 작성 | 빌드 도구 `tools/build_pages.py`, `tools/build_verified_pools.py`, `tools/build_noguess_pool.py`, `tools/build_sum_island_puzzles.py`, `tools/build_logic_grid_daily.py`도 자체 작성. HTML·sitemap.xml·sw.js·manifest.json은 `tools/build_pages.py`가 생성 |
 | 트럼프 카드 디자인 | 4색(♠♥♦♣) 카드 앞·뒤(카드 뒷면 5종), 모서리 인덱스, 무늬 배지, J·Q·K 인물화 — 전부 코드로 그린 SVG·CSS | 자체 작성 (2026-12-23 "실감 카드 아트") — J·Q·K 코트 인물화는 `assets/games-common.js`의 `courtArtSVG`가 SVG 문자열로 직접 그림 | 자체 작성 · 상업 이용 가능 | 자체 작성 | 전통 트럼프 문양에서 출발한 자체 도형. 외부 카드 세트·덱 이미지·벡터를 가져오지 않았고, 카드 앞뒤 모든 그림이 `assets/games-common.js`의 SVG 함수와 CSS로만 그려지며 이미지 파일이 아닙니다 |
 | 마작패 · 사천성 패 | 패 앞면 글자·무늬 SVG 42종(만수·통수·삭수 27 + 바람 4 + 삼원 3 + 화패 4 + 계절 4), 패 배면 | 자체 작성 — `js/mahjong.js`의 `wanFace`·`dotFace`·`bamFace`·`windFace`·`whiteDragonFace`·`flowerFace`·`seasonFace`와 `js/shisensho.js`의 자체 SVG 함수가 패 그림을 문자열로 그리며, 사천성 패 36종도 `js/shisensho.js`의 자체 함수로 그림 | 자체 작성 · 상업 이용 가능 | 자체 작성 | 전통 마작 문양(一~九, 中·發·白, 동·남·서·북 등)을 단순 도형으로 새로 그린 것. 상용 마작 게임·앱의 타일 세트 이미지·아트워크를 쓰지 않았습니다 |
-| 아이콘 · 파비콘 · PWA 아이콘 · 로고 | 게임별 아이콘 SVG, `favicon.svg`, `icon-192/512.png`, `apple-touch-icon.png`, 헤더·사이드바 인라인 로고 | 제작자: 사이트 운영자. 2026-12-30 확정 아이콘 v2(뇌 + 스페이드 두 카드 — 짙은 녹색 배경 · 금색 테두리 두 카드 · 유기적 뇌 반구 · 큰 금색 스페이드)를 자체 SVG(`work/icon-preview/icon-candidate.svg`, 128×128)로 작성해 `assets/favicon.svg`에 그대로 반영하고, 이 SVG를 Chromium 캔버스로 1024×1024 PNG(`tools/icon-source-1024.png`)로 렌더한 뒤 `tools/make_icons.py`(Python Pillow `LANCZOS`)로 PWA 아이콘 3종을 리샘플링. 헤더·사이드바 인라인 로고는 `tools/build_pages.py` `logo_mark()`가 같은 도안을 128×128 인라인 SVG로 재구성(2026-12-25 시안 3안은 2026-12-30 교체) | 자체 작성 · 상업 이용 가능 | 자체 작성 | 이모지(📌🔗💡 등)는 운영체제 글꼴 글리프로, 이미지 파일 아님. 헤더 `hmb-logo-h-*` · 사이드바 `hmb-logo-s-*` 그라데이션 id. 지뢰찾기 아이콘은 레이더 심볼로 자체 작성 |
-| 게임판 미리보기 SVG · OG 대표 이미지 | 홈 카드의 작은 게임판 미리보기 12종, `assets/og-cover.png` (1200×630 — Cool My Brain · 뇌가 좋아하는 똑똑한 쉼표) | 제작자: 사이트 운영자. 미리보기 SVG는 `tools/build_pages.py`의 `_pv_*` 함수가 도형을 직접 그리고, `assets/og-cover.png`는 `tools/make_og.py`가 Python Pillow로 도형과 글자를 렌더링(아이콘은 자체 `assets/icon-192.png`, 글꼴 `LiberationSerif-Bold.ttf`·`NotoSansCJKkr-Regular.ttf`). 2026-12-29 `tools/build_pages.py`가 재생성 | 자체 작성 · 글꼴 라이선스는 아래 부록 참고 | 자체 작성 | 외부 일러스트·사진 미사용 · 글꼴 파일은 저장소·사이트에 배포하지 않고 이미지로만 렌더링 |
+| 아이콘 · 파비콘 · PWA 아이콘 · 로고 | 게임별 아이콘 SVG, `favicon.svg`, `icon-192/512.png`, `apple-touch-icon.png`, 헤더·사이드바 인라인 로고 | 제작자: 사이트 운영자. 2026-12-30 v=20261230b 단순 스페이드 아이콘(딥그린 둥근 사각 배경 `#0e3a2f→#071f19` · 큰 흰색 스페이드 `#ffffff` 하나)을 자체 SVG(`assets/favicon.svg`, 128×128)로 작성하고, 이 SVG를 Chromium 캔버스로 1024×1024 PNG(`tools/icon-source-1024.png`)로 렌더한 뒤 `tools/make_icons.py`(Python Pillow `LANCZOS`)로 PWA 아이콘 3종을 리샘플링. 헤더·사이드바 인라인 로고는 `tools/build_pages.py` `logo_mark()`가 같은 도안을 128×128 인라인 SVG로 재구성(2026-12-25 시안 3안·2026-12-30a 뇌 + 스페이드 두 카드 v2 도안은 교체) | 자체 작성 · 상업 이용 가능 | 자체 작성 | 이모지(📌🔗💡 등)는 운영체제 글꼴 글리프로, 이미지 파일 아님. 헤더 `hmb-logo-h-*` · 사이드바 `hmb-logo-s-*` 그라데이션 id. 지뢰찾기 아이콘은 레이더 심볼로 자체 작성 |
+| 게임판 미리보기 SVG · OG 대표 이미지 | 홈 카드의 작은 게임판 미리보기 12종, `assets/og-cover.png` (1200×630 — Cool My Brain · 뇌가 좋아하는 똑똑한 쉼표) | 제작자: 사이트 운영자. 미리보기 SVG는 `tools/build_pages.py`의 `_pv_*` 함수가 도형을 직접 그리고, `assets/og-cover.png`는 `tools/make_og.py`가 Python Pillow로 도형과 글자를 렌더링(아이콘은 자체 `assets/icon-192.png`, 글꼴 `LiberationSerif-Bold.ttf`·`NotoSansCJKkr-Regular.ttf`). 2026-12-30 v=20261230b `tools/build_pages.py`가 새 스페이드 아이콘으로 재생성 | 자체 작성 · 글꼴 라이선스는 아래 부록 참고 | 자체 작성 | 외부 일러스트·사진 미사용 · 글꼴 파일은 저장소·사이트에 배포하지 않고 이미지로만 렌더링 |
 | 글꼴 | `assets/styles.css`의 `--font`: `"Pretendard", "Pretendard Variable", "Apple SD Gothic Neo", "Noto Sans KR", "Noto Sans CJK KR", "Malgun Gothic", "맑은 고딕", "NanumGothic", system-ui, -apple-system, "Segoe UI", "Noto Color Emoji", sans-serif` 등 시스템 글꼴 스택 | 이용자 기기에 설치된 시스템 폰트 | 기기 폰트 라이선스에 따름 (사이트가 폰트 파일을 배포·호스팅하지 않음) | ➖ (미포함) | 웹폰트 파일·외부 폰트 CDN 없음 · `@font-face` 0건 |
 | 효과음 · 집중 사운드 | 카드 이동·매치·승리음·바둑돌 소리, 빗소리·화이트노이즈 | Web Audio API 실시간 합성 (`assets/games-common.js`의 `MD.sound` — OscillatorNode·noise buffer·BiquadFilterNode로 생성) | 자체 작성 · 상업 이용 가능 | 자체 작성 | 녹음 파일·샘플·음원 라이브러리 미사용 |
 | 홈·게임 UI 텍스트(규칙·공략·FAQ) | 각 게임 규칙 요약, 공략, FAQ, 인터랙티브 공략 | 자체 작성 | 자체 제작 | ✅ | 규칙 사실 확인을 위해 일반 백과·공식 규칙 설명을 참고하고 문장은 새로 씀 (아래 3항) |
@@ -142,9 +142,9 @@
 ## 부록: 로고 · 파비콘 · OG 이미지 제작 경위
 
 - **제작자**: 사이트 운영자(Cool My Brain). 아이콘·로고·OG 대표 이미지는 모두 운영자가 자체 도안·문구로 정하고 도구로 렌더링한 것이며, 외부 일러스트·사진·유료 아이콘 세트를 사용하지 않았습니다.
-- **favicon.svg**: 2026-12-30 확정 아이콘 v2(뇌 + 스페이드 두 카드 — 짙은 녹색 배경 `#0b4632→#042217` · 금색 테두리 두 카드 · 유기적 뇌 반구 `#2ec7c4→#0b7b7a` · 큰 금색 스페이드 `#fae08c→#dfb14a→#b48322`)를 자체 SVG로 작성(`work/icon-preview/icon-candidate.svg` v2 시안, 128×128)해 `assets/favicon.svg`에 반영했습니다. 헤더·사이드바의 인라인 브랜드 로고도 같은 도안을 `tools/build_pages.py`의 `logo_mark()`가 128×128 인라인 SVG(그라데이션·클립·그림자 id에 지점별 접미사)로 재구성한 것입니다. (2026-12-25 시안 3안은 교체)
-- **PWA 아이콘**(`assets/icon-192.png` · `icon-512.png` · `apple-touch-icon.png`): 위 확정 SVG를 Chromium 캔버스로 1024×1024 PNG(`tools/icon-source-1024.png`)로 렌더한 뒤 `tools/make_icons.py`가 Python Pillow `LANCZOS`로 각 크기로 리샘플링합니다.
-- **OG 대표 이미지**(`assets/og-cover.png`, 1200×630): `tools/make_og.py`가 Python Pillow(PIL)로 배경·도형·글자를 렌더링합니다. 왼쪽 위와 오른쪽 아래에 확정 아이콘(`assets/icon-192.png`)을 합성하고, 글자는 빌드 환경에 설치된 다음 두 글꼴 파일로만 래스터화합니다.
+- **favicon.svg**: 2026-12-30 v=20261230b 단순 스페이드 아이콘(딥그린 둥근 사각 배경 `#0e3a2f→#071f19` · 큰 흰색 스페이드 `#ffffff` 하나 — 금색 테두리·그라데이션 없음)을 자체 SVG(128×128)로 작성해 `assets/favicon.svg`에 반영했습니다. 스페이드는 전통 트럼프 문양(♠)을 바탕으로 정점·두 둥근 로브·줄기·받침을 하나의 경로로 새로 그린 자체 도형입니다. 헤더·사이드바의 인라인 브랜드 로고도 같은 도안을 `tools/build_pages.py`의 `logo_mark()`가 128×128 인라인 SVG(그라데이션 id에 지점별 접미사 `hmb-logo-{h,s}-bg`)로 재구성한 것입니다. (2026-12-25 시안 3안, 2026-12-30a 뇌 + 스페이드 두 카드 v2 도안은 교체)
+- **PWA 아이콘**(`assets/icon-192.png` · `icon-512.png` · `apple-touch-icon.png`): 위 단순 스페이드 SVG를 Chromium 캔버스로 1024×1024 PNG(`tools/icon-source-1024.png`, 둥근 사각 바깥 모서리는 딥그린 `#071f19`로 채운 불투명 이미지)로 렌더한 뒤 `tools/make_icons.py`가 Python Pillow `LANCZOS`로 각 크기로 리샘플링합니다.
+- **OG 대표 이미지**(`assets/og-cover.png`, 1200×630): `tools/make_og.py`가 Python Pillow(PIL)로 배경·도형·글자를 렌더링합니다. 왼쪽 위와 오른쪽 아래에 단순 흰 스페이드 브랜드 아이콘(`assets/icon-192.png`)을 합성하고, 글자는 빌드 환경에 설치된 다음 두 글꼴 파일로만 래스터화합니다.
   - `LiberationSerif-Bold.ttf` — 영문 브랜드명 `Cool My Brain` (경로: `/usr/share/fonts/truetype/liberation/LiberationSerif-Bold.ttf`)
   - `NotoSansCJKkr-Regular.ttf` — 한글 슬로건·게임 이름 (경로: `/usr/share/fonts/pickle-hwp/NotoSansCJKkr-Regular.ttf`)
   - 두 글꼴 파일은 저장소와 사이트에 배포하지 않고 이미지 생성에만 쓰며, `tools/build_pages.py`가 2026-12-30에 `assets/og-cover.png`를 다시 생성했습니다.
@@ -181,3 +181,9 @@
 - **게임별 설정 패널**: 공통 설정 패널·안내를 게임별로 필요한 행과 문구만 렌더링하도록 정리했습니다(지뢰찾기 설명, 4색 카드, 카드 뒷면, 자동 도우미 등).
 - **스파이더 난이도 표기**: `한 종류·두 종류·네 종류`로 바꿨습니다.
 - **확정 아이콘(v2)**: 뇌 + 스페이드 두 카드 SVG를 `favicon.svg`·`apple-touch-icon.png`(180×180)·`icon-192.png`·`icon-512.png`·헤더/사이드바 인라인 로고·`og-cover.png`에 반영하고 위 부록에 제작 경위를 기록했습니다.
+
+## 2026-12-30 v=20261230b — 단순 흰 스페이드 아이콘 교체
+
+- 운영자 결정으로 브랜드 아이콘을 딥그린 둥근 사각 배경 + 큰 흰색 스페이드 하나(`#ffffff`, 금색 테두리·금색 그라데이션 없음)의 단순한 100% 자체 제작 SVG(`assets/favicon.svg`, 128×128)로 교체했습니다. 이전 `v=20261230a`의 뇌 + 스페이드 두 카드 도안은 폐기했습니다.
+- `tools/icon-source-1024.png`를 새 SVG 기준으로 다시 렌더해 `tools/make_icons.py`로 `assets/icon-512.png`·`icon-192.png`·`apple-touch-icon.png`(180×180)를 재생성하고, `tools/build_pages.py`의 `logo_mark(sfx)`(헤더·사이드바 인라인 로고)와 `tools/make_og.py`의 `assets/og-cover.png`(1200×630)도 같은 도안으로 갱신했습니다. 외부 이미지·아이콘 세트·글꼴 파일은 사용하지 않았습니다.
+- 16px 파비콘 크기에서도 정점·두 둥근 로브·줄기·받침이 뭉개지지 않도록 스페이드를 마스커블 안전 영역(가운데 80% 원) 안에서 크게 배치했습니다.

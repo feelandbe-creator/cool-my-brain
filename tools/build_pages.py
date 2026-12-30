@@ -15,7 +15,7 @@ BRAND = "Cool My Brain"
 SLOGAN = "뇌를 위한 건강한 휴식"
 HOME_H1 = "뇌가 좋아하는 똑똑한 쉼표"
 SITE = "https://feelandbe-creator.github.io/cool-my-brain/"
-VERSION = "20261230a"
+VERSION = "20261230b"
 MAIL = "j2doc@naver.com"
 MAIL_SUBJECT = quote(BRAND + " 문의")
 OG_IMAGE = SITE + "assets/og-cover.png"
@@ -32,126 +32,27 @@ def svg(inner, size=24, stroke=True, extra=""):
 
 
 # ---------------------------------------------------------------------------
-# 브랜드 로고 마크 (20261230a · 확정 아이콘 v2 '뇌 + 스페이드 두 카드')
+# 브랜드 로고 마크 (20261230b · 단순 흰색 스페이드)
 #  favicon.svg·웹앱 아이콘과 같은 도안을 128×128 인라인 SVG로 재구성합니다:
-#  짙은 녹색 배경 + 금색 테두리 두 카드 + 유기적 뇌 반구 + 큰 금색 스페이드.
-#  헤더와 사이드바 두 곳에 들어가므로 그라데이션·클립·그림자 id에 자리별 접미사(sfx)를 붙여
+#  딥그린 둥근 사각 배경(#0e3a2f→#071f19) 위에 큰 흰색 스페이드(#ffffff) 하나.
+#  헤더와 사이드바 두 곳에 들어가므로 그라데이션 id에 자리별 접미사(sfx)를 붙여
 #  한 문서 안에서 id가 겹치지 않게 합니다.
 # ---------------------------------------------------------------------------
 def logo_mark(sfx):
-    """20261230a 확정 브랜드 아이콘 v2(뇌 + 스페이드 두 카드) 인라인 SVG — 헤더·사이드바용."""
+    """20261230b 단순 스페이드 브랜드 아이콘(흰 스페이드 + 딥그린 둥근 사각) 인라인 SVG — 헤더·사이드바용."""
     p = f"hmb-logo-{sfx}"
     return (
         f'<svg class="logo-svg" viewBox="0 0 128 128" width="40" height="40" aria-hidden="true" focusable="false">'
         f'  <defs>'
         f'    <linearGradient id="{p}-bg" x1="0" y1="0" x2="1" y2="1">'
-        f'      <stop offset="0%" stop-color="#0b4632"/>'
-        f'      <stop offset="100%" stop-color="#042217"/>'
+        f'      <stop offset="0%" stop-color="#0e3a2f"/>'
+        f'      <stop offset="100%" stop-color="#071f19"/>'
         f'    </linearGradient>'
-        f'    <linearGradient id="{p}-card" x1="0" y1="0" x2="0.4" y2="1">'
-        f'      <stop offset="0%" stop-color="#073123"/>'
-        f'      <stop offset="100%" stop-color="#031b13"/>'
-        f'    </linearGradient>'
-        f'    <linearGradient id="{p}-gold" x1="0" y1="0" x2="1" y2="1">'
-        f'      <stop offset="0%" stop-color="#fae08c"/>'
-        f'      <stop offset="50%" stop-color="#dfb14a"/>'
-        f'      <stop offset="100%" stop-color="#b48322"/>'
-        f'    </linearGradient>'
-        f'    <linearGradient id="{p}-brain" x1="0" y1="0" x2="0" y2="1">'
-        f'      <stop offset="0%" stop-color="#2ec7c4"/>'
-        f'      <stop offset="100%" stop-color="#0b7b7a"/>'
-        f'    </linearGradient>'
-        f'    <filter id="{p}-shadow" x="-15%" y="-10%" width="140%" height="130%">'
-        f'      <feDropShadow dx="-2" dy="3" stdDeviation="2.5" flood-color="#010d09" flood-opacity="0.7"/>'
-        f'    </filter>'
-        f'    <clipPath id="{p}-clip-l">'
-        f'      <rect x="13" y="5" width="60" height="102" rx="9"/>'
-        f'    </clipPath>'
-        f'    <clipPath id="{p}-clip-r">'
-        f'      <rect x="55" y="21" width="60" height="102" rx="9"/>'
-        f'    </clipPath>'
         f'  </defs>'
-        f''
-        f'  <!-- Full-bleed dark forest green background -->'
-        f'  <rect width="128" height="128" fill="url(#{p}-bg)"/>'
-        f''
-        f'  <!-- Left (back) card -->'
-        f'  <g filter="url(#{p}-shadow)">'
-        f'    <rect x="13" y="5" width="60" height="102" rx="9" fill="url(#{p}-card)"/>'
-        f'    <g clip-path="url(#{p}-clip-l)">'
-        f'      <!-- Top-view brain: organic lobes, touching left edge slightly -->'
-        f'      <!-- Left hemisphere -->'
-        f'      <path d="M 41 18'
-        f'               C 34 17, 29 21, 28 25'
-        f'               C 21 24, 15 30, 16 37'
-        f'               C 10 41, 10 49, 14 54'
-        f'               C 9 59, 10 68, 16 72'
-        f'               C 14 78, 18 84, 24 85'
-        f'               C 26 91, 33 94, 39 91'
-        f'               C 41 90, 41 86, 41 82'
-        f'               Z"'
-        f'            fill="url(#{p}-brain)"/>'
-        f'      <!-- Right hemisphere (partially hidden behind right card) -->'
-        f'      <path d="M 45 18'
-        f'               C 52 17, 57 21, 58 25'
-        f'               C 65 24, 71 30, 70 37'
-        f'               C 76 41, 76 49, 72 54'
-        f'               C 77 59, 76 68, 70 72'
-        f'               C 72 78, 68 84, 62 85'
-        f'               C 60 91, 53 94, 47 91'
-        f'               C 45 90, 45 86, 45 82'
-        f'               Z"'
-        f'            fill="url(#{p}-brain)"/>'
-        f''
-        f'      <!-- Organic convoluted brain sulci (curved hooks & Y-branches) -->'
-        f'      <g fill="none" stroke="#042217" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">'
-        f'        <!-- Left hemisphere sulci -->'
-        f'        <path d="M 28 25 C 28 31, 24 35, 19 36"/>'
-        f'        <path d="M 35 23 C 33 28, 35 33, 39 36"/>'
-        f'        <path d="M 41 40 C 34 39, 28 42, 26 48 C 23 47, 19 49, 17 53"/>'
-        f'        <path d="M 33 44 C 35 48, 33 53, 29 55"/>'
-        f'        <path d="M 14 54 C 19 56, 23 60, 22 65"/>'
-        f'        <path d="M 41 58 C 35 59, 30 63, 31 69 C 27 71, 23 70, 20 68"/>'
-        f'        <path d="M 17 72 C 23 73, 27 77, 26 82"/>'
-        f'        <path d="M 41 75 C 36 76, 33 80, 34 85"/>'
-        f'        <!-- Right hemisphere sulci -->'
-        f'        <path d="M 51 23 C 53 28, 51 33, 47 36"/>'
-        f'        <path d="M 45 40 C 52 39, 57 42, 59 47"/>'
-        f'        <path d="M 45 58 C 51 59, 55 63, 55 68"/>'
-        f'        <path d="M 45 75 C 50 76, 53 80, 52 85"/>'
-        f'      </g>'
-        f''
-        f'      <!-- Subtle bright cyan ridge highlights for 3D gyrus feel -->'
-        f'      <g fill="none" stroke="#8ff5f2" stroke-width="1.2" stroke-linecap="round" opacity="0.65">'
-        f'        <path d="M 29 22 C 33 20, 36 20, 38 22"/>'
-        f'        <path d="M 18 42 C 21 39, 26 39, 29 41"/>'
-        f'        <path d="M 16 58 C 20 57, 24 58, 26 61"/>'
-        f'        <path d="M 27 77 C 30 75, 34 75, 36 77"/>'
-        f'      </g>'
-        f'    </g>'
-        f'    <rect x="13" y="5" width="60" height="102" rx="9" fill="none" stroke="url(#{p}-gold)" stroke-width="2.4"/>'
-        f'  </g>'
-        f''
-        f'  <!-- Right (front) card -->'
-        f'  <g filter="url(#{p}-shadow)">'
-        f'    <rect x="55" y="21" width="60" height="102" rx="9" fill="url(#{p}-card)"/>'
-        f'    <g clip-path="url(#{p}-clip-r)">'
-        f'      <!-- Large gold spade (partially cropped on right edge) -->'
-        f'      <path d="M 98 46'
-        f'               C 90 59, 64 78, 64 96'
-        f'               C 64 107, 73 114, 83 114'
-        f'               C 89 114, 93 111, 95 107'
-        f'               C 94 114, 90 120, 83 123'
-        f'               L 113 123'
-        f'               C 106 120, 102 114, 101 107'
-        f'               C 103 111, 107 114, 113 114'
-        f'               C 123 114, 132 107, 132 96'
-        f'               C 132 78, 106 59, 98 46'
-        f'               Z"'
-        f'            fill="url(#{p}-gold)"/>'
-        f'    </g>'
-        f'    <rect x="55" y="21" width="60" height="102" rx="9" fill="none" stroke="url(#{p}-gold)" stroke-width="2.4"/>'
-        f'  </g>'
+        f'  <rect width="128" height="128" rx="28" fill="url(#{p}-bg)"/>'
+        f'  <path d="M 64 14 C 58 29, 17 55, 17 81 C 17 98, 29 109, 44 109 C 52 109, 58 104, 60 96'
+        f' C 59 104, 55 109, 47 112 L 81 112 C 73 109, 69 104, 68 96 C 70 104, 76 109, 84 109'
+        f' C 99 109, 111 98, 111 81 C 111 55, 70 29, 64 14 Z" fill="#ffffff"/>'
         f'</svg>'
     )
 

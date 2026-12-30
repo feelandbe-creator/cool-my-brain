@@ -2,13 +2,14 @@
 # -*- coding: utf-8 -*-
 """Cool My Brain PWA 아이콘 PNG 생성 (PIL)
 
-2026-12-30 v2 확정 도안(뇌 + 스페이드 두 카드) 적용:
-- 원본 도안 `work/icon-preview/icon-candidate.svg`(자체 SVG, 128×128 · 짙은 녹색 배경 + 금색 테두리 두 카드 +
-  유기적 뇌 반구 + 큰 금색 스페이드)을 Chromium 캔버스로 1024×1024 PNG(`tools/icon-source-1024.png`)로 렌더한 뒤,
+2026-12-30 v=20261230b 단순 스페이드 도안 적용:
+- 원본 도안 `assets/favicon.svg`(자체 SVG, 128×128 · 딥그린 둥근 사각 배경 #0e3a2f→#071f19 +
+  큰 흰색 스페이드 #ffffff 하나)을 Chromium 캔버스로 1024×1024 PNG(`tools/icon-source-1024.png`)로 렌더한 뒤,
 - 512 · 192 · 180(apple-touch-icon) 규격으로 Pillow LANCZOS 리샘플링해 `assets/`에 덮어쓴다.
-- 전체 채움(배경까지 가득)이라 maskable 아이콘 안전 영역(가운데 80% 원) 안에 두 카드가 들어옵니다.
+- 1024 원본은 둥근 사각 바깥 모서리를 딥그린(#071f19)으로 채운 불투명 전체 채움이라 maskable 아이콘 안전 영역
+  (가운데 80% 원) 안에 스페이드가 들어옵니다.
 
-실행: python3 projects/classic-games/tools/make_icons.py
+실행: python3 tools/make_icons.py
 """
 from pathlib import Path
 from PIL import Image
