@@ -163,7 +163,7 @@
   function applySize() {
     if (!boardEl || !state) return;
     var s = cardSize();
-    boardEl.style.setProperty('--cw', s.cw + 'px');
+    MD.setCardWidth(boardEl, s.cw);
     boardEl.style.setProperty('--ch', s.ch + 'px');
     boardEl.style.setProperty('--mem-gap', s.gap + 'px');
     boardEl.style.setProperty('--mem-cols', String(state.cols));

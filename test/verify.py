@@ -2388,7 +2388,7 @@ def test_html_static():
           and "피라미드" in man and "로직 그리드" in man and "12종" in man
           and "pyramid.html" in sw and "logic-grid.html" in sw and "memory.html" in sw and "js/pyramid.js" in sw and "js/logic-grid.js" in sw and "js/memory.js" in sw
           and "daily-puzzle.html" in sw and "guides.html" in sw and "js/daily-puzzle.js" in sw and "js/guides.js" in sw
-          and "js/mine-field-pool.js" in sw and "assets/og-cover.png" in sw and "20261230c" in sw)
+          and "js/mine-field-pool.js" in sw and "assets/og-cover.png" in sw and "20261230d" in sw)
     # 화면 단순화(20261223a): 시스템 테마 버튼 삭제 · 홈 중복 섹션 삭제 · 초슬림 푸터 · 사이드바 하단 정리
     html_files = sorted(PROJECT.glob("*.html"))
     theme_bad = [f.name for f in html_files if f.read_text(encoding="utf-8").count("theme-switch-btn") != 2 or 'data-theme-value="system"' in f.read_text(encoding="utf-8") or "시스템</button>" in f.read_text(encoding="utf-8")]
@@ -2408,15 +2408,15 @@ def test_html_static():
     home_txt = (PROJECT / "index.html").read_text(encoding="utf-8")
     check(cat, "홈 HTML: 데일리·내 기록·최근 플레이·접힌 소개/FAQ·플레이 버튼 삭제",
           all(x not in home_txt for x in ['id="daily"', 'id="records"', "recordsGrid", "recentList", "daily-link", "homeMore", "home-faq", '<span class="go">', "플레이 →"])
-          and home_txt.count('data-card-stat=') == 12 and "v=20261230c" in home_txt)
+          and home_txt.count('data-card-stat=') == 12 and "v=20261230d" in home_txt)
     check(cat, "홈 HTML 개편 요소: 태그라인·큰 버튼·장면 영역·차별점·접힌 업데이트 · 이어하기/내 전적 박스 없음",
           "부담 없는 한 판, 가볍게 머리를 식히며 쉬어 가는 12종 게임." in home_txt and 'id="btn-3min"' in home_txt and 'href="daily-puzzle.html"' in home_txt
           and 'id="sceneArea"' in home_txt and 'id="sceneGrid"' in home_txt and 'class="diff-line"' in home_txt
           and 'id="quickPlay"' in home_txt and 'id="quickGo"' in home_txt and 'id="homeStreak"' in home_txt and 'id="homeBadges"' in home_txt
           and 'id="updatesDetails"' in home_txt and '<details class="updates-details"' in home_txt and 'class="gc-preview-svg"' in home_txt and "큰 글씨" in home_txt and "무료 12종" in home_txt
           and all(x not in home_txt for x in ['id="continueArea"', 'id="continueGrid"', 'id="progressHead"', 'id="statsDetails"', 'id="stats-summary"', 'id="btn-backup"', 'id="btn-daily-cal"', 'data-stat-cell', 'id="stats"', 'class="home-stats"', "이어하기"]))
-    ver_bad = [f.name for f in html_files if "v=20261230c" not in f.read_text(encoding="utf-8") or "v=20261225e" in f.read_text(encoding="utf-8") or "v=20261225d" in f.read_text(encoding="utf-8") or "v=20261225c" in f.read_text(encoding="utf-8") or "v=20261225b" in f.read_text(encoding="utf-8") or "v=20261224i" in f.read_text(encoding="utf-8") or "v=20261224h" in f.read_text(encoding="utf-8") or "v=20261224g" in f.read_text(encoding="utf-8") or "v=20261224f" in f.read_text(encoding="utf-8") or "v=20261224e" in f.read_text(encoding="utf-8") or "v=20261224d" in f.read_text(encoding="utf-8") or "v=20261223i" in f.read_text(encoding="utf-8")]
-    check(cat, "모든 HTML 캐시 버스팅 v=20261230c", not ver_bad, str(ver_bad))
+    ver_bad = [f.name for f in html_files if "v=20261230d" not in f.read_text(encoding="utf-8") or "v=20261225e" in f.read_text(encoding="utf-8") or "v=20261225d" in f.read_text(encoding="utf-8") or "v=20261225c" in f.read_text(encoding="utf-8") or "v=20261225b" in f.read_text(encoding="utf-8") or "v=20261224i" in f.read_text(encoding="utf-8") or "v=20261224h" in f.read_text(encoding="utf-8") or "v=20261224g" in f.read_text(encoding="utf-8") or "v=20261224f" in f.read_text(encoding="utf-8") or "v=20261224e" in f.read_text(encoding="utf-8") or "v=20261224d" in f.read_text(encoding="utf-8") or "v=20261223i" in f.read_text(encoding="utf-8")]
+    check(cat, "모든 HTML 캐시 버스팅 v=20261230d", not ver_bad, str(ver_bad))
     tag_bad = [f.name for f in html_files if "잠깐 쉬어가는 한 판" in f.read_text(encoding="utf-8") or "막히면 이유까지 알려드립니다" in f.read_text(encoding="utf-8")]
     og_src = (PROJECT / "tools" / "make_og.py").read_text(encoding="utf-8")
     check(cat, "태그라인 교체(20261228c): 새 문구 ‘부담 없는 한 판, 가볍게 머리를 식히며 쉬어 가는 12종 게임.’ 홈 반영 · 옛 태그라인 모든 HTML 0건 · make_og.py HEAD2 동일 · ‘지금 바로 한 판’ 문구 유지",
@@ -2645,7 +2645,7 @@ def test_upgrades(browser):
       const cs = getComputedStyle(b);
       return { bg: cs.backgroundImage, uid: b.dataset.uid, before: getComputedStyle(b, '::before').maskImage, after: getComputedStyle(b, '::after').maskImage };
     }""")
-    check(cat, "클론다이크 카드 뒷면: 딥그린 그라데이션 + 금색 이중 테두리·귀면와 자체 SVG 마스크", back and "gradient" in back["bg"] and back["uid"] == "__stock" and "svg" in back["after"] and "svg" in back["before"], str(back and {k: str(back[k])[:70] for k in ("uid", "before", "after")}))
+    check(cat, "클론다이크 카드 뒷면: 흰색 바탕 그라데이션 + 금색 이중 테두리·녹색 귀면와 자체 SVG 마스크", back and "gradient" in back["bg"] and back["uid"] == "__stock" and "svg" in back["after"] and "svg" in back["before"], str(back and {k: str(back[k])[:70] for k in ("uid", "before", "after")}))
     kinfo = page.evaluate(KL_INFO_JS)
     kd = kinfo["drag"]
     check(cat, "클론다이크: 해법 검증된 판 · 드래그 가능한 이동 존재", kinfo["verified"] and kd is not None, str(kd))
@@ -7913,10 +7913,10 @@ def test_20261225b_toolbar_preview(browser):
     ng = by_idx["logic-grid"]; g48 = by_idx["memory"]
     check(cat, "프리셀 미리보기: 빈칸 4(+표시) · 홈칸 4(무늬 워터마크+A) · 카드 8열에 랭크(K·Q·J·10·A…)와 빨강/검정 무늬(♠♥♦♣)",
           fc.count("h9") >= 4 and fc.count('opacity="0.40">A</text>') == 4 and all(s in fc for s in ("♠", "♥", "♦", "♣")) and all(t in fc for t in (">K<", ">Q<", ">J<", ">10<", ">A<")), f"len={len(fc)}")
-    check(cat, "클론다이크 미리보기: 뒷면 딥그린+금색 이중 테두리+미니 귀면와 도안(스톡·층) · 남은 장수 배지 24 · 7열 계단식(빈칸 점선) · 랭크·무늬",
-          "url(#pvkl-bk)" in kl and "#0c5742" in kl and kl.count("#d9b45a") >= 2 and "#f3ebd0" in kl and ">24</text>" in kl and all(t in kl for t in (">J<", ">10<", ">7<", ">5<")) and kl.count("stroke-dasharray") >= 1 and "♠" in kl and "♥" in kl)
-    check(cat, "스파이더 미리보기: 뒷면 딥그린+금색 이중 테두리+미니 귀면와 층 + 10열 앞면 카드(Q·10·9·8·J·5·A…) · 스톡 더미",
-          "url(#pvsp-bk)" in sp and "#0c5742" in sp and "#d9b45a" in sp and "#f3ebd0" in sp and all(t in sp for t in (">Q<", ">10<", ">J<", ">A<")) and "♠" in sp and sp.count("<text") >= 30)
+    check(cat, "클론다이크 미리보기: 뒷면 흰색 바탕+금색 이중 테두리+녹색 미니 귀면와 도안(스톡·층) · 남은 장수 배지 24 · 7열 계단식(빈칸 점선) · 랭크·무늬",
+          "url(#pvkl-bk)" in kl and 'fill="#ffffff"' in kl and kl.count("#b8892c") >= 2 and "#0e4d3a" in kl and ">24</text>" in kl and all(t in kl for t in (">J<", ">10<", ">7<", ">5<")) and kl.count("stroke-dasharray") >= 1 and "♠" in kl and "♥" in kl)
+    check(cat, "스파이더 미리보기: 뒷면 흰색 바탕+금색 이중 테두리+녹색 미니 귀면와 층 + 10열 앞면 카드(Q·10·9·8·J·5·A…) · 스톡 더미",
+          "url(#pvsp-bk)" in sp and 'fill="#ffffff"' in sp and "#b8892c" in sp and "#0e4d3a" in sp and all(t in sp for t in (">Q<", ">10<", ">J<", ">A<")) and "♠" in sp and sp.count("<text") >= 30)
     check(cat, "스도쿠 미리보기: 3×3 굵은 경계선 · 문제 숫자(진한 남색) + 입력 숫자(파랑) + 선택 칸 하이라이트 + 메모 작은 숫자",
           su.count('stroke-width="1.50"') >= 2 and "#1e293b" in su and "#2563eb" in su and "#93c5fd" in su and ('font-size="6.2"' in su or 'font-size="6.20"' in su) and 'stroke="#1d4ed8"' in su)
     check(cat, "지뢰찾기 미리보기: 소프트 타일(#dff0e6·#bcd6c8) · 열린 흰 칸(#ffffff) · 자체 숫자 팔레트(틸 #0f766e·바이올렛 #6d28d9·로즈 #be185d) · 틸 깃발 · 레이더 핑 · 입체 베벨/그라데이션 0건",
@@ -7938,8 +7938,8 @@ def test_20261225b_toolbar_preview(browser):
     check(cat, "로직 그리드 미리보기: 행·열 숫자 단서 + 픽셀 그림(초록 칸 #1f8a5a/#2fa36d) + X 표시(#b45309) + 완성 그림 제목",
           "#1f8a5a" in ng and "#2fa36d" in ng and "#b45309" in ng and "로직 그리드" in ng and "완성하면 그림이!" in ng
           and ng.count("<text") >= 20 and ng.count("<rect") >= 80 and len(ng) >= 5000, f"len={len(ng)}")
-    check(cat, "기억력 카드 미리보기: 4×3 카드 판 · 카드 뒷면 딥그린+금색 이중 테두리+미니 귀면와(pvmm-bk) · 맞힌 짝 금색 테두리(#fde047) · 앞면 카드(♠♥♦ Q·7·A) · 문구",
-          "pvmm-bk" in g48 and "#0c5742" in g48 and "#d9b45a" in g48 and "#f3ebd0" in g48 and "#fde047" in g48 and "두 장씩 뒤집어 같은 짝을 찾아요!" in g48 and "♠" in g48 and "♥" in g48 and "♦" in g48
+    check(cat, "기억력 카드 미리보기: 4×3 카드 판 · 카드 뒷면 흰색 바탕+금색 이중 테두리+녹색 미니 귀면와(pvmm-bk) · 맞힌 짝 금색 테두리(#fde047) · 앞면 카드(♠♥♦ Q·7·A) · 문구",
+          "pvmm-bk" in g48 and 'fill="#ffffff"' in g48 and "#b8892c" in g48 and "#0e4d3a" in g48 and "#fde047" in g48 and "두 장씩 뒤집어 같은 짝을 찾아요!" in g48 and "♠" in g48 and "♥" in g48 and "♦" in g48
           and all(t in g48 for t in (">Q<", ">7<", ">A<")) and g48.count("#fde047") >= 5, f"len={len(g48)}")
 
 
@@ -8670,102 +8670,167 @@ def test_20261225d_landscape_modal(browser):
         c3.close()
 
 
-def test_20261230c_simple_spade(browser):
-    """20261230c — 단순 흰 스페이드 아이콘(딥그린 둥근 사각 배경 + 흰 스페이드 하나) 회귀 테스트.
-    favicon.svg 자체 제작·금색/뇌/카드 0, 16·32px 실루엣(뾰족한 꼭지·넓은 로브·좁은 줄기·받침) 가독성,
-    PNG 아이콘·OG 아이콘 영역에 금색·청록 0, 문서 기록 확인."""
+def test_20261230d_small_card_motif(browser):
+    """20261230d — 작은 카드(--cw ≤ 72px)에서만 카드 뒷면 귀면와 모티프를 카드 폭의 80~82%로 확대.
+    일반·데스크톱 카드는 58~59% 유지 · 모바일 390px 클론다이크(≈51px)·스파이더(≈35px)는 81% · 금색 이중 테두리 안쪽 여백 유지."""
+    cat = "20261230d 작은 카드 귀면와 확대"
+    css = (PROJECT / "assets" / "styles.css").read_text(encoding="utf-8")
+    gc = (PROJECT / "assets" / "games-common.js").read_text(encoding="utf-8")
+    check(cat, "CSS: 일반 카드 ::after 폭 var(--cw)*0.592 · 작은 카드(.cw-small) ::after 폭 var(--cw)*0.81(높이 1366/1564 비율) · 금색 이중 테두리 마스크(--gw-frame)는 그대로",
+          "width: calc(var(--cw) * 0.592);" in css and ".cw-small .playing-card.back::after" in css
+          and "width: calc(var(--cw) * 0.81); height: calc(var(--cw) * 0.81 * 1366 / 1564);" in css,
+          str(css.count("width: calc(var(--cw) * 0.81)")))
+    check(cat, "games-common.js: setCardWidth(el, cw)가 --cw 설정과 함께 cw ≤ 72(SMALL_CARD_CW)일 때만 .cw-small 클래스를 토글 · 클론다이크·스파이더·프리셀·피라미드·기억력이 그 함수 사용",
+          "function setCardWidth(el, cw)" in gc and "SMALL_CARD_CW = 72" in gc
+          and "el.classList.toggle('cw-small', cw <= SMALL_CARD_CW)" in gc and "setCardWidth: setCardWidth" in gc
+          and all(("MD.setCardWidth(" in (PROJECT / "js" / f).read_text(encoding="utf-8"))
+                  for f in ("klondike.js", "spider.js", "free-cells.js", "pyramid.js", "memory.js")))
+
+    PROBE = """(sel) => { const c = document.querySelector(sel); if (!c) return null;
+      const af = getComputedStyle(c, '::after'); const bf = getComputedStyle(c, '::before'); const cs = getComputedStyle(c);
+      const w = c.getBoundingClientRect().width; const board = c.closest('.game-board');
+      return { w: +w.toFixed(2), cw: parseFloat(cs.getPropertyValue('--cw')), afterW: parseFloat(af.width), afterH: parseFloat(af.height),
+               afterBg: af.backgroundColor, beforeBg: bf.backgroundColor, afterMask: af.maskImage.slice(-46), beforeMask: bf.maskImage.slice(0, 24),
+               small: board ? board.classList.contains('cw-small') : false, ratio: +(parseFloat(af.width) / w).toFixed(4) }; }"""
+
+    # ---- 데스크톱 1440: 일반 카드 58~59% 유지 ----
+    dc = browser.new_context(viewport={"width": 1440, "height": 900})
+    dp = dc.new_page(); attach_listeners(dp, "smallmotif-d"); dp.set_default_timeout(9000)
+    goto(dp, "klondike.html?test=1", "smallmotif-dk"); dp.wait_for_timeout(1300)
+    dk = dp.evaluate(PROBE, ".stock-pile .playing-card.back")
+    check(cat, "데스크톱 1440 클론다이크 덱 카드: --cw 100px 이상 · .cw-small 없음 · 귀면와 폭 55~62%(일반 58~59% 유지) · 흰색 바탕(#f5f7f6) · 금테 #b8892c · 녹색 귀면와 #0e4d3a",
+          dk and dk["cw"] > 100 and not dk["small"] and 0.55 <= dk["ratio"] <= 0.62
+          and dk["afterBg"] == "rgb(14, 77, 58)" and dk["beforeBg"] == "rgb(184, 137, 44)"
+          and "card-back-gwimyeonwa.svg" in dk["afterMask"] and "svg" in dk["beforeMask"], str(dk))
+    dc.close()
+
+    # ---- 모바일 390×844: 클론다이크·스파이더 작은 카드 81% ----
+    mc = browser.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=2, is_mobile=True, has_touch=True)
+    mp = mc.new_page(); attach_listeners(mp, "smallmotif-m"); mp.set_default_timeout(9000)
+    goto(mp, "klondike.html?test=1", "smallmotif-mk"); mp.wait_for_timeout(1300)
+    mk = mp.evaluate(PROBE, ".stock-pile .playing-card.back")
+    check(cat, "모바일 390 클론다이크(카드 폭 ≈51px): .cw-small 적용 · 귀면와 폭 80~82%(81%) · 마스크 박스 0.81×카드폭이 금색 안쪽 테두리(5.7% 인셋) 안에 들어와 좌우 여백 약 3.8% 유지 · 흰 바탕·금테·녹색 귀면와 색 유지",
+          mk and mk["cw"] <= 72 and mk["small"] and 0.80 <= mk["ratio"] <= 0.82
+          and mk["afterBg"] == "rgb(14, 77, 58)" and mk["beforeBg"] == "rgb(184, 137, 44)"
+          and "card-back-gwimyeonwa.svg" in mk["afterMask"] and "svg" in mk["beforeMask"]
+          and mk["afterW"] <= mk["w"] * 0.82 and abs(mk["afterH"] - mk["afterW"] * 1366 / 1564) <= 0.6, str(mk))
+    goto(mp, "spider.html?test=1", "smallmotif-ms"); mp.wait_for_timeout(1800)
+    ms = mp.evaluate(PROBE, "#tabRow .playing-card.back")
+    check(cat, "모바일 390 스파이더(카드 폭 ≈35px): .cw-small 적용 · 귀면와 폭 80~82%(81%) · 금테 안쪽 여백 유지 · 흰 바탕·금테·녹색 귀면와 색 유지",
+          ms and ms["cw"] <= 72 and ms["small"] and 0.80 <= ms["ratio"] <= 0.82
+          and ms["afterBg"] == "rgb(14, 77, 58)" and ms["beforeBg"] == "rgb(184, 137, 44)"
+          and "card-back-gwimyeonwa.svg" in ms["afterMask"] and ms["afterW"] <= ms["w"] * 0.82, str(ms))
+    mc.close()
+
+
+def test_20261230d_icon_tile(browser):
+    """20261230d — 정준 님 홈 화면 아이콘(아이보리 타일 + 초록 스페이드 + 금빛 스파클) 반영 회귀 테스트.
+    favicon.svg 자체 제작(딥그린 둥근 사각 배경 #276c4d→#0e332a · 아이보리 둥근 사각 타일 · 초록 스페이드 · 금빛 4각 별 스파클),
+    16·32·64px 실루엣(타일 가운데를 초록 스페이드가 파고듦), PNG 아이콘·OG 아이콘 영역 색 분포, 문서 기록 확인."""
     from PIL import Image
-    cat = "20261230c 단순 흰 스페이드 아이콘"
+    cat = "20261230d 아이보리 타일·초록 스페이드 아이콘"
     fav = (PROJECT / "assets" / "favicon.svg").read_text(encoding="utf-8")
-    check(cat, "favicon.svg: 128×128 자체 SVG — 딥그린 둥근 사각(#0e3a2f→#071f19, rx=28) + 흰색 스페이드 경로 1개(#ffffff) · 금색/뇌/카드 경로·외부 링크 0",
+    check(cat, "favicon.svg: 128×128 자체 SVG — 딥그린 둥근 사각(#276c4d→#0e332a, rx=28) + 아이보리 타일(x=25.6·76.8 정사각, 림 #f8f2e4→#cbb898 · 면 #fefcf6→#eee6d2) + 초록 스페이드(M64 44.4 · #4b916d→#16452f · 테두리 #17422f) + 금빛 스파클(M77.6 42.8 · #fae9ae→#c99e52) · 옛 단순 흰 스페이드/뇌/두 카드·외부 링크 0",
           'width="128" height="128"' in fav and 'viewBox="0 0 128 128"' in fav
-          and 'rx="28"' in fav and '#0e3a2f' in fav and '#071f19' in fav and 'fill="#ffffff"' in fav
-          and fav.count("<path ") == 1 and "M 64 14" in fav and "L 81 112" in fav
-          and not any(x in fav for x in ["#0b4632", "#042217", "#073123", "#031b13", "#fae08c", "#dfb14a", "#b48322",
-                                          "#2ec7c4", "#0b7b7a", "M 41 18", "M 45 18", "M 98 46", "href", "brain", "<image", "<script"]),
+          and 'rx="28"' in fav and '#276c4d' in fav and '#0e332a' in fav
+          and 'x="25.6" y="25.6" width="76.8" height="76.8" rx="12.2"' in fav and '#f8f2e4' in fav and '#cbb898' in fav
+          and '#fefcf6' in fav and '#eee6d2' in fav
+          and 'M64 44.4' in fav and 'fill="url(#cmb-spade)"' in fav and '#17422f' in fav
+          and 'M77.6 42.8' in fav and 'fill="url(#cmb-spark)"' in fav and '#c99e52' in fav
+          and not any(x in fav for x in ["M 64 14", 'fill="#ffffff"', "M 41 18", "M 98 46", "brain", "href", "<image", "<script"]),
           fav[:80])
     ctx = browser.new_context(viewport={"width": 800, "height": 500})
-    page = ctx.new_page(); attach_listeners(page, "spade30b")
+    page = ctx.new_page(); attach_listeners(page, "tile30d")
     page.set_content("<!doctype html><html><body></body></html>")
     prof = page.evaluate("""async (svgText) => {
       const img = new Image(); img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgText); await img.decode();
       const out = {};
       for (const s of [16, 32, 64]) {
         const c = document.createElement('canvas'); c.width = s; c.height = s; const cx = c.getContext('2d'); cx.drawImage(img, 0, 0, s, s);
-        const d = cx.getImageData(0, 0, s, s).data; const rows = []; let white = 0, gold = 0, teal = 0, transparent = 0;
+        const d = cx.getImageData(0, 0, s, s).data; const creamRows = []; let cream = 0, gold = 0, dark = 0, transparent = 0;
         for (let y = 0; y < s; y++) { let n = 0;
-          for (let x = 0; x < s; x++) { const i = (y*s+x)*4; const r=d[i], g=d[i+1], b=d[i+2], a=d[i+3];
+          for (let x = 0; x < s; x++) { const i = (y * s + x) * 4; const r = d[i], g = d[i+1], b = d[i+2], a = d[i+3];
             if (a < 20) { transparent++; continue; }
-            if (r > 200 && g > 200 && b > 200) { white++; n++; }
-            else if (r > 120 && r > g + 15 && r > b + 40) gold++;
-            else if (b > 120 && g > 120 && r < 80) teal++;
+            if (r > 200 && g > 190 && b > 150) { cream++; n++; }
+            else if (r - b > 40 && r > 150 && g > 110) gold++;
+            else dark++;
           }
-          rows.push(n);
+          creamRows.push(n);
         }
-        const nz = rows.map((v, i) => v > 0 ? i : -1).filter(i => i >= 0);
-        out[s] = { rows, white, gold, teal, transparent, first: nz[0], last: nz[nz.length - 1], max: Math.max(...rows) };
+        const px = (fx, fy) => { const i = (Math.round(s * fy / 128) * s + Math.round(s * fx / 128)) * 4; return [d[i], d[i+1], d[i+2], d[i+3]]; };
+        out[s] = { creamRows, cream, gold, dark, transparent, spade: px(64, 64), tile: px(64, 38), spark: px(77.6, 47.6), bg: px(8, 64) };
       }
       return out;
     }""", fav)
     p16 = prof["16"]; p32 = prof["32"]; p64 = prof["64"]
-    mid16 = p16["rows"][7:13]
-    check(cat, "16px 실루엣: 위 3행 여백 뒤 꼭지 2px로 시작 · 가운데 로브 폭 10~12px · 맨 아래 줄기 2px로 좁아짐 · 흰 픽셀 70개 이상 · 금색/청록 0",
-          p16["white"] >= 70 and p16["first"] >= 2 and p16["rows"][p16["first"]] <= 2
-          and p16["max"] >= 10 and min(mid16) >= 10 and 1 <= p16["rows"][p16["last"]] <= 3
-          and p16["gold"] == 0 and p16["teal"] == 0, str(p16))
-    check(cat, "32px 실루엣: 꼭지 2px → 로브 최대 20px 이상 → 맨 아래 받침 2~8px · 흰 픽셀 250개 이상 · 64px 둥근 모서리 투명 픽셀 존재",
-          p32["first"] >= 2 and p32["rows"][p32["first"]] <= 2 and p32["max"] >= 20
-          and 2 <= p32["rows"][p32["last"]] <= 8 and p32["white"] >= 250 and p32["gold"] == 0 and p32["teal"] == 0
-          and p64["transparent"] > 0 and p64["gold"] == 0 and p64["teal"] == 0,
-          str({"p32": {k: p32[k] for k in ("first", "last", "max", "white", "gold", "teal")}, "p64": {k: p64[k] for k in ("white", "transparent", "gold", "teal")}}))
+    r16 = p16["creamRows"]
+    check(cat, "16px 실루엣: 위 3행 배경만 → 4~12행 아이보리 타일(최대 10px) · 가운데 7~9행은 초록 스페이드가 파고들어 타일 픽셀 7px 이하로 줄어듦 · 타일 픽셀 60개 이상 · 금빛 스파클 1px 이상",
+          r16[0] == 0 and r16[1] == 0 and r16[2] == 0 and r16[3] >= 5 and max(r16) == 10
+          and all(r16[y] <= 7 for y in (7, 8, 9)) and r16[11] >= 8 and r16[12] == 0
+          and p16["cream"] >= 60 and p16["gold"] >= 1 and p16["dark"] >= 120 and p16["transparent"] <= 12
+          and p16["spade"][1] > p16["spade"][0] and p16["tile"][0] > 190 and p16["bg"][1] > p16["bg"][0],
+          str({k: p16[k] for k in ("creamRows", "cream", "gold", "dark", "transparent")}))
+    r32 = p32["creamRows"]
+    check(cat, "32px: 7~24행 타일(최대 18px) · 가운데 12~21행 최소 10px 이하로 스페이드 보임 · 타일 픽셀 220개 이상 · 금빛 1px 이상 · 둥근 모서리 투명 픽셀 존재",
+          max(r32) == 18 and r32[7] >= 16 and r32[24] >= 14 and min(r32[12:22]) <= 10
+          and p32["cream"] >= 220 and p32["gold"] >= 1 and p32["transparent"] > 0
+          and p32["spark"][0] > 200 and p32["spark"][0] - p32["spark"][2] > 30
+          and p32["spade"][1] > p32["spade"][0] and p32["spade"][0] < 90,
+          str({k: p32[k] for k in ("creamRows", "cream", "gold", "transparent", "spade", "spark")}))
+    check(cat, "64px: 아이보리 타일 900px 이상 · 금빛 스파클 20px 이상 · 둥근 모서리 투명 픽셀 80px 이상 · 가운데는 초록 스페이드(g>r, r<90) · 타일 위쪽은 아이보리(r>200)",
+          p64["cream"] >= 900 and p64["gold"] >= 20 and p64["transparent"] >= 80
+          and p64["spade"][1] > p64["spade"][0] and p64["spade"][0] < 90
+          and p64["tile"][0] > 200 and p64["tile"][2] > 150 and p64["bg"][1] > p64["bg"][0],
+          str({k: p64[k] for k in ("cream", "gold", "transparent", "spade", "tile", "bg")}))
+
     im = Image.open(PROJECT / "assets" / "icon-512.png").convert("RGB")
     w = h = 512; px = im.load()
-    nw = ng = ngold = nteal = 0
+    ncream = ngold = 0
     for y in range(0, h, 2):
         for x in range(0, w, 2):
             r, g, b = px[x, y]
-            if r > 235 and g > 235 and b > 235: nw += 1
-            elif r > 120 and r > g + 15 and r > b + 40: ngold += 1
-            elif b > 120 and g > 120 and r < 80: nteal += 1
-            else: ng += 1
+            if r > 200 and g > 190 and b > 150: ncream += 1
+            elif r - b > 40 and r > 150 and g > 110: ngold += 1
     tot = (w // 2) * (h // 2)
-    wpct = nw / tot * 100
-    check(cat, "icon-512.png: 흰 스페이드 30~45% · 딥그린 배경 55~70% · 금색 0 · 청록 0 · 가운데·로브·줄기·받침 흰색",
-          ngold == 0 and nteal == 0 and 30 <= wpct <= 45
-          and all(c >= 250 for c in px[256, 256]) and all(c >= 250 for c in px[100, 324])
-          and all(c >= 250 for c in px[256, 430]) and all(c >= 250 for c in px[256, 444])
-          and px[2, 2][1] > px[2, 2][0] and px[256, 470][1] > px[256, 470][0] + 25,
-          str({"white%": round(wpct, 1), "gold": ngold, "teal": nteal}))
+    cpct = ncream / tot * 100; gpct = ngold / tot * 100
+    check(cat, "icon-512.png: 아이보리 타일 24~32% · 금빛 스파클 1~2.2% · 나머지 딥그린 배경·초록 스페이드 — 모서리·아래 배경 딥그린(그라데이션 #276c4d→#0e332a) · 가운데 초록 스페이드 · 타일 위쪽 아이보리 · 스파클 금빛",
+          24 <= cpct <= 32 and 1 <= gpct <= 2.2
+          and px[2, 2][1] > px[2, 2][0] and px[2, 2][0] < 70 and px[2, 2][1] > 90
+          and px[511, 511][1] > px[511, 511][0] and px[511, 511][0] < 40
+          and px[256, 470][1] > px[256, 470][0] and px[256, 470][1] < 100
+          and px[256, 120][0] > 220 and px[256, 120][1] > 210 and px[256, 120][2] > 190
+          and px[256, 256][1] > px[256, 256][0] and px[256, 256][0] < 90 and px[256, 256][1] < 140
+          and px[310, 192][0] > 200 and px[310, 192][0] - px[310, 192][2] > 40,
+          str({"cream%": round(cpct, 1), "gold%": round(gpct, 2), "corner": px[2, 2], "center": px[256, 256]}))
     og = Image.open(PROJECT / "assets" / "og-cover.png").convert("RGB")
     ogb = []
     for name, box in [("좌상단", (58, 60, 150, 152)), ("우하단", (962, 404, 1138, 580))]:
-        cw = cg = cgold = cteal = 0
+        cw = cg = cgold = 0
         for y in range(box[1], box[3]):
             for x in range(box[0], box[2]):
                 r, g, b = og.getpixel((x, y))
-                if r > 235 and g > 235 and b > 235: cw += 1
-                elif r > 120 and r > g + 15 and r > b + 40: cgold += 1
-                elif b > 120 and g > 120 and r < 80: cteal += 1
-                else: cg += 1
-        ogb.append((name, round(cw / (cw + cg + cgold + cteal) * 100, 1), cgold, cteal))
-    check(cat, "og-cover.png 1200×630: 좌상단·우하단 아이콘 영역 모두 흰 스페이드 30~42% · 금색/청록 0 (금색은 헤드라인 글자에만)",
-          og.size == (1200, 630) and all(30 <= p <= 42 and gd == 0 and tl == 0 for _, p, gd, tl in ogb), str(ogb))
+                if r > 200 and g > 190 and b > 150: cw += 1
+                elif r - b > 40 and r > 150 and g > 110: cgold += 1
+                elif g > r: cg += 1
+        ogb.append((name, round(cw / (cw + cg + cgold) * 100, 1), cgold))
+    check(cat, "og-cover.png 1200×630: 좌상단·우하단 아이콘 영역 모두 아이보리 타일 15~35% · 금빛 스파클 픽셀 10개 이상 · 딥그린 배경",
+          og.size == (1200, 630) and all(15 <= p <= 35 and gd >= 10 for _, p, gd in ogb), str(ogb))
     cred = (PROJECT / "CREDITS_AND_RIGHTS.md").read_text(encoding="utf-8")
     readme = (PROJECT / "README.md").read_text(encoding="utf-8")
     rev = (PROJECT / "RIGHTS_REVIEW_2026-12-29.md").read_text(encoding="utf-8")
-    check(cat, "문서: CREDITS·README·RIGHTS_REVIEW에 v=20261230c 단순 흰 스페이드 교체 기록 (딥그린 #0e3a2f→#071f19 · 흰색 #ffffff · 금색 없음)",
-          all(k in cred for k in ["v=20261230c", "단순 스페이드", "흰색 스페이드", "#0e3a2f", "#071f19", "#ffffff", "금색 테두리·금색 그라데이션 없음"])
-          and all(k in readme for k in ["v=20261230c", "단순 흰 스페이드", "딥그린 둥근 사각", "#ffffff"])
-          and all(k in rev for k in ["v=20261230c", "흰색 스페이드", "딥그린 둥근 사각"]))
+    check(cat, "문서: CREDITS·README·RIGHTS_REVIEW에 v=20261230d 홈 화면 아이콘(아이보리 타일 + 초록 스페이드 + 금빛 스파클 · #276c4d→#0e332a) 반영 기록과 카드 뒷면 기본 테마 흰색 바탕(클래식 화이트) 기록",
+          all(k in cred for k in ["v=20261230d", "아이보리 타일", "초록 스페이드", "금빛", "#276c4d", "#0e332a", "클래식 화이트", "#0e4d3a", "#b8892c"])
+          and all(k in readme for k in ["v=20261230d", "아이보리 타일", "초록 스페이드", "클래식 화이트", "#0e4d3a"])
+          and all(k in rev for k in ["v=20261230d", "아이보리 타일", "클래식 화이트"]))
     ctx.close()
 
 
 def test_20261225e_icons(browser):
-    """20261230c — 단순 흰 스페이드 아이콘 적용 확인.
+    """20261230d — 아이보리 타일 + 초록 스페이드 + 금빛 스파클 아이콘 적용 확인.
     PWA 아이콘 3종(512·192·180) 규격·색·원본 LANCZOS 일치, favicon.svg 128×128 자체 벡터,
-    manifest 아이콘 목록, HTML 18개·sw.js 아이콘 링크 ?v=20261230c, CREDITS 기록, 브라우저에서 파비콘 로드·렌더 확인."""
+    manifest 아이콘 목록, HTML 18개·sw.js 아이콘 링크 ?v=20261230d, CREDITS 기록, 브라우저에서 파비콘 로드·렌더 확인."""
     from PIL import Image
-    cat = "20261225e 단순 스페이드 아이콘(20261230c)"
+    cat = "20261225e 아이보리 타일 아이콘(20261230d)"
     src = PROJECT / "tools" / "icon-source-1024.png"
     src_im = Image.open(src).convert("RGB") if src.exists() else None
     icons = [("icon-512.png", 512), ("icon-192.png", 192), ("apple-touch-icon.png", 180)]
@@ -8780,25 +8845,27 @@ def test_20261225e_icons(browser):
           src_im is not None and src_im.size == (1024, 1024) and not dim_bad and not same_bad,
           str((None if src_im is None else src_im.size, dim_bad, same_bad)))
     im512 = Image.open(PROJECT / "assets" / "icon-512.png").convert("RGB")
-    px = {k: im512.getpixel(xy) for k, xy in {"corner": (2, 2), "bg": (20, 256), "below": (256, 470), "center": (256, 256),
-                                              "lobe": (100, 324), "stem": (256, 430), "base": (256, 444)}.items()}
-    check(cat, "아이콘 색: 딥그린 둥근 사각 배경(#0e3a2f→#071f19) · 큰 흰색 스페이드(#ffffff) 하나 — 가운데·로브·줄기·받침 흰색, 금색·청록 없음",
-          px["corner"][1] > px["corner"][0] and px["corner"][2] > px["corner"][0] and max(px["corner"]) < 60
-          and px["bg"][1] > px["bg"][0] + 25 and px["bg"][2] > px["bg"][0] and px["bg"][1] < 90
-          and all(c >= 250 for c in px["center"]) and all(c >= 250 for c in px["lobe"])
-          and all(c >= 250 for c in px["stem"]) and all(c >= 250 for c in px["base"])
-          and px["below"][1] > px["below"][0] + 25, str(px))
+    px = {k: im512.getpixel(xy) for k, xy in {"corner": (2, 2), "bg": (256, 470), "tileTop": (256, 120), "tileL": (120, 256),
+                                              "center": (256, 256), "spark": (310, 192), "rim": (256, 405)}.items()}
+    check(cat, "아이콘 색: 딥그린 둥근 사각 배경(#276c4d→#0e332a) · 아이보리 둥근 타일(#fefcf6→#eee6d2 · 아래 림 #cbb898) · 초록 스페이드(가운데 #226548 계열) · 금빛 스파클 — 네 색 모두 존재",
+          px["corner"][1] > px["corner"][0] and px["corner"][0] < 70 and px["corner"][1] > 95
+          and px["bg"][1] > px["bg"][0] and px["bg"][0] < 40
+          and px["tileTop"][0] > 220 and px["tileTop"][1] > 210 and px["tileTop"][2] > 190
+          and px["tileL"][0] > 220 and px["tileL"][2] > 190
+          and px["rim"][0] > 180 and px["rim"][2] < 190
+          and px["center"][1] > px["center"][0] + 30 and px["center"][0] < 70 and px["center"][1] < 140
+          and px["spark"][0] > 200 and px["spark"][0] - px["spark"][2] > 40, str(px))
     full = Image.open(PROJECT / "assets" / "icon-512.png")
-    check(cat, "아이콘 불투명 전체 채움(투명 없음) · 옛 뇌+스페이드 두 카드/금색 디자인 0건 — 딥그린 둥근 사각 + 흰 스페이드 단일 도안",
+    check(cat, "아이콘 불투명 전체 채움(투명 없음 · RGB) · 모서리까지 딥그린(둥근 사각 바깥 모서리 노치 없음) · 옛 뇌+두 카드/단순 흰 스페이드 도안 0건",
           full.mode == "RGB" and im512.getpixel((0, 0))[1] > im512.getpixel((0, 0))[0]
-          and px["center"][0] > 240 and px["center"] != px["bg"], str(full.mode))
+          and im512.getpixel((511, 511))[1] > im512.getpixel((511, 511))[0]
+          and im512.getpixel((511, 511))[0] < 40, str(full.mode))
     fav = (PROJECT / "assets" / "favicon.svg").read_text(encoding="utf-8")
-    check(cat, "favicon.svg: 단순 흰 스페이드 128×128 벡터 — 딥그린 둥근 사각(#0e3a2f→#071f19, rx=28) · 흰색 스페이드 경로 1개(#ffffff) · 금색·뇌·두 카드 경로 0 · 외부 링크 0",
+    check(cat, "favicon.svg: 128×128 벡터 — 딥그린 둥근 사각(#276c4d→#0e332a, rx=28) · 아이보리 타일 · 초록 스페이드(M64 44.4) · 금빛 스파클(M77.6 42.8) · 옛 뇌/두 카드/단순 흰 스페이드 경로 0 · 외부 링크 0",
           'width="128" height="128"' in fav and 'viewBox="0 0 128 128"' in fav
-          and all(c in fav for c in ["#0e3a2f", "#071f19", "#ffffff", 'rx="28"'])
-          and fav.count("<path ") == 1 and "M 64 14" in fav and "L 81 112" in fav
-          and not any(c in fav for c in ["#0b4632", "#042217", "#073123", "#031b13", "#fae08c", "#dfb14a", "#b48322", "#2ec7c4", "#0b7b7a",
-                                         "M 41 18", "M 45 18", "M 98 46", "#c81e3a", "#fbf7ea", "href"]),
+          and all(c in fav for c in ["#276c4d", "#0e332a", "#f8f2e4", "#fefcf6", "#4b916d", "#16452f", "#fae9ae", 'rx="28"'])
+          and 'M64 44.4' in fav and 'M77.6 42.8' in fav
+          and not any(c in fav for c in ["M 64 14", 'fill="#ffffff"', "M 41 18", "M 98 46", "#fae08c", "#2ec7c4", "brain", "href"]),
           fav[:100])
     man = json.loads((PROJECT / "manifest.json").read_text(encoding="utf-8"))
     got = [(i.get("src"), i.get("sizes"), i.get("type"), i.get("purpose")) for i in man.get("icons", [])]
@@ -8813,16 +8880,16 @@ def test_20261225e_icons(browser):
     html_bad = []
     for f in sorted(PROJECT.glob("*.html")):
         t = f.read_text(encoding="utf-8")
-        if ('href="assets/favicon.svg?v=20261230c"' not in t or 'href="assets/apple-touch-icon.png?v=20261230c"' not in t
-                or 'href="manifest.json?v=20261230c"' not in t or 'href="assets/favicon.svg?v=20261230a"' in t):
+        if ('href="assets/favicon.svg?v=20261230d"' not in t or 'href="assets/apple-touch-icon.png?v=20261230d"' not in t
+                or 'href="manifest.json?v=20261230d"' not in t or 'href="assets/favicon.svg?v=20261230a"' in t):
             html_bad.append(f.name)
-    check(cat, "HTML 18개: favicon.svg · apple-touch-icon.png · manifest.json 링크 모두 ?v=20261230c (이전 ?v=20261230a 0건)", not html_bad, str(html_bad))
+    check(cat, "HTML 18개: favicon.svg · apple-touch-icon.png · manifest.json 링크 모두 ?v=20261230d (이전 ?v=20261230a 0건)", not html_bad, str(html_bad))
     sw = (PROJECT / "sw.js").read_text(encoding="utf-8")
-    check(cat, "sw.js VERSION '20261230c' · 프리캐시에 favicon.svg · icon-192 · icon-512 · apple-touch-icon 포함",
-          "const VERSION = '20261230c';" in sw and all(x in sw for x in ["'assets/favicon.svg'", "'assets/icon-192.png'", "'assets/icon-512.png'", "'assets/apple-touch-icon.png'"]))
+    check(cat, "sw.js VERSION '20261230d' · 프리캐시에 favicon.svg · icon-192 · icon-512 · apple-touch-icon 포함",
+          "const VERSION = '20261230d';" in sw and all(x in sw for x in ["'assets/favicon.svg'", "'assets/icon-192.png'", "'assets/icon-512.png'", "'assets/apple-touch-icon.png'"]))
     cred = (PROJECT / "CREDITS_AND_RIGHTS.md").read_text(encoding="utf-8")
-    check(cat, "CREDITS_AND_RIGHTS.md: v=20261230c 단순 흰 스페이드 아이콘(딥그린 둥근 사각 #0e3a2f→#071f19 · 흰색 #ffffff) · 원본 icon-source-1024.png · LANCZOS · 128×128 벡터 기록",
-          all(k in cred for k in ["단순 스페이드", "흰색 스페이드", "#0e3a2f", "#071f19", "#ffffff", "icon-source-1024.png", "LANCZOS", "128×128", "v=20261230c"]))
+    check(cat, "CREDITS_AND_RIGHTS.md: v=20261230d 아이보리 타일·초록 스페이드·금빛 스파클 아이콘(#276c4d→#0e332a · #f8f2e4/#fefcf6 · #4b916d→#16452f · #fae9ae→#c99e52) · 원본 icon-source-1024.png · LANCZOS · 128×128 벡터 기록",
+          all(k in cred for k in ["아이보리 타일", "초록 스페이드", "금빛 스파클", "#276c4d", "#0e332a", "#fefcf6", "#4b916d", "icon-source-1024.png", "LANCZOS", "128×128", "v=20261230d"]))
 
     # 브라우저: 홈에서 파비콘이 새 버전으로 로드·렌더되고, 아이콘 4종이 HTTP 200으로 받아진다
     ctx = browser.new_context(viewport={"width": 1280, "height": 800})
@@ -8830,49 +8897,49 @@ def test_20261225e_icons(browser):
     goto(page, "index.html", "icon25e")
     info = page.evaluate("""async () => {
       const link = document.querySelector('link[rel="icon"]'), apple = document.querySelector('link[rel="apple-touch-icon"]'), man = document.querySelector('link[rel="manifest"]');
-      const urls = ['assets/favicon.svg?v=20261230c', 'assets/icon-192.png?v=20261230c', 'assets/icon-512.png?v=20261230c', 'assets/apple-touch-icon.png?v=20261230c'];
+      const urls = ['assets/favicon.svg?v=20261230d', 'assets/icon-192.png?v=20261230d', 'assets/icon-512.png?v=20261230d', 'assets/apple-touch-icon.png?v=20261230d'];
       const res = {};
       for (const u of urls) { const r = await fetch(u, {cache: 'no-store'}); res[u] = { status: r.status, type: (r.headers.get('content-type') || '').split(';')[0], len: (await r.blob()).size }; }
-      const svg = await fetch('assets/favicon.svg?v=20261230c').then(r => r.text());
-      const img = new Image(); img.src = 'assets/favicon.svg?v=20261230c'; await img.decode();
+      const svg = await fetch('assets/favicon.svg?v=20261230d').then(r => r.text());
+      const img = new Image(); img.src = 'assets/favicon.svg?v=20261230d'; await img.decode();
       const c = document.createElement('canvas'); c.width = 64; c.height = 64; const cx = c.getContext('2d'); cx.drawImage(img, 0, 0, 64, 64);
-      const d = cx.getImageData(0, 0, 64, 64).data; let white = 0, green = 0, gold = 0, teal = 0, transparent = 0;
+      const d = cx.getImageData(0, 0, 64, 64).data; let cream = 0, green = 0, gold = 0, transparent = 0;
       for (let i = 0; i < d.length; i += 4) { const r = d[i], g = d[i+1], b = d[i+2], a = d[i+3];
-        if (a < 10) transparent++; else if (r > 200 && g > 200 && b > 200) white++; else if (r > 120 && r > g + 15 && r > b + 40) gold++; else if (b > 120 && g > 120 && r < 80) teal++; else if (g >= r && g >= b) green++; }
+        if (a < 10) transparent++; else if (r > 200 && g > 190 && b > 150) cream++; else if (r - b > 40 && r > 150 && g > 110) gold++; else if (g >= r) green++; }
       return { icon: link ? link.getAttribute('href') : '', apple: apple ? apple.getAttribute('href') : '', manifest: man ? man.getAttribute('href') : '',
-               res, img: { w: img.naturalWidth, h: img.naturalHeight }, spade: svg.indexOf('M 64 14') >= 0 && svg.indexOf('#ffffff') >= 0,
-               old: svg.indexOf('#c81e3a') >= 0 || svg.indexOf('M 98 46') >= 0 || svg.indexOf('#fae08c') >= 0,
-               px: { white, green, gold, teal, transparent } };
+               res, img: { w: img.naturalWidth, h: img.naturalHeight }, tile: svg.indexOf('M64 44.4') >= 0 && svg.indexOf('#fefcf6') >= 0,
+               old: svg.indexOf('M 64 14') >= 0 || svg.indexOf('#c81e3a') >= 0 || svg.indexOf('M 98 46') >= 0 || svg.indexOf('#fae08c') >= 0,
+               px: { cream, green, gold, transparent } };
     }""")
     ok_res = all(v["status"] == 200 and v["len"] > 250 for v in info["res"].values())
     tc = {u: v["type"] for u, v in info["res"].items()}
-    check(cat, "브라우저 홈: <link rel=icon>·apple-touch-icon·manifest href = ?v=20261230c · 아이콘 4종 fetch 200(image/svg+xml · image/png) · SVG가 128×128로 디코드",
-          info["icon"] == "assets/favicon.svg?v=20261230c" and info["apple"] == "assets/apple-touch-icon.png?v=20261230c" and info["manifest"] == "manifest.json?v=20261230c"
-          and ok_res and tc.get("assets/favicon.svg?v=20261230c") == "image/svg+xml"
+    check(cat, "브라우저 홈: <link rel=icon>·apple-touch-icon·manifest href = ?v=20261230d · 아이콘 4종 fetch 200(image/svg+xml · image/png) · SVG가 128×128로 디코드",
+          info["icon"] == "assets/favicon.svg?v=20261230d" and info["apple"] == "assets/apple-touch-icon.png?v=20261230d" and info["manifest"] == "manifest.json?v=20261230d"
+          and ok_res and tc.get("assets/favicon.svg?v=20261230d") == "image/svg+xml"
           and all(tc.get(u) == "image/png" for u in tc if u.endswith(".png"))
-          and info["img"] == {"w": 128, "h": 128} and info["spade"] and not info["old"], str({"icon": info["icon"], "res": info["res"], "img": info["img"]}))
-    check(cat, "favicon.svg 64×64 캔버스 렌더: 흰 스페이드 픽셀 존재 · 딥그린 배경 · 금색/청록 0 · 둥근 모서리 투명 픽셀 존재(빈 이미지 아님)",
-          info["px"]["white"] > 80 and info["px"]["green"] > 300 and info["px"]["gold"] == 0 and info["px"]["teal"] == 0
-          and info["px"]["transparent"] > 0, str(info["px"]))
+          and info["img"] == {"w": 128, "h": 128} and info["tile"] and not info["old"], str({"icon": info["icon"], "res": info["res"], "img": info["img"]}))
+    check(cat, "favicon.svg 64×64 캔버스 렌더: 아이보리 타일 900px 이상 · 금빛 스파클 20px 이상 · 딥그린/초록 1500px 이상 · 둥근 모서리 투명 픽셀 존재(빈 이미지 아님)",
+          info["px"]["cream"] >= 900 and info["px"]["gold"] >= 20 and info["px"]["green"] >= 1500
+          and 0 < info["px"]["transparent"] < 400, str(info["px"]))
     try:
         page.set_viewport_size({"width": 560, "height": 240})
         page.set_content("<body style='margin:0;background:#8a8f8c;height:240px;box-sizing:border-box;display:flex;gap:16px;align-items:flex-end;padding:16px;font:12px sans-serif;color:#fff'>" + "".join(
-            f"<div style='text-align:center'><img src='{BASE}assets/favicon.svg?v=20261230c' width='{s}' height='{s}' style='display:block'><div>{s}px</div></div>" for s in (16, 32, 64, 128, 180)) + "</body>")
+            f"<div style='text-align:center'><img src='{BASE}assets/favicon.svg?v=20261230d' width='{s}' height='{s}' style='display:block'><div>{s}px</div></div>" for s in (16, 32, 64, 128, 180)) + "</body>")
         page.wait_for_timeout(350)
-        shot(page, "20261230c-favicon-sizes")
+        shot(page, "20261230d-favicon-sizes")
     except Exception:
         pass
     ctx.close()
 
 
 # ---------------------------------------------------------------------------
-# 20261227a · 페이지 안 브랜드 로고(헤더·사이드바) — 20261230c 단순 흰 스페이드
+# 20261227a · 페이지 안 브랜드 로고(헤더·사이드바) — 20261230d 아이보리 타일 + 초록 스페이드 + 금빛 스파클
 # ---------------------------------------------------------------------------
 def test_20261225f_logo(browser):
-    """20261230c — 상단 헤더·사이드바 브랜드 로고를 단순 흰 스페이드 인라인 SVG로 교체 확인.
-    HTML 18개 전수(로고 자리 2곳 · 그라데이션 id 2개 겹침 0 · 옛 뇌+카드 로고 0), styles.css, 빌더, 브라우저
-    라이트·다크·모바일에서 크기(40·36)와 캔버스 렌더 색(흰색·딥그린)을 확인합니다."""
-    cat = "20261227a 페이지 로고 단순 스페이드(20261230c)"
+    """20261230d — 상단 헤더·사이드바 브랜드 로고를 새 홈 화면 아이콘(딥그린 둥근 사각 + 아이보리 타일 + 초록 스페이드 + 금빛 스파클) 인라인 SVG로 교체 확인.
+    HTML 18개 전수(로고 자리 2곳 · 그라데이션·필터 id 12개 겹침 0 · 옛 로고 0), styles.css, 빌더, 브라우저
+    라이트·다크·모바일에서 크기(40·36)와 캔버스 렌더 색(아이보리·초록·금빛·딥그린)을 확인합니다."""
+    cat = "20261227a 페이지 로고 아이보리 타일(20261230d)"
     html_files = sorted(PROJECT.glob("*.html"))
     shape_bad, id_bad, old_bad, ver_bad = [], [], [], []
     for f in html_files:
@@ -8882,33 +8949,38 @@ def test_20261225f_logo(browser):
                      and t.count('viewBox="0 0 128 128" width="40" height="40"') == 2
                      and t.count('fill="url(#hmb-logo-h-bg)"') == 1 and t.count('fill="url(#hmb-logo-s-bg)"') == 1)
         for bi, b in enumerate(blocks[:2]):
-            if (b.count('class="logo-svg"') != 1 or b.count('M 64 14') != 1 or b.count('fill="#ffffff"') != 1
-                    or b.count('rx="28"') != 1 or b.count('width="128" height="128"') != 1
-                    or ('fill="url(#hmb-logo-%s-bg)"' % ('h' if bi == 0 else 's')) not in b):
+            sfx = 'h' if bi == 0 else 's'
+            if (b.count('class="logo-svg"') != 1 or b.count('M64 44.4') != 1 or b.count('M77.6 42.8') != 1
+                    or b.count('x="25.6" y="25.6" width="76.8" height="76.8" rx="12.2"') != 1
+                    or b.count('width="128" height="128"') != 1
+                    or ('fill="url(#hmb-logo-%s-bg)"' % sfx) not in b
+                    or ('fill="url(#hmb-logo-%s-spade)"' % sfx) not in b
+                    or ('fill="url(#hmb-logo-%s-spark)"' % sfx) not in b
+                    or ('filter="url(#hmb-logo-%s-shadow)"' % sfx) not in b):
                 ok_blocks = False
         if not ok_blocks:
             shape_bad.append(f.name)
         ids = re.findall(r'id="(hmb-logo-[a-z]+-[a-z-]+)"', t)
-        want = {"hmb-logo-h-bg", "hmb-logo-s-bg"}
-        if len(ids) != 2 or len(set(ids)) != 2 or set(ids) != want:
-            id_bad.append((f.name, ids))
-        if ('M 41 18' in t or 'M 98 46' in t or 'hmb-logo-h-brain' in t or 'hmb-logo-h-card' in t or 'hmb-logo-h-gold' in t
-                or 'hmb-logo-h-shadow' in t or 'hmb-logo-h-clip-l' in t or '#fae08c' in t or '#2ec7c4' in t
-                or '#0b4632' in t or 'rect x="7.5" y="2.8"' in t or '#246b4b' in t):
+        want = {f"hmb-logo-{s}-{k}" for s in ("h", "s") for k in ("bg", "rim", "face", "spade", "spark", "shadow")}
+        if len(ids) != 12 or len(set(ids)) != 12 or set(ids) != want:
+            id_bad.append((f.name, len(ids)))
+        if ('M 64 14' in t or 'M 41 18' in t or 'M 98 46' in t or 'hmb-logo-h-brain' in t or 'hmb-logo-h-card' in t or 'hmb-logo-h-gold' in t
+                or '#0e3a2f' in t or '#071f19' in t or '#fae08c' in t or '#2ec7c4' in t or '#0b4632' in t or '#246b4b' in t):
             old_bad.append(f.name)
-        if 'v=20261225e' in t or 'v=20261230a' in t or 'v=20261230c' not in t:
+        if 'v=20261225e' in t or 'v=20261230a' in t or 'v=20261230d' not in t:
             ver_bad.append(f.name)
-    check(cat, "HTML 18개 전수: 로고 자리 2곳(헤더 .logo + 사이드바 .sidebar-brand)에 단순 흰 스페이드 인라인 SVG — 128×128 뷰박스 · 딥그린 둥근 사각(rx=28) · 흰색 스페이드 경로 · 자리별 그라데이션 채움",
+    check(cat, "HTML 18개 전수: 로고 자리 2곳(헤더 .logo + 사이드바 .sidebar-brand)에 새 아이콘 인라인 SVG — 128×128 뷰박스 · 딥그린 둥근 사각(rx=28) · 아이보리 타일(x=25.6) · 초록 스페이드(M64 44.4) · 금빛 스파클(M77.6 42.8) · 자리별 그라데이션 채움",
           not shape_bad, str(shape_bad))
-    check(cat, "HTML 18개 전수: 그라데이션 id 2개(hmb-logo-h-bg · hmb-logo-s-bg)가 문서 안에서 모두 고유(겹침 0) — 헤더·사이드바 같은 도안",
+    check(cat, "HTML 18개 전수: 그라데이션·필터 id 12개(hmb-logo-{h,s}-{bg,rim,face,spade,spark,shadow})가 문서 안에서 모두 고유(겹침 0) — 헤더·사이드바 같은 도안",
           not id_bad, str(id_bad))
-    check(cat, "HTML 18개 전수: 옛 뇌+스페이드 두 카드/타일 로고·금색(#fae08c)·청록(#2ec7c4) 0건 · 캐시 v=20261230c",
+    check(cat, "HTML 18개 전수: 옛 단순 흰 스페이드/뇌+두 카드 로고·옛 색(#0e3a2f·#071f19·#fae08c·#2ec7c4) 0건 · 캐시 v=20261230d",
           not old_bad and not ver_bad, str((old_bad, ver_bad)))
     bp = (PROJECT / "tools" / "build_pages.py").read_text(encoding="utf-8")
-    check(cat, "build_pages.py: logo_mark(sfx) 빌더 · 헤더 logo_mark('h') · 사이드바 logo_mark('s') · 옛 ICONS['logo'] 제거 · VERSION 20261230c · 흰 스페이드 경로(M 64 14) · 옛 경로(M 41 18/M 98 46) 0",
+    check(cat, "build_pages.py: logo_mark(sfx) 빌더 · 헤더 logo_mark('h') · 사이드바 logo_mark('s') · VERSION 20261230d · 새 경로(M64 44.4 · M77.6 42.8 · x=\"25.6\") · 옛 경로(M 64 14/M 41 18/M 98 46/fill=\"#ffffff\") 0",
           "def logo_mark(sfx)" in bp and "logo_mark('h')" in bp and "logo_mark('s')" in bp and "ICONS['logo']" not in bp
-          and '"logo":' not in bp and 'VERSION = "20261230c"' in bp and "M 64 14" in bp and 'fill="#ffffff"' in bp
-          and "M 41 18" not in bp and "M 98 46" not in bp)
+          and '"logo":' not in bp and 'VERSION = "20261230d"' in bp and "M64 44.4" in bp and "M77.6 42.8" in bp
+          and 'x="25.6" y="25.6"' in bp and "M 64 14" not in bp and "M 41 18" not in bp and "M 98 46" not in bp
+          and 'fill="#ffffff"' not in bp[bp.find("def logo_mark(sfx)"):bp.find("ICONS = {")])
     css = (PROJECT / "assets" / "styles.css").read_text(encoding="utf-8")
     check(cat, "styles.css: .logo-mark 는 옛 초록 배경 제거 · overflow hidden + 그림자 · .logo-mark .logo-svg 100% 채움 · 다크 모드 밝은 테두리 링 · 모바일 36×36 유지",
           "linear-gradient(145deg, #1f8a52" not in css and ".logo-mark .logo-svg { display: block; width: 100%; height: 100%; }" in css
@@ -8927,32 +8999,33 @@ def test_20261225f_logo(browser):
       const lg = rect(document.querySelector('.site-header .logo')), nav = rect(document.querySelector('.site-nav'));
       return { hw: Math.round(hr.width), hh: Math.round(hr.height), radius: cs.borderRadius, overflow: cs.overflow, shadow: cs.boxShadow, bgImage: cs.backgroundImage,
                svg: hs ? { vb: hs.getAttribute('viewBox'), w: Math.round(hsr.width), h: Math.round(hsr.height), cls: hs.getAttribute('class'), hidden: hs.getAttribute('aria-hidden') } : null,
-               side: ss ? { vb: ss.getAttribute('viewBox'), w: Math.round(ssr.width), h: Math.round(ssr.height), sid: ss.innerHTML.indexOf('hmb-logo-s-bg') >= 0 } : null,
+               side: ss ? { vb: ss.getAttribute('viewBox'), w: Math.round(ssr.width), h: Math.round(ssr.height), sid: ss.innerHTML.indexOf('hmb-logo-s-bg') >= 0, sid2: ss.innerHTML.indexOf('hmb-logo-s-spade') >= 0 } : null,
                fills: hs ? Array.from(hs.querySelectorAll('[fill^="url("]')).map(e => e.getAttribute('fill')) : [],
-               whitePaths: hs ? hs.querySelectorAll('[fill="#ffffff"]').length : 0,
+               spadePath: hs ? hs.querySelectorAll('[fill="url(#hmb-logo-h-spade)"]').length : 0,
                logoRight: Math.round(lg.right), navLeft: Math.round(nav.left), sw: document.documentElement.scrollWidth };
     }""")
     check(cat, "데스크톱 1440 헤더: 40×40 · 둥근 모서리 12px · overflow hidden · 옛 그라데이션 배경 없음(background-image none) · svg.logo-svg 40×40 · viewBox 0 0 128 128 · 장식(aria-hidden) · 메뉴와 겹침 없음",
           d["hw"] == 40 and d["hh"] == 40 and d["radius"] == "12px" and d["overflow"] == "hidden" and d["bgImage"] == "none"
           and d["svg"] and d["svg"]["vb"] == "0 0 128 128" and d["svg"]["w"] == 40 and d["svg"]["h"] == 40 and d["svg"]["cls"] == "logo-svg" and d["svg"]["hidden"] == "true"
-          and d["fills"] == ["url(#hmb-logo-h-bg)"] and d["whitePaths"] == 1
+          and d["fills"] == ["url(#hmb-logo-h-bg)", "url(#hmb-logo-h-rim)", "url(#hmb-logo-h-face)", "url(#hmb-logo-h-spade)", "url(#hmb-logo-h-spark)"]
+          and d["spadePath"] == 1
           and d["logoRight"] <= d["navLeft"] and d["sw"] <= 1441, str(d))
-    check(cat, "데스크톱 사이드바 브랜드(DOM): 단순 흰 스페이드 svg.logo-svg · viewBox 0 0 128 128 · 헤더와 다른 id(hmb-logo-s-bg) 사용 · 모바일 드로어에서 표시(데스크톱은 .sidebar-head 숨김)",
-          d["side"] and d["side"]["vb"] == "0 0 128 128" and d["side"]["sid"])
+    check(cat, "데스크톱 사이드바 브랜드(DOM): 새 아이콘 svg.logo-svg · viewBox 0 0 128 128 · 헤더와 다른 id(hmb-logo-s-bg · hmb-logo-s-spade) 사용 · 모바일 드로어에서 표시(데스크톱은 .sidebar-head 숨김)",
+          d["side"] and d["side"]["vb"] == "0 0 128 128" and d["side"]["sid"] and d["side"]["sid2"])
     rend = page.evaluate("""async () => {
       const svg = document.querySelector('.site-header .logo-mark svg.logo-svg');
       const xml = new XMLSerializer().serializeToString(svg);
       const img = new Image(); img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(xml); await img.decode();
       const c = document.createElement('canvas'); c.width = 64; c.height = 64; const cx = c.getContext('2d'); cx.drawImage(img, 0, 0, 64, 64);
-      const d = cx.getImageData(0, 0, 64, 64).data; let white = 0, green = 0, gold = 0, teal = 0, transparent = 0;
+      const d = cx.getImageData(0, 0, 64, 64).data; let cream = 0, green = 0, gold = 0, transparent = 0;
       for (let i = 0; i < d.length; i += 4) { const r = d[i], g = d[i+1], b = d[i+2], a = d[i+3];
-        if (a < 10) transparent++; else if (r > 200 && g > 200 && b > 200) white++; else if (r > 120 && r > g + 15 && r > b + 40) gold++; else if (b > 120 && g > 120 && r < 80) teal++; else if (g >= r && g >= b) green++; }
-      return { white, green, gold, teal, transparent, nw: img.naturalWidth, nh: img.naturalHeight };
+        if (a < 10) transparent++; else if (r > 200 && g > 190 && b > 150) cream++; else if (r - b > 40 && r > 150 && g > 110) gold++; else if (g >= r) green++; }
+      return { cream, green, gold, transparent, nw: img.naturalWidth, nh: img.naturalHeight };
     }""")
-    check(cat, "헤더 로고 64×64 캔버스 렌더: 흰 스페이드 · 딥그린 둥근 사각 배경 · 금색/청록 0 · 둥근 모서리 투명 픽셀 존재(빈 이미지 아님) · 원본 40×40",
-          rend["white"] > 80 and rend["green"] > 300 and rend["gold"] == 0 and rend["teal"] == 0
-          and rend["transparent"] > 0 and rend["transparent"] < 400 and rend["nw"] == 40 and rend["nh"] == 40, str(rend))
-    page.locator(".site-header").screenshot(path=str(PROJECT / "preview-20261230c-logo-header-light.png"))
+    check(cat, "헤더 로고 64×64 캔버스 렌더: 아이보리 타일 · 초록 스페이드 · 금빛 스파클 · 딥그린 배경 · 둥근 모서리 투명 픽셀 존재(빈 이미지 아님) · 원본 40×40",
+          rend["cream"] >= 900 and rend["gold"] >= 20 and rend["green"] >= 1500
+          and 0 < rend["transparent"] < 400 and rend["nw"] == 40 and rend["nh"] == 40, str(rend))
+    page.locator(".site-header").screenshot(path=str(PROJECT / "preview-20261230d-logo-header-light.png"))
 
     # ---- 데스크톱 다크 모드: 밝은 테두리 링으로 어두운 헤더에서도 로고 사각형이 보인다 ----
     page.evaluate("() => { try { localStorage.setItem('md:theme', 'dark'); } catch (e) {} }")
@@ -8961,7 +9034,7 @@ def test_20261225f_logo(browser):
       return { theme: document.documentElement.dataset.theme, shadow: cs.boxShadow, w: Math.round(h.getBoundingClientRect().width) }; }""")
     check(cat, "데스크톱 다크 모드: 로고 40×40 유지 · 밝은 테두리 링(box-shadow 1px rgba(190,242,210,.24)) 추가로 어두운 헤더에서도 윤곽이 보임",
           dk["theme"] == "dark" and dk["w"] == 40 and "190, 242, 210" in dk["shadow"] and "0px 0px 0px 1px" in dk["shadow"], str(dk))
-    page.locator(".site-header").screenshot(path=str(PROJECT / "preview-20261230c-logo-header-dark.png"))
+    page.locator(".site-header").screenshot(path=str(PROJECT / "preview-20261230d-logo-header-dark.png"))
     page.evaluate("() => { try { localStorage.setItem('md:theme', 'light'); } catch (e) {} }")
 
     # ---- 대표 페이지 전수: 브라우저에서 로고 2곳이 실제로 그려진다 ----
@@ -8987,15 +9060,15 @@ def test_20261225f_logo(browser):
     check(cat, "모바일 390 헤더: 로고 36×36 · 둥근 모서리 11px · svg 36×36 · 테마 스위치와 겹침 없음 · 가로 넘침 0",
           m["w"] == 36 and m["h"] == 36 and m["radius"] == "11px" and m["svgW"] == 36 and m["vb"] == "0 0 128 128"
           and m["logoRight"] <= m["tsLeft"] and m["tsLeft"] >= 0 and m["tsRight"] <= 390 and m["sw"] <= 391, str(m))
-    mp.screenshot(path=str(PROJECT / "preview-20261230c-logo-mobile.png"))
+    mp.screenshot(path=str(PROJECT / "preview-20261230d-logo-mobile.png"))
     mp.locator("#nav-toggle").tap(); mp.wait_for_timeout(420)
     mb = mp.evaluate("""() => { const b = document.querySelector('.sidebar-brand'); const bm = b ? b.querySelector('.logo-mark') : null; const svg = bm ? bm.querySelector('svg.logo-svg') : null;
       const br = b ? b.getBoundingClientRect() : null, cr = document.querySelector('.sidebar-close').getBoundingClientRect(), r = bm ? bm.getBoundingClientRect() : null;
       const sb = document.getElementById('site-sidebar'); return { w: r ? Math.round(r.width) : 0, h: r ? Math.round(r.height) : 0, svg: !!svg, vb: svg ? svg.getAttribute('viewBox') : '',
                right: br ? Math.round(br.right) : 0, closeLeft: Math.round(cr.left), vis: getComputedStyle(sb).visibility, sw: document.documentElement.scrollWidth }; }""")
-    check(cat, "모바일 드로어 사이드바: 브랜드 로고 36×36 · 단순 흰 스페이드 svg.logo-svg 128×128 · 닫기 버튼과 겹침 없음 · 가로 넘침 0",
+    check(cat, "모바일 드로어 사이드바: 브랜드 로고 36×36 · 새 아이콘 svg.logo-svg 128×128 · 닫기 버튼과 겹침 없음 · 가로 넘침 0",
           mb["w"] == 36 and mb["h"] == 36 and mb["svg"] and mb["vb"] == "0 0 128 128" and mb["right"] <= mb["closeLeft"] and mb["vis"] == "visible" and mb["sw"] <= 391, str(mb))
-    mp.screenshot(path=str(PROJECT / "preview-20261230c-logo-mobile-drawer.png"))
+    mp.screenshot(path=str(PROJECT / "preview-20261230d-logo-mobile-drawer.png"))
     mctx.close()
 
 
@@ -9032,7 +9105,7 @@ def test_20261227a_new_games(browser):
     sw = (PROJECT / "sw.js").read_text(encoding="utf-8")
     css = (PROJECT / "assets" / "styles.css").read_text(encoding="utf-8")
     check(cat, "build_pages.py VERSION 20261229b · 미리보기 빌더(_pv_pyramid·_pv_logic_grid·_pv_sum_island·_pv_memory) · 홈 태그라인 12종",
-          'VERSION = "20261230c"' in bp and "def _pv_pyramid" in bp and "def _pv_logic_grid" in bp and "def _pv_sum_island" in bp and "def _pv_memory" in bp
+          'VERSION = "20261230d"' in bp and "def _pv_pyramid" in bp and "def _pv_logic_grid" in bp and "def _pv_sum_island" in bp and "def _pv_memory" in bp
           and "부담 없는 한 판, 가볍게 머리를 식히며 쉬어 가는 12종 게임." in bp and bp.count('id="btn-rec5"') == 1 and 'id="btn-xmode"' in bp)
     gflat = gcom.replace(" ", "")
     _og = "20" + "48"
@@ -9050,15 +9123,15 @@ def test_20261227a_new_games(browser):
         t = (PROJECT / f"{gfile(gid)}").read_text(encoding="utf-8")
         need = ['class="game-toolbar"', 'id="overlay"', 'id="gameStats"', 'id="btn-learn"', 'id="btn-share"', 'id="btn-save-scene"',
                 'id="btn-new"', 'id="btn-hint"', 'id="btn-daily"', 'id="btn-cal"', 'id="btn-settings"', 'id="btn-tb-more"', 'id="btn-share-num"', 'id="btn-share-kakao"',
-                f'js/{gjs(gid)}.js?v=20261230c', f'data-page="{gid}"', 'class="tb-main"', 'class="tb-extra-panel"',
+                f'js/{gjs(gid)}.js?v=20261230d', f'data-page="{gid}"', 'class="tb-main"', 'class="tb-extra-panel"',
                 'href="pyramid.html"', 'href="logic-grid.html"', 'href="sum-island.html"', 'href="memory.html"', 'id="panel-guide"', 'id="panel-faq"']
         if gid in ("pyramid", "logic-grid", "sum-island"):
             need += ['id="btn-undo"', 'id="btn-sound"']
         if any(x not in t for x in need):
             comp_bad.append((gid, [x for x in need if x not in t]))
-    check(cat, "신규 3종 HTML: 공통 부품(툴바·오버레이·전적·배우기·공유 3종·장면 저장·설정·규칙/FAQ) · 12종 사이드바 링크 · v=20261230c", not comp_bad, str(comp_bad))
-    check(cat, "sw.js v=20261230c 프리캐시에 신규 HTML 3 · JS 3 포함",
-          "const VERSION = '20261230c';" in sw and all(x in sw for x in ("'pyramid.html'", "'logic-grid.html'", "'memory.html'", "'js/pyramid.js'", "'js/logic-grid.js'", "'js/memory.js'")))
+    check(cat, "신규 3종 HTML: 공통 부품(툴바·오버레이·전적·배우기·공유 3종·장면 저장·설정·규칙/FAQ) · 12종 사이드바 링크 · v=20261230d", not comp_bad, str(comp_bad))
+    check(cat, "sw.js v=20261230d 프리캐시에 신규 HTML 3 · JS 3 포함",
+          "const VERSION = '20261230d';" in sw and all(x in sw for x in ("'pyramid.html'", "'logic-grid.html'", "'memory.html'", "'js/pyramid.js'", "'js/logic-grid.js'", "'js/memory.js'")))
     check(cat, "styles.css: 피라미드(.game-board.pyramid·.py-card·pyVanish) · 로직 그리드(.ng-grid-wrap·.ng-cell.filled/.cross·ngHint) · 기억력(.mem-board·.mem-card·memPop) · 크로스 섬(.kk-grid·.kk-cell·.kk-clue) · guides-all",
           ".game-board.pyramid" in css and ".py-card" in css and "pyVanish" in css and ".ng-grid-wrap" in css and ".ng-cell.filled" in css and ".ng-cell.cross" in css
           and "ngHint" in css and ".mem-board" in css and ".mem-card" in css and "memPop" in css and ".kk-grid" in css and ".kk-cell" in css and ".kk-clue" in css and ".guides-all" in css)
@@ -9729,7 +9802,7 @@ def test_20261227a_rewards(browser):
           emTxt: t('.theme-swatch[data-table-theme="emerald"] .sw-lock'), goldTxt: t('.theme-swatch[data-table-theme="gold"] .sw-lock'),
           whiteTxt: t('.theme-swatch[data-table-theme="white"] .sw-lock'), hanjiTxt: t('.back-swatch[data-cardback="hanji"] .sw-lock'),
           nightTxt: t('.back-swatch[data-cardback="nightsky"] .sw-lock') }; }""")
-    check(cat2, "설정 ‘화면·테마’에 보드 테마 7종 + 카드 뒷면 5종 · 기본(솔숲·클래식 딥그린)만 무료, 잠긴 항목 10개에 해금 조건·현재 진행도 표시",
+    check(cat2, "설정 ‘화면·테마’에 보드 테마 7종 + 카드 뒷면 5종 · 기본(솔숲·클래식 화이트)만 무료, 잠긴 항목 10개에 해금 조건·현재 진행도 표시",
           sw["board"] == 7 and sw["backs"] == 5 and sw["lockedBoard"] == 6 and sw["lockedBacks"] == 4 and sw["free"] == 2
           and "누적 3승 · 현재 0/3" in sw["navyTxt"] and "누적 7승 · 현재 0/7" in sw["skyTxt"] and "3일 연속 · 현재 0/3" in sw["emTxt"]
           and "그림" not in sw["goldTxt"] and "골드 티어 · 현재 브론즈" in sw["goldTxt"] and "5종 게임 클리어 · 현재 0/5" in sw["whiteTxt"]
@@ -11682,7 +11755,7 @@ def test_20261228c_brand(browser):
     # ---------- ① 정적: 생성 스크립트·문서·메타 ----------
     check(cat, "tools/build_pages.py: BRAND/SLOGAN/HOME_H1/VERSION 상수 · 홈 제목·부제·H1 템플릿 · 옛 표기 0건",
           'BRAND = "Cool My Brain"' in bp and 'SLOGAN = "뇌를 위한 건강한 휴식"' in bp and 'HOME_H1 = "뇌가 좋아하는 똑똑한 쉼표"' in bp
-          and 'VERSION = "20261230c"' in bp and 'f"{BRAND} — {SLOGAN} · 무료 카드·두뇌 게임 12종"' in bp
+          and 'VERSION = "20261230d"' in bp and 'f"{BRAND} — {SLOGAN} · 무료 카드·두뇌 게임 12종"' in bp
           and "{BRAND} <span aria-hidden=\"true\">·</span> <em>{HOME_H1}</em>" in bp and "부담 없는 한 판, 가볍게 머리를 식히며 쉬어 가는 12종 게임." in bp
           and all(o not in bp for o in OLD), "")
     check(cat, "tools/make_og.py: BRAND/SLOGAN/HEAD1/HEAD2 새 브랜드·문구 · assets/og-cover.png 1200×630 PNG · 옛 표기 0건",
@@ -11694,8 +11767,8 @@ def test_20261228c_brand(browser):
     check(cat, "manifest.json: name = Cool My Brain — 뇌를 위한 건강한 휴식 · short_name = Cool My Brain · description 새 슬로건 · 옛 표기 0건",
           '"name": "Cool My Brain — 뇌를 위한 건강한 휴식"' in man and '"short_name": "Cool My Brain"' in man
           and '"description": "뇌를 위한 건강한 휴식. ' in man and all(o not in man for o in OLD), "")
-    check(cat, "sw.js: VERSION '20261230c' · 캐시 접두사(minddeck-static-)·시드 해시(minddeck:)·localStorage md:* 키 그대로 · 공유 문구 새 브랜드",
-          "const VERSION = '20261230c';" in sw and "CACHE_PREFIX = 'minddeck-static-';" in sw and "Hey, My Brain!" not in sw
+    check(cat, "sw.js: VERSION '20261230d' · 캐시 접두사(minddeck-static-)·시드 해시(minddeck:)·localStorage md:* 키 그대로 · 공유 문구 새 브랜드",
+          "const VERSION = '20261230d';" in sw and "CACHE_PREFIX = 'minddeck-static-';" in sw and "Hey, My Brain!" not in sw
           and "var BRAND = 'Cool My Brain';" in site_js and all(k in (site_js + gc_js + (PROJECT / "index.html").read_text(encoding="utf-8")) for k in ("md:theme", "md:stats", "md:bigfont", "md:table-theme", "md:cardback", "md:fourcolor", "md:thumbbar"))
           and "hashStr('minddeck:'" in gc_js and "MD1." in gc_js and "Cool My Brain " in gc_js and "Cool My Brain 오늘의 3분 한 수" in dp_js
           and all(o not in gc_js and o not in dp_js for o in OLD), "")
@@ -11711,8 +11784,8 @@ def test_20261228c_brand(browser):
     check(cat, "HTML 18개 전수: 옛 브랜드 Hey, My Brain! · 옛 슬로건 잠든 뇌를 깨우다 · 옛 태그라인 0건", not old_bad, str(old_bad))
     brand_bad = [n for n, x in texts.items()
                  if f"<strong>{NB}</strong>" not in x or f"<small>{NS}</small>" not in x or f"<b>{NB}</b>" not in x
-                 or f'aria-label="{NB} 홈"' not in x or "v=20261230c" not in x or "v=20261227b" in x]
-    check(cat, "HTML 18개 전수: 헤더·사이드바 브랜드 <strong>Cool My Brain</strong> · 부제 <small>뇌를 위한 건강한 휴식</small> · 푸터 · v=20261230c",
+                 or f'aria-label="{NB} 홈"' not in x or "v=20261230d" not in x or "v=20261227b" in x]
+    check(cat, "HTML 18개 전수: 헤더·사이드바 브랜드 <strong>Cool My Brain</strong> · 부제 <small>뇌를 위한 건강한 휴식</small> · 푸터 · v=20261230d",
           not brand_bad, str(brand_bad))
     head_bad, canon_bad = [], []
     for n, x in texts.items():
@@ -11885,8 +11958,8 @@ def test_20261228c_counter(browser):
     secret_leak = [f for f in ["assets/games-common.js", "js/daily-puzzle.js", "privacy.html"] if "CMB_STATS_KEY" in (PROJECT / f).read_text(encoding="utf-8", errors="ignore")]
     if re.search(r"key=[A-Za-z0-9_\-]{16,}", readme_t) or re.search(r"\$?CMB_STATS_KEY\s*=\s*\S{8,}", readme_t):
         secret_leak.append("README.md")
-    check(cat, "sw.js VERSION '20261230c' · 18개 HTML 캐시 버전 v=20261230c · 공개 파일에 비밀 값(통계 키 값·API 토큰) 0건",
-          "const VERSION = '20261230c';" in sw and all("v=20261230c" in f.read_text(encoding="utf-8") for f in sorted(PROJECT.glob("*.html")))
+    check(cat, "sw.js VERSION '20261230d' · 18개 HTML 캐시 버전 v=20261230d · 공개 파일에 비밀 값(통계 키 값·API 토큰) 0건",
+          "const VERSION = '20261230d';" in sw and all("v=20261230d" in f.read_text(encoding="utf-8") for f in sorted(PROJECT.glob("*.html")))
           and not secret_leak, str(secret_leak))
     # 브라우저: 로컬(127.0.0.1 · http)에서는 trackGameUse 가 즉시 반환해 요청을 보내지 않고 예외도 없음
     ctx = browser.new_context(viewport={"width": 1440, "height": 900})
@@ -12230,8 +12303,8 @@ def test_20261228d_rename(browser):
           and "logic-grid.html" in idx and "sum-island.html" in idx and "mine-field.html" in idx and "free-cells.html" in idx)
     sw = (ROOT / "sw.js").read_text(encoding="utf-8"); sm = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
     man = (ROOT / "manifest.json").read_text(encoding="utf-8")
-    check(cat, "sw.js·sitemap.xml·manifest.json: 새 주소 프리캐시/등재 · VERSION '20261230c' · 설명 ‘로직 그리드’",
-          "'sum-island.html'" in sw and "'logic-grid.html'" in sw and "'mine-field.html'" in sw and "'free-cells.html'" in sw and "const VERSION = '20261230c';" in sw
+    check(cat, "sw.js·sitemap.xml·manifest.json: 새 주소 프리캐시/등재 · VERSION '20261230d' · 설명 ‘로직 그리드’",
+          "'sum-island.html'" in sw and "'logic-grid.html'" in sw and "'mine-field.html'" in sw and "'free-cells.html'" in sw and "const VERSION = '20261230d';" in sw
           and "sum-island.html</loc>" in sm and "logic-grid.html</loc>" in sm and "mine-field.html</loc>" in sm and "free-cells.html</loc>" in sm and "로직 그리드" in man)
     gcom = (ROOT / "assets/games-common.js").read_text(encoding="utf-8"); kjs = (ROOT / "js/sum-island.js").read_text(encoding="utf-8")
     njs = (ROOT / "js/logic-grid.js").read_text(encoding="utf-8"); mjs = (ROOT / "js/mine-field.js").read_text(encoding="utf-8")
@@ -12499,12 +12572,12 @@ def test_20261229d_rename_docs(browser):
     cs = (ROOT / "sum-island.html").read_text(encoding="utf-8"); lg = (ROOT / "logic-grid.html").read_text(encoding="utf-8")
     sw = (ROOT / "sw.js").read_text(encoding="utf-8"); bp = (ROOT / "tools/build_pages.py").read_text(encoding="utf-8")
     check(cat, "sum-island.html: js/sum-island-puzzles.js + js/sum-island.js · logic-grid.html: js/logic-grid.js · HTML 18개에 옛 스크립트 경로 0건",
-          'src="js/sum-island-puzzles.js?v=20261230c"' in cs and 'src="js/sum-island.js?v=20261230c"' in cs and 'src="js/logic-grid.js?v=20261230c"' in lg
-          and 'src="js/mine-field-pool.js?v=20261230c"' in (ROOT / "mine-field.html").read_text(encoding="utf-8") and 'src="js/free-cells.js?v=20261230c"' in (ROOT / "free-cells.html").read_text(encoding="utf-8")
+          'src="js/sum-island-puzzles.js?v=20261230d"' in cs and 'src="js/sum-island.js?v=20261230d"' in cs and 'src="js/logic-grid.js?v=20261230d"' in lg
+          and 'src="js/mine-field-pool.js?v=20261230d"' in (ROOT / "mine-field.html").read_text(encoding="utf-8") and 'src="js/free-cells.js?v=20261230d"' in (ROOT / "free-cells.html").read_text(encoding="utf-8")
           and not any(t in f.read_text(encoding="utf-8") for f in ROOT.glob("*.html") for t in ("js/" + "ka" "kuro.js", "js/" + "non" "ogram.js")))
-    check(cat, "sw.js 프리캐시: 새 파일명 포함 · VERSION 20261230c · sitemap·manifest·og-cover를 build_pages.py가 재생성",
+    check(cat, "sw.js 프리캐시: 새 파일명 포함 · VERSION 20261230d · sitemap·manifest·og-cover를 build_pages.py가 재생성",
           "'js/sum-island.js'" in sw and "'js/sum-island-puzzles.js'" in sw and "'js/logic-grid.js'" in sw and "'js/mine-field.js'" in sw and "'js/mine-field-pool.js'" in sw and "'js/free-cells.js'" in sw
-          and "const VERSION = '20261230c';" in sw and 'VERSION = "20261230c"' in bp and "def build_sitemap()" in bp and "def build_sw()" in bp and "def build_manifest()" in bp and "def build_og()" in bp)
+          and "const VERSION = '20261230d';" in sw and 'VERSION = "20261230d"' in bp and "def build_sitemap()" in bp and "def build_sw()" in bp and "def build_manifest()" in bp and "def build_og()" in bp)
     lic = (ROOT / "LICENSE").read_text(encoding="utf-8"); cred = (ROOT / "CREDITS_AND_RIGHTS.md").read_text(encoding="utf-8")
     check(cat, "LICENSE: 새 주소·파일명(크로스 섬 sum-island.html·js/sum-island.js·js/sum-island-puzzles.js, 로직 그리드 logic-grid.html·js/logic-grid.js, 지뢰찾기 mine-field.html, 프리셀 free-cells.html) 기재 · 중립 ID 명시",
           "sum-island.html" in lic and "js/sum-island.js" in lic and "js/sum-island-puzzles.js" in lic and "logic-grid.html" in lic and "js/logic-grid.js" in lic
@@ -12739,10 +12812,10 @@ def test_20261229f_imitation_fix(browser):
         return { bg: cs.backgroundImage, bgc: cs.backgroundColor, beforeMask: before.maskImage, beforeBg: before.backgroundColor,
           afterMask: after.maskImage, afterBg: after.backgroundColor, afterW: after.width, afterH: after.height, cardW: b.getBoundingClientRect().width }; }""")
     bk_ratio = (float(bk["afterW"].replace("px", "")) / bk["cardW"]) if bk and bk.get("cardW") else 0
-    check(cat, "카드 뒷면: 딥그린 그라데이션 + 금색 이중 테두리 마스크(::before #d9b45a) + 귀면와 자체 SVG 마스크(::after #f3ebd0 · 기와 폭 ≈58%)",
-          bk and "linear-gradient" in bk["bg"] and bk["bgc"] == "rgb(3, 44, 32)"
-          and "svg" in bk["beforeMask"] and bk["beforeBg"] == "rgb(217, 180, 90)"
-          and "card-back-gwimyeonwa.svg" in bk["afterMask"] and bk["afterBg"] == "rgb(243, 235, 208)"
+    check(cat, "카드 뒷면(기본 클래식 화이트): 흰색 그라데이션(#ffffff→#f5f7f6) + 금색 이중 테두리 마스크(::before #b8892c) + 녹색 귀면와 자체 SVG 마스크(::after #0e4d3a · 일반 카드 기와 폭 55~62%)",
+          bk and "linear-gradient" in bk["bg"] and bk["bgc"] == "rgb(245, 247, 246)" and "rgb(255, 255, 255)" in bk["bg"]
+          and "svg" in bk["beforeMask"] and bk["beforeBg"] == "rgb(184, 137, 44)"
+          and "card-back-gwimyeonwa.svg" in bk["afterMask"] and bk["afterBg"] == "rgb(14, 77, 58)"
           and 0.55 <= bk_ratio <= 0.62,
           str(bk and {"bgc": bk["bgc"], "beforeBg": bk["beforeBg"], "afterBg": bk["afterBg"], "ratio": round(bk_ratio, 3), "afterMask": bk["afterMask"][-60:]}))
 
@@ -13104,8 +13177,11 @@ def main():
             if want("test_20261225d_landscape_modal"):
                 test_20261225d_landscape_modal(browser)
 
-            if want("test_20261230c_simple_spade"):
-                test_20261230c_simple_spade(browser)
+            if want("test_20261230d_small_card_motif"):
+                test_20261230d_small_card_motif(browser)
+
+            if want("test_20261230d_icon_tile"):
+                test_20261230d_icon_tile(browser)
 
             if want("test_20261225e_icons"):
                 test_20261225e_icons(browser)

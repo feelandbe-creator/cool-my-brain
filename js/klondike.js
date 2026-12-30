@@ -923,7 +923,7 @@
     lastFanUp = desiredFan;
     lastFanDown = fanDown;
     board.style.setProperty('--gap', gap + 'px');
-    board.style.setProperty('--cw', r.cw + 'px');
+    MD.setCardWidth(board, r.cw);
     board.style.setProperty('--ch', r.ch + 'px');
     board.style.height = boardH + 'px';
     inner.style.padding = r.pad + 'px';
@@ -967,7 +967,7 @@
     lastFanDown = fanDown;
     var leftW = landscapeLeftW(m.cw, gap), mainW = m.cw * 7 + gap * 6;
     board.style.setProperty('--gap', gap + 'px');
-    board.style.setProperty('--cw', m.cw + 'px');
+    MD.setCardWidth(board, m.cw);
     board.style.setProperty('--ch', m.ch + 'px');
     board.style.height = boardH + 'px';
     inner.style.padding = pad + 'px';

@@ -811,7 +811,7 @@
     }
     lastFanUp = desiredFan;
     board.style.setProperty('--gap', gap + 'px');
-    board.style.setProperty('--cw', r.cw + 'px');
+    MD.setCardWidth(board, r.cw);
     board.style.setProperty('--ch', r.ch + 'px');
     board.style.height = boardH + 'px';
     inner.style.padding = r.pad + 'px';
@@ -845,7 +845,7 @@
     lastFanUp = desiredFan;
     var sideW = 2 * m.cw + gap, mainW = m.cw * 8 + gap * 7;
     board.style.setProperty('--gap', gap + 'px');
-    board.style.setProperty('--cw', m.cw + 'px');
+    MD.setCardWidth(board, m.cw);
     board.style.setProperty('--ch', m.ch + 'px');
     board.style.height = boardH + 'px';
     inner.style.padding = pad + 'px';

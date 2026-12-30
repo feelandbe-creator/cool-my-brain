@@ -15,7 +15,7 @@ BRAND = "Cool My Brain"
 SLOGAN = "뇌를 위한 건강한 휴식"
 HOME_H1 = "뇌가 좋아하는 똑똑한 쉼표"
 SITE = "https://feelandbe-creator.github.io/cool-my-brain/"
-VERSION = "20261230c"
+VERSION = "20261230d"
 MAIL = "j2doc@naver.com"
 MAIL_SUBJECT = quote(BRAND + " 문의")
 OG_IMAGE = SITE + "assets/og-cover.png"
@@ -32,27 +32,57 @@ def svg(inner, size=24, stroke=True, extra=""):
 
 
 # ---------------------------------------------------------------------------
-# 브랜드 로고 마크 (20261230b · 단순 흰색 스페이드)
+# 브랜드 로고 마크 (20261230d · 딥그린 둥근 사각 + 아이보리 타일 + 초록 스페이드 + 금빛 스파클)
 #  favicon.svg·웹앱 아이콘과 같은 도안을 128×128 인라인 SVG로 재구성합니다:
-#  딥그린 둥근 사각 배경(#0e3a2f→#071f19) 위에 큰 흰색 스페이드(#ffffff) 하나.
-#  헤더와 사이드바 두 곳에 들어가므로 그라데이션 id에 자리별 접미사(sfx)를 붙여
+#  딥그린 둥근 사각 배경(#276c4d→#0e332a) 위에 아이보리 둥근 사각 타일,
+#  타일 가운데 초록 스페이드, 타일 우측 위 작은 금빛 4각 별(스파클).
+#  헤더와 사이드바 두 곳에 들어가므로 그라데이션·필터 id에 자리별 접미사(sfx)를 붙여
 #  한 문서 안에서 id가 겹치지 않게 합니다.
 # ---------------------------------------------------------------------------
 def logo_mark(sfx):
-    """20261230b 단순 스페이드 브랜드 아이콘(흰 스페이드 + 딥그린 둥근 사각) 인라인 SVG — 헤더·사이드바용."""
+    """20261230d 브랜드 아이콘(딥그린 둥근 사각 + 아이보리 타일 + 초록 스페이드 + 금빛 스파클) 인라인 SVG — 헤더·사이드바용."""
     p = f"hmb-logo-{sfx}"
     return (
         f'<svg class="logo-svg" viewBox="0 0 128 128" width="40" height="40" aria-hidden="true" focusable="false">'
         f'  <defs>'
-        f'    <linearGradient id="{p}-bg" x1="0" y1="0" x2="1" y2="1">'
-        f'      <stop offset="0%" stop-color="#0e3a2f"/>'
-        f'      <stop offset="100%" stop-color="#071f19"/>'
+        f'    <linearGradient id="{p}-bg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="128" y2="128">'
+        f'      <stop offset="0%" stop-color="#276c4d"/>'
+        f'      <stop offset="100%" stop-color="#0e332a"/>'
         f'    </linearGradient>'
+        f'    <linearGradient id="{p}-rim" gradientUnits="userSpaceOnUse" x1="0" y1="25.6" x2="0" y2="102.4">'
+        f'      <stop offset="0%" stop-color="#f8f2e4"/>'
+        f'      <stop offset="48%" stop-color="#efe7d2"/>'
+        f'      <stop offset="100%" stop-color="#cbb898"/>'
+        f'    </linearGradient>'
+        f'    <linearGradient id="{p}-face" gradientUnits="userSpaceOnUse" x1="29.2" y1="29.2" x2="53.6" y2="98.8">'
+        f'      <stop offset="0%" stop-color="#fefcf6"/>'
+        f'      <stop offset="48%" stop-color="#f7f0e2"/>'
+        f'      <stop offset="100%" stop-color="#eee6d2"/>'
+        f'    </linearGradient>'
+        f'    <linearGradient id="{p}-spade" gradientUnits="userSpaceOnUse" x1="0" y1="44.4" x2="0" y2="83.6">'
+        f'      <stop offset="0%" stop-color="#4b916d"/>'
+        f'      <stop offset="30%" stop-color="#2e7a56"/>'
+        f'      <stop offset="56%" stop-color="#1f5f44"/>'
+        f'      <stop offset="100%" stop-color="#16452f"/>'
+        f'    </linearGradient>'
+        f'    <linearGradient id="{p}-spark" gradientUnits="userSpaceOnUse" x1="0" y1="42.8" x2="0" y2="53.2">'
+        f'      <stop offset="0%" stop-color="#fae9ae"/>'
+        f'      <stop offset="55%" stop-color="#ecd086"/>'
+        f'      <stop offset="100%" stop-color="#c99e52"/>'
+        f'    </linearGradient>'
+        f'    <filter id="{p}-shadow" x="-20%" y="-20%" width="140%" height="145%">'
+        f'      <feDropShadow dx="0" dy="1.7" stdDeviation="1.7" flood-color="#041d15" flood-opacity="0.5"/>'
+        f'    </filter>'
         f'  </defs>'
         f'  <rect width="128" height="128" rx="28" fill="url(#{p}-bg)"/>'
-        f'  <path d="M 64 14 C 58 29, 17 55, 17 81 C 17 98, 29 109, 44 109 C 52 109, 58 104, 60 96'
-        f' C 59 104, 55 109, 47 112 L 81 112 C 73 109, 69 104, 68 96 C 70 104, 76 109, 84 109'
-        f' C 99 109, 111 98, 111 81 C 111 55, 70 29, 64 14 Z" fill="#ffffff"/>'
+        f'  <g filter="url(#{p}-shadow)">'
+        f'    <rect x="25.6" y="25.6" width="76.8" height="76.8" rx="12.2" fill="url(#{p}-rim)"/>'
+        f'    <rect x="29.2" y="29.2" width="69.6" height="69.6" rx="8.9" fill="url(#{p}-face)" stroke="#fffdf7" stroke-width="1" stroke-opacity="0.9"/>'
+        f'  </g>'
+        f'  <path d="M64 44.4 C60 48.8 46.8 55.6 46.8 66 C46.8 71.4 51 75.4 56.2 75.4 C59 75.4 61.4 74.2 63 72.4 C62.6 76.6 60.8 79.8 57.8 81.6 C57 82.1 57.4 83.6 58.4 83.6 H69.6 C70.6 83.6 71 82.1 70.2 81.6 C67.2 79.8 65.4 76.6 65 72.4 C66.6 74.2 69 75.4 71.8 75.4 C77 75.4 81.2 71.4 81.2 66 C81.2 55.6 68 48.8 64 44.4 Z" fill="url(#{p}-spade)" stroke="#17422f" stroke-width="0.9" stroke-linejoin="round"/>'
+        f'  <path d="M62.4 48.2 C58.8 51.6 51 56.6 49.2 62.6" fill="none" stroke="#a7d3b9" stroke-width="1.2" stroke-linecap="round" opacity="0.5"/>'
+        f'  <path d="M61.9 77 C61.2 79.2 60.2 80.9 58.9 82.2" fill="none" stroke="#5da07d" stroke-width="0.8" stroke-linecap="round" opacity="0.45"/>'
+        f'  <path d="M77.6 42.8 C78.2 46 79.6 47.4 82.8 48 C79.6 48.6 78.2 50 77.6 53.2 C77 50 75.6 48.6 72.4 48 C75.6 47.4 77 46 77.6 42.8 Z" fill="url(#{p}-spark)" stroke="#c79c50" stroke-width="0.35" stroke-linejoin="round"/>'
         f'</svg>'
     )
 
@@ -1251,7 +1281,7 @@ GUIDE["memory"] = [
     ("🔎", "화면과 조작", """
 <ul class="tip-list">
   <li><b>카드 뒤집기</b> — 카드를 누르면(또는 키보드 <kbd>1</kbd>~<kbd>9</kbd>로 칸 번호) 부드럽게 뒤집힙니다</li>
-  <li><b>카드 뒷면 5종</b> — ‘화면·테마’ 설정에서 해금한 카드 뒷면(클래식 딥그린·한지 아이보리·다크 에메랄드·밤하늘·로얄 골드)을 그대로 쓸 수 있어요</li>
+  <li><b>카드 뒷면 5종</b> — ‘화면·테마’ 설정에서 해금한 카드 뒷면(클래식 화이트·한지 아이보리·다크 에메랄드·밤하늘·로얄 골드)을 그대로 쓸 수 있어요</li>
   <li><b>단계별 풀이 힌트 (3단계)</b> — 1단계 · 살펴볼 자리(짝이 될 카드 두 곳 강조: 이미 본 카드 중 짝이 기억나는 게 있으면 그 짝을, 없으면 앞으로 만날 짝을 알려 줘요) → 2단계 · 풀이 근거(두 장이 같은 짝인 근거 설명) → 3단계 · 바로 놓기(그 짝 하나 뒤집기)</li>
   <li><b>되돌리기</b> — 직전 동작을 되돌립니다 (<kbd>Ctrl</kbd>+<kbd>Z</kbd>)</li>
   <li><b>배우기</b> — 첫 카드 뒤집기 → 짝 카드 찾기 → 다른 카드 기억하기 → 기억으로 짝 맞히기</li>
@@ -1380,7 +1410,7 @@ _SETTINGS_ROWS["theme"] = f"""        <div class="sp-row">
 _SETTINGS_ROWS["cardback"] = f"""        <div class="sp-row sp-cardback-row">
           <div class="sp-label">{ui('sparkle', 14)} 카드 뒷면 <span class="sp-sub">(보상 해금)</span></div>
           <div class="theme-swatches back-swatches" role="radiogroup" aria-label="카드 뒷면">
-            <button type="button" class="theme-swatch back-swatch" data-cardback="classic" data-label="클래식 딥그린" role="radio" aria-checked="true"><span class="sw-dot cb-classic"></span>클래식 딥그린</button>
+            <button type="button" class="theme-swatch back-swatch" data-cardback="classic" data-label="클래식 화이트" role="radio" aria-checked="true"><span class="sw-dot cb-classic"></span>클래식 화이트</button>
             <button type="button" class="theme-swatch back-swatch" data-cardback="hanji" data-label="한지 아이보리" role="radio" aria-checked="false"><span class="sw-dot cb-hanji"></span>한지 아이보리</button>
             <button type="button" class="theme-swatch back-swatch" data-cardback="emerald" data-label="다크 에메랄드" role="radio" aria-checked="false"><span class="sw-dot cb-emerald"></span>다크 에메랄드</button>
             <button type="button" class="theme-swatch back-swatch" data-cardback="nightsky" data-label="밤하늘" role="radio" aria-checked="false"><span class="sw-dot cb-nightsky"></span>밤하늘</button>
@@ -2170,24 +2200,24 @@ PV_RED = {"H", "D"}
 
 
 def _pv_back_pattern(pid):
-    # 20261230c · 카드 뒷면 — 딥그린 기본 배경(자체 도안 · CSS `.playing-card.back`과 같은 결). 귀면와·금색 이중 테두리는 _pv_back 이 그립니다.
+    # 20261230d · 카드 뒷면 — 흰색 바탕 기본 테마(자체 도안 · CSS `.playing-card.back`과 같은 결). 녹색 귀면와·금색 이중 테두리는 _pv_back 이 그립니다.
     return ('<pattern id="%s-bk" width="6" height="6" patternUnits="userSpaceOnUse">'
-            '<rect width="6" height="6" fill="#0c5742"/>'
-            '<path d="M0 5.4H6" stroke="#0a4636" stroke-width="0.7" opacity="0.7"/>'
+            '<rect width="6" height="6" fill="#ffffff"/>'
+            '<path d="M0 5.4H6" stroke="#e9e4d4" stroke-width="0.7" opacity="0.8"/>'
             '</pattern>') % pid
 
 
 def _pv_gw(cx, cy, mw):
     """미니 귀면와(아치형 네모 기와 + 눈썹·눈·코·송곳니) — 카드 뒷면 미리보기용 축소 도안 (자체 작성 SVG)."""
     sc = mw / 100.0
-    return ('<g transform="translate(%.2f %.2f) scale(%.4f)" fill="none" stroke="#f3ebd0" stroke-linecap="round" stroke-linejoin="round">'
+    return ('<g transform="translate(%.2f %.2f) scale(%.4f)" fill="none" stroke="#0e4d3a" stroke-linecap="round" stroke-linejoin="round">'
             '<path d="M-50,-13 C-50,-27 -46,-35 -38,-39 C-26,-44 -12,-44 0,-44.5 C12,-44 26,-44 38,-39 C46,-35 50,-27 50,-13 L50,30 C50,39 44,43.5 35,43.5 L-35,43.5 C-44,43.5 -50,39 -50,30 Z" stroke-width="3.6"/>'
             '<path d="M-25,-11 C-20,-19 -10,-20 -4,-13 M25,-11 C20,-19 10,-20 4,-13" stroke-width="3"/>'
-            '<circle cx="-14" cy="0" r="6.6" stroke-width="3"/><circle cx="-14" cy="0" r="1.9" fill="#f3ebd0" stroke="none"/>'
-            '<circle cx="14" cy="0" r="6.6" stroke-width="3"/><circle cx="14" cy="0" r="1.9" fill="#f3ebd0" stroke="none"/>'
+            '<circle cx="-14" cy="0" r="6.6" stroke-width="3"/><circle cx="-14" cy="0" r="1.9" fill="#0e4d3a" stroke="none"/>'
+            '<circle cx="14" cy="0" r="6.6" stroke-width="3"/><circle cx="14" cy="0" r="1.9" fill="#0e4d3a" stroke="none"/>'
             '<path d="M0,-24 L0,-6 M-9,3 C-11,7 -8,10 -4,8 M9,3 C11,7 8,10 4,8" stroke-width="2.6"/>'
             '<path d="M-18,13 C-11,9 -5,8 0,8 C5,8 11,9 18,13" stroke-width="3"/>'
-            '<path d="M-19,12 C-21,18 -20,24 -16,29 C-13,24 -11,18 -11,12 Z M19,12 C21,18 20,24 16,29 C13,24 11,18 11,12 Z" fill="#f3ebd0" stroke="none"/>'
+            '<path d="M-19,12 C-21,18 -20,24 -16,29 C-13,24 -11,18 -11,12 Z M19,12 C21,18 20,24 16,29 C13,24 11,18 11,12 Z" fill="#0e4d3a" stroke="none"/>'
             '<path d="M-13,27 C-8,33 8,33 13,27" stroke-width="2.8"/>'
             '</g>') % (cx, cy, sc)
 
@@ -2234,19 +2264,19 @@ def _pv_card(x, y, w, h, rank, suit, lift=True):
 
 
 def _pv_back(x, y, w, h, pid, lift=True):
-    """뒷면 카드: 딥그린 + 금색 이중 테두리 + 가운데 미니 귀면와 (자체 도안 · 정준 님 확정 시안 벡터화)."""
+    """뒷면 카드: 흰색 바탕 + 금색 이중 테두리 + 가운데 녹색 미니 귀면와 (자체 도안 · 정준 님 확정 시안 벡터화)."""
     r = round(w * 0.115, 2)
     cx, cy = x + w / 2, y + h / 2
     o = []
     if lift:
         o.append('<rect x="%.2f" y="%.2f" width="%.2f" height="%.2f" rx="%.2f" fill="#000" opacity="0.24"/>'
                  % (x + 0.8, y + 1.2, w, h, r))
-    o.append('<rect x="%.2f" y="%.2f" width="%.2f" height="%.2f" rx="%.2f" fill="url(#%s-bk)" stroke="#0a4636" stroke-width="%.2f"/>'
+    o.append('<rect x="%.2f" y="%.2f" width="%.2f" height="%.2f" rx="%.2f" fill="url(#%s-bk)" stroke="#c9bda0" stroke-width="%.2f"/>'
              % (x, y, w, h, r, pid, max(0.5, w * 0.028)))
     ins1, ins2 = max(1.0, w * 0.060), max(1.9, w * 0.115)
-    o.append('<rect x="%.2f" y="%.2f" width="%.2f" height="%.2f" rx="%.2f" fill="none" stroke="#d9b45a" stroke-width="%.2f"/>'
+    o.append('<rect x="%.2f" y="%.2f" width="%.2f" height="%.2f" rx="%.2f" fill="none" stroke="#b8892c" stroke-width="%.2f"/>'
              % (x + ins1, y + ins1, w - 2 * ins1, h - 2 * ins1, max(1.0, r * 0.72), max(0.5, w * 0.030)))
-    o.append('<rect x="%.2f" y="%.2f" width="%.2f" height="%.2f" rx="%.2f" fill="none" stroke="#d9b45a" stroke-width="%.2f"/>'
+    o.append('<rect x="%.2f" y="%.2f" width="%.2f" height="%.2f" rx="%.2f" fill="none" stroke="#b8892c" stroke-width="%.2f"/>'
              % (x + ins2, y + ins2, w - 2 * ins2, h - 2 * ins2, max(0.8, r * 0.52), max(0.35, w * 0.018)))
     o.append(_pv_gw(cx, cy, w * 0.58))
     return "".join(o)
@@ -3046,7 +3076,7 @@ def build_about():
               <li><b>설치·회원가입 없음</b> — 페이지를 열면 바로 게임이 시작돼요. 계정도, 입력할 정보도 필요 없어요.</li>
               <li><b>기록은 내 기기 안에</b> — 승리 횟수, 연승, 최고 기록, 최근 기록, 오늘의 도전 완료 여부는 서버가 아니라 내 브라우저에만 저장돼요.</li>
               <li><b>전면 동영상 광고 · 하트/에너지 제한 없음</b> — 게임 사이에 전면 동영상 광고를 끼워 넣거나, 하트·에너지가 떨어지면 멈추는 제한이 없어요. 하고 싶을 때 얼마든지 즐길 수 있어요.</li>
-              <li><b>눈이 편한 화면</b> — 기기 설정을 따르는 라이트·다크 테마, <b>큰 글씨 모드</b>, 테이블 테마 7종(솔숲·바다·눈 덮인 산·한옥 마당·밤하늘·미니멀 화이트·단풍), 카드 뒷면 5종(클래식 딥그린·한지 아이보리·다크 에메랄드·밤하늘·로얄 골드), 직접 합성한 빗소리·화이트노이즈 <b>집중 사운드</b>, 큰 보드 모드(기본 켜짐)·보드 줌(75~200%)·전체화면·왼손잡이 모드, 휴대폰 화면에 맞춘 반응형 화면을 갖췄어요.</li>
+              <li><b>눈이 편한 화면</b> — 기기 설정을 따르는 라이트·다크 테마, <b>큰 글씨 모드</b>, 테이블 테마 7종(솔숲·바다·눈 덮인 산·한옥 마당·밤하늘·미니멀 화이트·단풍), 카드 뒷면 5종(클래식 화이트·한지 아이보리·다크 에메랄드·밤하늘·로얄 골드), 직접 합성한 빗소리·화이트노이즈 <b>집중 사운드</b>, 큰 보드 모드(기본 켜짐)·보드 줌(75~200%)·전체화면·왼손잡이 모드, 휴대폰 화면에 맞춘 반응형 화면을 갖췄어요.</li>
               <li><b>해법·정답 검증 범위</b> — 프리셀·클론다이크·스파이더는 자체 해법 검증기를 통과한 판만 내고, 지뢰찾기는 ‘추측 없는 판’을 켰을 때만 숫자만으로 풀리는지 계산으로 확인한 배치를 냅니다(일반 모드는 무작위 배치라 추측이 필요할 수 있어요). 마작·사천성은 없앨 순서를 거꾸로 정해 패를 놓은 ‘해법이 있는 배치’이고, 스도쿠는 정답이 하나뿐인지 계산으로 확인한 문제만, 크로스 섬과 로직 그리드는 수록한 퍼즐의 정답이 하나뿐이고 논리만으로 풀린다는 것을 솔버로 확인한 문제만 냅니다. 판이 끝나면 <b>한 게임 더</b>로 바로 다음 판을 시작할 수 있어요.</li>
               <li><b>보상과 기록</b> — 승리하면 플레이 점수가 쌓여 브론즈→실버→골드→플래티넘→마스터 티어로 오르고, 승리·연속 달성으로 테마 7종·카드 뒷면 5종이 열려요. 배지 12종, 로직 그리드 완성 그림 도감 106종, 직전 기록 추월 쉼표 배지·실시간 페이스 비교도 있어요. 기록은 서버 없이 브라우저에만 저장되고, 백업 코드·백업 파일(.json)로 옮길 수 있습니다.</li>
               <li><b>매일 가볍게 · 이어하기</b> — <b>오늘의 3분 한 수</b>에서 매일 바뀌는 스도쿠·오목·사천성 한 판을 1~3분 안에 풀어 볼 수 있어요. 스도쿠는 입력할 때마다 자동 저장되고, 다른 게임도 다시 들어오면 하던 판을 그대로 이어서 열어요. <b>이 장면 저장</b>으로 막힌 장면을 다시 도전하거나, <b>이 판 공유하기</b>로 같은 판 링크를 보낼 수도 있어요.</li>

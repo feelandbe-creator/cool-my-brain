@@ -800,7 +800,7 @@
     lastXs = Math.round(cw * xsRatio * 100) / 100;
     lastYs = Math.round(ch * ysRatio * 100) / 100;
     var pw = 6 * lastXs + cw;
-    board.style.setProperty('--cw', cw + 'px');
+    MD.setCardWidth(board, cw);
     board.style.setProperty('--ch', ch + 'px');
     board.style.setProperty('--py-xs', lastXs + 'px');
     board.style.setProperty('--py-ys', lastYs + 'px');

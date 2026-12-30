@@ -1241,7 +1241,7 @@
   var TABLE_THEME_LABEL = { green: '솔숲', navy: '바다', emerald: '눈 덮인 산', wood: '한옥 마당', sky: '밤하늘', white: '미니멀 화이트', gold: '단풍' };
   // ---- 20261225h · 보상 해금형 테마 & 카드 뒷면 ----
   var CARD_BACKS = ['classic', 'hanji', 'emerald', 'nightsky', 'gold'];
-  var CARD_BACK_LABEL = { classic: '클래식 딥그린', hanji: '한지 아이보리', emerald: '다크 에메랄드', nightsky: '밤하늘', gold: '로얄 골드' };
+  var CARD_BACK_LABEL = { classic: '클래식 화이트', hanji: '한지 아이보리', emerald: '다크 에메랄드', nightsky: '밤하늘', gold: '로얄 골드' };
   var THEME_UNLOCK = {
     green: null,
     navy: { kind: 'wins', n: 3, label: '누적 3승' },
@@ -1269,6 +1269,13 @@
     document.documentElement.dataset.cardback = v;
   }
   function applyCardBack() { document.documentElement.dataset.cardback = cardBack(); }
+  // 20261230d · 카드 폭(--cw)이 작은 카드(72px 이하)에서는 카드 뒷면 귀면와 모티프를 카드 폭의 81%로 키웁니다(CSS `.cw-small`).
+  var SMALL_CARD_CW = 72;
+  function setCardWidth(el, cw) {
+    if (!el) return;
+    el.style.setProperty('--cw', cw + 'px');
+    el.classList.toggle('cw-small', cw <= SMALL_CARD_CW);
+  }
   function unlockAllWins() {
     var s = getStats(), n = 0;
     GAME_IDS.forEach(function (g) { n += (s[g] && s[g].wins) || 0; });
@@ -5747,6 +5754,7 @@
     getUnlocked: getUnlocked, checkUnlocks: checkUnlocks, unlockProgress: unlockProgress, unlockTextFor: unlockTextFor, unlockedFor: unlockedFor,
     THEME_UNLOCK: THEME_UNLOCK, BACK_UNLOCK: BACK_UNLOCK, TABLE_THEME_LABEL: TABLE_THEME_LABEL,
     CARD_BACKS: CARD_BACKS, CARD_BACK_LABEL: CARD_BACK_LABEL, cardBack: cardBack, setCardBack: setCardBack, applyCardBack: applyCardBack,
+    setCardWidth: setCardWidth, SMALL_CARD_CW: SMALL_CARD_CW,
     overtakeInfo: overtakeInfo, overtakeFx: overtakeFx,
     getGallery: getGalleryMap, galleryCount: galleryCount, recordGalleryEntry: recordGalleryEntry, mergeGallery: mergeGallery, GALLERY_TOTAL: GALLERY_TOTAL,
     buildBackupFileJson: buildBackupFileJson, parseBackupFileText: parseBackupFileText, downloadBackupFile: downloadBackupFile, backupFileName: backupFileName,
