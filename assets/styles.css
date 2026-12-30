@@ -52,13 +52,17 @@
   --card-ink: #151d2e;
   --card-red: #c81e3a;
   --card-edge: rgba(15, 23, 42, 0.22);
-  /* 20261230d · 카드 뒷면 기본 테마 — 흰색 바탕 + 녹색 귀면와 + 금색 이중 테두리 (귀면와는 경주 안압지 귀면와 계열 네모 기와 · 정준 님 확정 시안을 순수 SVG path로 벡터화한 자체 도안) */
-  --back-1: #ffffff;
-  --back-2: #f5f7f6;
-  --back-gold: #b8892c;
-  --back-ink: #0e4d3a;
-  --back-glow: rgba(14, 77, 58, 0.06);
-  --back-edge: rgba(14, 77, 58, 0.20);
+  /* 20261230e · 카드 뒷면 기본 테마 — 쪽빛 네이비(남청) + 밝은 크림 귀면와 + 금색 이중 테두리 (귀면와는 경주 안압지 귀면와 계열 네모 기와 · 정준 님 선택 시안 3번을 순수 SVG path로 벡터화한 자체 도안) */
+  --back-1: #1c325e;
+  --back-2: #0f1d3a;
+  --back-gold: #e0bf6a;
+  --back-ink: #f7eed6;
+  --back-glow: rgba(224, 191, 106, 0.10);
+  --back-edge: rgba(10, 18, 38, 0.40);
+  /* 20261230e · 시인성 배킹(시안 3번) — ① 귀면와 뒤 둥근 기와 실루엣 음영(10~12.5% 어둡게 + 6% 밝은 안쪽 테두리, 자체 SVG) ② ::after 귀면와의 미세한 어두운 후광(drop-shadow · 블러 반경 = --cw × --back-halo-k)
+     기본 테마에서만 쓰고, 나머지 4개 테마는 아래에서 --back-plate: none · ::after filter: none 으로 되돌립니다. */
+  --back-plate: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http://www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%2087.34%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22p%22%20gradientUnits%3D%22userSpaceOnUse%22%20x1%3D%2227.8%22%20y1%3D%22-11.2%22%20x2%3D%2272.2%22%20y2%3D%2298.6%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23000000%22%20stop-opacity%3D%220.125%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23000000%22%20stop-opacity%3D%220.065%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20x%3D%220.7%22%20y%3D%220.7%22%20width%3D%2298.6%22%20height%3D%2285.94%22%20rx%3D%2212.2%22%20fill%3D%22url(%23p)%22%20stroke%3D%22%23ffffff%22%20stroke-opacity%3D%220.06%22%20stroke-width%3D%221.4%22/%3E%3C/svg%3E");
+  --back-halo-k: 0.017;
   --gw-mask: url("card-back-gwimyeonwa.svg");
   --gw-frame: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20140%22%20fill%3D%22none%22%3E%3Crect%20x%3D%222.9%22%20y%3D%222.9%22%20width%3D%2294.2%22%20height%3D%22134.2%22%20rx%3D%225%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.55%22%2F%3E%3Crect%20x%3D%225.7%22%20y%3D%225.7%22%20width%3D%2288.6%22%20height%3D%22128.6%22%20rx%3D%223.3%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221%22%2F%3E%3C%2Fsvg%3E");
   --drop-gold: #fde047;
@@ -615,15 +619,22 @@ a { color: inherit; }
 .playing-card .cv-frame-in { fill: none; stroke: var(--court-gold); stroke-width: 0.75; stroke-linejoin: round; stroke-opacity: 0.9; }
 .playing-card .cv-frame-soft { fill: none; stroke: currentColor; stroke-width: 1.15; stroke-opacity: 0.42; stroke-linejoin: round; }
 .playing-card .cv-frame-softer { fill: none; stroke: var(--court-gold); stroke-width: 0.65; stroke-opacity: 0.75; stroke-linejoin: round; }
-/* 20261230d · 카드 뒷면 — 흰색 바탕 + 금색 이중 테두리 + 중앙 녹색 귀면와 기와 모티프 (자체 도안 · 정준 님 확정 시안 벡터화)
+/* 20261230e · 카드 뒷면 — 쪽빛 네이비 + 금색 이중 테두리 + 중앙 크림빛 귀면와 기와 모티프 (자체 도안 · 정준 님 선택 시안 3번 벡터화)
    · ::before = 금색 이중 테두리 마스크(--back-gold · 모든 테마 유지) · ::after = 귀면와 마스크(--back-ink · 테마별 대비)
+   · 배경 첫 층 --back-plate = 귀면와 뒤 둥근 기와 실루엣 음영(10~12.5% 어둡게) · ::after filter = 미세한 어두운 후광(drop-shadow · 선명하게 뜨도록)
    · 기와 모티프 폭 = 일반 카드는 카드 폭의 약 58% (마스크 박스 59.2% × viewBox 내 기와 비율 97.9%)
      작은 카드(--cw ≤ 72px, `.cw-small`)는 카드 폭의 약 81%로 확대 */
 .playing-card.back, .playing-card .card-flip-cover {
   background-color: var(--back-2);
   background-image:
+    var(--back-plate),
     radial-gradient(95% 72% at 50% 46%, var(--back-glow) 0%, transparent 70%),
     linear-gradient(158deg, var(--back-1) 0%, var(--back-2) 100%);
+  background-size:
+    calc(var(--cw) * 0.592 * 1.16) calc(var(--cw) * 0.592 * 1.16 * 1366 / 1564),
+    100% 100%, 100% 100%;
+  background-position: center;
+  background-repeat: no-repeat;
   border: 1px solid var(--back-edge);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.16),
@@ -643,12 +654,21 @@ a { color: inherit; }
   background-color: var(--back-ink);
   -webkit-mask-image: var(--gw-mask); -webkit-mask-size: contain; -webkit-mask-repeat: no-repeat; -webkit-mask-position: center;
   mask-image: var(--gw-mask); mask-size: contain; mask-repeat: no-repeat; mask-position: center;
+  filter: drop-shadow(0 0 calc(var(--cw) * var(--back-halo-k)) rgba(3, 8, 20, 0.55));
 }
 /* 20261230d · 작은 카드(--cw ≤ 72px — 모바일 390px 스파이더 36px · 프리셀 46px · 클론다이크 53px · 피라미드 65px 등)에서는
-   귀면와 모티프를 카드 폭의 81%로 키워 금색 이중 테두리 안쪽에서도 귀면 윤곽이 크고 선명하게 보이게 합니다. */
+   귀면와 모티프를 카드 폭의 81%로 키워 금색 이중 테두리 안쪽에서도 귀면 윤곽이 크고 선명하게 보이게 합니다.
+   20261230e · 배킹(기와 실루엣 음영·후광)도 작은 카드에서는 81% 모티프에 맞춰 1.05배·블러 0.028 로 키웁니다. */
 .cw-small .playing-card.back::after, .cw-small .playing-card .card-flip-cover::after,
 .cw-small.playing-card.back::after, .cw-small.playing-card .card-flip-cover::after {
   width: calc(var(--cw) * 0.81); height: calc(var(--cw) * 0.81 * 1366 / 1564);
+}
+.cw-small .playing-card.back, .cw-small .playing-card .card-flip-cover,
+.cw-small.playing-card.back, .cw-small.playing-card .card-flip-cover {
+  background-size:
+    calc(var(--cw) * 0.81 * 1.05) calc(var(--cw) * 0.81 * 1.05 * 1366 / 1564),
+    100% 100%, 100% 100%;
+  --back-halo-k: 0.028;
 }
 .playing-card.selected {
   outline: none; z-index: 30 !important;
@@ -3753,8 +3773,14 @@ body.tut-active .game-toolbar:has(.tut-target) { opacity: 1; }
   background-size: auto, 100% 100%, 100% 100%, 100% 100%;
 }
 
-/* ---- 카드 뒷면 테마 5종 (기본 클래식 화이트 + 한지 아이보리 · 다크 에메랄드 · 밤하늘 · 로얄 골드) ----
-   모든 테마에서 금색 이중 테두리(--back-gold)는 유지하고, 귀면와 선 색(--back-ink)을 배경에 맞춰 대비 확보 */
+/* ---- 카드 뒷면 테마 5종 (기본 클래식 네이비 + 한지 아이보리 · 다크 에메랄드 · 밤하늘 · 로얄 골드) ----
+   모든 테마에서 금색 이중 테두리(--back-gold)는 유지하고, 귀면와 선 색(--back-ink)을 배경에 맞춰 대비 확보
+   20261230e · 시인성 배킹(--back-plate 기와 음영 · ::after drop-shadow 후광)은 기본 쪽빛 네이비 테마 전용이며, 나머지 4개 테마는 none 으로 되돌립니다. */
+:root[data-cardback="hanji"], :root[data-cardback="emerald"], :root[data-cardback="nightsky"], :root[data-cardback="gold"] { --back-plate: none; }
+:root[data-cardback="hanji"] .playing-card.back::after, :root[data-cardback="hanji"] .playing-card .card-flip-cover::after,
+:root[data-cardback="emerald"] .playing-card.back::after, :root[data-cardback="emerald"] .playing-card .card-flip-cover::after,
+:root[data-cardback="nightsky"] .playing-card.back::after, :root[data-cardback="nightsky"] .playing-card .card-flip-cover::after,
+:root[data-cardback="gold"] .playing-card.back::after, :root[data-cardback="gold"] .playing-card .card-flip-cover::after { filter: none; }
 :root[data-cardback="hanji"] { --back-1: #f8f1de; --back-2: #dccdaa; --back-gold: #9a742f; --back-ink: #1d4a39; --back-glow: rgba(255, 255, 255, 0.65); --back-edge: rgba(255, 255, 255, 0.85); }
 :root[data-cardback="hanji"] .playing-card.back,
 :root[data-cardback="hanji"] .playing-card .card-flip-cover {
@@ -3787,7 +3813,7 @@ body.tut-active .game-toolbar:has(.tut-target) { opacity: 1; }
 .sw-dot.emerald { background: linear-gradient(135deg, #0f8a68, #032a20); }
 .sw-dot.sky { background: linear-gradient(135deg, #2b3a8c, #070b24); }
 .sw-dot.gold { background: linear-gradient(135deg, #a37a20, #33260b); }
-.sw-dot.cb-classic { background: radial-gradient(circle at 50% 50%, #0e4d3a 0 26%, transparent 28%), linear-gradient(135deg, #ffffff, #f1f3f0); box-shadow: inset 0 0 0 1.5px #b8892c; }
+.sw-dot.cb-classic { background: radial-gradient(circle at 50% 50%, #f7eed6 0 26%, transparent 28%), linear-gradient(135deg, #1c325e, #0f1d3a); box-shadow: inset 0 0 0 1.5px #e0bf6a; }
 .sw-dot.cb-hanji { background: #f3ead2; box-shadow: inset 0 0 0 1.5px #9a742f; }
 .sw-dot.cb-emerald { background: #0f8a62; box-shadow: inset 0 0 0 1.5px #e2c57a; }
 .sw-dot.cb-nightsky { background: radial-gradient(1px 1px at 30% 30%, #fff 50%, transparent 52%), radial-gradient(1px 1px at 70% 66%, #fde68a 50%, transparent 52%), linear-gradient(135deg, #1c2d78, #070b24); box-shadow: inset 0 0 0 1.5px #fbbf24; }

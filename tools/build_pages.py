@@ -15,7 +15,7 @@ BRAND = "Cool My Brain"
 SLOGAN = "뇌를 위한 건강한 휴식"
 HOME_H1 = "뇌가 좋아하는 똑똑한 쉼표"
 SITE = "https://feelandbe-creator.github.io/cool-my-brain/"
-VERSION = "20261230d"
+VERSION = "20261230e"
 MAIL = "j2doc@naver.com"
 MAIL_SUBJECT = quote(BRAND + " 문의")
 OG_IMAGE = SITE + "assets/og-cover.png"
@@ -1281,7 +1281,7 @@ GUIDE["memory"] = [
     ("🔎", "화면과 조작", """
 <ul class="tip-list">
   <li><b>카드 뒤집기</b> — 카드를 누르면(또는 키보드 <kbd>1</kbd>~<kbd>9</kbd>로 칸 번호) 부드럽게 뒤집힙니다</li>
-  <li><b>카드 뒷면 5종</b> — ‘화면·테마’ 설정에서 해금한 카드 뒷면(클래식 화이트·한지 아이보리·다크 에메랄드·밤하늘·로얄 골드)을 그대로 쓸 수 있어요</li>
+  <li><b>카드 뒷면 5종</b> — ‘화면·테마’ 설정에서 해금한 카드 뒷면(클래식 네이비·한지 아이보리·다크 에메랄드·밤하늘·로얄 골드)을 그대로 쓸 수 있어요</li>
   <li><b>단계별 풀이 힌트 (3단계)</b> — 1단계 · 살펴볼 자리(짝이 될 카드 두 곳 강조: 이미 본 카드 중 짝이 기억나는 게 있으면 그 짝을, 없으면 앞으로 만날 짝을 알려 줘요) → 2단계 · 풀이 근거(두 장이 같은 짝인 근거 설명) → 3단계 · 바로 놓기(그 짝 하나 뒤집기)</li>
   <li><b>되돌리기</b> — 직전 동작을 되돌립니다 (<kbd>Ctrl</kbd>+<kbd>Z</kbd>)</li>
   <li><b>배우기</b> — 첫 카드 뒤집기 → 짝 카드 찾기 → 다른 카드 기억하기 → 기억으로 짝 맞히기</li>
@@ -1410,7 +1410,7 @@ _SETTINGS_ROWS["theme"] = f"""        <div class="sp-row">
 _SETTINGS_ROWS["cardback"] = f"""        <div class="sp-row sp-cardback-row">
           <div class="sp-label">{ui('sparkle', 14)} 카드 뒷면 <span class="sp-sub">(보상 해금)</span></div>
           <div class="theme-swatches back-swatches" role="radiogroup" aria-label="카드 뒷면">
-            <button type="button" class="theme-swatch back-swatch" data-cardback="classic" data-label="클래식 화이트" role="radio" aria-checked="true"><span class="sw-dot cb-classic"></span>클래식 화이트</button>
+            <button type="button" class="theme-swatch back-swatch" data-cardback="classic" data-label="클래식 네이비" role="radio" aria-checked="true"><span class="sw-dot cb-classic"></span>클래식 네이비</button>
             <button type="button" class="theme-swatch back-swatch" data-cardback="hanji" data-label="한지 아이보리" role="radio" aria-checked="false"><span class="sw-dot cb-hanji"></span>한지 아이보리</button>
             <button type="button" class="theme-swatch back-swatch" data-cardback="emerald" data-label="다크 에메랄드" role="radio" aria-checked="false"><span class="sw-dot cb-emerald"></span>다크 에메랄드</button>
             <button type="button" class="theme-swatch back-swatch" data-cardback="nightsky" data-label="밤하늘" role="radio" aria-checked="false"><span class="sw-dot cb-nightsky"></span>밤하늘</button>
@@ -2200,24 +2200,24 @@ PV_RED = {"H", "D"}
 
 
 def _pv_back_pattern(pid):
-    # 20261230d · 카드 뒷면 — 흰색 바탕 기본 테마(자체 도안 · CSS `.playing-card.back`과 같은 결). 녹색 귀면와·금색 이중 테두리는 _pv_back 이 그립니다.
+    # 20261230e · 카드 뒷면 — 쪽빛 네이비 기본 배경(자체 도안 · CSS `.playing-card.back`과 같은 결). 크림빛 귀면와·금색 이중 테두리는 _pv_back 이 그립니다.
     return ('<pattern id="%s-bk" width="6" height="6" patternUnits="userSpaceOnUse">'
-            '<rect width="6" height="6" fill="#ffffff"/>'
-            '<path d="M0 5.4H6" stroke="#e9e4d4" stroke-width="0.7" opacity="0.8"/>'
+            '<rect width="6" height="6" fill="#1c325e"/>'
+            '<path d="M0 5.4H6" stroke="#15284e" stroke-width="0.7" opacity="0.8"/>'
             '</pattern>') % pid
 
 
 def _pv_gw(cx, cy, mw):
     """미니 귀면와(아치형 네모 기와 + 눈썹·눈·코·송곳니) — 카드 뒷면 미리보기용 축소 도안 (자체 작성 SVG)."""
     sc = mw / 100.0
-    return ('<g transform="translate(%.2f %.2f) scale(%.4f)" fill="none" stroke="#0e4d3a" stroke-linecap="round" stroke-linejoin="round">'
+    return ('<g transform="translate(%.2f %.2f) scale(%.4f)" fill="none" stroke="#f7eed6" stroke-linecap="round" stroke-linejoin="round">'
             '<path d="M-50,-13 C-50,-27 -46,-35 -38,-39 C-26,-44 -12,-44 0,-44.5 C12,-44 26,-44 38,-39 C46,-35 50,-27 50,-13 L50,30 C50,39 44,43.5 35,43.5 L-35,43.5 C-44,43.5 -50,39 -50,30 Z" stroke-width="3.6"/>'
             '<path d="M-25,-11 C-20,-19 -10,-20 -4,-13 M25,-11 C20,-19 10,-20 4,-13" stroke-width="3"/>'
-            '<circle cx="-14" cy="0" r="6.6" stroke-width="3"/><circle cx="-14" cy="0" r="1.9" fill="#0e4d3a" stroke="none"/>'
-            '<circle cx="14" cy="0" r="6.6" stroke-width="3"/><circle cx="14" cy="0" r="1.9" fill="#0e4d3a" stroke="none"/>'
+            '<circle cx="-14" cy="0" r="6.6" stroke-width="3"/><circle cx="-14" cy="0" r="1.9" fill="#f7eed6" stroke="none"/>'
+            '<circle cx="14" cy="0" r="6.6" stroke-width="3"/><circle cx="14" cy="0" r="1.9" fill="#f7eed6" stroke="none"/>'
             '<path d="M0,-24 L0,-6 M-9,3 C-11,7 -8,10 -4,8 M9,3 C11,7 8,10 4,8" stroke-width="2.6"/>'
             '<path d="M-18,13 C-11,9 -5,8 0,8 C5,8 11,9 18,13" stroke-width="3"/>'
-            '<path d="M-19,12 C-21,18 -20,24 -16,29 C-13,24 -11,18 -11,12 Z M19,12 C21,18 20,24 16,29 C13,24 11,18 11,12 Z" fill="#0e4d3a" stroke="none"/>'
+            '<path d="M-19,12 C-21,18 -20,24 -16,29 C-13,24 -11,18 -11,12 Z M19,12 C21,18 20,24 16,29 C13,24 11,18 11,12 Z" fill="#f7eed6" stroke="none"/>'
             '<path d="M-13,27 C-8,33 8,33 13,27" stroke-width="2.8"/>'
             '</g>') % (cx, cy, sc)
 
@@ -2264,19 +2264,19 @@ def _pv_card(x, y, w, h, rank, suit, lift=True):
 
 
 def _pv_back(x, y, w, h, pid, lift=True):
-    """뒷면 카드: 흰색 바탕 + 금색 이중 테두리 + 가운데 녹색 미니 귀면와 (자체 도안 · 정준 님 확정 시안 벡터화)."""
+    """뒷면 카드: 쪽빛 네이비 + 금색 이중 테두리 + 가운데 크림빛 미니 귀면와 (자체 도안 · 정준 님 선택 시안 3번 벡터화)."""
     r = round(w * 0.115, 2)
     cx, cy = x + w / 2, y + h / 2
     o = []
     if lift:
         o.append('<rect x="%.2f" y="%.2f" width="%.2f" height="%.2f" rx="%.2f" fill="#000" opacity="0.24"/>'
                  % (x + 0.8, y + 1.2, w, h, r))
-    o.append('<rect x="%.2f" y="%.2f" width="%.2f" height="%.2f" rx="%.2f" fill="url(#%s-bk)" stroke="#c9bda0" stroke-width="%.2f"/>'
+    o.append('<rect x="%.2f" y="%.2f" width="%.2f" height="%.2f" rx="%.2f" fill="url(#%s-bk)" stroke="#0a1226" stroke-width="%.2f"/>'
              % (x, y, w, h, r, pid, max(0.5, w * 0.028)))
     ins1, ins2 = max(1.0, w * 0.060), max(1.9, w * 0.115)
-    o.append('<rect x="%.2f" y="%.2f" width="%.2f" height="%.2f" rx="%.2f" fill="none" stroke="#b8892c" stroke-width="%.2f"/>'
+    o.append('<rect x="%.2f" y="%.2f" width="%.2f" height="%.2f" rx="%.2f" fill="none" stroke="#e0bf6a" stroke-width="%.2f"/>'
              % (x + ins1, y + ins1, w - 2 * ins1, h - 2 * ins1, max(1.0, r * 0.72), max(0.5, w * 0.030)))
-    o.append('<rect x="%.2f" y="%.2f" width="%.2f" height="%.2f" rx="%.2f" fill="none" stroke="#b8892c" stroke-width="%.2f"/>'
+    o.append('<rect x="%.2f" y="%.2f" width="%.2f" height="%.2f" rx="%.2f" fill="none" stroke="#e0bf6a" stroke-width="%.2f"/>'
              % (x + ins2, y + ins2, w - 2 * ins2, h - 2 * ins2, max(0.8, r * 0.52), max(0.35, w * 0.018)))
     o.append(_pv_gw(cx, cy, w * 0.58))
     return "".join(o)
@@ -3076,7 +3076,7 @@ def build_about():
               <li><b>설치·회원가입 없음</b> — 페이지를 열면 바로 게임이 시작돼요. 계정도, 입력할 정보도 필요 없어요.</li>
               <li><b>기록은 내 기기 안에</b> — 승리 횟수, 연승, 최고 기록, 최근 기록, 오늘의 도전 완료 여부는 서버가 아니라 내 브라우저에만 저장돼요.</li>
               <li><b>전면 동영상 광고 · 하트/에너지 제한 없음</b> — 게임 사이에 전면 동영상 광고를 끼워 넣거나, 하트·에너지가 떨어지면 멈추는 제한이 없어요. 하고 싶을 때 얼마든지 즐길 수 있어요.</li>
-              <li><b>눈이 편한 화면</b> — 기기 설정을 따르는 라이트·다크 테마, <b>큰 글씨 모드</b>, 테이블 테마 7종(솔숲·바다·눈 덮인 산·한옥 마당·밤하늘·미니멀 화이트·단풍), 카드 뒷면 5종(클래식 화이트·한지 아이보리·다크 에메랄드·밤하늘·로얄 골드), 직접 합성한 빗소리·화이트노이즈 <b>집중 사운드</b>, 큰 보드 모드(기본 켜짐)·보드 줌(75~200%)·전체화면·왼손잡이 모드, 휴대폰 화면에 맞춘 반응형 화면을 갖췄어요.</li>
+              <li><b>눈이 편한 화면</b> — 기기 설정을 따르는 라이트·다크 테마, <b>큰 글씨 모드</b>, 테이블 테마 7종(솔숲·바다·눈 덮인 산·한옥 마당·밤하늘·미니멀 화이트·단풍), 카드 뒷면 5종(클래식 네이비·한지 아이보리·다크 에메랄드·밤하늘·로얄 골드), 직접 합성한 빗소리·화이트노이즈 <b>집중 사운드</b>, 큰 보드 모드(기본 켜짐)·보드 줌(75~200%)·전체화면·왼손잡이 모드, 휴대폰 화면에 맞춘 반응형 화면을 갖췄어요.</li>
               <li><b>해법·정답 검증 범위</b> — 프리셀·클론다이크·스파이더는 자체 해법 검증기를 통과한 판만 내고, 지뢰찾기는 ‘추측 없는 판’을 켰을 때만 숫자만으로 풀리는지 계산으로 확인한 배치를 냅니다(일반 모드는 무작위 배치라 추측이 필요할 수 있어요). 마작·사천성은 없앨 순서를 거꾸로 정해 패를 놓은 ‘해법이 있는 배치’이고, 스도쿠는 정답이 하나뿐인지 계산으로 확인한 문제만, 크로스 섬과 로직 그리드는 수록한 퍼즐의 정답이 하나뿐이고 논리만으로 풀린다는 것을 솔버로 확인한 문제만 냅니다. 판이 끝나면 <b>한 게임 더</b>로 바로 다음 판을 시작할 수 있어요.</li>
               <li><b>보상과 기록</b> — 승리하면 플레이 점수가 쌓여 브론즈→실버→골드→플래티넘→마스터 티어로 오르고, 승리·연속 달성으로 테마 7종·카드 뒷면 5종이 열려요. 배지 12종, 로직 그리드 완성 그림 도감 106종, 직전 기록 추월 쉼표 배지·실시간 페이스 비교도 있어요. 기록은 서버 없이 브라우저에만 저장되고, 백업 코드·백업 파일(.json)로 옮길 수 있습니다.</li>
               <li><b>매일 가볍게 · 이어하기</b> — <b>오늘의 3분 한 수</b>에서 매일 바뀌는 스도쿠·오목·사천성 한 판을 1~3분 안에 풀어 볼 수 있어요. 스도쿠는 입력할 때마다 자동 저장되고, 다른 게임도 다시 들어오면 하던 판을 그대로 이어서 열어요. <b>이 장면 저장</b>으로 막힌 장면을 다시 도전하거나, <b>이 판 공유하기</b>로 같은 판 링크를 보낼 수도 있어요.</li>
