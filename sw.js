@@ -7,7 +7,7 @@
 // =========================================================================
 'use strict';
 
-const VERSION = '20261230b';
+const VERSION = '20261230c';
 const CACHE_PREFIX = 'minddeck-static-';
 const CACHE_NAME = CACHE_PREFIX + VERSION;
 
@@ -40,6 +40,7 @@ const PRECACHE = [
   'assets/icon-512.png',
   'assets/apple-touch-icon.png',
   'assets/og-cover.png',
+  'assets/card-back-gwimyeonwa.svg',
   'js/free-cells.js',
   'js/klondike.js',
   'js/spider.js',

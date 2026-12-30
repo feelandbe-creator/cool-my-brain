@@ -1241,7 +1241,7 @@
   var TABLE_THEME_LABEL = { green: '솔숲', navy: '바다', emerald: '눈 덮인 산', wood: '한옥 마당', sky: '밤하늘', white: '미니멀 화이트', gold: '단풍' };
   // ---- 20261225h · 보상 해금형 테마 & 카드 뒷면 ----
   var CARD_BACKS = ['classic', 'hanji', 'emerald', 'nightsky', 'gold'];
-  var CARD_BACK_LABEL = { classic: '클래식 블루', hanji: '한지 아이보리', emerald: '다크 에메랄드', nightsky: '밤하늘', gold: '로얄 골드' };
+  var CARD_BACK_LABEL = { classic: '클래식 딥그린', hanji: '한지 아이보리', emerald: '다크 에메랄드', nightsky: '밤하늘', gold: '로얄 골드' };
   var THEME_UNLOCK = {
     green: null,
     navy: { kind: 'wins', n: 3, label: '누적 3승' },

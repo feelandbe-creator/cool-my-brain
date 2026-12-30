@@ -52,10 +52,15 @@
   --card-ink: #151d2e;
   --card-red: #c81e3a;
   --card-edge: rgba(15, 23, 42, 0.22);
-  --back-1: #2a4aa8;
-  --back-2: #14235e;
-  --back-gold: #d9bc72;
-  --back-edge: rgba(255, 255, 255, 0.78);
+  /* 20261230c · 카드 뒷면 — 딥그린 + 금색 이중 테두리 + 귀면와(경주 안압지 귀면와 계열 네모 기와 · 정준 님 확정 시안을 순수 SVG path로 벡터화한 자체 도안) */
+  --back-1: #0c5742;
+  --back-2: #032c20;
+  --back-gold: #d9b45a;
+  --back-ink: #f3ebd0;
+  --back-glow: rgba(110, 200, 165, 0.20);
+  --back-edge: rgba(255, 255, 255, 0.20);
+  --gw-mask: url("card-back-gwimyeonwa.svg");
+  --gw-frame: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20140%22%20fill%3D%22none%22%3E%3Crect%20x%3D%222.9%22%20y%3D%222.9%22%20width%3D%2294.2%22%20height%3D%22134.2%22%20rx%3D%225%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.55%22%2F%3E%3Crect%20x%3D%225.7%22%20y%3D%225.7%22%20width%3D%2288.6%22%20height%3D%22128.6%22%20rx%3D%223.3%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221%22%2F%3E%3C%2Fsvg%3E");
   --drop-gold: #fde047;
 
   /* 지뢰찾기 — Cool My Brain 자체 소프트 팔레트 (숫자 1~8) */
@@ -114,10 +119,6 @@
   --card-ink: #141c2c;
   --card-red: #c2203b;
   --card-edge: rgba(0, 0, 0, 0.45);
-  --back-1: #2d3f92;
-  --back-2: #131d4e;
-  --back-gold: #cdb372;
-  --back-edge: rgba(226, 232, 240, 0.62);
   --drop-gold: #facc15;
 
   --ms-grid: #0d1728;
@@ -614,43 +615,33 @@ a { color: inherit; }
 .playing-card .cv-frame-in { fill: none; stroke: var(--court-gold); stroke-width: 0.75; stroke-linejoin: round; stroke-opacity: 0.9; }
 .playing-card .cv-frame-soft { fill: none; stroke: currentColor; stroke-width: 1.15; stroke-opacity: 0.42; stroke-linejoin: round; }
 .playing-card .cv-frame-softer { fill: none; stroke: var(--court-gold); stroke-width: 0.65; stroke-opacity: 0.75; stroke-linejoin: round; }
-/* 20261229f · 카드 뒷면 — 세로 '실크 핀스트라이프' + 둥근 장미창 메달 (자체 도안)
-   2026-12-29 모방 점검: 격자 체크 무늬와 가운데 다이아몬드 문양을 없애고,
-   세로 금실 줄무늬 · 둥근 8꽃잎 메달로 다시 그렸습니다. */
+/* 20261230c · 카드 뒷면 — 딥그린 기본 배경 + 금색 이중 테두리 + 중앙 귀면와 기와 모티프 (자체 도안 · 정준 님 확정 시안 벡터화)
+   · ::before = 금색 이중 테두리 마스크(--back-gold · 모든 테마 유지) · ::after = 귀면와 마스크(--back-ink · 테마별 대비)
+   · 기와 모티프 폭 = 카드 폭의 약 58% (마스크 박스 59.2% × viewBox 내 기와 비율 97.9%) */
 .playing-card.back, .playing-card .card-flip-cover {
   background-color: var(--back-2);
   background-image:
-    radial-gradient(circle at 50% 50%, rgba(120, 170, 255, 0.30) 0 24%, transparent 42%),
-    radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.16) 0 6%, transparent 7%),
-    repeating-linear-gradient(90deg, rgba(217, 188, 114, 0.50) 0 1px, transparent 1px calc(var(--cw) * 0.085)),
-    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.06) 0 1px, transparent 1px calc(var(--cw) * 0.085)),
-    linear-gradient(160deg, var(--back-1) 0%, var(--back-2) 100%);
-  background-size: 100% 100%, calc(var(--cw) * 0.17) calc(var(--cw) * 0.17), auto, auto, 100% 100%;
-  border: calc(var(--cw) * 0.05) solid #f7f3e6;
+    radial-gradient(95% 72% at 50% 46%, var(--back-glow) 0%, transparent 70%),
+    linear-gradient(158deg, var(--back-1) 0%, var(--back-2) 100%);
+  border: 1px solid var(--back-edge);
   box-shadow:
-    inset 0 0 0 1px rgba(255, 255, 255, 0.35),
-    inset 0 0 0 calc(var(--cw) * 0.035) rgba(8, 18, 48, 0.42),
-    inset 0 0 0 calc(var(--cw) * 0.045) rgba(217, 188, 114, 0.55),
-    0 1px 2px rgba(0, 0, 0, 0.3), 0 3px 7px rgba(0, 0, 0, 0.2);
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 1px 2px rgba(0, 0, 0, 0.30), 0 3px 7px rgba(0, 0, 0, 0.20);
 }
 .playing-card.back::before, .playing-card .card-flip-cover::before {
-  content: ""; position: absolute; inset: 8%;
-  border-radius: calc(var(--cw) * 0.055);
-  border: 1px solid rgba(255, 255, 255, 0.6);
-  box-shadow: inset 0 0 0 1.5px rgba(8, 18, 48, 0.4), inset 0 0 0 2.5px rgba(217, 188, 114, 0.7);
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background-color: var(--back-gold);
+  -webkit-mask-image: var(--gw-frame); -webkit-mask-size: 100% 100%; -webkit-mask-repeat: no-repeat; -webkit-mask-position: center;
+  mask-image: var(--gw-frame); mask-size: 100% 100%; mask-repeat: no-repeat; mask-position: center;
 }
 .playing-card.back::after, .playing-card .card-flip-cover::after {
-  content: ""; position: absolute; left: 50%; top: 50%; width: 34%; height: 34%;
+  content: ""; position: absolute; left: 50%; top: 50%;
+  width: calc(var(--cw) * 0.592); height: calc(var(--cw) * 0.592 * 1366 / 1564);
   transform: translate(-50%, -50%);
-  background:
-    radial-gradient(circle at 50% 50%, rgba(255, 248, 220, 0.98) 0 15%, var(--back-gold) 16% 26%, transparent 27%),
-    repeating-conic-gradient(from 0deg, var(--back-gold) 0 14deg, rgba(255, 248, 220, 0.35) 14deg 22.5deg, rgba(8, 18, 48, 0.35) 22.5deg 45deg);
-  border-radius: 50%;
-  box-shadow:
-    0 0 0 1.5px rgba(255, 255, 255, 0.55),
-    0 0 0 3px rgba(8, 18, 48, 0.5),
-    0 0 0 4.2px rgba(217, 188, 114, 0.85),
-    0 2px 6px rgba(0, 0, 0, 0.32);
+  pointer-events: none;
+  background-color: var(--back-ink);
+  -webkit-mask-image: var(--gw-mask); -webkit-mask-size: contain; -webkit-mask-repeat: no-repeat; -webkit-mask-position: center;
+  mask-image: var(--gw-mask); mask-size: contain; mask-repeat: no-repeat; mask-position: center;
 }
 .playing-card.selected {
   outline: none; z-index: 30 !important;
@@ -3755,61 +3746,30 @@ body.tut-active .game-toolbar:has(.tut-target) { opacity: 1; }
   background-size: auto, 100% 100%, 100% 100%, 100% 100%;
 }
 
-/* ---- 카드 뒷면 4종 (한지 아이보리 · 다크 에메랄드 · 밤하늘 · 로얄 골드) ---- */
-:root[data-cardback="hanji"] { --back-1: #f3ead2; --back-2: #d9c9a4; --back-gold: #a67c3d; }
+/* ---- 카드 뒷면 테마 5종 (기본 클래식 딥그린 + 한지 아이보리 · 다크 에메랄드 · 밤하늘 · 로얄 골드) ----
+   모든 테마에서 금색 이중 테두리(--back-gold)는 유지하고, 귀면와 선 색(--back-ink)을 배경에 맞춰 대비 확보 */
+:root[data-cardback="hanji"] { --back-1: #f8f1de; --back-2: #dccdaa; --back-gold: #9a742f; --back-ink: #1d4a39; --back-glow: rgba(255, 255, 255, 0.65); --back-edge: rgba(255, 255, 255, 0.85); }
 :root[data-cardback="hanji"] .playing-card.back,
 :root[data-cardback="hanji"] .playing-card .card-flip-cover {
-  background-color: #d9c9a4;
   background-image:
-    radial-gradient(circle at 50% 50%, rgba(166, 124, 61, 0.30) 0 24%, transparent 42%),
-    radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.60) 0 6%, transparent 7%),
-    repeating-linear-gradient(0deg, rgba(120, 86, 40, 0.16) 0 1px, transparent 1px calc(var(--cw) * 0.11)),
-    repeating-linear-gradient(90deg, rgba(120, 86, 40, 0.07) 0 1px, transparent 1px calc(var(--cw) * 0.22)),
-    linear-gradient(160deg, #f7efdb 0%, #dccdaa 100%);
-  background-size: 100% 100%, calc(var(--cw) * 0.17) calc(var(--cw) * 0.17), auto, auto, 100% 100%;
-  border-color: #fffaf0;
-  box-shadow:
-    inset 0 0 0 1px rgba(255, 255, 255, 0.7),
-    inset 0 0 0 calc(var(--cw) * 0.035) rgba(120, 86, 40, 0.28),
-    inset 0 0 0 calc(var(--cw) * 0.045) rgba(166, 124, 61, 0.65),
-    0 1px 2px rgba(0, 0, 0, 0.22), 0 3px 7px rgba(0, 0, 0, 0.14);
+    radial-gradient(95% 72% at 50% 46%, var(--back-glow) 0%, transparent 70%),
+    repeating-linear-gradient(0deg, rgba(120, 86, 40, 0.07) 0 1px, transparent 1px calc(var(--cw) * 0.11)),
+    linear-gradient(158deg, var(--back-1) 0%, var(--back-2) 100%);
+  background-size: 100% 100%, auto, 100% 100%;
 }
-:root[data-cardback="emerald"] { --back-1: #128a6a; --back-2: #043526; --back-gold: #e2c57a; }
-:root[data-cardback="emerald"] .playing-card.back,
-:root[data-cardback="emerald"] .playing-card .card-flip-cover {
-  background-color: #043526;
-  background-image:
-    radial-gradient(circle at 50% 50%, rgba(110, 231, 183, 0.28) 0 24%, transparent 42%),
-    radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.18) 0 6%, transparent 7%),
-    repeating-linear-gradient(90deg, rgba(226, 197, 122, 0.55) 0 1px, transparent 1px calc(var(--cw) * 0.085)),
-    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.05) 0 1px, transparent 1px calc(var(--cw) * 0.085)),
-    linear-gradient(160deg, #128a6a 0%, #043526 100%);
-  background-size: 100% 100%, calc(var(--cw) * 0.17) calc(var(--cw) * 0.17), auto, auto, 100% 100%;
-}
-:root[data-cardback="nightsky"] { --back-1: #1b2a70; --back-2: #070b24; --back-gold: #fbbf24; }
+:root[data-cardback="emerald"] { --back-1: #12906c; --back-2: #043424; --back-gold: #e2c57a; --back-ink: #f3ebd0; --back-glow: rgba(140, 235, 195, 0.24); --back-edge: rgba(255, 255, 255, 0.20); }
+:root[data-cardback="nightsky"] { --back-1: #1c2d78; --back-2: #070b24; --back-gold: #fbbf24; --back-ink: #f3ebd0; --back-glow: rgba(147, 197, 253, 0.26); --back-edge: rgba(255, 255, 255, 0.20); }
 :root[data-cardback="nightsky"] .playing-card.back,
 :root[data-cardback="nightsky"] .playing-card .card-flip-cover {
-  background-color: #070b24;
   background-image:
     radial-gradient(1.5px 1.5px at 22% 26%, rgba(255, 255, 255, 0.95) 50%, transparent 52%),
     radial-gradient(1.2px 1.2px at 74% 20%, rgba(253, 230, 138, 0.95) 50%, transparent 52%),
     radial-gradient(1px 1px at 46% 62%, rgba(255, 255, 255, 0.85) 50%, transparent 52%),
-    radial-gradient(circle at 50% 50%, rgba(147, 197, 253, 0.24) 0 26%, transparent 44%),
-    linear-gradient(160deg, #1b2a70 0%, #070b24 100%);
+    radial-gradient(95% 72% at 50% 46%, var(--back-glow) 0%, transparent 70%),
+    linear-gradient(158deg, var(--back-1) 0%, var(--back-2) 100%);
   background-size: calc(var(--cw) * 0.22) calc(var(--cw) * 0.22), calc(var(--cw) * 0.27) calc(var(--cw) * 0.27), calc(var(--cw) * 0.31) calc(var(--cw) * 0.31), 100% 100%, 100% 100%;
 }
-:root[data-cardback="gold"] { --back-1: #7a5a16; --back-2: #2c1e06; --back-gold: #ffe08a; }
-:root[data-cardback="gold"] .playing-card.back,
-:root[data-cardback="gold"] .playing-card .card-flip-cover {
-  background-color: #2c1e06;
-  background-image:
-    radial-gradient(circle at 50% 50%, rgba(255, 224, 138, 0.34) 0 24%, transparent 44%),
-    radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.24) 0 6%, transparent 7%),
-    repeating-linear-gradient(90deg, rgba(255, 224, 138, 0.55) 0 1px, transparent 1px calc(var(--cw) * 0.085)),
-    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.05) 0 1px, transparent 1px calc(var(--cw) * 0.085)),
-    linear-gradient(160deg, #7a5a16 0%, #2c1e06 100%);
-  background-size: 100% 100%, calc(var(--cw) * 0.17) calc(var(--cw) * 0.17), auto, auto, 100% 100%;
-}
+:root[data-cardback="gold"] { --back-1: #7d5c17; --back-2: #2c1e06; --back-gold: #ffe08a; --back-ink: #f3ebd0; --back-glow: rgba(255, 224, 138, 0.28); --back-edge: rgba(255, 255, 255, 0.22); }
 
 /* ---- 화면·테마 팝오버: 잠긴 스워치 & 카드 뒷면 스워치 ---- */
 .theme-swatch.locked { flex-wrap: wrap; row-gap: 1px; border-style: dashed; color: var(--muted); background: var(--surface-2); }
@@ -3820,11 +3780,11 @@ body.tut-active .game-toolbar:has(.tut-target) { opacity: 1; }
 .sw-dot.emerald { background: linear-gradient(135deg, #0f8a68, #032a20); }
 .sw-dot.sky { background: linear-gradient(135deg, #2b3a8c, #070b24); }
 .sw-dot.gold { background: linear-gradient(135deg, #a37a20, #33260b); }
-.sw-dot.cb-classic { background: repeating-linear-gradient(90deg, #2a4aa8 0 3px, #d9bc72 3px 4px, #14235e 4px 7px); }
-.sw-dot.cb-hanji { background: repeating-linear-gradient(0deg, #f3ead2 0 3px, #d9c9a4 3px 5px); }
-.sw-dot.cb-emerald { background: repeating-linear-gradient(90deg, #128a6a 0 3px, #e2c57a 3px 4px, #043526 4px 7px); }
-.sw-dot.cb-nightsky { background: radial-gradient(1px 1px at 30% 30%, #fff 50%, transparent 52%), radial-gradient(1px 1px at 70% 66%, #fde68a 50%, transparent 52%), linear-gradient(135deg, #1b2a70, #070b24); }
-.sw-dot.cb-gold { background: repeating-linear-gradient(90deg, #a37a20 0 3px, #ffe08a 3px 4px, #2c1e06 4px 7px); }
+.sw-dot.cb-classic { background: #0c5742; box-shadow: inset 0 0 0 1.5px #d9b45a; }
+.sw-dot.cb-hanji { background: #f3ead2; box-shadow: inset 0 0 0 1.5px #9a742f; }
+.sw-dot.cb-emerald { background: #0f8a62; box-shadow: inset 0 0 0 1.5px #e2c57a; }
+.sw-dot.cb-nightsky { background: radial-gradient(1px 1px at 30% 30%, #fff 50%, transparent 52%), radial-gradient(1px 1px at 70% 66%, #fde68a 50%, transparent 52%), linear-gradient(135deg, #1c2d78, #070b24); box-shadow: inset 0 0 0 1.5px #fbbf24; }
+.sw-dot.cb-gold { background: linear-gradient(135deg, #7d5c17, #2c1e06); box-shadow: inset 0 0 0 1.5px #ffe08a; }
 
 /* ---- 홈 두뇌 점수·티어 칩 ---- */
 .quick-chip.tier { background: linear-gradient(135deg, var(--gold-soft), var(--surface)); border-color: rgba(180, 83, 9, 0.38); color: var(--ink-strong); gap: 6px; }
