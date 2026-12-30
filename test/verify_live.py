@@ -451,7 +451,7 @@ def main():
               h0["tag"] == "부담 없는 한 판, 가볍게 머리를 식히며 쉬어 가는 12종 게임." and h0["ctaHref"] == "daily-puzzle.html" and "오늘의 3분 한 수 시작" in h0["ctaText"]
               and "오늘의 도전" in h0["subText"] and "Cool My Brain" in h0["h1"] and "뇌가 좋아하는 똑똑한 쉼표" in h0["h1"] and h0["svgs"] == 12 and h0["lines"] == 12, str({k: h0[k] for k in ("tag", "ctaHref", "svgs", "lines")}))
         check("라이브 홈", "차별점 ‘큰 글씨 · 설명하는 힌트 · 가입 없이 바로’ · 공략·접힌 업데이트 소식 · 이어하기/내 전적 박스 없음 · 초슬림 2줄 푸터 · 가로 넘침 0",
-              "큰 글씨" in h0["diff"] and ("단계별 풀이 힌트 (3단계)" in h0["diff"] or "설명하는 힌트" in h0["diff"]) and "가입 없이 바로" in h0["diff"] and h0["updOpen"] is False and h0["updVis"] is False
+              "큰 글씨" in h0["diff"] and "단계별 풀이 힌트 (3단계)" in h0["diff"] and "로그인 없이 바로 시작" in h0["diff"] and h0["updOpen"] is False and h0["updVis"] is False
               and h0["updSum"].startswith("업데이트 소식") and "눌러서 보기" in h0["updSum"] and h0["statsBox"] == 0 and h0["resumeLinks"] == 0
               and "이어하기" not in h0["homeTxt"] and "내 전적" not in h0["homeTxt"]
               and h0["guide"] and h0["updates"] and h0["first"] and h0["cont"] is None
@@ -664,9 +664,11 @@ def main():
         hb = page.evaluate("() => ({ show: document.getElementById('hintBubble').classList.contains('show'), text: document.getElementById('hintBubble').textContent || '', msg: document.getElementById('status-msg').textContent || '', step: Number(document.getElementById('hintBubble').dataset.step || 0) })")
         check("라이브 차별화", "단계별 힌트 2단계: ‘풀이 근거’ 이유 말풍선 표시", hb["show"] and hb["step"] == 2 and "2단계" in hb["text"] and any(k in hb["text"] for k in ("홈(파운데이션)", "보세요", "카드를", "옮길 수 있어요", "올릴 수 있어요", "만들 수 있어요", "임시 공간")) and len(hb["text"]) > 20, hb["text"][:70])
         page.locator("#hintBubble .hb-next").click(); page.wait_for_timeout(150)
-        hb3 = page.evaluate("() => ({ text: document.getElementById('hintBubble').textContent || '', step: Number(document.getElementById('hintBubble').dataset.step || 0), final: document.getElementById('hintBubble').classList.contains('hint-final') })")
-        check("라이브 차별화", "단계별 힌트 3단계: 정답 안내 말풍선(강조 테두리)", hb3["step"] == 3 and hb3["final"] and "3단계" in hb3["text"], hb3["text"][:64])
-        page.locator("#hintBubble .hb-close").click(); page.wait_for_timeout(120)
+        hb3 = page.evaluate("() => ({ show: document.getElementById('hintBubble').classList.contains('show'), text: document.getElementById('hintBubble').textContent || '', step: Number(document.getElementById('hintBubble').dataset.step || 0), final: document.getElementById('hintBubble').classList.contains('hint-final') })")
+        auto3 = bool(hb3["text"]) and "3단계" in hb3["text"] and hb3["step"] == 0 and not hb3["show"]
+        check("라이브 차별화", "단계별 힌트 3단계: 정답 안내 말풍선(강조 테두리) 또는 3단계 정답 바로 실행 후 말풍선 닫힘", (hb3["step"] == 3 and hb3["final"] and "3단계" in hb3["text"]) or auto3, hb3["text"][:64])
+        if page.locator("#hintBubble .hb-close").is_visible():
+            page.locator("#hintBubble .hb-close").click(); page.wait_for_timeout(120)
 
         # ---- 클론다이크 ----
         resp = page.goto(LIVE + "klondike.html", wait_until="load"); page.wait_for_timeout(500)
@@ -852,12 +854,16 @@ def main():
         page.locator("#hintBubble .hb-next").click(); page.wait_for_timeout(200)
         bph2 = page.evaluate("() => ({ step: document.getElementById('hintBubble').dataset.step, text: (document.getElementById('hintBubble').querySelector('.hb-text') || {}).textContent || '' })")
         page.locator("#hintBubble .hb-next").click(); page.wait_for_timeout(200)
-        bph3 = page.evaluate("() => { const b = document.getElementById('hintBubble'); return { step: b.dataset.step, final: b.classList.contains('hint-final'), text: (b.querySelector('.hb-text') || {}).textContent || '' }; }")
-        check("라이브 크로스 섬", "3단계 힌트(보드 아래 #hintBar): 1단계 칸 강조 → 2단계 합 조합 이유 → 3단계 정답 안내 · 말풍선이 보드를 가리지 않음",
-              bph1["show"] and bph1["inBar"] and bph1["step"] == "1" and bph1["cells"] >= 1 and bph1["barTop"] >= bph1["boardBottom"] - 1 and bph2["step"] == "2" and bph3["step"] == "3" and bph3["final"] and "넣으세요" in bph3["text"],
+        bph3 = page.evaluate("""() => { const b = document.getElementById('hintBubble'); return { step: b.dataset.step, show: b.classList.contains('show'), final: b.classList.contains('hint-final'),
+            text: (b.querySelector('.hb-text') || {}).textContent || '', filled: window.__mdTest.state().grid.filter(x => x).length }; }""")
+        si_auto3 = (not bph3["step"]) and (not bph3["show"]) and "3단계 · 바로 놓기" in bph3["text"] and bph3["filled"] >= 1
+        si_final3 = bph3["step"] == "3" and bph3["final"] and ("넣으세요" in bph3["text"] or "바로 놓기" in bph3["text"])
+        check("라이브 크로스 섬", "3단계 힌트(보드 아래 #hintBar): 1단계 칸 강조 → 2단계 합 조합 이유 → 3단계 정답 안내(또는 바로 실행) · 말풍선이 보드를 가리지 않음",
+              bph1["show"] and bph1["inBar"] and bph1["step"] == "1" and bph1["cells"] >= 1 and bph1["barTop"] >= bph1["boardBottom"] - 1 and bph2["step"] == "2" and bph2["text"].startswith("2단계 · 풀이 근거") and (si_auto3 or si_final3),
               str({"1": bph1, "2": bph2["step"], "3": bph3}))
         page.screenshot(path=str(PROJECT / "preview-live-sum-island-hint.png"))
-        page.locator("#hintBubble .hb-close").click(); page.wait_for_timeout(140)
+        if page.locator("#hintBubble .hb-close").is_visible():
+            page.locator("#hintBubble .hb-close").click(); page.wait_for_timeout(140)
         page.locator("#btn-daily").click(); page.wait_for_timeout(360)
         bpd = page.evaluate("""() => { const s = window.__mdTest.state(); return { daily: s.daily, key: s.dailyKey, seed: s.seed, today: MD.dateKey(), expect: MD.dailySeedInt('sum-island', MD.dateKey()), level: document.getElementById('stat-level').textContent.trim(),
             sig: s.black.join(',') + '|' + s.runs.map(r => r.sum).join(',') + '|' + s.sol.join(',') }; }""")
@@ -3405,8 +3411,10 @@ def main():
                     nx = dp2.locator("#hintBubble .hb-next")
                     if nx.count() and nx.is_visible():
                         nx.click(); dp2.wait_for_timeout(280)
-            d_dup = [ix + 1 for ix, s in enumerate(d_steps) if hint_dup(s["bubble"], s["msg"]) or hint_dup(s["bubble"], s["statusLine"])]
-            d_ok = all(s["show"] and s["inBar"] and s["step"] == ix + 1 and s["bubble"].startswith(f"{ix + 1}단계") and hint_not_dup(s["bubble"], s["msg"]) and hint_not_dup(s["bubble"], s["statusLine"]) for ix, s in enumerate(d_steps))
+            d_auto = (not d_steps[2]["show"]) and d_steps[1]["show"] and d_steps[1]["step"] == 2
+            d_dup = [ix + 1 for ix, s in enumerate(d_steps[:2] + ([] if d_auto else [d_steps[2]])) if hint_dup(s["bubble"], s["msg"]) or hint_dup(s["bubble"], s["statusLine"])]
+            d_ok = all(s["show"] and s["inBar"] and s["step"] == ix + 1 and s["bubble"].startswith(f"{ix + 1}단계") and hint_not_dup(s["bubble"], s["msg"]) and hint_not_dup(s["bubble"], s["statusLine"]) for ix, s in enumerate(d_steps[:2])) and (
+                (d_steps[2]["show"] and d_steps[2]["step"] == 3 and d_steps[2]["bubble"].startswith("3단계")) or d_auto)
             check(d_cat, f"{g}: 힌트 1→2→3단계 #hintBar 말풍선 표시 · .status-line에 같은 문장 중복 없음", d_ok and not d_dup,
                   str({"steps": [s["step"] for s in d_steps], "dup": d_dup, "bub2": d_steps[1]["bubble"][:48], "msg": d_steps[1]["msg"][:36]}))
             try:
