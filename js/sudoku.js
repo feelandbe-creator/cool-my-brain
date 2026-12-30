@@ -621,7 +621,7 @@
     setMsg(state.mistakeCheck ? '실수 체크가 켜졌습니다. 틀린 숫자는 빨간색으로 표시되고 실수 횟수가 올라갑니다.' : '실수 체크가 꺼졌습니다. 자유롭게 숫자를 시험해 볼 수 있습니다.');
   }
 
-  // ---------- 이유까지 알려주는 전략 힌트 ----------
+  // ---------- 풀이 근거까지 짚어 주는 전략 힌트 ----------
   function bitDigit(bit) { var d = 1; while (d <= 9) { if (bit & (1 << (d - 1))) return d; d++; } return 0; }
   function rcLabel(i) { return '행 ' + (Math.floor(i / 9) + 1) + ', 열 ' + (i % 9 + 1); }
   // 보드에 사용자가 잘못 놓은(정답과 다른) 칸 목록 — 실수 체크가 켜져 있든 꺼져 있든 항상 state.solution 과 직접 비교합니다.

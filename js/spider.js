@@ -1,6 +1,6 @@
 // =========================================================================
 // Cool My Brain — 스파이더
-// 1수트(쉬움) · 2수트(보통) · 4수트(어려움) / 클릭 · 드래그 · Undo · 힌트 · 자동 세트 제거
+// 한 종류(쉬움) · 두 종류(보통) · 네 종류(어려움) / 클릭 · 드래그 · Undo · 힌트 · 자동 세트 제거
 // =========================================================================
 (function () {
   'use strict';
@@ -63,7 +63,7 @@
   var INITIAL_FLY_MS = 980;    // 새 게임 초기 54장: 10열 전체가 같은 순간 출발해 980ms 동안 천천히 자리 잡음
   var INITIAL_STAGGER_MS = 0;  // 열마다 시간차 0 — 순차 지연 없음
   var suitPref = [1, 2, 4].indexOf(MD.get('spider:suits', 1)) !== -1 ? MD.get('spider:suits', 1) : 1;
-  var SUIT_NAMES = { 1: '1수트 (쉬움)', 2: '2수트 (보통)', 4: '4수트 (어려움)' };
+  var SUIT_NAMES = { 1: '한 종류 (쉬움)', 2: '두 종류 (보통)', 4: '네 종류 (어려움)' };
 
   function makeSpiderDeck(suits, rng) {
     var deck = [];
@@ -203,7 +203,7 @@
   function spBuildDeal(seed, suits, att) {
     function toCard(code, faceUp, sor) {
       var r = spCardRank(code), run = Math.floor(code / 13), s = sor[run];
-      // 20261225c · 카드마다 겹치지 않는 고유 id — 같은 숫자·무늬가 여러 벌(2·4수트, 8세트) 있어도
+      // 20261225c · 카드마다 겹치지 않는 고유 id — 같은 숫자·무늬가 여러 벌(두·네 종류, 8세트) 있어도
       //   FLIP(captureRects→playFlip) 이 카드를 잘못 짝지어 "카드가 새로 깔리는 듯한" 애니메이션이 나오지 않게 합니다.
       return { id: 'ABCD'[s] + r + '-run' + run, r: r, s: s, faceUp: !!faceUp };
     }
@@ -227,7 +227,7 @@
     var stock = g.stock.map(function (code) { return toCard(code, false, g.suitOfRun); });
     return { tab: tab, stock: stock, ops: g.ops, verified: true };
   }
-  // 사전 해법 검증을 마친 시드 풀(1·2·4수트) — 검증에 실패하면 반드시 이 풀에서 검증된(verified:true) 판을 돌려줍니다.
+  // 사전 해법 검증을 마친 시드 풀(한·두·네 종류) — 검증에 실패하면 반드시 이 풀에서 검증된(verified:true) 판을 돌려줍니다.
   var VERIFIED_POOLS = { 1: [ /* __SP_POOL_1__ */ 1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27 ], 2: [ /* __SP_POOL_2__ */ 1, 2, 3, 4, 6, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 22, 25, 26, 27, 28, 29, 31 ], 4: [ /* __SP_POOL_4__ */ 1, 9, 14, 21, 22, 27, 31, 33, 34, 38, 39, 42, 52, 53, 59, 60, 63, 67, 69, 70, 73, 76, 80, 92 ] };
   function spWinningDeal(seed, suits) {
     for (var att = 0; att < 200; att++) {

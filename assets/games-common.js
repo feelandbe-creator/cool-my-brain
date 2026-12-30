@@ -1058,9 +1058,9 @@
   }
   try { setInterval(sweepToasts, 500); } catch (eSw0) { /* noop */ }
 
-  // ---- 전략 힌트 말풍선 (왜 이 수가 좋은지 한 줄 이유) + 이유를 보여주는 단계별 힌트 ----
-  //  · 1단계: 어디를 볼지 → 2단계: 왜 그런지(규칙·논리 이유) → 3단계: 정답 실행/강조
-  //  · 게임은 MD.hintFlow({ where, why, answer, onStep, onFinal, onClose }) 로 3단계 힌트를 띄운다.
+  // ---- 전략 힌트 말풍선 (왜 이 수가 좋은지 한 줄 풀이) + 3단계 풀이 힌트 ----
+  //  · 1단계: 살펴볼 자리 → 2단계: 풀이 근거(규칙·논리) → 3단계: 바로 놓기(실행/강조)
+  //  · 게임은 MD.hintFlow({ where, why, answer, onStep, onFinal, onClose }) 로 3단계 풀이 힌트를 띄운다.
   //  · 단순 안내(가능한 수 없음 등)는 기존 MD.hintBubble(text) 를 그대로 쓴다.
   function escHtml(s) {
     return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -1097,7 +1097,7 @@
       default: return kind == null ? '' : String(kind);
     }
   }
-  var HINT_STEP_LABEL = ['1단계 · 어디를 볼지', '2단계 · 왜 그런지', '3단계 · 정답'];
+  var HINT_STEP_LABEL = ['1단계 · 살펴볼 자리', '2단계 · 풀이 근거', '3단계 · 바로 놓기'];
   var hintFlowState = null;
   // ---- 20261226b · 힌트 안내바 — 보드 아래 고정 안내바(#hintBar)에 내려 보드를 가리지 않게 ----
   //  · 게임 페이지에는 보드 바로 아래에 '#hintBar' 가 있어 힌트 말풍선을 그 안에 넣습니다.
@@ -1200,7 +1200,7 @@
     var nx = el.querySelector('.hb-next');
     if (nx) {
       nx.hidden = idx >= 2;
-      nx.textContent = idx === 0 ? '2단계 · 왜 그런지 →' : '3단계 · 정답 보기 →';
+      nx.textContent = idx === 0 ? '2단계 · 풀이 근거 →' : '3단계 · 바로 놓기 →';
     }
     var cl = el.querySelector('.hb-close'); if (cl) cl.hidden = false;
     revealHintBar();

@@ -61,8 +61,8 @@
   var QUICK_GAMES = [
     { id: 'free-cells', file: 'free-cells.html', name: '프리셀', line: '빈칸을 활용해 카드를 정리하는 클래식 카드 게임', icon: 'free-cells' },
     { id: 'klondike', file: 'klondike.html', name: '클론다이크', line: '가장 익숙한 7줄 카드 배열 — 1장·3장 뽑기', icon: 'klondike' },
-    { id: 'spider', file: 'spider.html', name: '스파이더', line: '1수트부터 4수트까지, 8세트를 완성해요', icon: 'spider' },
-    { id: 'sudoku', file: 'sudoku.html', name: '스도쿠', line: '쉬움·보통·어려움 — 이유까지 알려주는 힌트', icon: 'sudoku' },
+    { id: 'spider', file: 'spider.html', name: '스파이더', line: '한 종류부터 네 종류까지, 8세트를 완성해요', icon: 'spider' },
+    { id: 'sudoku', file: 'sudoku.html', name: '스도쿠', line: '쉬움·보통·어려움 — 단계별 풀이 힌트 (3단계)', icon: 'sudoku' },
     { id: 'mine-field', file: 'mine-field.html', name: '지뢰찾기', line: '추측 없는 판으로 논리만으로 끝까지', icon: 'mine-field' },
     { id: 'mahjong', file: 'mahjong.html', name: '마작 솔리테어', line: '거북이·성·피라미드 — 짝을 이어 144패 정리', icon: 'mahjong' },
     { id: 'shisensho', file: 'shisensho.html', name: '사천성', line: '같은 패를 두 번 이하로 꺾어 이어 없애요', icon: 'shisensho' },

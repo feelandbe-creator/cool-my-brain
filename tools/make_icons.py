@@ -2,10 +2,11 @@
 # -*- coding: utf-8 -*-
 """Cool My Brain PWA 아이콘 PNG 생성 (PIL)
 
-2026-12-25 3안(아이보리 타일 & 스페이드) 적용:
-- 원본 도안 `tools/icon-source-1024.png` (1024×1024, 딥 포레스트 그린 배경 + 아이보리 타일 + 에메랄드 스페이드 & 금빛 스파크)
+2026-12-30 v2 확정 도안(뇌 + 스페이드 두 카드) 적용:
+- 원본 도안 `work/icon-preview/icon-candidate.svg`(자체 SVG, 128×128 · 짙은 녹색 배경 + 금색 테두리 두 카드 +
+  유기적 뇌 반구 + 큰 금색 스페이드)을 Chromium 캔버스로 1024×1024 PNG(`tools/icon-source-1024.png`)로 렌더한 뒤,
 - 512 · 192 · 180(apple-touch-icon) 규격으로 Pillow LANCZOS 리샘플링해 `assets/`에 덮어쓴다.
-- 전체 채움(배경까지 가득)이라 maskable 아이콘 안전 영역(가운데 80% 원) 안에 타일·스페이드가 들어옵니다.
+- 전체 채움(배경까지 가득)이라 maskable 아이콘 안전 영역(가운데 80% 원) 안에 두 카드가 들어옵니다.
 
 실행: python3 projects/classic-games/tools/make_icons.py
 """

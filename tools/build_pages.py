@@ -15,7 +15,7 @@ BRAND = "Cool My Brain"
 SLOGAN = "뇌를 위한 건강한 휴식"
 HOME_H1 = "뇌가 좋아하는 똑똑한 쉼표"
 SITE = "https://feelandbe-creator.github.io/cool-my-brain/"
-VERSION = "20261229g"
+VERSION = "20261230a"
 MAIL = "j2doc@naver.com"
 MAIL_SUBJECT = quote(BRAND + " 문의")
 OG_IMAGE = SITE + "assets/og-cover.png"
@@ -32,32 +32,126 @@ def svg(inner, size=24, stroke=True, extra=""):
 
 
 # ---------------------------------------------------------------------------
-# 브랜드 로고 마크 (20261225f · 아이콘 3안 '아이보리 타일 & 스페이드')
-#  favicon.svg·웹앱 아이콘과 같은 도안을 64×64 인라인 SVG로 재구성합니다:
-#  딥 포레스트 그린 배경 + 둥근 아이보리 타일 + 에메랄드 스페이드 + 금빛 별 스파크.
-#  헤더와 사이드바 두 곳에 들어가므로 그라데이션 id에 자리별 접미사(sfx)를 붙여
+# 브랜드 로고 마크 (20261230a · 확정 아이콘 v2 '뇌 + 스페이드 두 카드')
+#  favicon.svg·웹앱 아이콘과 같은 도안을 128×128 인라인 SVG로 재구성합니다:
+#  짙은 녹색 배경 + 금색 테두리 두 카드 + 유기적 뇌 반구 + 큰 금색 스페이드.
+#  헤더와 사이드바 두 곳에 들어가므로 그라데이션·클립·그림자 id에 자리별 접미사(sfx)를 붙여
 #  한 문서 안에서 id가 겹치지 않게 합니다.
 # ---------------------------------------------------------------------------
-LOGO_SPADE = "M32 22.2C30 24.4 23.4 27.8 23.4 33C23.4 35.7 25.5 37.7 28.1 37.7C29.5 37.7 30.7 37.1 31.5 36.2C31.3 38.3 30.4 39.9 28.9 40.8C28.5 41.1 28.7 41.8 29.2 41.8H34.8C35.3 41.8 35.5 41.1 35.1 40.8C33.6 39.9 32.7 38.3 32.5 36.2C33.3 37.1 34.5 37.7 35.9 37.7C38.5 37.7 40.6 35.7 40.6 33C40.6 27.8 34 24.4 32 22.2Z"
-LOGO_SPARK = "M38.8 21.4C39.1 23 39.8 23.7 41.4 24C39.8 24.3 39.1 25 38.8 26.6C38.5 25 37.8 24.3 36.2 24C37.8 23.7 38.5 23 38.8 21.4Z"
-
-
 def logo_mark(sfx):
+    """20261230a 확정 브랜드 아이콘 v2(뇌 + 스페이드 두 카드) 인라인 SVG — 헤더·사이드바용."""
     p = f"hmb-logo-{sfx}"
     return (
-        f'<svg class="logo-svg" viewBox="0 0 64 64" width="40" height="40" aria-hidden="true" focusable="false">'
-        f'<defs>'
-        f'<linearGradient id="{p}-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#246b4b"/><stop offset="1" stop-color="#11352b"/></linearGradient>'
-        f'<linearGradient id="{p}-tile" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbf7ea"/><stop offset="1" stop-color="#ece3cb"/></linearGradient>'
-        f'<linearGradient id="{p}-spade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#358a63"/><stop offset="1" stop-color="#16543c"/></linearGradient>'
-        f'<linearGradient id="{p}-spark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6dc96"/><stop offset="1" stop-color="#c99e52"/></linearGradient>'
-        f'</defs>'
-        f'<rect width="64" height="64" fill="url(#{p}-bg)"/>'
-        f'<rect x="11" y="12.6" width="42" height="42" rx="10" fill="#0a2a20" opacity=".34"/>'
-        f'<rect x="11" y="11" width="42" height="42" rx="10" fill="url(#{p}-tile)" stroke="#d8ccad" stroke-width="1"/>'
-        f'<rect x="12.2" y="12.2" width="39.6" height="39.6" rx="9" fill="none" stroke="#fffdf5" stroke-width="1" opacity=".75"/>'
-        f'<path d="{LOGO_SPADE}" transform="translate(32 32) scale(1.07) translate(-32 -32)" fill="url(#{p}-spade)"/>'
-        f'<path d="{LOGO_SPARK}" transform="translate(39 23.8) scale(1.15) translate(-38.8 -24)" fill="url(#{p}-spark)"/>'
+        f'<svg class="logo-svg" viewBox="0 0 128 128" width="40" height="40" aria-hidden="true" focusable="false">'
+        f'  <defs>'
+        f'    <linearGradient id="{p}-bg" x1="0" y1="0" x2="1" y2="1">'
+        f'      <stop offset="0%" stop-color="#0b4632"/>'
+        f'      <stop offset="100%" stop-color="#042217"/>'
+        f'    </linearGradient>'
+        f'    <linearGradient id="{p}-card" x1="0" y1="0" x2="0.4" y2="1">'
+        f'      <stop offset="0%" stop-color="#073123"/>'
+        f'      <stop offset="100%" stop-color="#031b13"/>'
+        f'    </linearGradient>'
+        f'    <linearGradient id="{p}-gold" x1="0" y1="0" x2="1" y2="1">'
+        f'      <stop offset="0%" stop-color="#fae08c"/>'
+        f'      <stop offset="50%" stop-color="#dfb14a"/>'
+        f'      <stop offset="100%" stop-color="#b48322"/>'
+        f'    </linearGradient>'
+        f'    <linearGradient id="{p}-brain" x1="0" y1="0" x2="0" y2="1">'
+        f'      <stop offset="0%" stop-color="#2ec7c4"/>'
+        f'      <stop offset="100%" stop-color="#0b7b7a"/>'
+        f'    </linearGradient>'
+        f'    <filter id="{p}-shadow" x="-15%" y="-10%" width="140%" height="130%">'
+        f'      <feDropShadow dx="-2" dy="3" stdDeviation="2.5" flood-color="#010d09" flood-opacity="0.7"/>'
+        f'    </filter>'
+        f'    <clipPath id="{p}-clip-l">'
+        f'      <rect x="13" y="5" width="60" height="102" rx="9"/>'
+        f'    </clipPath>'
+        f'    <clipPath id="{p}-clip-r">'
+        f'      <rect x="55" y="21" width="60" height="102" rx="9"/>'
+        f'    </clipPath>'
+        f'  </defs>'
+        f''
+        f'  <!-- Full-bleed dark forest green background -->'
+        f'  <rect width="128" height="128" fill="url(#{p}-bg)"/>'
+        f''
+        f'  <!-- Left (back) card -->'
+        f'  <g filter="url(#{p}-shadow)">'
+        f'    <rect x="13" y="5" width="60" height="102" rx="9" fill="url(#{p}-card)"/>'
+        f'    <g clip-path="url(#{p}-clip-l)">'
+        f'      <!-- Top-view brain: organic lobes, touching left edge slightly -->'
+        f'      <!-- Left hemisphere -->'
+        f'      <path d="M 41 18'
+        f'               C 34 17, 29 21, 28 25'
+        f'               C 21 24, 15 30, 16 37'
+        f'               C 10 41, 10 49, 14 54'
+        f'               C 9 59, 10 68, 16 72'
+        f'               C 14 78, 18 84, 24 85'
+        f'               C 26 91, 33 94, 39 91'
+        f'               C 41 90, 41 86, 41 82'
+        f'               Z"'
+        f'            fill="url(#{p}-brain)"/>'
+        f'      <!-- Right hemisphere (partially hidden behind right card) -->'
+        f'      <path d="M 45 18'
+        f'               C 52 17, 57 21, 58 25'
+        f'               C 65 24, 71 30, 70 37'
+        f'               C 76 41, 76 49, 72 54'
+        f'               C 77 59, 76 68, 70 72'
+        f'               C 72 78, 68 84, 62 85'
+        f'               C 60 91, 53 94, 47 91'
+        f'               C 45 90, 45 86, 45 82'
+        f'               Z"'
+        f'            fill="url(#{p}-brain)"/>'
+        f''
+        f'      <!-- Organic convoluted brain sulci (curved hooks & Y-branches) -->'
+        f'      <g fill="none" stroke="#042217" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">'
+        f'        <!-- Left hemisphere sulci -->'
+        f'        <path d="M 28 25 C 28 31, 24 35, 19 36"/>'
+        f'        <path d="M 35 23 C 33 28, 35 33, 39 36"/>'
+        f'        <path d="M 41 40 C 34 39, 28 42, 26 48 C 23 47, 19 49, 17 53"/>'
+        f'        <path d="M 33 44 C 35 48, 33 53, 29 55"/>'
+        f'        <path d="M 14 54 C 19 56, 23 60, 22 65"/>'
+        f'        <path d="M 41 58 C 35 59, 30 63, 31 69 C 27 71, 23 70, 20 68"/>'
+        f'        <path d="M 17 72 C 23 73, 27 77, 26 82"/>'
+        f'        <path d="M 41 75 C 36 76, 33 80, 34 85"/>'
+        f'        <!-- Right hemisphere sulci -->'
+        f'        <path d="M 51 23 C 53 28, 51 33, 47 36"/>'
+        f'        <path d="M 45 40 C 52 39, 57 42, 59 47"/>'
+        f'        <path d="M 45 58 C 51 59, 55 63, 55 68"/>'
+        f'        <path d="M 45 75 C 50 76, 53 80, 52 85"/>'
+        f'      </g>'
+        f''
+        f'      <!-- Subtle bright cyan ridge highlights for 3D gyrus feel -->'
+        f'      <g fill="none" stroke="#8ff5f2" stroke-width="1.2" stroke-linecap="round" opacity="0.65">'
+        f'        <path d="M 29 22 C 33 20, 36 20, 38 22"/>'
+        f'        <path d="M 18 42 C 21 39, 26 39, 29 41"/>'
+        f'        <path d="M 16 58 C 20 57, 24 58, 26 61"/>'
+        f'        <path d="M 27 77 C 30 75, 34 75, 36 77"/>'
+        f'      </g>'
+        f'    </g>'
+        f'    <rect x="13" y="5" width="60" height="102" rx="9" fill="none" stroke="url(#{p}-gold)" stroke-width="2.4"/>'
+        f'  </g>'
+        f''
+        f'  <!-- Right (front) card -->'
+        f'  <g filter="url(#{p}-shadow)">'
+        f'    <rect x="55" y="21" width="60" height="102" rx="9" fill="url(#{p}-card)"/>'
+        f'    <g clip-path="url(#{p}-clip-r)">'
+        f'      <!-- Large gold spade (partially cropped on right edge) -->'
+        f'      <path d="M 98 46'
+        f'               C 90 59, 64 78, 64 96'
+        f'               C 64 107, 73 114, 83 114'
+        f'               C 89 114, 93 111, 95 107'
+        f'               C 94 114, 90 120, 83 123'
+        f'               L 113 123'
+        f'               C 106 120, 102 114, 101 107'
+        f'               C 103 111, 107 114, 113 114'
+        f'               C 123 114, 132 107, 132 96'
+        f'               C 132 78, 106 59, 98 46'
+        f'               Z"'
+        f'            fill="url(#{p}-gold)"/>'
+        f'    </g>'
+        f'    <rect x="55" y="21" width="60" height="102" rx="9" fill="none" stroke="url(#{p}-gold)" stroke-width="2.4"/>'
+        f'  </g>'
         f'</svg>'
     )
 
@@ -254,10 +348,10 @@ GAMES = [
         "id": "spider", "file": "spider.html", "group": "card",
         "title": "스파이더", "short": "스파이더", "ico": "spider", "icoClass": "red",
         "sub": "카드 한 종류 잇기",
-        "lead": "104장 카드로 같은 무늬 K→A 세트 8개를 완성하는 솔리테어예요. 1수트(쉬움)부터 4수트(어려움)까지 원하는 난이도로 도전해 보세요.",
-        "desc": "스파이더를 무료로 즐기세요. 1수트(쉬움)·2수트(보통)·4수트(어려움) 난이도, 클릭·드래그 이동, 무제한 되돌리기, 힌트, 자동 세트 제거, 오늘의 도전을 지원합니다.",
-        "chips": [("green", "🔒 설치·회원가입 없음"), ("gold", "✓ 풀리는 판 확인"), ("", "1·2·4수트 난이도"), ("", "무제한 되돌리기"), ("plain", "힌트")],
-        "cardDesc": "104장 카드로 같은 무늬 K→A 세트 8개를 완성해요. 1수트·2수트·4수트 난이도를 고를 수 있어요.",
+        "lead": "104장 카드로 같은 무늬 K→A 세트 8개를 완성하는 솔리테어예요. 한 종류(쉬움)부터 네 종류(어려움)까지 원하는 난이도로 도전해 보세요.",
+        "desc": "스파이더를 무료로 즐기세요. 한 종류(쉬움)·두 종류(보통)·네 종류(어려움) 난이도, 클릭·드래그 이동, 무제한 되돌리기, 힌트, 자동 세트 제거, 오늘의 도전을 지원합니다.",
+        "chips": [("green", "🔒 설치·회원가입 없음"), ("gold", "✓ 풀리는 판 확인"), ("", "한·두·네 종류 난이도"), ("", "무제한 되돌리기"), ("plain", "힌트")],
+        "cardDesc": "104장 카드로 같은 무늬 K→A 세트 8개를 완성해요. 한 종류·두 종류·네 종류 난이도를 고를 수 있어요.",
         "tags": ["104장", "3단계 난이도", "집중력"],
         "cardIcoClass": "red",
     },
@@ -266,7 +360,7 @@ GAMES = [
         "title": "피라미드", "short": "피라미드", "ico": "pyramid", "icoClass": "gold",
         "sub": "카드 2장 더해 13 지우기",
         "lead": "28장 카드를 7줄 피라미드로 쌓고, 두 장의 숫자 합이 13이 되는 카드(또는 K 한 장)를 짝지어 모두 없애는 솔리테어예요. 덱에서 한 장씩 뽑아 버린 카드 더미의 맨 위 카드와도 짝을 지을 수 있어요.",
-        "desc": "피라미드를 무료로 즐기세요. 28장 7줄 피라미드와 덱·버린 카드 더미, 합이 13이 되는 두 장 제거(K는 한 장), 재활용 2회·5회, 되돌리기, 이유를 알려 주는 3단계 힌트, 오늘의 도전, 자동 저장을 지원합니다.",
+        "desc": "피라미드를 무료로 즐기세요. 28장 7줄 피라미드와 덱·버린 카드 더미, 합이 13이 되는 두 장 제거(K는 한 장), 재활용 2회·5회, 되돌리기, 단계별 풀이 힌트 (3단계), 오늘의 도전, 자동 저장을 지원합니다.",
         "chips": [("green", "🔒 설치·회원가입 없음"), ("gold", "합이 13 · K 한 장"), ("", "재활용 2회·5회"), ("", "무제한 되돌리기 · 힌트"), ("plain", "오늘의 도전")],
         "cardDesc": "7줄 피라미드에서 합이 13이 되는 두 장(또는 K 한 장)을 짝지어 모두 없애요. 덱을 돌리며 버린 카드 더미와도 짝을 지어요.",
         "tags": ["합 13", "52장", "재활용 2회"],
@@ -321,7 +415,7 @@ GAMES = [
         "title": "오목", "short": "오목", "ico": "gomoku", "icoClass": "teal",
         "sub": "바둑알 5개 연결하기",
         "lead": "15×15 바둑판에서 다섯 알을 먼저 이으면 이기는 보드 게임이에요. 초급·중급·고급 AI와 2인 대전, 흑·백 선택, 금수 규칙 (3·3·4·4·장목 금지) 옵션, 무르기·힌트가 있어요.",
-        "desc": "오목을 무료로 즐기세요. 15×15 바둑판, AI 대전(초급·중급·고급)과 2인 대전, 흑·백 선택, 금수 규칙(3-3·4-4·장목) 옵션, 무르기, 이유를 알려 주는 전략 힌트, 5목 하이라이트와 승리 연출을 지원합니다.",
+        "desc": "오목을 무료로 즐기세요. 15×15 바둑판, AI 대전(초급·중급·고급)과 2인 대전, 흑·백 선택, 금수 규칙(3-3·4-4·장목) 옵션, 무르기, 단계별 풀이 힌트 (3단계), 5목 하이라이트와 승리 연출을 지원합니다.",
         "chips": [("green", "🔒 설치·회원가입 없음"), ("teal", "AI 3단계 · 2인 대전"), ("gold", "금수 규칙 (3·3·4·4·장목 금지)"), ("", "무르기 · 힌트"), ("plain", "오늘의 대결")],
         "cardDesc": "15×15 바둑판에서 다섯 알을 먼저 이으면 이겨요. 초급·중급·고급 AI와 2인 대전, 금수 규칙 옵션, 무르기·힌트가 있어요.",
         "tags": ["AI 대전", "15×15", "2인 대전"],
@@ -332,9 +426,9 @@ GAMES = [
         "title": "크로스 섬", "short": "크로스 섬", "ico": "sum-island", "icoClass": "violet",
         "sub": "합 맞추기",
         "lead": "검은 단서 칸에 적힌 합계 숫자에 맞춰 흰 칸에 1~9를 채우는 고전 퍼즐이에요. 입문 5×5, 보통 7×7, 어려움 9×9까지 있고, 모든 퍼즐은 유일한 정답과 논리 풀이 가능성을 미리 검증해 두었어요.",
-        "desc": "크로스 섬(숫자 합계 퍼즐)을 무료로 즐기세요. 입문 5×5·보통 7×7·어려움 9×9, 유일해·논리 풀이 검증 퍼즐 뱅크, 숫자 패드·키보드·메모(후보 숫자), 합계 초과·중복 즉시 경고, 이유를 알려 주는 3단계 힌트, 배우기 튜토리얼, 오늘의 도전, 자동 저장을 지원합니다.",
-        "chips": [("green", "🔒 설치·회원가입 없음"), ("gold", "✓ 정답 하나·논리 풀이 확인"), ("violet", "5×5 · 7×7 · 9×9"), ("", "숫자 패드 · 메모 · 경고"), ("plain", "3단계 이유 힌트")],
-        "cardDesc": "검은 칸의 합계에 맞게 흰 칸에 1~9를 채워요. 입문 5×5부터 어려움 9×9까지, 메모와 3단계 힌트가 있어요.",
+        "desc": "크로스 섬(숫자 합계 퍼즐)을 무료로 즐기세요. 입문 5×5·보통 7×7·어려움 9×9, 유일해·논리 풀이 검증 퍼즐 뱅크, 숫자 패드·키보드·메모(후보 숫자), 합계 초과·중복 즉시 경고, 단계별 풀이 힌트 (3단계), 배우기 튜토리얼, 오늘의 도전, 자동 저장을 지원합니다.",
+        "chips": [("green", "🔒 설치·회원가입 없음"), ("gold", "✓ 정답 하나·논리 풀이 확인"), ("violet", "5×5 · 7×7 · 9×9"), ("", "숫자 패드 · 메모 · 경고"), ("plain", "단계별 풀이 힌트 (3단계)")],
+        "cardDesc": "검은 칸의 합계에 맞게 흰 칸에 1~9를 채워요. 입문 5×5부터 어려움 9×9까지, 메모와 단계별 풀이 힌트가 있어요.",
         "tags": ["숫자 합계", "3단계 난이도", "메모 · 힌트"],
         "cardIcoClass": "violet",
     },
@@ -343,7 +437,7 @@ GAMES = [
         "title": "로직 그리드", "short": "로직 그리드", "ico": "logic-grid", "icoClass": "teal",
         "sub": "칸 칠해 그림 찾기",
         "lead": "행과 열의 숫자 단서를 읽고 칸을 칠해 숨은 픽셀 그림을 완성하는 로직 그리드 퍼즐이에요. 입문 5×5부터 보통 10×10, 어려움 15×15까지 있고, 완성하면 컬러 그림과 제목이 공개돼요.",
-        "desc": "로직 그리드를 무료로 즐기세요. 입문 5×5·보통 10×10·어려움 15×15, 직접 만든 픽셀 그림 도안, 우클릭·토글 X 표시, 드래그 연속 칠하기, 완성된 줄 숫자 자동 회색 처리, 이유를 알려 주는 3단계 논리 힌트, 오늘의 퍼즐, 자동 저장을 지원합니다.",
+        "desc": "로직 그리드를 무료로 즐기세요. 입문 5×5·보통 10×10·어려움 15×15, 픽셀 그림 도안, 우클릭·토글 X 표시, 드래그 연속 칠하기, 완성된 줄 숫자 자동 회색 처리, 단계별 풀이 힌트 (3단계), 오늘의 퍼즐, 자동 저장을 지원합니다.",
         "chips": [("green", "🔒 설치·회원가입 없음"), ("gold", "✓ 정답 하나 확인 도안"), ("teal", "5×5 · 10×10 · 15×15"), ("", "드래그 칠하기 · X 표시"), ("plain", "완성 그림 공개")],
         "cardDesc": "행과 열의 숫자 단서대로 칸을 칠해 숨은 픽셀 그림을 완성해요. 입문 5×5부터 어려움 15×15까지 있어요.",
         "tags": ["로직 그리드", "3단계 난이도", "픽셀 그림"],
@@ -354,9 +448,9 @@ GAMES = [
         "title": "기억력 카드", "short": "기억력 카드", "ico": "memory", "icoClass": "rose",
         "sub": "뒤집어 짝 찾기",
         "lead": "뒤집힌 자체 제작 트럼프 카드를 두 장씩 뒤집어 같은 짝을 모두 찾는 전통 기억력 게임이에요. 쉬움 4×3(12장), 보통 4×4(16장), 어려움 6×4(24장)이 있고, 해금한 카드 뒷면 5종을 그대로 쓸 수 있어요.",
-        "desc": "기억력 카드를 무료로 즐기세요. 쉬움 4×3·보통 4×4·어려움 6×4, 부드러운 카드 뒤집기 3D 애니메이션, 연속 콤보 보너스, 이유를 알려 주는 3단계 힌트, 배우기 튜토리얼, 오늘의 도전, 자동 저장, 판 번호 공유를 지원합니다.",
-        "chips": [("green", "🔒 설치·회원가입 없음"), ("rose", "4×3 · 4×4 · 6×4"), ("gold", "3단계 이유 힌트"), ("", "연속 콤보 보너스"), ("plain", "카드 뒷면 5종")],
-        "cardDesc": "카드를 두 장씩 뒤집어 같은 짝을 모두 찾아요. 쉬움 12장부터 어려움 24장까지, 콤보와 3단계 힌트가 있어요.",
+        "desc": "기억력 카드를 무료로 즐기세요. 쉬움 4×3·보통 4×4·어려움 6×4, 부드러운 카드 뒤집기 3D 애니메이션, 연속 콤보 보너스, 단계별 풀이 힌트 (3단계), 배우기 튜토리얼, 오늘의 도전, 자동 저장, 판 번호 공유를 지원합니다.",
+        "chips": [("green", "🔒 설치·회원가입 없음"), ("rose", "4×3 · 4×4 · 6×4"), ("gold", "단계별 풀이 힌트 (3단계)"), ("", "연속 콤보 보너스"), ("plain", "카드 뒷면 5종")],
+        "cardDesc": "카드를 두 장씩 뒤집어 같은 짝을 모두 찾아요. 쉬움 12장부터 어려움 24장까지, 콤보와 단계별 풀이 힌트가 있어요.",
         "tags": ["기억력", "3단계 난이도", "트럼프 카드"],
         "cardIcoClass": "rose",
     },
@@ -581,25 +675,66 @@ def guide_faq(gid, g):
       <details class="guide-faq-box" id="guideFaq">
         <summary><span class="gf-ico" aria-hidden="true">{ui('book', 16)}</span><span class="gf-title">규칙 · 공략 · FAQ</span><span class="gf-hint">펼쳐 보기</span></summary>
         <div class="gf-body">
-          {guide_panel(GUIDE[gid], lead)}
+          {guide_panel(gid, GUIDE[gid], lead)}
           {faq_panel(FAQ[gid])}
         </div>
       </details>
     </section>"""
 
 
-def guide_panel(sections, lead):
+CARD_GAMES = ("free-cells", "klondike", "spider", "pyramid", "memory")
+FOURCOLOR_GAMES = ("free-cells", "klondike", "spider")
+AUTO_HELPER_GAMES = ("free-cells", "klondike")
+HIGHLIGHT_HINT_GAMES = ("pyramid", "mahjong", "shisensho")
+BIGFONT_WHAT = {
+    "free-cells": "카드 숫자·문양", "klondike": "카드 숫자·문양", "spider": "카드 숫자·문양",
+    "pyramid": "카드 숫자·문양", "memory": "카드 숫자·문양",
+    "sudoku": "스도쿠 숫자", "mine-field": "지뢰찾기 숫자", "mahjong": "마작패 문양",
+    "shisensho": "사천성 패 문양", "gomoku": "오목 좌표와 바둑알",
+    "sum-island": "크로스 섬 숫자와 단서", "logic-grid": "로직 그리드 칸과 단서",
+}
+
+
+def settings_hint_panel(gid):
+    """게임별 ‘화면·테마·힌트’ 안내 — 그 게임에 해당하는 설정·문구만 담습니다(20261230a)."""
+    extras = []
+    if gid in CARD_GAMES:
+        extras.append("<b>카드 뒷면 5종</b>")
+    if gid in FOURCOLOR_GAMES:
+        extras.append("<b>4색 카드</b>")
+    if gid in AUTO_HELPER_GAMES:
+        extras.append("<b>자동 도우미</b>")
+    if gid == "mine-field":
+        extras.append("<b>추측 없는 판</b>")
+    extra_txt = (", " + "·".join(extras)) if extras else ""
+    if gid in HIGHLIGHT_HINT_GAMES:
+        step3 = "3단계에서는 고를 %s를 강조해요." % ("카드" if gid == "pyramid" else "패")
+    else:
+        step3 = "3단계에서는 확정된 수를 바로 실행해요."
+        if gid in ("sum-island", "mine-field"):
+            step3 += " 논리로 확정되지 않으면 답을 단정하지 않고 후보만 좁혀 안내해요."
+    return (
+        f'<section><h2><span class="h-ico" aria-hidden="true">{ui("gear", 18)}</span>화면·테마·힌트</h2>'
+        '<ul class="tip-list"><li><b>⚙️ 화면·테마</b> — 툴바의 ‘⚙️ 화면·테마’ 버튼에서 '
+        f'<b>큰 글씨 모드</b>({BIGFONT_WHAT[gid]}를 더 크고 굵게), '
+        f'<b>테이블 테마 7종</b>(솔숲·바다·눈 덮인 산·한옥 마당·밤하늘·미니멀 화이트·단풍){extra_txt}, '
+        '<b>집중 사운드</b>(Web Audio로 직접 합성한 🌧️ 빗소리 · 🔥 화이트노이즈)를 켜고 끌 수 있어요. 설정은 이 브라우저에 저장돼요.</li>'
+        '<li><b>💡 단계별 풀이 힌트 (3단계)</b> — 힌트를 누르면 '
+        '<b>① 살펴볼 자리 → ② 풀이 근거(규칙·논리) → ③ 바로 놓기</b> 순서로 말풍선의 <b>다음 단계</b> 버튼과 함께 안내해요. '
+        f'{step3} 말풍선의 ✕로 언제든 닫을 수 있어요.</li>'
+        '<li><b>📌 이 장면 저장 · 🔗 이 판 공유하기</b> — ⋯(더 보기) 안의 ‘📌 이 장면 저장’은 지금 장면을 저장해 홈의 ‘막힌 장면 다시 풀기’에서 다시 도전하게 하고, '
+        '‘🔗 이 판 공유하기’는 문제 번호·난이도·규칙·생성 버전(<code>gen=1</code>)을 URL에 고정한 링크를 복사해 친구에게 같은 판을 보내 줍니다. '
+        '큰 글씨 모드를 켜면 글자와 버튼 터치 영역, 간격, 대비까지 함께 커집니다.</li></ul></section>'
+    )
+
+
+def guide_panel(gid, sections, lead):
     parts = ['<div class="tool-panel" id="panel-guide">']
     if lead:
         parts.append(f'<p class="lead-para">{lead}</p>')
     for icon_ch, title, body in sections:
         parts.append(f'<section><h2><span class="h-ico" aria-hidden="true">{ui(UI_EMOJI_TO_NAME.get(icon_ch, "book"), 18)}</span>{title}</h2>{body}</section>')
-    parts.append(f'<section><h2><span class="h-ico" aria-hidden="true">{ui("gear", 18)}</span>화면·테마·힌트</h2>'
-                 '<ul class="tip-list"><li><b>⚙️ 화면·테마</b> — 툴바의 ‘⚙️ 화면·테마’ 버튼에서 <b>큰 글씨 모드</b>(카드·숫자·마작패·사천성 패·오목 좌표를 더 크고 굵게), '
-                 '<b>테이블 테마 7종</b>(솔숲·바다·눈 덮인 산·한옥 마당·밤하늘·미니멀 화이트·단풍)·<b>카드 뒷면 5종</b>, '
-                 '<b>집중 사운드</b>(Web Audio로 직접 합성한 🌧️ 빗소리 · 🔥 화이트노이즈)를 켜고 끌 수 있어요. 설정은 이 브라우저에 저장돼요.</li>'
-                 '<li><b>💡 단계별 힌트</b> — 힌트를 누르면 <b>① 어디를 볼지 → ② 왜 그런지(규칙·논리 이유) → ③ 정답 실행</b> 순서로 말풍선의 <b>다음 단계</b> 버튼과 함께 안내해요. 3단계에서는 스도쿠·크로스 섬·지뢰찾기·로직 그리드·기억력·오목·스파이더·프리셀·클론다이크는 정답을 바로 실행하고, 피라미드·마작·사천성은 고를 카드·패를 강조해요. 크로스 섬·지뢰찾기에서 논리로 확정되지 않으면 정답을 단정하지 않고 후보만 좁혀 안내해요. 말풍선의 ✕로 언제든 닫을 수 있어요.</li>'
-                 '<li><b>📌 이 장면 저장 · 🔗 이 판 공유하기</b> — ⋯(더 보기) 안의 ‘📌 이 장면 저장’은 지금 장면을 저장해 홈의 ‘막힌 장면 다시 풀기’에서 다시 도전하게 하고, ‘🔗 이 판 공유하기’는 문제 번호·난이도·규칙·생성 버전(<code>gen=1</code>)을 URL에 고정한 링크를 복사해 친구에게 같은 판을 보내 줍니다. 큰 글씨 모드를 켜면 카드·패·숫자와 버튼 터치 영역, 간격, 대비까지 함께 커집니다.</li></ul></section>')
+    parts.append(settings_hint_panel(gid))
     parts.append("</div>")
     return "\n        ".join(parts)
 
@@ -747,13 +882,13 @@ FAQ["klondike"] = [
     ("파운데이션에 올린 카드를 다시 내릴 수 있나요?", "네. 파운데이션 맨 위 카드를 클릭(또는 드래그)하면 타블로의 이어 붙일 수 있는 열로 내려옵니다. K는 빈 열로 내릴 수 있습니다."),
     ("기록은 어디에 저장되나요?", "승수·연승·최고 기록은 서버가 아니라 지금 쓰는 브라우저의 로컬 저장소에만 저장됩니다. 브라우저 데이터를 지우면 기록이 사라지며, 다른 기기와 자동으로 동기화되지 않습니다. 다만 게임 화면의 ‘⚙️ 화면·테마’ 설정 안 ‘기록 백업·복원’에서 받은 기록 백업 코드를 저장해 두셨다면 언제든 복원할 수 있습니다."),
     ("풀 수 있는 판만 나오나요?", "1장 뽑기·3장 뽑기 모두 자체 해법 검증기로 해답이 있다고 확인한 판만 출제합니다. 검증을 통과하지 못한 번호는 미리 검증해 둔 시드 풀의 판으로 대체합니다. 다만 이는 이 사이트의 검증기 기준 결과입니다."),
-    ("힌트는 어떤 이유를 알려 주나요?", "힌트를 누르면 옮길 카드를 반짝이며 보여 주고, 말풍선에 ‘뒤집힌 카드를 새로 열 수 있는 이동이에요’, ‘빈 열에 K를 옮겨 막힌 줄을 정리할 수 있어요’, ‘파운데이션으로 바로 올릴 수 있어요’ 같은 한 줄 전략 이유를 함께 표시합니다."),
+    ("힌트는 어떤 기준으로 알려 주나요?", "힌트를 누르면 옮길 카드를 반짝이며 보여 주고, 말풍선에 ‘뒤집힌 카드를 새로 열 수 있는 이동이에요’, ‘빈 열에 K를 옮겨 막힌 줄을 정리할 수 있어요’, ‘파운데이션으로 바로 올릴 수 있어요’ 같은 한 줄 전략 이유를 함께 표시합니다."),
 ]
 
 
 GUIDE["spider"] = [
     ("🧭", "스파이더 규칙", """
-<p>스파이더는 104장(트럼프 2벌)의 카드를 10개 열에 펼쳐 놓고, <b>같은 수트의 K부터 A까지</b> 내림차순으로 8개의 세트를 완성하는 게임입니다. 1수트·2수트·4수트 중 난이도를 골라 시작할 수 있습니다.</p>
+<p>스파이더는 104장(트럼프 2벌)의 카드를 10개 열에 펼쳐 놓고, <b>같은 수트의 K부터 A까지</b> 내림차순으로 8개의 세트를 완성하는 게임입니다. 한 종류·두 종류·네 종류 중 난이도를 골라 시작할 수 있습니다.</p>
 <h3>게임판 구성</h3>
 <ul class="tip-list">
   <li><b>10개 열</b> — 왼쪽 4개 열에는 6장씩, 나머지 6개 열에는 5장씩 놓이며 맨 아래 카드만 앞면입니다.</li>
@@ -771,12 +906,12 @@ GUIDE["spider"] = [
 """),
     ("🎯", "공략 팁", """
 <ul class="tip-list">
-  <li><b>처음에는 1수트(쉬움)부터.</b> 같은 수트만 나오므로 묶음을 만들기 쉽고 규칙을 익히기 좋습니다.</li>
+  <li><b>처음에는 한 종류(쉬움)부터.</b> 같은 수트만 나오므로 묶음을 만들기 쉽고 규칙을 익히기 좋습니다.</li>
   <li><b>뒤집힌 카드를 드러내는 수</b>가 최우선입니다. 표면상 아무 이득이 없어 보여도 뒤집힌 카드가 드러나면 다음 선택지가 크게 늘어납니다.</li>
   <li><b>같은 수트를 이어 붙이세요.</b> ♠9 위에 ♠8을 놓아야 나중에 더 긴 묶음으로 옮길 수 있습니다. 다른 수트 위에 놓는 것은 임시방편으로만 쓰세요.</li>
   <li><b>빈 열은 신중하게.</b> 빈 열이 있으면 덱을 나눌 수 없으므로, 덱을 나누기 전에는 빈 열을 적절히 채워 두는 것이 좋습니다.</li>
   <li>덱 나누기는 되돌릴 수 있으므로, 힌트가 막혔을 때는 <b>되돌리기</b>로 이전 배치를 되짚어 보세요.</li>
-  <li><b>4수트(어려움)</b>는 같은 수트를 모으기가 훨씬 어렵습니다. 긴 묶음을 한 번에 정리할 수 있는 기회를 노려 보세요.</li>
+  <li><b>네 종류(어려움)</b>는 같은 수트를 모으기가 훨씬 어렵습니다. 긴 묶음을 한 번에 정리할 수 있는 기회를 노려 보세요.</li>
 </ul>
 """),
     ("🖱️", "조작 방법", """
@@ -786,18 +921,18 @@ GUIDE["spider"] = [
   <li><b>더블클릭</b> — 카드를 두 번 누르면 옮길 수 있는 열(같은 수트 우선)로 자동 이동합니다.</li>
   <li><b>드래그 앤 드롭</b> — 묶음을 끌어 목적지 열에 놓습니다. 마우스와 터치를 모두 지원합니다.</li>
   <li><b>덱 나누기</b> — 왼쪽 위의 덱을 누릅니다. 버튼에는 남은 나눔 횟수가 표시됩니다.</li>
-  <li><b>난이도 전환</b> — ‘1수트 · 2수트 · 4수트’ 단추로 전환하면 같은 번호로 새 판이 시작됩니다.</li>
+  <li><b>난이도 전환</b> — ‘한 종류 · 두 종류 · 네 종류’ 단추로 전환하면 같은 번호로 새 판이 시작됩니다.</li>
   <li><b>되돌리기</b> — 이전 수를 몇 번이든 되돌릴 수 있습니다. (<b>Ctrl+Z</b>)</li>
 </ol>
 """),
 ]
 FAQ["spider"] = [
-    ("1수트·2수트·4수트 난이도는 어떻게 다른가요?", "1수트(쉬움)는 스페이드 1종류로 8벌(104장)을 구성해 같은 수트 묶음을 만들기 쉽습니다. 2수트(보통)는 스페이드·하트 2종류, 4수트(어려움)는 4가지 수트가 모두 나와 같은 수트를 모으기가 가장 어렵습니다."),
+    ("한 종류·두 종류·네 종류 난이도는 어떻게 다른가요?", "한 종류(쉬움)는 스페이드 1종류로 8벌(104장)을 구성해 같은 수트 묶음을 만들기 쉽습니다. 두 종류(보통)는 스페이드·하트 2종류, 네 종류(어려움)는 4가지 수트가 모두 나와 같은 수트를 모으기가 가장 어렵습니다."),
     ("어떤 카드 묶음을 한 번에 옮길 수 있나요?", "맨 아래 카드까지 같은 수트이면서 1씩 작아지는 묶음만 옮길 수 있습니다. 예를 들어 ♠9 ♠8 ♠7은 한 번에 옮길 수 있지만 ♠9 ♥8 ♠7처럼 중간에 수트가 바뀌면 함께 옮길 수 없습니다."),
     ("빈 열이 있는데 덱을 나눌 수 없나요?", "네. 스파이더 규칙상 빈 열이 하나라도 있으면 새 카드를 나눌 수 없습니다. 빈 열을 카드로 채운 뒤 덱을 눌러 주세요."),
     ("완성된 세트는 어떻게 처리되나요?", "한 열에 같은 수트의 K부터 A까지 13장이 내림차순으로 모이면 자동으로 제거되어 완성 세트가 됩니다. 8세트를 모두 완성하면 승리입니다."),
     ("힌트는 어떤 수를 추천하나요?", "우선 같은 수트 위에 이어 붙이는 수, 세트를 완성하는 수, 뒤집힌 카드를 드러내는 수, 빈 열을 확보하는 수 순으로 점수를 매겨 가장 좋은 이동을 알려 줍니다. 말풍선에 ‘같은 무늬끼리 이어져 한 번에 옮길 수 있는 줄이 길어져요’, ‘뒤집힌 카드를 여는 이동이에요’ 같은 한 줄 전략 이유도 함께 표시합니다. 이동이 없으면 덱을 나누라고 안내합니다."),
-    ("풀 수 있는 판만 나오나요?", "1수트·2수트·4수트 모두 자체 해법 검증기로 해답이 있다고 확인한 판만 출제합니다. 검증을 통과하지 못하면 미리 검증해 둔 시드 풀의 판을 제공합니다. 다만 이는 이 사이트의 검증기 기준 결과입니다."),
+    ("풀 수 있는 판만 나오나요?", "한 종류·두 종류·네 종류 모두 자체 해법 검증기로 해답이 있다고 확인한 판만 출제합니다. 검증을 통과하지 못하면 미리 검증해 둔 시드 풀의 판을 제공합니다. 다만 이는 이 사이트의 검증기 기준 결과입니다."),
     ("게임 기록은 어디에 저장되나요?", "승수·연승·최고 기록은 브라우저의 로컬 저장소에만 저장되며 서버로 전송되지 않습니다. 브라우저 데이터를 지우면 기록도 사라집니다. 다만 게임 화면의 ‘⚙️ 화면·테마’ 설정 안 ‘기록 백업·복원’에서 받은 기록 백업 코드를 저장해 두셨다면 언제든 복원할 수 있습니다."),
 ]
 
@@ -848,7 +983,7 @@ FAQ["sudoku"] = [
     ("스도쿠 기록도 저장되나요?", "네. 승리 횟수와 난이도별 최고 기록이 브라우저 로컬 저장소에 저장됩니다. 진행 중인 퍼즐은 숫자 입력·메모·지우기·경과 시간·실수 횟수·난이도/오늘의 퍼즐 여부를 입력할 때마다 자동 저장하므로, 페이지를 새로 고치거나 다시 접속해도 이어서 풀 수 있습니다. 완성하면 진행 저장이 정리됩니다. 다만 게임 화면의 ‘⚙️ 화면·테마’ 설정 안 ‘기록 백업·복원’에서 받은 기록 백업 코드를 저장해 두셨다면 언제든 복원할 수 있습니다."),
     ("스도쿠 진행 중인 퍼즐은 자동 저장되나요?", "네. 숫자를 넣거나 메모·지우기·되돌리기를 할 때마다 지금 퍼즐의 칸 값·메모·실수 횟수·경과 시간·난이도(또는 오늘의 퍼즐 여부)를 브라우저에 즉시 자동 저장합니다. 새로고침이나 재접속 시 그대로 복원되고, 새 판을 시작하면 그 판으로 덮어쓰며, 완성하면 진행 저장을 정리합니다."),
     ("키보드로만 풀 수 있나요?", "네. 화살표 키로 칸을 이동하고 1~9로 숫자를 입력하며, Backspace/Delete로 지우고, N으로 메모 모드를 전환하고, Ctrl+Z로 되돌릴 수 있습니다."),
-    ("힌트 버튼은 무엇을 알려 주나요?", "‘💡 힌트’를 누르면 ① 어디를 볼지(칸 강조) → ② 왜 그런지(행·열·3×3 박스 소거로 단독 후보, 또는 행·열·박스에서 하나뿐인 숨은 단독 후보인지 논리 이유) → ③ 정답 실행(정답 숫자를 칸에 넣기) 순서로 말풍선의 ‘다음 단계’ 버튼과 함께 단계별로 안내합니다. 단독 후보가 없으면 후보가 가장 적은 칸을 안내합니다."),
+    ("힌트 버튼은 무엇을 알려 주나요?", "‘💡 힌트’를 누르면 ① 살펴볼 자리(칸 강조) → ② 풀이 근거(행·열·3×3 박스 소거로 단독 후보, 또는 행·열·박스에서 하나뿐인 숨은 단독 후보인지) → ③ 바로 놓기(정답 숫자를 칸에 넣기) 순서로 말풍선의 ‘다음 단계’ 버튼과 함께 단계별로 안내합니다. 단독 후보가 없으면 후보가 가장 적은 칸을 안내합니다."),
 ]
 
 
@@ -878,7 +1013,7 @@ GUIDE["mine-field"] = [
   <li><b>가장자리와 모서리</b> — 주변 칸이 적은 곳은 숫자만으로 확정하기 쉬우니, 가장자리부터 차례대로 추리해 나가세요.</li>
   <li><b>확실할 때만 깃발</b>을 꽂으세요. 추측으로 깃발을 꽂으면 남은 지뢰 수가 어긋나 추리가 꼬일 수 있습니다.</li>
   <li><b>추측을 줄이세요.</b> 확정할 수 있는 칸을 모두 열고 나서도 막히면 다른 곳에서 새 정보를 얻은 뒤 돌아오세요.</li>
-  <li><b>🧭 추측 없는 판(기본 켜짐)</b> — 첫 클릭 안전 구역 뒤로는 운에 맡겨 찍어야 하는 50:50 구역 없이, 주변 숫자만으로 끝까지 풀 수 있는 배치만 냅니다. ⚙️ 화면·테마에서 끄면 일반 무작위 배치로 진행합니다.</li>
+  <li><b>🧭 추측 없는 판(기본 켜짐)</b> — 첫 칸이 열린 뒤에는 찍기 없이 논리 추론만으로 끝까지 풀 수 있는 판만 생성합니다. ⚙️ 화면·테마에서 끄면 일반 무작위 배치로 진행합니다.</li>
   <li><b>💡 확정 추론 힌트</b> — 아무 칸이나 찍지 않고, 주변 숫자와 남은 지뢰 수를 함께 따져서 안전하거나 지뢰가 확정된 칸을 찾아 이유를 말해 줘요. 여러 숫자를 겹쳐 보거나 남은 지뢰 수까지 따진 결과도 알려 줘요.</li>
 </ul>
 """),
@@ -899,7 +1034,7 @@ FAQ["mine-field"] = [
     ("숫자 칸을 두 번 누르면 어떻게 되나요?", "주변에 꽂힌 깃발의 수가 그 숫자와 정확히 같으면, 깃발이 없는 주변 칸들을 한 번에 열어 줍니다. 이를 ‘동시 열기’라고 합니다. 깃발이 틀린 곳에 꽂혀 있었다면 지뢰를 밟을 수 있으니 주의하세요."),
     ("고급 난이도는 화면이 작은 기기에서도 되나요?", "네. 고급(30×16) 보드는 화면 폭이 좁은 모바일·세로 화면에서 가로로 잘리지 않도록 16열 × 30행 세로 배치로 자동 회전해 보여 줍니다. 가로 화면·PC에서는 30×16 그대로 보이고, 가로로 스크롤할 수도 있습니다."),
     ("기록은 어디에 저장되나요?", "승리 횟수와 난이도별 최고 기록이 브라우저의 로컬 저장소에 저장됩니다. 서버로 전송되지 않으며 브라우저 데이터를 지우면 사라집니다. 다만 게임 화면의 ‘⚙️ 화면·테마’ 설정 안 ‘기록 백업·복원’에서 받은 기록 백업 코드를 저장해 두셨다면 언제든 복원할 수 있습니다."),
-    ("힌트 버튼은 어떤 칸을 알려 주나요?", "‘💡 힌트’를 누르면 ① 어디를 볼지(칸 강조) → ② 왜 그런지(주변 숫자와 깃발, 남은 지뢰 수를 따져 안전이나 지뢰가 확정된 이유) → ③ 정답 실행(안전이면 그 칸을 바로 열고, 지뢰면 깃발을 바로 꽂아요) 순서로 말풍선의 ‘다음 단계’ 버튼과 함께 단계별로 안내합니다. 첫 클릭 전에는 ‘첫 클릭은 항상 안전해요’를 안내합니다."),
+    ("힌트 버튼은 어떤 칸을 알려 주나요?", "‘💡 힌트’를 누르면 ① 살펴볼 자리(칸 강조) → ② 풀이 근거(주변 숫자와 깃발, 남은 지뢰 수를 따져 안전이나 지뢰가 확정된 근거) → ③ 바로 놓기(안전이면 그 칸을 바로 열고, 지뢰면 깃발을 바로 꽂아요) 순서로 말풍선의 ‘다음 단계’ 버튼과 함께 단계별로 안내합니다. 첫 클릭 전에는 ‘첫 클릭은 항상 안전해요’를 안내합니다."),
     ("추측 없는 판은 추측 없이 풀리나요?", "추측 없는 판을 켜면 첫 클릭 안전 구역(첫 클릭 칸과 주변 8칸)을 피해 지뢰를 배치하고, 숫자만으로 끝까지 풀 수 있는지 계산으로 확인한 판만 냅니다. 빠른 탐색에서 좋은 배치를 찾지 못하면 미리 만들어 검증해 둔 무추측 배치 풀(대칭 변환으로 클릭한 칸에 맞춤)에서 가져오므로, 일반 무작위 판으로 넘어가지 않고 추측 없는 판으로 시작합니다."),
 ]
 
@@ -1088,14 +1223,14 @@ GUIDE["sum-island"] = [
   <li><b>메모(연필)</b> — 켜 두면 숫자가 후보로 작게 적힙니다. 키보드 <kbd>N</kbd></li>
   <li><b>즉시 경고</b> — 구간 합을 넘거나 같은 숫자가 겹치면 칸이 붉게 표시됩니다</li>
   <li><b>되돌리기</b> — <kbd>Ctrl</kbd>+<kbd>Z</kbd> 또는 되돌리기 단추</li>
-  <li><b>3단계 이유 힌트</b> — 1단계: 어느 칸인지 → 2단계: 왜 그 숫자인지 → 3단계: 숫자 채우기</li>
+  <li><b>단계별 풀이 힌트 (3단계)</b> — 1단계 · 살펴볼 자리(어느 칸인지) → 2단계 · 풀이 근거(그 숫자가 되는 합과 조합) → 3단계 · 바로 놓기(숫자 채우기)</li>
 </ul>"""),
 ]
 FAQ["sum-island"] = [
     ("한 구간에 같은 숫자를 두 번 써도 되나요?", "아니요. 가로 또는 세로로 이어진 흰 칸 한 구간에는 1~9 중 서로 다른 숫자만 들어갈 수 있습니다. 같은 숫자가 겹치면 칸이 붉게 표시됩니다."),
     ("합계를 넘으면 어떻게 되나요?", "구간에 들어간 숫자의 합이 단서 숫자를 넘으면 바로 경고가 표시됩니다. 되돌리기(Ctrl+Z)로 지우고 다시 넣으면 됩니다."),
     ("모든 퍼즐에 답이 하나뿐인가요?", "네. 수록된 모든 퍼즐은 화면에 보이는 검은 칸 단서만으로 정답이 정확히 하나이고, 조합 후보 소거 논리만으로 끝까지 풀린다는 것을 파이썬 솔버로 확인한 것만 실었습니다. 힌트도 같은 단서와 지금 채운 칸을 함께 따져 확정된 칸만 정답을 알려 주고, 후보가 여럿이면 정답을 단정하지 않고 후보만 좁혀 안내합니다."),
-    ("힌트는 어떻게 알려 주나요?", "1단계에서 지금 바로 넣을 수 있는 칸을 강조하고, 2단계에서 그 이유(예: ‘가로 합이 4이고 2칸이면 1+3만 가능해요. 세로 합 때문에 이 칸은 1이에요!’)를 설명하며, 3단계에서 숫자를 채워 줍니다."),
+    ("힌트는 어떻게 알려 주나요?", "1단계에서 지금 바로 넣을 수 있는 칸을 강조하고, 2단계에서 그 근거(예: ‘가로 합이 4이고 2칸이면 1+3만 가능해요. 세로 합 때문에 이 칸은 1이에요!’)를 설명하며, 3단계에서 숫자를 채워 줍니다."),
     ("오늘의 도전은 어떻게 다른가요?", "날짜를 시드로 오늘의 퍼즐이 정해져, 같은 날에는 누구나 같은 보통(7×7) 퍼즐에 도전합니다. ‘지난 도전’ 달력에서 지난 날짜를 골라 풀 수도 있습니다."),
     ("자동 저장은 되나요?", "칸에 숫자를 넣거나 메모할 때마다 진행 상태를 자동 저장합니다. 다른 게임에 다녀오거나 새로고침해도 이어서 풀 수 있습니다."),
     ("기록은 어디에 저장되나요?", "완성 횟수·최고 시간은 서버가 아니라 지금 사용 중인 브라우저의 로컬 저장소에만 보관됩니다."),
@@ -1191,7 +1326,7 @@ FAQ["logic-grid"] = [
     ("로직 그리드는 어떤 퍼즐인가요?", "행과 열의 숫자 단서대로 칸을 칠해 숨은 픽셀 그림을 완성하는 논리 퍼즐입니다. 단서 순서대로 이어 칠하고, 다른 숫자 덩어리 사이에는 한 칸 이상 빈칸을 둡니다."),
     ("답이 여러 개인 퍼즐은 없나요?", "없습니다. 출제하는 모든 도안은 답이 정확히 하나뿐인지 컴퓨터로 확인한 그림입니다."),
     ("실수로 잘못 칠하면 알려 주나요?", "로직 그리드는 정답을 직접 알려 주지 않고 논리로 푸는 퍼즐이라, 칠한 칸이 틀렸다고 바로 표시하지 않습니다. 대신 힌트가 지금 확정할 수 있는 칸을 이유와 함께 알려 주고, 되돌리기로 언제든 되돌릴 수 있습니다."),
-    ("완성하면 무엇이 나오나요?", "각 퍼즐에는 직접 만든 픽셀 그림과 제목이 있습니다. 모든 칸을 정확히 맞추면 흑백 칸이 컬러 그림으로 바뀌며 제목이 공개됩니다."),
+    ("완성하면 무엇이 나오나요?", "각 퍼즐에는 픽셀 그림 도안과 제목이 있습니다. 모든 칸을 정확히 맞추면 흑백 칸이 컬러 그림으로 바뀌며 제목이 공개됩니다."),
     ("오늘의 퍼즐은 어떻게 다른가요?", "날짜를 기준으로 매일 같은 10×10 퍼즐이 정해집니다. ‘지난 도전’ 달력에서 지난 날짜의 퍼즐을 다시 열 수 있고, ‘이 판 공유하기’로 같은 퍼즐 링크를 보낼 수 있습니다."),
     ("자동 저장은 되나요?", "칸을 칠하거나 X를 표시할 때마다 진행 상태를 자동 저장합니다. 다른 게임에 다녀오거나 새로고침해도 하던 퍼즐을 그대로 이어서 풀 수 있어요."),
     ("기록은 어디에 저장되나요?", "완성 횟수·최고 시간은 서버가 아니라 지금 사용 중인 브라우저의 로컬 저장소에만 저장됩니다. ‘⚙️ 화면·테마’ 설정 안의 ‘기록 백업·복원’으로 다른 기기에 옮길 수 있습니다."),
@@ -1216,7 +1351,7 @@ GUIDE["memory"] = [
 <ul class="tip-list">
   <li><b>카드 뒤집기</b> — 카드를 누르면(또는 키보드 <kbd>1</kbd>~<kbd>9</kbd>로 칸 번호) 부드럽게 뒤집힙니다</li>
   <li><b>카드 뒷면 5종</b> — ‘화면·테마’ 설정에서 해금한 카드 뒷면(클래식 블루·한지 아이보리·다크 에메랄드·밤하늘·로얄 골드)을 그대로 쓸 수 있어요</li>
-  <li><b>3단계 이유 힌트</b> — 1단계: 짝이 될 카드 두 곳 강조(이미 본 카드 중 짝이 기억나는 게 있으면 그 짝을, 없으면 앞으로 만날 짝을 알려 줘요) → 2단계: 왜 그 두 장이 짝인지 설명 → 3단계: 그 짝 하나 뒤집기</li>
+  <li><b>단계별 풀이 힌트 (3단계)</b> — 1단계 · 살펴볼 자리(짝이 될 카드 두 곳 강조: 이미 본 카드 중 짝이 기억나는 게 있으면 그 짝을, 없으면 앞으로 만날 짝을 알려 줘요) → 2단계 · 풀이 근거(두 장이 같은 짝인 근거 설명) → 3단계 · 바로 놓기(그 짝 하나 뒤집기)</li>
   <li><b>되돌리기</b> — 직전 동작을 되돌립니다 (<kbd>Ctrl</kbd>+<kbd>Z</kbd>)</li>
   <li><b>배우기</b> — 첫 카드 뒤집기 → 짝 카드 찾기 → 다른 카드 기억하기 → 기억으로 짝 맞히기</li>
 </ul>"""),
@@ -1225,7 +1360,7 @@ FAQ["memory"] = [
     ("짝 카드 두 장은 어떤 기준으로 맞추나요?", "무늬(스페이드·하트·다이아·클럽)와 숫자가 모두 같은 카드 두 장이 짝입니다."),
     ("짝이 아닌 두 카드는 어떻게 되나요?", "잠깐 보여준 뒤 약 0.8초 후 다시 뒤집힙니다. 그동안 다른 카드는 누를 수 없어요."),
     ("연속 콤보는 어떻게 오르나요?", "짝을 맞힐 때마다 콤보가 1씩 오르고, 틀리면 0으로 돌아갑니다. 가장 큰 콤보가 기록에 남습니다."),
-    ("힌트는 어떻게 알려 주나요?", "1단계에서 아까 열어 본 짝 카드 두 곳을 반짝이며 보여 주고, 2단계에서 ‘아까 열었던 하트 7과 같은 짝이 이 근처에 있어요’처럼 이유를 설명하며, 3단계에서 짝 하나를 채워 줍니다."),
+    ("힌트는 어떻게 알려 주나요?", "1단계에서 아까 열어 본 짝 카드 두 곳을 반짝이며 보여 주고, 2단계에서 ‘아까 열었던 하트 7과 같은 짝이 이 근처에 있어요’처럼 근거를 설명하며, 3단계에서 짝 하나를 뒤집어 바로 맞춥니다."),
     ("오늘의 도전은 어떻게 다른가요?", "날짜를 시드로 오늘의 판이 정해져, 같은 날에는 누구나 같은 4×4 판에 도전합니다. ‘지난 도전’ 달력에서 지난 날짜를 골라 풀 수도 있습니다."),
     ("자동 저장은 되나요?", "카드를 뒤집을 때마다 진행 상태를 자동 저장합니다. 다른 게임에 다녀오거나 새로고침해도 이어서 할 수 있습니다."),
     ("기록은 어디에 저장되나요?", "완성 횟수·최고 시간은 서버가 아니라 지금 사용 중인 브라우저의 로컬 저장소에만 보관됩니다."),
@@ -1268,34 +1403,37 @@ SHARE_SCENE_GROUP = f"""<div class="toolbar-group tb-extra">
           <button type="button" class="btn small" id="btn-share-kakao" title="카카오톡 등으로 공유 (모바일 공유 창 · PC는 링크 복사)">{ui('share', 14)} 카카오톡 공유</button>
         </div>"""
 
-SETTINGS_POP = f"""<div class="settings-pop" id="settingsPop" hidden role="dialog" aria-label="화면·테마 설정">
-        <div class="sp-row sp-mineonly">
+# 20261230a · 공통 설정 패널을 게임별로 필요한 행만 렌더링합니다.
+#  (비-지뢰찾기 게임에 지뢰찾기 설명, 카드 게임이 아닌 게임에 4색 카드·카드 뒷면 등 무관한 설정이 남지 않게 함)
+SETTINGS_POP = "<!--SETTINGS_POP-->"
+_SETTINGS_ROWS = {}
+_SETTINGS_ROWS["mineonly"] = f"""        <div class="sp-row sp-mineonly">
           <div class="sp-label">{ui('compass', 14)} 추측 없는 판</div>
           <button type="button" class="toggle-btn sp-noguess" id="opt-noguess" aria-pressed="true">{ui('compass', 14)} 추측 없는 판</button>
-          <p class="sp-desc">첫 클릭 안전 구역 뒤로는 운에 맡겨 찍어야 하는 50:50 구역 없이, 논리만으로 끝까지 풀 수 있는 지뢰 배치만 냅니다. 끄면 일반 무작위 배치로 진행합니다.</p>
-        </div>
-        <div class="sp-row sp-challenge">
+          <p class="sp-desc">첫 칸이 열린 뒤에는 찍기 없이 논리 추론만으로 끝까지 풀 수 있는 판만 생성합니다. 끄면 일반 무작위 배치로 진행합니다.</p>
+        </div>"""
+_SETTINGS_ROWS["challenge"] = f"""        <div class="sp-row sp-challenge">
           <div class="sp-label">{ui('flame', 14)} 챌린지 모드 (선택 — 끄면 느긋한 기본 플레이)</div>
           <button type="button" class="toggle-btn sp-nohint" id="opt-nohint" aria-pressed="false">{ui('shield', 14)} 무힌트 챌린지</button>
           <button type="button" class="toggle-btn sp-timer" id="opt-timer" aria-pressed="false">{ui('bolt', 14)} 3분 타임어택</button>
           <p class="sp-desc">켜면 힌트 버튼이 잠기거나 3:00 카운트다운이 시작됩니다. 기본 플레이는 그대로이고, 새 판을 시작하면 타이머도 3:00으로 돌아갑니다.</p>
-        </div>
-        <div class="sp-row sp-badge-row">
+        </div>"""
+_SETTINGS_ROWS["badge"] = f"""        <div class="sp-row sp-badge-row">
           <div class="sp-label">{ui('trophy', 14)} 달성 배지 · 연속 달성</div>
           <button type="button" class="btn small" id="btn-badge-open">{ui('trophy', 14)} 내 배지 보기</button>
           <p class="sp-desc">한 판 클리어·콤보·오늘의 도전을 이어 가면 배지가 모입니다. 획득 현황과 연속 일수를 확인해 보세요.</p>
-        </div>
-        <div class="sp-row sp-backup-row">
+        </div>"""
+_SETTINGS_ROWS["backup"] = f"""        <div class="sp-row sp-backup-row">
           <div class="sp-label">{ui('save', 14)} 기록 백업·복원</div>
           <button type="button" class="btn small" id="btn-backup" aria-haspopup="dialog">{ui('save', 14)} 기록 백업·복원</button>
           <p class="sp-desc">기록은 이 브라우저에만 저장됩니다. 아래 ‘기록 백업·복원’에서 받은 백업 코드(MD1…)로 다른 기기·브라우저에 옮기거나 합칠 수 있어요.</p>
-        </div>
-        <div class="sp-row">
+        </div>"""
+_SETTINGS_ROWS["bigfont"] = f"""        <div class="sp-row">
           <div class="sp-label">{ui('shield', 14)} 큰 글씨 모드 (시니어·눈 편한 모드)</div>
           <button type="button" class="toggle-btn sp-bigfont" id="opt-bigfont" aria-pressed="false">{ui('bigText', 14)} 큰 글씨 모드</button>
-          <p class="sp-desc">카드 숫자·문양, 스도쿠·지뢰찾기 숫자, 마작패·사천성 패 문양, 오목 좌표를 더 크고 굵게 보여 줍니다.</p>
-        </div>
-        <div class="sp-row sp-view-row">
+          <p class="sp-desc">@@BIGFONT@@</p>
+        </div>"""
+_SETTINGS_ROWS["view"] = f"""        <div class="sp-row sp-view-row">
           <div class="sp-label">{ui('tap', 14)} 화면 보기 · 보드 조작 <span class="sp-sub">(큰 보드 · 줌 · 전체화면 · 왼손)</span></div>
           <div class="view-controls">
             <button type="button" class="toggle-btn sp-bigboard" id="opt-bigboard" aria-pressed="true" title="게임 화면 폭을 넓혀 보드를 더 크게 보여 줍니다 (기본 켜짐)">{ui('bigText', 14)} 큰 보드 모드</button>
@@ -1307,25 +1445,25 @@ SETTINGS_POP = f"""<div class="settings-pop" id="settingsPop" hidden role="dialo
               <button type="button" class="btn small" id="btn-zoom-in" aria-label="보드 확대" title="보드 확대">+</button>
             </span>
           </div>
-          <p class="sp-desc">큰 보드 모드(기본 켜짐)는 데스크톱에서 게임 화면을 넓혀 카드·보드를 더 크게 보여 줍니다. 줌은 보드만 75~200%로 키우며, 키운 보드는 좌우로 밀어 볼 수 있어요(모바일 지뢰찾기 고급·사천성 칸이 작을 때 유용).</p>
-        </div>
-        <div class="sp-row sp-autoonly">
+          <p class="sp-desc">큰 보드 모드(기본 켜짐)는 데스크톱에서 게임 화면을 넓혀 보드를 더 크게 보여 줍니다. 줌은 보드만 75~200%로 키우며, 키운 보드는 좌우로 밀어 볼 수 있어요(보드 칸이 작을 때 유용합니다).</p>
+        </div>"""
+_SETTINGS_ROWS["auto"] = f"""        <div class="sp-row sp-autoonly">
           <div class="sp-label">{ui('wand', 14)} 자동 도우미 (프리셀·클론다이크)</div>
           <button type="button" class="toggle-btn sp-autofound" id="opt-autofound" aria-pressed="true">{ui('sparkle', 14)} 안전한 카드 자동 올리기</button>
           <button type="button" class="toggle-btn sp-autocomplete" id="opt-autocomplete" aria-pressed="true">{ui('bolt', 14)} 마무리 자동 정리 자동 시작</button>
           <p class="sp-desc">A·2처럼 더 이상 받침으로 쓰이지 않는 안전한 카드는 파운데이션으로 자동으로 올라가고, 남은 카드를 모두 정리할 수 있게 되면 마무리 자동 정리가 시작됩니다.</p>
-        </div>
-        <div class="sp-row sp-cardonly">
+        </div>"""
+_SETTINGS_ROWS["cardonly"] = f"""        <div class="sp-row sp-cardonly">
           <div class="sp-label">{ui('palette', 14)} 4색 카드 (♠검 ♥빨 ♦파 ♣초)</div>
           <button type="button" class="toggle-btn sp-fourcolor" id="opt-fourcolor" aria-pressed="false">{ui('palette', 14)} 4색 카드</button>
           <p class="sp-desc">다이아몬드(♦)를 선명한 파랑, 클럽(♣)을 선명한 초록으로 표시해 무늬를 더 쉽게 구분합니다.</p>
-        </div>
-        <div class="sp-row sp-phoneonly">
+        </div>"""
+_SETTINGS_ROWS["phone"] = f"""        <div class="sp-row sp-phoneonly">
           <div class="sp-label">{ui('phone', 14)} 모바일 엄지 조작 바</div>
           <button type="button" class="toggle-btn sp-thumbbar" id="opt-thumbbar" aria-pressed="true">{ui('phone', 14)} 엄지 조작 바</button>
           <p class="sp-desc">모바일(720px 이하) 화면 아래에 되돌리기·힌트·새 판 버튼을 고정해 엄지로 바로 누를 수 있게 합니다.</p>
-        </div>
-        <div class="sp-row">
+        </div>"""
+_SETTINGS_ROWS["theme"] = f"""        <div class="sp-row">
           <div class="sp-label">{ui('palette', 14)} 테이블 테마 <span class="sp-sub">(승리·연속 달성으로 해금)</span></div>
           <div class="theme-swatches" role="radiogroup" aria-label="테이블 테마">
             <button type="button" class="theme-swatch" data-table-theme="green" data-label="솔숲" role="radio" aria-checked="true"><span class="sw-dot green"></span>솔숲</button>
@@ -1337,8 +1475,8 @@ SETTINGS_POP = f"""<div class="settings-pop" id="settingsPop" hidden role="dialo
             <button type="button" class="theme-swatch" data-table-theme="gold" data-label="단풍" role="radio" aria-checked="false"><span class="sw-dot gold"></span>단풍</button>
           </div>
           <p class="sp-desc">기본 ‘솔숲’은 바로 쓸 수 있고, 나머지 테마는 누적 승리·3일 연속·5종 클리어·골드 티어를 달성하면 해금됩니다. 잠긴 테마에는 해금 조건과 현재 진행도가 보여요.</p>
-        </div>
-        <div class="sp-row sp-cardback-row">
+        </div>"""
+_SETTINGS_ROWS["cardback"] = f"""        <div class="sp-row sp-cardback-row">
           <div class="sp-label">{ui('sparkle', 14)} 카드 뒷면 <span class="sp-sub">(보상 해금)</span></div>
           <div class="theme-swatches back-swatches" role="radiogroup" aria-label="카드 뒷면">
             <button type="button" class="theme-swatch back-swatch" data-cardback="classic" data-label="클래식 블루" role="radio" aria-checked="true"><span class="sw-dot cb-classic"></span>클래식 블루</button>
@@ -1348,8 +1486,8 @@ SETTINGS_POP = f"""<div class="settings-pop" id="settingsPop" hidden role="dialo
             <button type="button" class="theme-swatch back-swatch" data-cardback="gold" data-label="로얄 골드" role="radio" aria-checked="false"><span class="sw-dot cb-gold"></span>로얄 골드</button>
           </div>
           <p class="sp-desc">카드 뒤집힌 면의 무늬를 바꿉니다. 누적 3승(한지) · 3일 연속(다크 에메랄드) · 누적 7승(밤하늘) · 누적 10승(로얄 골드)에 차례로 열립니다.</p>
-        </div>
-        <div class="sp-row">
+        </div>"""
+_SETTINGS_ROWS["sound"] = f"""        <div class="sp-row">
           <div class="sp-label">{ui('soundOn', 14)} 집중 사운드 (100% Web Audio 합성)</div>
           <div class="ambient-opts" role="radiogroup" aria-label="집중 사운드">
             <button type="button" class="ambient-opt" data-ambient="off" role="radio" aria-checked="true">끔</button>
@@ -1358,7 +1496,26 @@ SETTINGS_POP = f"""<div class="settings-pop" id="settingsPop" hidden role="dialo
           </div>
           <p class="sp-desc">외부 오디오 파일 없이 합성한 앰비언트입니다. 첫 터치·클릭 후에 재생되며, 효과음과 따로 켜고 끌 수 있습니다.</p>
         </div>
-      </div>"""
+      """
+
+
+def settings_pop(gid):
+    keys = ["challenge", "badge", "backup", "bigfont", "view"]
+    if gid == "mine-field":
+        keys.insert(0, "mineonly")
+    if gid in AUTO_HELPER_GAMES:
+        keys.append("auto")
+    if gid in FOURCOLOR_GAMES:
+        keys.append("cardonly")
+    keys.append("phone")
+    keys.append("theme")
+    if gid in CARD_GAMES:
+        keys.append("cardback")
+    keys.append("sound")
+    body = "\n        ".join(_SETTINGS_ROWS[k] for k in keys)
+    body = body.replace("@@BIGFONT@@", BIGFONT_WHAT[gid] + "를 더 크고 굵게 보여 줍니다.")
+    return ('<div class="settings-pop" id="settingsPop" hidden role="dialog" aria-label="화면·테마 설정">\n        '
+            + body + '\n      </div>')
 
 PLAY = {}
 
@@ -1456,10 +1613,10 @@ PLAY["spider"] = f"""
           <button type="button" class="btn small icon-btn sound-toggle" id="btn-sound" aria-pressed="true" aria-label="효과음 끄기" title="효과음 끄기">{ui('soundOn', 16)}</button>
         </div>
         <div class="toolbar-group tb-extra">
-          <div class="seg" role="group" aria-label="난이도 (수트 수)">
-            <button type="button" class="seg-btn" id="btn-suit1" aria-pressed="true">1수트 쉬움</button>
-            <button type="button" class="seg-btn" id="btn-suit2" aria-pressed="false">2수트 보통</button>
-            <button type="button" class="seg-btn" id="btn-suit4" aria-pressed="false">4수트 어려움</button>
+          <div class="seg" role="group" aria-label="난이도 (카드 종류 수)">
+            <button type="button" class="seg-btn" id="btn-suit1" aria-pressed="true">한 종류 쉬움</button>
+            <button type="button" class="seg-btn" id="btn-suit2" aria-pressed="false">두 종류 보통</button>
+            <button type="button" class="seg-btn" id="btn-suit4" aria-pressed="false">네 종류 어려움</button>
           </div>
         </div>
         <div class="toolbar-group tb-extra">
@@ -1469,7 +1626,7 @@ PLAY["spider"] = f"""
         </div>
         <div class="toolbar-spacer"></div>
         <div class="toolbar-group tb-stats">
-          <span class="stat-pill green tb-wide" id="stat-mode">1수트 (쉬움)</span>
+          <span class="stat-pill green tb-wide" id="stat-mode">한 종류 (쉬움)</span>
           <span class="stat-pill green tb-wide" id="stat-game">판 #</span>
           <span class="stat-pill tb-core">이동 <b id="stat-moves">0</b></span>
           <span class="stat-pill tb-core">시간 <b id="stat-time">00:00</b></span>
@@ -1809,7 +1966,6 @@ PLAY["sum-island"] = f"""
             <button type="button" class="seg-btn" id="btn-hard" aria-pressed="false">어려움 <span class="seg-dim">9×9</span></button>
           </div>
           <button type="button" class="btn small" id="btn-hint">{ui('bulb', 14)}<span class="tb-hide"> 힌트</span></button>
-          <button type="button" class="toggle-btn gold" id="btn-memo" aria-pressed="false">{ui('pencil', 14)} 메모<span class="tb-hide"> (연필)</span></button>
           <button type="button" class="btn small primary btn-new-desktop" id="btn-new">{ui('refresh', 14)} 새 판</button>
         </div>
         <div class="toolbar-group tb-desk">
@@ -1825,15 +1981,9 @@ PLAY["sum-island"] = f"""
           <div class="kk-grid" id="kkGrid" role="grid" aria-label="크로스 섬 퍼즐"></div>
           <div class="game-overlay" id="overlay" hidden></div>
         </div>
-        <aside class="kk-side" aria-label="숫자 입력과 기록">
-          <div class="kk-side-panel">
-            <h3>숫자 입력</h3>
-            <div class="numpad" id="kkNumpad"></div>
-            <div class="tool-toggle-row">
-              <button type="button" class="toggle-btn" id="btn-undo">{ui('undo', 14)} 되돌리기</button>
-            </div>
-          </div>
-          <div class="kk-side-panel">
+        <aside class="kk-side" aria-label="기록과 숫자 입력">
+          <div class="kk-side-panel kk-stats-panel">
+            <h3>기록</h3>
             <div class="kk-info-row">
               <div class="kk-info"><span>난이도</span><b id="stat-level">보통 7×7</b></div>
               <div class="kk-info"><span>시간</span><b id="stat-time">00:00</b></div>
@@ -1841,7 +1991,20 @@ PLAY["sum-island"] = f"""
               <div class="kk-info"><span>채운 칸</span><b id="stat-filled">0 / 0</b></div>
               <div class="kk-info"><span>승리</span><b id="stat-wins">0승</b></div>
             </div>
-            <p class="sudoku-keys" style="margin-top:10px">키보드: <kbd>1</kbd>–<kbd>9</kbd> 입력 · <kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd> 이동 · <kbd>N</kbd> 메모 전환 · <kbd>Del</kbd> 지우기 · <kbd>Ctrl</kbd>+<kbd>Z</kbd> 되돌리기</p>
+          </div>
+          <div class="kk-side-panel kk-tools-panel">
+            <h3>조작 · 메모</h3>
+            <div class="tool-toggle-row">
+              <button type="button" class="toggle-btn" id="btn-undo">{ui('undo', 14)} 되돌리기</button>
+              <button type="button" class="toggle-btn gold" id="btn-memo" aria-pressed="false">{ui('pencil', 14)} 메모 <span class="kk-key-tip">(N)</span></button>
+            </div>
+          </div>
+          <div class="kk-side-panel kk-pad-panel">
+            <h3>숫자 입력</h3>
+            <div class="numpad" id="kkNumpad"></div>
+          </div>
+          <div class="kk-side-panel kk-keys-panel">
+            <p class="sudoku-keys">키보드: <kbd>1</kbd>–<kbd>9</kbd> 입력 · <kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd> 이동 · <kbd>N</kbd> 메모 전환 · <kbd>Del</kbd> 지우기 · <kbd>Ctrl</kbd>+<kbd>Z</kbd> 되돌리기</p>
           </div>
         </aside>
       </div>
@@ -1943,7 +2106,8 @@ HINT_BAR = '<div class="hint-bar" id="hintBar" aria-live="polite"></div>'
 
 for _k in list(PLAY.keys()):
     PLAY[_k] = (PLAY[_k].replace("{SETTINGS_BTN}", SETTINGS_BTN)
-                .replace("{SETTINGS_POP}", SETTINGS_POP)
+                .replace(SETTINGS_POP, settings_pop(_k))
+                .replace("{SETTINGS_POP}", settings_pop(_k))
                 .replace(MORE_BTN, MORE_BTN + "\n        " + SHARE_SCENE_GROUP)
                 .replace("{MORE_BTN}", MORE_BTN + "\n        " + SHARE_SCENE_GROUP)
                 .replace("{SHARE_SCENE_GROUP}", SHARE_SCENE_GROUP))
@@ -1960,8 +2124,8 @@ PLAY["logic-grid"] = PLAY["logic-grid"].replace(
 PLAY["sum-island"] = PLAY["sum-island"].replace(
     HINT_BAR + '\n      <div class="status-line">', '<div class="status-line">', 1)
 PLAY["sum-island"] = PLAY["sum-island"].replace(
-    '        <aside class="kk-side" aria-label="숫자 입력과 기록">',
-    '        ' + HINT_BAR + '\n        <aside class="kk-side" aria-label="숫자 입력과 기록">', 1)
+    '        <aside class="kk-side" aria-label="기록과 숫자 입력">',
+    '        ' + HINT_BAR + '\n        <aside class="kk-side" aria-label="기록과 숫자 입력">', 1)
 
 # 20261226e · 보드 첫 렌더 전 로딩 안내 — 진입 직후 보드가 잠시 비어 보이는 동안 스피너와 문구를 보여 주고,
 #  게임이 첫 보드를 그리면 MD.clearBoardLoading() 이 지웁니다.
@@ -2903,7 +3067,7 @@ def build_home():
 
     <section class="home-diff" aria-label="차별점">
       <div class="wrap">
-        <p class="diff-line"><span>{ui('bulb', 14)} 3단계 이유 설명 힌트</span><span aria-hidden="true">·</span><span>{ui('shield', 14)} 로그인 없이 바로 시작</span><span aria-hidden="true">·</span><span>{ui('stoneBlack', 14)} 한국 로컬 게임(오목·사천성)</span><span aria-hidden="true">·</span><span>{ui('bigText', 14)} 큰 글씨</span><span aria-hidden="true">·</span><span>{ui('user', 14)} 무료 12종</span></p>
+        <p class="diff-line"><span>{ui('bulb', 14)} 단계별 풀이 힌트 (3단계)</span><span aria-hidden="true">·</span><span>{ui('shield', 14)} 로그인 없이 바로 시작</span><span aria-hidden="true">·</span><span>{ui('stoneBlack', 14)} 한국 로컬 게임(오목·사천성)</span><span aria-hidden="true">·</span><span>{ui('bigText', 14)} 큰 글씨</span><span aria-hidden="true">·</span><span>{ui('user', 14)} 무료 12종</span></p>
       </div>
     </section>
 
@@ -2926,12 +3090,12 @@ def build_home():
               <li><b>2026-12-29</b><span>이름·주소 정리 — 크로스 섬은 <code>sum-island.html</code>, 로직 그리드는 <code>logic-grid.html</code>, 지뢰찾기는 <code>mine-field.html</code>, 프리셀은 <code>free-cells.html</code>로 주소를 다듬고 게임 이름은 한글만 쓰도록 정리했어요. 크로스 섬·로직 그리드·지뢰찾기·프리셀은 새 주소와 새 기록으로 시작하며, 지뢰찾기 화면도 자체 디자인(레이더 아이콘·소프트 타일)으로 새로 꾸몄어요.</span></li>
               <li><b>2026-12-28</b><span>전면 점검 반영 — 탭 제목·상단 부제·소개·업데이트 소식의 대표 슬로건을 ‘뇌를 위한 건강한 휴식’으로 하나로 맞추고, 홈 제목의 ‘뇌가 좋아하는 똑똑한 쉼표’는 홈 전용 표현으로 남겼어요. 크로스 섬 퍼즐 뱅크를 새로 준비해 모든 퍼즐의 정답이 하나뿐임을 확인했고, 힌트는 확정된 칸만 정답을 알려 주며 후보가 여럿이면 후보만 좁혀 안내해요. 로직 그리드 힌트는 칠할 칸과 X 칸을 다른 색으로 구분하고, 스파이더·클론다이크·지뢰찾기·오목 등 자잘한 불편도 함께 고쳤어요.</span></li>
               <li><b>2026-12-28</b><span>브랜드·문구 새 단장 — 사이트 이름을 ‘Cool My Brain’, 슬로건을 ‘뇌를 위한 건강한 휴식’으로 바꾸고 홈 제목은 ‘뇌가 좋아하는 똑똑한 쉼표’로, 홈 부제와 소개 문구도 새로 다듬었어요. 게임에 들어가면 멈췄던 판을 자동으로 이어서 엽니다.</span></li>
-              <li><b>2026-12-26</b><span>새 게임 — <b>크로스 섬</b>과 <b>기억력 카드</b>를 새로 넣었어요. 크로스 섬은 입문 5×5·보통 7×7·어려움 9×9(유일해·논리 풀이 검증), 기억력 카드는 쉬움 4×3·보통 4×4·어려움 6×4이며 둘 다 3단계 이유 힌트·배우기 튜토리얼·오늘의 도전·자동 저장을 갖췄어요.</span></li>
+              <li><b>2026-12-26</b><span>새 게임 — <b>크로스 섬</b>과 <b>기억력 카드</b>를 새로 넣었어요. 크로스 섬은 입문 5×5·보통 7×7·어려움 9×9(유일해·논리 풀이 검증), 기억력 카드는 쉬움 4×3·보통 4×4·어려움 6×4이며 둘 다 단계별 풀이 힌트 (3단계)·배우기 튜토리얼·오늘의 도전·자동 저장을 갖췄어요.</span></li>
               <li><b>2026-12-26</b><span>뮤즈 점검 반영 — 힌트 안내를 보드 아래 안내바로 내리고 토스트를 화면 위로 옮겨 게임판을 가리지 않게 했어요. 문구·조사(을/를·이/가) 전수 교정, 스파이더 힌트 품질 개선, 피라미드 수 세기 정확성 점검, 스도쿠 ‘지우기’ 중복 정리, 모바일 지뢰찾기·사천성 칸 확대(줌·가로 스크롤), 큰 보드 모드(기본 켜짐)·보드 줌·전체화면·왼손잡이 모드, 판 번호·카카오톡 공유 버튼, 12종 ‘배우기’ 초보자 눈높이 개편을 담았어요.</span></li>
               <li><b>2026-12-25</b><span>도파민 보상 4종 — 🧠 플레이 점수·티어 승급(브론즈→실버→골드→플래티넘→마스터), 승리·연속 달성으로 여는 카드 뒷면·보드 테마 12종 해금, 로직 그리드 완성 그림 도감(106종), 직전 기록을 넘어서면 ‘신기록 갱신!’ 쉼표 배지·보드 반짝임·실시간 페이스 비교까지 더했어요. 기록 백업에 플레이 점수·해금 테마·도감을 모두 담고, 백업 파일(.json) 저장·불러오기도 추가했어요.</span></li>
               <li><b>2026-12-25</b><span>문구 다듬기 — 홈 태그라인을 새 문구로 바꾸고, 사이트 곳곳의 안내 문구를 더 쉽고 간단하게 다듬었어요. 휴대폰 가로 화면에서도 공략·소개·문의·개인정보 페이지를 그대로 볼 수 있어요.</span></li>
               <li><b>2026-12-24</b><span>도파민 업그레이드 — 승리 빛꽃·팡파레, 콤보 음정 상승·플로팅 점수(+스도쿠 숫자 9칸 완성 반짝임·‘숫자 N 완성!’ 배지), 연속 달성(스트릭)·배지 12종, 새 최고 기록 강조·‘아깝다’ 격려, 선택형 무힌트 챌린지·3분 타임어택.</span></li>
-              <li><b>2026-12-24</b><span>새 기능 — 오늘의 3분 한 수, 이유를 보여주는 단계별 힌트, 막힌 장면 저장 · 같은 판 공유 링크, 스도쿠 자동 저장, 게임별 ‘배우기’ 튜토리얼.</span></li>
+              <li><b>2026-12-24</b><span>새 기능 — 오늘의 3분 한 수, 단계별 풀이 힌트 (3단계), 막힌 장면 저장 · 같은 판 공유 링크, 스도쿠 자동 저장, 게임별 ‘배우기’ 튜토리얼.</span></li>
             </ul>
           </details>
         </section>
@@ -2966,7 +3130,7 @@ def build_about():
             <h2>{BRAND}을 만든 이유</h2>
             <p>사이트 이름 ‘{BRAND}’과 슬로건 ‘{SLOGAN}’에는 하루 몇 분, 부담 없는 한 판으로 머리를 가볍게 식히며 뇌가 좋아하는 똑똑한 쉼표를 찍으시길 바라는 마음을 담았어요. 고전 카드 게임과 두뇌 퍼즐은 잠깐 쉬어 가기 좋지만, 광고 팝업이 뜨거나 로그인·설치를 요구하는 곳도 많죠. {BRAND}은 누구나 부담 없이 열어 바로 즐길 수 있도록 아래 원칙으로 만들었어요.</p>
             <ul>
-              <li><b>이유를 알려 주는 3단계 힌트</b> — 막히면 ‘힌트’를 눌러 <b>① 어디를 볼지 → ② 왜 그런지 → ③ 정답 실행</b> 순서로 이유까지 알려 줘요. 확정된 칸은 3단계에서 바로 실행되고, 논리로 확정되지 않으면 정답을 단정하지 않고 후보만 좁혀 안내합니다. 다음에 같은 상황을 스스로 풀 수 있게 돕는 힌트예요.</li>
+              <li><b>단계별 풀이 힌트 (3단계)</b> — 막히면 ‘힌트’를 눌러 <b>① 살펴볼 자리 → ② 풀이 근거 → ③ 바로 놓기</b> 순서로 차근차근 안내해요. 확정된 칸은 3단계에서 바로 실행되고, 논리로 확정되지 않으면 답을 단정하지 않고 후보만 좁혀 안내합니다. 다음에 같은 상황을 스스로 풀 수 있게 돕는 힌트예요.</li>
               <li><b>로그인·설치 없이 바로</b> — 페이지를 열면 바로 게임이 시작돼요. 계정도, 입력할 정보도 필요 없고, 게임을 가리는 팝업·전면 광고·하트 제한도 없어요. 지금은 광고를 붙이지 않았고, 운영을 위한 배너 광고는 앞으로도 게임판 바깥에만 조용히 붙일 예정이에요(붙이는 시점에 이 안내와 개인정보처리방침을 실제 상태에 맞게 갱신합니다).</li>
               <li><b>한국 로컬 게임</b> — 오목(금수 규칙 옵션)·사천성·마작 솔리테어처럼 우리에게 익숙한 놀이를 우리 말 해요체 안내와 한국식 표기로 다듬어 담았어요.</li>
               <li><b>브라우저에서 동작하는 게임</b> — 외부 게임 라이브러리와 CDN 없이 실행하며, 글꼴은 기기의 시스템 글꼴을 사용합니다. 카드·패는 SVG로 표시하고 효과음은 Web Audio로 합성합니다. 공개 알고리즘 Mulberry32의 참고 정보와 권리 확인 범위는 <a href="https://github.com/feelandbe-creator/cool-my-brain/blob/main/CREDITS_AND_RIGHTS.md">출처·권리 안내</a>에 기록했습니다. 사이트의 권리 고지는 운영자가 실제 보유한 권리에 한해 적용됩니다.</li>
@@ -2983,29 +3147,29 @@ def build_about():
 
             <h2>수록 게임 12종</h2>
             <h3>프리셀 (빈칸 카드 옮기기)</h3>
-            <p>빈칸 4개(프리셀)와 8개 열, 홈칸 4개로 52장 카드를 정리하는 카드 게임이에요. 카드가 모두 앞면이라 수 읽기와 빈칸 활용이 핵심이에요. 자체 해법 검증기를 통과한 <b>해법 있는 판</b>만 내고, 클릭·더블클릭·드래그 이동, 무제한 되돌리기, 이유까지 알려 주는 전략 힌트, 마무리 자동 정리, 판 번호와 오늘의 도전, 승수·연승 기록이 있어요.</p>
+            <p>빈칸 4개(프리셀)와 8개 열, 홈칸 4개로 52장 카드를 정리하는 카드 게임이에요. 카드가 모두 앞면이라 수 읽기와 빈칸 활용이 핵심이에요. 자체 해법 검증기를 통과한 <b>해법 있는 판</b>만 내고, 클릭·더블클릭·드래그 이동, 무제한 되돌리기, 단계별 풀이 힌트 (3단계), 마무리 자동 정리, 판 번호와 오늘의 도전, 승수·연승 기록이 있어요.</p>
             <h3>클론다이크 (종류별 카드 쌓기)</h3>
             <p>7개 열과 홈칸 4개로 카드를 정리하는 가장 널리 알려진 솔리테어예요. 1장 뽑기·3장 뽑기 모두 자체 해법 검증기를 통과한 판만 내고, 두 방식을 오갈 수 있어요. 클릭·더블클릭·드래그, 무제한 되돌리기, 전략 힌트, 마무리 자동 정리, 오늘의 도전이 있어요.</p>
             <h3>스파이더 (카드 한 종류 잇기)</h3>
-            <p>104장 카드로 같은 무늬 K→A 세트 8개를 완성하는 게임이에요. 1수트(쉬움)·2수트(보통)·4수트(어려움) 모두 자체 해법 검증기를 통과한 <b>해법 있는 판</b>만 내요. 같은 무늬의 내림차순 묶음만 옮길 수 있고, 무제한 되돌리기와 전략 힌트가 있어요.</p>
+            <p>104장 카드로 같은 무늬 K→A 세트 8개를 완성하는 게임이에요. 한 종류(쉬움)·두 종류(보통)·네 종류(어려움) 모두 자체 해법 검증기를 통과한 <b>해법 있는 판</b>만 내요. 같은 무늬의 내림차순 묶음만 옮길 수 있고, 무제한 되돌리기와 전략 힌트가 있어요.</p>
             <h3>스도쿠 (숫자 채우기)</h3>
             <p>9×9 칸에 1부터 9까지 숫자를 채우는 논리 퍼즐이에요. 쉬움·보통·어려움 난이도와 매일 새로워지는 오늘의 퍼즐이 있고, 모든 퍼즐은 답이 하나뿐인지 확인한 뒤 출제해요. 단독 후보·숨은 단독 후보를 짚어 주는 <b>전략 힌트</b>, 메모(연필) 모드, 숫자 하이라이트, 실수 체크, 되돌리기, 키보드 입력이 있어요.</p>
             <h3>지뢰찾기 (숫자로 지뢰 찾기)</h3>
             <p>숫자 단서를 모아 지뢰를 피하고 모든 안전한 칸을 여는 추리 게임이에요. 초급(9×9·지뢰 10개), 중급(16×16·40개), 고급(30×16·99개) 난이도가 있고 첫 클릭은 항상 안전해요. 안전·지뢰 칸을 짚어 주는 <b>전략 힌트</b>, 우클릭 깃발, 모바일용 깃발 모드, 타이머·남은 지뢰 수 표시가 있어요.</p>
             <h3>마작 솔리테어 (같은 짝 찾기)</h3>
-            <p>144장 마작패가 층층이 쌓인 판에서 열린 패 두 장을 맞춰 모두 없애는 퍼즐이에요. 거북이·성·피라미드 세 가지 모양이고, 없앨 순서를 거꾸로 정해 패를 놓은 해법이 있는 배치로 준비했어요. 무제한 되돌리기, 이유까지 알려 주는 전략 힌트, 남은 패 섞기, 열린 패 강조, 판 번호와 오늘의 도전이 있어요.</p>
+            <p>144장 마작패가 층층이 쌓인 판에서 열린 패 두 장을 맞춰 모두 없애는 퍼즐이에요. 거북이·성·피라미드 세 가지 모양이고, 없앨 순서를 거꾸로 정해 패를 놓은 해법이 있는 배치로 준비했어요. 무제한 되돌리기, 단계별 풀이 힌트 (3단계), 남은 패 섞기, 열린 패 강조, 판 번호와 오늘의 도전이 있어요.</p>
             <h3>사천성 (선 이어 짝 지우기)</h3>
-            <p>144장 마작패(36종 × 4장)를 18×8 판(모바일은 9×16)에 펼쳐, 같은 패 두 장을 <b>두 번 이하로 꺾이는 선</b>으로 이어 모두 없애는 퍼즐이에요. 보드 바깥 여백으로도 이을 수 있고, 해법이 있는 배치로 준비했어요. 꺾은선 빔 연출, 무제한 되돌리기, 꺾임 수와 이유를 알려 주는 전략 힌트, 남은 패 섞기, 판 번호와 오늘의 도전이 있어요.</p>
+            <p>144장 마작패(36종 × 4장)를 18×8 판(모바일은 9×16)에 펼쳐, 같은 패 두 장을 <b>두 번 이하로 꺾이는 선</b>으로 이어 모두 없애는 퍼즐이에요. 보드 바깥 여백으로도 이을 수 있고, 해법이 있는 배치로 준비했어요. 꺾은선 빔 연출, 무제한 되돌리기, 꺾임 수와 풀이 근거를 짚어 주는 전략 힌트, 남은 패 섞기, 판 번호와 오늘의 도전이 있어요.</p>
             <h3>오목 (바둑알 5개 연결하기)</h3>
             <p>15×15 바둑판(화점 5개)에서 가로·세로·대각선으로 다섯 알을 먼저 이으면 이기는 보드 게임이에요. <b>초급·중급·고급 AI 대전</b>과 2인 대전, 흑·백 선택, 금수 규칙(3-3·4-4·장목 금지) 옵션이 있어요. 직접 만든 AI, 원목 바둑판과 테이블 테마 7종, 입체 흑·백 돌, 마지막 착수 청록색 고리와 5목 청록색 선·쉼표 마커, 바둑알 소리, 무르기, 전략 힌트, ‘오늘의 대결’이 있어요.</p>
             <h3>크로스 섬 (합 맞추기)</h3>
-            <p>검은 단서 칸에 적힌 합계 숫자에 맞춰 흰 칸에 1~9를 채우는 고전 숫자 퍼즐이에요. 한 구간 안에서는 같은 숫자를 두 번 쓸 수 없고, 합계를 넘거나 숫자가 겹치면 바로 경고가 떠요. 입문 5×5·보통 7×7·어려움 9×9 모든 퍼즐은 화면에 보이는 단서만으로 정답이 하나이고 논리만으로 풀린다는 것을 파이썬 솔버로 미리 확인했고, 숫자 패드·메모(후보 숫자)·3단계 이유 힌트·배우기 튜토리얼·오늘의 도전·자동 저장을 지원해요.</p>
+            <p>검은 단서 칸에 적힌 합계 숫자에 맞춰 흰 칸에 1~9를 채우는 고전 숫자 퍼즐이에요. 한 구간 안에서는 같은 숫자를 두 번 쓸 수 없고, 합계를 넘거나 숫자가 겹치면 바로 경고가 떠요. 입문 5×5·보통 7×7·어려움 9×9 모든 퍼즐은 화면에 보이는 단서만으로 정답이 하나이고 논리만으로 풀린다는 것을 파이썬 솔버로 미리 확인했고, 숫자 패드·메모(후보 숫자)·단계별 풀이 힌트 (3단계)·배우기 튜토리얼·오늘의 도전·자동 저장을 지원해요.</p>
             <h3>피라미드 (카드 2장 더해 13 지우기)</h3>
-            <p>28장 카드를 7줄 피라미드로 쌓고, 열린 두 카드의 숫자 합이 13이 되면(또는 K 한 장) 짝지어 없애는 카드 게임이에요. 덱에서 한 장씩 뽑아 버린 카드 더미 맨 위 카드와도 짝을 지을 수 있고, 덱은 기본 2회(또는 5회)까지 재활용해요. 무제한 되돌리기, 이유를 알려 주는 3단계 힌트, 오늘의 도전, 자동 저장이 있어요.</p>
+            <p>28장 카드를 7줄 피라미드로 쌓고, 열린 두 카드의 숫자 합이 13이 되면(또는 K 한 장) 짝지어 없애는 카드 게임이에요. 덱에서 한 장씩 뽑아 버린 카드 더미 맨 위 카드와도 짝을 지을 수 있고, 덱은 기본 2회(또는 5회)까지 재활용해요. 무제한 되돌리기, 단계별 풀이 힌트 (3단계), 오늘의 도전, 자동 저장이 있어요.</p>
             <h3>로직 그리드 (칸 칠해 그림 찾기)</h3>
-            <p>행과 열의 숫자 단서를 읽고 칸을 칠해 숨은 픽셀 그림을 완성하는 논리 퍼즐이에요. 입문 5×5·보통 10×10·어려움 15×15 난이도가 있고, 모든 도안은 정답이 하나뿐이고 줄 논리만으로 풀린다는 것을 확인한 직접 만든 그림이에요. PC 우클릭·모바일 X 표시, 드래그 연속 칠하기, 완성된 줄 숫자 자동 회색 처리, 이유를 알려 주는 3단계 논리 힌트, 완성 시 컬러 그림 공개, 오늘의 퍼즐, 자동 저장이 있어요.</p>
+            <p>행과 열의 숫자 단서를 읽고 칸을 칠해 숨은 픽셀 그림을 완성하는 논리 퍼즐이에요. 입문 5×5·보통 10×10·어려움 15×15 난이도가 있고, 모든 도안은 정답이 하나뿐이고 줄 논리만으로 풀린다는 것을 확인한 픽셀 그림 도안이에요. PC 우클릭·모바일 X 표시, 드래그 연속 칠하기, 완성된 줄 숫자 자동 회색 처리, 단계별 풀이 힌트 (3단계), 완성 시 컬러 그림 공개, 오늘의 퍼즐, 자동 저장이 있어요.</p>
             <h3>기억력 카드 (뒤집어 짝 찾기)</h3>
-            <p>뒤집힌 자체 제작 트럼프 카드를 두 장씩 뒤집어 같은 무늬·숫자 짝을 모두 찾는 전통 기억력 게임이에요. 쉬움 4×3(12장)·보통 4×4(16장)·어려움 6×4(24장)이 있고, 부드러운 카드 뒤집기 3D 애니메이션·연속 콤보 보너스·3단계 이유 힌트·배우기 튜토리얼·오늘의 도전·자동 저장·판 번호 공유를 지원해요. ‘화면·테마’에서 해금한 카드 뒷면 5종을 그대로 쓸 수 있어요.</p>
+            <p>뒤집힌 자체 제작 트럼프 카드를 두 장씩 뒤집어 같은 무늬·숫자 짝을 모두 찾는 전통 기억력 게임이에요. 쉬움 4×3(12장)·보통 4×4(16장)·어려움 6×4(24장)이 있고, 부드러운 카드 뒤집기 3D 애니메이션·연속 콤보 보너스·단계별 풀이 힌트 (3단계)·배우기 튜토리얼·오늘의 도전·자동 저장·판 번호 공유를 지원해요. ‘화면·테마’에서 해금한 카드 뒷면 5종을 그대로 쓸 수 있어요.</p>
 
             <h2>이용 방법</h2>
             <ol>
@@ -3265,7 +3429,7 @@ def build_daily_puzzle():
       </div>
     </div>
   </main>"""
-    desc = f"{BRAND} 오늘의 3분 한 수 — {SLOGAN}. 매일 바뀌는 스도쿠 ‘결정적 한 칸 찾기’, 오목 ‘결정적 한 수 찾기’, 사천성 ‘3분 10쌍 찾기’를 1~3분 만에 푸는 짧은 퍼즐. 정답을 맞히면 발견한 논리와 이유를 알려 드리고, 같은 문제 링크를 친구에게 보낼 수 있습니다."
+    desc = f"{BRAND} 오늘의 3분 한 수 — {SLOGAN}. 매일 바뀌는 스도쿠 ‘결정적 한 칸 찾기’, 오목 ‘결정적 한 수 찾기’, 사천성 ‘3분 10쌍 찾기’를 1~3분 만에 푸는 짧은 퍼즐. 정답을 맞히면 발견한 논리와 풀이 근거를 알려 드리고, 같은 문제 링크를 친구에게 보낼 수 있습니다."
     return page_html("daily", "오늘의 3분 한 수 (스도쿠 · 오목 · 사천성)", desc, main)
 
 
@@ -3398,7 +3562,7 @@ def build_sitemap():
         ("pyramid.html", "weekly", "0.9"), ("logic-grid.html", "daily", "0.9"), ("memory.html", "weekly", "0.9"),
         ("about.html", "monthly", "0.5"), ("contact.html", "monthly", "0.5"), ("privacy.html", "monthly", "0.4"),
     ]
-    lastmod = "2026-12-29"
+    lastmod = "2026-12-30"
     rows = "\n".join(
         f'  <url><loc>{SITE}{f}</loc><lastmod>{lastmod}</lastmod><changefreq>{cf}</changefreq><priority>{pr}</priority></url>'
         for f, cf, pr in order)

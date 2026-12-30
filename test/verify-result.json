@@ -1,160 +1,175 @@
 {
-  "note": "2026-12-29 v=20261229g — 셸 호출 300초 제한 때문에 test/verify.py를 21개 묶음(MD_ONLY)으로 나눠 전 테스트 함수를 중복 없이 1회씩 실행하고 합산했습니다. 각 묶음은 ALL PASS(콘솔 에러 0·실패 요청 0·외부 요청 0). v=20261229g 모방 잔존 항목 정리(오목 청록색 고리·청록 선+쉼표 마커, 사천성 청록 빔, 테마 한국 소재 이름, 판 번호 1~99,999 자체 시드, 문구 정리)와 test_20261229g_residue_cleanup 12항목 포함.",
-  "passed": 1970,
-  "failed": 0,
-  "total": 1970,
-  "consoleErrors": [],
-  "failedRequests": [],
-  "externalRequests": [],
-  "failures": [],
-  "bundles": [
-    {
-      "bundle": "G1 (test_html_static · test_index_desktop · test_free_cells · test_klondike · test_spider · test_sudoku · test_mine_field · test_static_pages · test_home_records · test_guide_screenshot)",
-      "total": 194,
-      "passed": 194,
-      "failed": 0,
-      "timestamp": "2026-12-29 21:19:38"
-    },
-    {
-      "bundle": "G2 (test_dark_game · test_mobile · test_end_banner · test_desktop_onetap · test_mahjong_mobile · test_shisensho_mobile · test_gomoku_mobile · test_shisensho · test_20261227a_polish)",
-      "total": 168,
-      "passed": 168,
-      "failed": 0,
-      "timestamp": "2026-12-29 21:21:34"
-    },
-    {
-      "bundle": "G3 (test_mobile_compact · test_20261224b_icons_motion)",
-      "total": 131,
-      "passed": 131,
-      "failed": 0,
-      "timestamp": "2026-12-29 21:22:22"
-    },
-    {
-      "bundle": "G4 (test_20261224g_toolbar_stable)",
-      "total": 84,
-      "passed": 84,
-      "failed": 0,
-      "timestamp": "2026-12-29 21:28:17"
-    },
-    {
-      "bundle": "G5 (test_upgrades · test_upgrades_mobile · test_home_stats · test_game_page_stats · test_tabs · test_mahjong)",
-      "total": 91,
-      "passed": 91,
-      "failed": 0,
-      "timestamp": "2026-12-29 21:31:24"
-    },
-    {
-      "bundle": "G6 (test_diff_features · test_card_visibility · test_card_auto_rules)",
-      "total": 92,
-      "passed": 92,
-      "failed": 0,
-      "timestamp": "2026-12-29 21:32:55"
-    },
-    {
-      "bundle": "G7 (test_stage1_ui · test_stage1_record_tools · test_stage2_noguess · test_stage2_review)",
-      "total": 113,
-      "passed": 113,
-      "failed": 0,
-      "timestamp": "2026-12-29 21:36:20"
-    },
-    {
-      "bundle": "G8 (test_card_realism · test_onetap_polish · test_landscape_immersive · test_landscape_cards · test_new_features_20261224)",
-      "total": 122,
-      "passed": 122,
-      "failed": 0,
-      "timestamp": "2026-12-29 21:43:05"
-    },
-    {
-      "bundle": "G9 (test_sum_island · test_sum_island_mobile · test_20261224d_autosave_modal_motion)",
-      "total": 78,
-      "passed": 78,
-      "failed": 0,
-      "timestamp": "2026-12-29 21:39:11"
-    },
-    {
-      "bundle": "G10 (test_20261224f_tutorial)",
-      "total": 102,
-      "passed": 102,
-      "failed": 0,
-      "timestamp": "2026-12-29 21:49:36"
-    },
-    {
-      "bundle": "G11 (test_20261227a_tutorial_beginner)",
-      "total": 56,
-      "passed": 56,
-      "failed": 0,
-      "timestamp": "2026-12-29 21:54:18"
-    },
-    {
-      "bundle": "G12 (test_20261224e_dopamine)",
-      "total": 57,
-      "passed": 57,
-      "failed": 0,
-      "timestamp": "2026-12-29 21:55:23"
-    },
-    {
-      "bundle": "G13 (test_20261224h_dark_contrast · test_20261224i_brand · test_20261224i_home_flow · test_20261225b_toolbar_preview · test_20261225c_flip_motion)",
-      "total": 125,
-      "passed": 125,
-      "failed": 0,
-      "timestamp": "2026-12-29 21:57:24"
-    },
-    {
-      "bundle": "G14 (test_20261225c_spider_fix · test_20261225c_cleared_no_repeat · test_20261227a_viewopts · test_20261227a_hint_dedup · test_20261227a_tut_swipe)",
-      "total": 79,
-      "passed": 79,
-      "failed": 0,
-      "timestamp": "2026-12-29 21:59:19"
-    },
-    {
-      "bundle": "G15 (test_20261225d_landscape_modal · test_20261225e_icons · test_20261225f_logo)",
-      "total": 51,
-      "passed": 51,
-      "failed": 0,
-      "timestamp": "2026-12-29 22:01:37"
-    },
-    {
-      "bundle": "G16 (test_20261227a_new_games · test_20261227a_spider_set_landing · test_20261227a_foundation_stack · test_20261227a_rewards)",
-      "total": 151,
-      "passed": 151,
-      "failed": 0,
-      "timestamp": "2026-12-29 22:03:43"
-    },
-    {
-      "bundle": "G17 (test_20261227a_sum_island_stable · test_20261227a_ms_daily · test_20261227a_dp_3min_expand)",
-      "total": 53,
-      "passed": 53,
-      "failed": 0,
-      "timestamp": "2026-12-29 22:04:49"
-    },
-    {
-      "bundle": "G18 (test_20261227a_steering_fixes · test_20261227a_reverify_fixes · test_20261227a_ui_steering)",
-      "total": 48,
-      "passed": 48,
-      "failed": 0,
-      "timestamp": "2026-12-29 22:06:38"
-    },
-    {
-      "bundle": "G19 (test_20261227b_home_btn · test_20261228c_brand · test_20261228c_counter)",
-      "total": 32,
-      "passed": 32,
-      "failed": 0,
-      "timestamp": "2026-12-29 22:07:30"
-    },
-    {
-      "bundle": "G20 (test_20261228c_p0p1)",
-      "total": 27,
-      "passed": 27,
-      "failed": 0,
-      "timestamp": "2026-12-29 22:07:59"
-    },
-    {
-      "bundle": "G21 (test_20261227a_sum_island_name · test_20261228d_rename · test_20261229d_rename_docs · test_20261228d_steering · test_20261229b_gomoku_delay · test_20261229d_shisensho_bigtile · test_20261229f_imitation_fix · test_20261229g_residue_cleanup)",
-      "total": 116,
-      "passed": 116,
-      "failed": 0,
-      "timestamp": "2026-12-29 22:09:10"
-    }
-  ],
-  "timestamp": "2026-12-29 22:09:10"
+ "note": "2026-12-30 v=20261230a — 셸 호출 300초 제한 때문에 test/verify.py를 18개 묶음(MD_ONLY)으로 나눠 전 테스트 함수 82개를 중복 없이 1회씩 실행하고 합산했습니다. 각 묶음 ALL PASS(콘솔 에러 0·실패 요청 0·외부 요청 0). Muse 종합 지시 1~7번(3단계 풀이 힌트 라벨, 지뢰찾기 추측 없는 판 설명 재작성, 크로스 섬 우측 패널 재배열, 로직 그리드 픽셀 그림 도안, 게임별 설정 패널 분리, 스파이더 한·두·네 종류, 확정 아이콘 v2 뇌+스페이드 두 카드 + CREDITS/RIGHTS_INVENTORY 기록) 반영 · test_20261230a_muse_fixes 13항목 포함.",
+ "passed": 2025,
+ "failed": 0,
+ "total": 2025,
+ "consoleErrors": [],
+ "failedRequests": [],
+ "externalRequests": [],
+ "failures": [],
+ "bundles": [
+  {
+   "bundle": "B1 test_html_static · test_20261225e_icons · test_20261225f_logo · test_20261230a_muse_fixes",
+   "passed": 67,
+   "failed": 0,
+   "total": 67,
+   "consoleErrors": 0,
+   "failedRequests": 0,
+   "externalRequests": 0
+  },
+  {
+   "bundle": "B2 test_index_desktop · test_free_cells · test_klondike · test_spider · test_sudoku · test_mine_field · test_mahjong · test_shisensho · test_gomoku",
+   "passed": 266,
+   "failed": 0,
+   "total": 266,
+   "consoleErrors": 0,
+   "failedRequests": 0,
+   "externalRequests": 0
+  },
+  {
+   "bundle": "B3 test_static_pages · test_home_records · test_guide_screenshot · test_dark_game · test_20261225b~d 5종",
+   "passed": 176,
+   "failed": 0,
+   "total": 176,
+   "consoleErrors": 0,
+   "failedRequests": 0,
+   "externalRequests": 0
+  },
+  {
+   "bundle": "B4 test_20261227a_new_games · spider_set_landing · foundation_stack · rewards · polish",
+   "passed": 168,
+   "failed": 0,
+   "total": 168,
+   "consoleErrors": 0,
+   "failedRequests": 0,
+   "externalRequests": 0
+  },
+  {
+   "bundle": "B5a test_20261227a_viewopts · hint_dedup · sum_island_stable",
+   "passed": 56,
+   "failed": 0,
+   "total": 56,
+   "consoleErrors": 0,
+   "failedRequests": 0,
+   "externalRequests": 0
+  },
+  {
+   "bundle": "B5b test_20261227a_tut_swipe · sum_island_name · ms_daily · dp_3min_expand",
+   "passed": 53,
+   "failed": 0,
+   "total": 53,
+   "consoleErrors": 0,
+   "failedRequests": 0,
+   "externalRequests": 0
+  },
+  {
+   "bundle": "B6 test_20261227a_steering_fixes · reverify_fixes · ui_steering · 20261227b_home_btn · 20261228c_brand · counter",
+   "passed": 80,
+   "failed": 0,
+   "total": 80,
+   "consoleErrors": 0,
+   "failedRequests": 0,
+   "externalRequests": 0
+  },
+  {
+   "bundle": "B7 test_20261228c_p0p1 · 20261228d_rename · steering · 20261229b_gomoku_delay",
+   "passed": 67,
+   "failed": 0,
+   "total": 67,
+   "consoleErrors": 0,
+   "failedRequests": 0,
+   "externalRequests": 0
+  },
+  {
+   "bundle": "B8 test_20261229d_rename_docs · shisensho_bigtile · 20261229f_imitation_fix · 20261229g_residue_cleanup",
+   "passed": 69,
+   "failed": 0,
+   "total": 69,
+   "consoleErrors": 0,
+   "failedRequests": 0,
+   "externalRequests": 0
+  },
+  {
+   "bundle": "B9 test_mobile · mobile_compact · mahjong_mobile · shisensho_mobile · gomoku_mobile · desktop_onetap",
+   "passed": 188,
+   "failed": 0,
+   "total": 188,
+   "consoleErrors": 0,
+   "failedRequests": 0,
+   "externalRequests": 0
+  },
+  {
+   "bundle": "B10 test_upgrades · upgrades_mobile · diff_features · end_banner · card_visibility · card_realism · card_auto_rules",
+   "passed": 179,
+   "failed": 0,
+   "total": 179,
+   "consoleErrors": 0,
+   "failedRequests": 0,
+   "externalRequests": 0
+  },
+  {
+   "bundle": "B11 test_home_stats · game_page_stats · stage1_ui · stage1_record_tools · stage2_noguess · stage2_review",
+   "passed": 125,
+   "failed": 0,
+   "total": 125,
+   "consoleErrors": 0,
+   "failedRequests": 0,
+   "externalRequests": 0
+  },
+  {
+   "bundle": "B12 test_onetap_polish · landscape_immersive · landscape_cards · new_features_20261224 · 20261224b_icons_motion",
+   "passed": 123,
+   "failed": 0,
+   "total": 123,
+   "consoleErrors": 0,
+   "failedRequests": 0,
+   "externalRequests": 0
+  },
+  {
+   "bundle": "B13 test_sum_island · sum_island_mobile · 20261224d_autosave_modal_motion · 20261224e_dopamine",
+   "passed": 135,
+   "failed": 0,
+   "total": 135,
+   "consoleErrors": 0,
+   "failedRequests": 0,
+   "externalRequests": 0
+  },
+  {
+   "bundle": "B14a test_20261224f_tutorial",
+   "passed": 102,
+   "failed": 0,
+   "total": 102,
+   "consoleErrors": 0,
+   "failedRequests": 0,
+   "externalRequests": 0
+  },
+  {
+   "bundle": "B14b test_20261224g_toolbar_stable",
+   "passed": 84,
+   "failed": 0,
+   "total": 84,
+   "consoleErrors": 0,
+   "failedRequests": 0,
+   "externalRequests": 0
+  },
+  {
+   "bundle": "B14c test_20261224h_dark_contrast · 20261224i_brand · 20261224i_home_flow",
+   "passed": 31,
+   "failed": 0,
+   "total": 31,
+   "consoleErrors": 0,
+   "failedRequests": 0,
+   "externalRequests": 0
+  },
+  {
+   "bundle": "B14d test_20261227a_tutorial_beginner",
+   "passed": 56,
+   "failed": 0,
+   "total": 56,
+   "consoleErrors": 0,
+   "failedRequests": 0,
+   "externalRequests": 0
+  }
+ ],
+ "timestamp": "2026-12-30 11:04:12"
 }

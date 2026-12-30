@@ -462,7 +462,7 @@
     persistSave();
   }
 
-  // ---------- 힌트 (이유까지 알려주는 단계별 전략 힌트) ----------
+  // ---------- 힌트 (풀이 근거까지 짚어 주는 단계별 전략 힌트) ----------
   function findHint() {
     var best = null;
     var ko = function (c) { return MD.SUITS[c.s].name + ' ' + MD.RANK[c.r]; };

@@ -762,7 +762,7 @@
     persistSave();
   }
 
-  // ---------- 힌트 (단계별 전략 힌트) ----------
+  // ---------- 힌트 (단계별 풀이 힌트) ----------
   function showHint() {
     if (!state || state.won) return;
     if (MD.hintBlocked && MD.hintBlocked()) { MD.toast('무힌트 챌린지 중에는 힌트를 쓸 수 없어요 — 챌린지를 끄면 다시 사용할 수 있어요.'); return; }

@@ -1,6 +1,6 @@
 # Cool My Brain — 출처 · 라이선스 · 권리 정리 (CREDITS_AND_RIGHTS)
 
-기준일: 2026-12-29 · 대상: `projects/classic-games/` (배포: `https://feelandbe-creator.github.io/cool-my-brain/` · 저장소 `https://github.com/feelandbe-creator/cool-my-brain`) · 캐시 버전 `20261229g`
+기준일: 2026-12-29 · 대상: `projects/classic-games/` (배포: `https://feelandbe-creator.github.io/cool-my-brain/` · 저장소 `https://github.com/feelandbe-creator/cool-my-brain`) · 캐시 버전 `20261230a`
 저장소 라이선스: 루트 `LICENSE` 파일 (사이트 콘텐츠 — 무단 복제·재배포 금지 · 게임 규칙·아이디어와 구체적 표현(코드·그래픽·문구)은 구분되며 권리 범위 및 공개 알고리즘은 아래 추가 검토 참고)
 브랜드 · 슬로건: **Cool My Brain** · **뇌를 위한 건강한 휴식** (2026-12-28 이전 이름 `Hey, My Brain!`에서 교체. 주소는 아직 GitHub Pages URL 그대로 사용)
 운영 원칙: **사이트의 코드·그래픽·효과음을 관리**하고, 외부 CDN·폰트·이미지·라이브러리를 불러오지 않습니다. 사이트는 자체 작성한 코드와 그림(SVG·CSS·생성 PNG)을 사용합니다.
@@ -23,7 +23,7 @@
 | 게임 구현 코드 (HTML/CSS/JS) | 12종 게임·홈·오늘의 3분 한 수·공략 데모·PWA(service worker) | 자체 작성 (2026-12-21 ~ 12-25 · 2026-12-29 이름·디자인 정리) | 소유·운영: 사이트 운영자. 외부 라이브러리 MIT/Apache/GPL 코드 없음 | 자체 작성 | 빌드 도구 `tools/build_pages.py`, `tools/build_verified_pools.py`, `tools/build_noguess_pool.py`, `tools/build_sum_island_puzzles.py`, `tools/build_logic_grid_daily.py`도 자체 작성. HTML·sitemap.xml·sw.js·manifest.json은 `tools/build_pages.py`가 생성 |
 | 트럼프 카드 디자인 | 4색(♠♥♦♣) 카드 앞·뒤(카드 뒷면 5종), 모서리 인덱스, 무늬 배지, J·Q·K 인물화 — 전부 코드로 그린 SVG·CSS | 자체 작성 (2026-12-23 "실감 카드 아트") — J·Q·K 코트 인물화는 `assets/games-common.js`의 `courtArtSVG`가 SVG 문자열로 직접 그림 | 자체 작성 · 상업 이용 가능 | 자체 작성 | 전통 트럼프 문양에서 출발한 자체 도형. 외부 카드 세트·덱 이미지·벡터를 가져오지 않았고, 카드 앞뒤 모든 그림이 `assets/games-common.js`의 SVG 함수와 CSS로만 그려지며 이미지 파일이 아닙니다 |
 | 마작패 · 사천성 패 | 패 앞면 글자·무늬 SVG 42종(만수·통수·삭수 27 + 바람 4 + 삼원 3 + 화패 4 + 계절 4), 패 배면 | 자체 작성 — `js/mahjong.js`의 `wanFace`·`dotFace`·`bamFace`·`windFace`·`whiteDragonFace`·`flowerFace`·`seasonFace`와 `js/shisensho.js`의 자체 SVG 함수가 패 그림을 문자열로 그리며, 사천성 패 36종도 `js/shisensho.js`의 자체 함수로 그림 | 자체 작성 · 상업 이용 가능 | 자체 작성 | 전통 마작 문양(一~九, 中·發·白, 동·남·서·북 등)을 단순 도형으로 새로 그린 것. 상용 마작 게임·앱의 타일 세트 이미지·아트워크를 쓰지 않았습니다 |
-| 아이콘 · 파비콘 · PWA 아이콘 · 로고 | 게임별 아이콘 SVG, `favicon.svg`, `icon-192/512.png`, `apple-touch-icon.png`, 헤더·사이드바 인라인 로고 | 제작자: 사이트 운영자. 2026-12-25 아이콘 시안 3안(딥 포레스트 그린 배경 · 아이보리 타일 · 에메랄드 스페이드 & 금빛 스파크)을 64×64 벡터 `favicon.svg`로 직접 작성하고, PWA 아이콘 3종은 원본 도안 `tools/icon-source-1024.png`(1024×1024, 운영자 자체 도안)을 `tools/make_icons.py`(Python Pillow `LANCZOS`)로 리샘플링. 헤더·사이드바 인라인 로고는 `tools/build_pages.py` `logo_mark()`가 같은 도안을 64×64 인라인 SVG로 재구성 | 자체 작성 · 상업 이용 가능 | 자체 작성 | 이모지(📌🔗💡 등)는 운영체제 글꼴 글리프로, 이미지 파일 아님. 헤더 `hmb-logo-h-*` · 사이드바 `hmb-logo-s-*` 그라데이션 id. 지뢰찾기 아이콘은 레이더 심볼로 자체 작성 |
+| 아이콘 · 파비콘 · PWA 아이콘 · 로고 | 게임별 아이콘 SVG, `favicon.svg`, `icon-192/512.png`, `apple-touch-icon.png`, 헤더·사이드바 인라인 로고 | 제작자: 사이트 운영자. 2026-12-30 확정 아이콘 v2(뇌 + 스페이드 두 카드 — 짙은 녹색 배경 · 금색 테두리 두 카드 · 유기적 뇌 반구 · 큰 금색 스페이드)를 자체 SVG(`work/icon-preview/icon-candidate.svg`, 128×128)로 작성해 `assets/favicon.svg`에 그대로 반영하고, 이 SVG를 Chromium 캔버스로 1024×1024 PNG(`tools/icon-source-1024.png`)로 렌더한 뒤 `tools/make_icons.py`(Python Pillow `LANCZOS`)로 PWA 아이콘 3종을 리샘플링. 헤더·사이드바 인라인 로고는 `tools/build_pages.py` `logo_mark()`가 같은 도안을 128×128 인라인 SVG로 재구성(2026-12-25 시안 3안은 2026-12-30 교체) | 자체 작성 · 상업 이용 가능 | 자체 작성 | 이모지(📌🔗💡 등)는 운영체제 글꼴 글리프로, 이미지 파일 아님. 헤더 `hmb-logo-h-*` · 사이드바 `hmb-logo-s-*` 그라데이션 id. 지뢰찾기 아이콘은 레이더 심볼로 자체 작성 |
 | 게임판 미리보기 SVG · OG 대표 이미지 | 홈 카드의 작은 게임판 미리보기 12종, `assets/og-cover.png` (1200×630 — Cool My Brain · 뇌가 좋아하는 똑똑한 쉼표) | 제작자: 사이트 운영자. 미리보기 SVG는 `tools/build_pages.py`의 `_pv_*` 함수가 도형을 직접 그리고, `assets/og-cover.png`는 `tools/make_og.py`가 Python Pillow로 도형과 글자를 렌더링(아이콘은 자체 `assets/icon-192.png`, 글꼴 `LiberationSerif-Bold.ttf`·`NotoSansCJKkr-Regular.ttf`). 2026-12-29 `tools/build_pages.py`가 재생성 | 자체 작성 · 글꼴 라이선스는 아래 부록 참고 | 자체 작성 | 외부 일러스트·사진 미사용 · 글꼴 파일은 저장소·사이트에 배포하지 않고 이미지로만 렌더링 |
 | 글꼴 | `assets/styles.css`의 `--font`: `"Pretendard", "Pretendard Variable", "Apple SD Gothic Neo", "Noto Sans KR", "Noto Sans CJK KR", "Malgun Gothic", "맑은 고딕", "NanumGothic", system-ui, -apple-system, "Segoe UI", "Noto Color Emoji", sans-serif` 등 시스템 글꼴 스택 | 이용자 기기에 설치된 시스템 폰트 | 기기 폰트 라이선스에 따름 (사이트가 폰트 파일을 배포·호스팅하지 않음) | ➖ (미포함) | 웹폰트 파일·외부 폰트 CDN 없음 · `@font-face` 0건 |
 | 효과음 · 집중 사운드 | 카드 이동·매치·승리음·바둑돌 소리, 빗소리·화이트노이즈 | Web Audio API 실시간 합성 (`assets/games-common.js`의 `MD.sound` — OscillatorNode·noise buffer·BiquadFilterNode로 생성) | 자체 작성 · 상업 이용 가능 | 자체 작성 | 녹음 파일·샘플·음원 라이브러리 미사용 |
@@ -32,10 +32,10 @@
 | 프리셀·클론다이크·스파이더 시드 풀 | `tools/build_verified_pools.py`가 자체 해법 검증기로 검증 | 자체 생성·검증 | 자체 제작 | ✅ | 외부 덱·시드 목록 복사 없음 |
 | 오늘의 3분 한 수 문제 생성기 | 스도쿠 생성·단독/숨은 단독 추론, 오목 패턴 평가 엔진 | 자체 작성 (`js/daily-puzzle.js`) | 자체 제작 | ✅ | 날짜 시드 결정론 (같은 날 같은 문제) |
 | 스도쿠 생성·해법 검증 | 자체 구현 백트래킹 풀이(유일해 검사)와 휴리스틱으로 매번 새로 만드는 퍼즐(쉬움·보통·어려움 3단계)과 날짜 시드 ‘오늘의 퍼즐’ | 자체 작성 (`js/sudoku.js`, `js/daily-puzzle.js`) | 자체 제작 | ✅ | **예제 퍼즐을 가져온 곳이 없습니다** — 어떤 스도쿠 문제집·앱·웹사이트의 퍼즐도 복사·변형하지 않았고, 모든 문제는 실행 시 자체 생성기로 만들며 유일해(답이 하나) 검증을 통과한 것만 냅니다 |
-| 크로스 섬 (`js/sum-island.js`) 퍼즐 뱅크·힌트 엔진 | 입문 5×5 8판 · 보통 7×7 90판 · 어려움 9×9 8판(총 106판 · 보통 90판으로 데일리 90일분), 유일해·논리 풀이(단독·합 조합 추론) 검증, 3단계 이유 힌트, 배우기 튜토리얼 | 자체 작성 (`js/sum-island.js`, `js/sum-island-puzzles.js`, `tools/build_sum_island_puzzles.py`) | 자체 작성 · 상업 이용 가능 | 자체 작성 | 수록한 문제는 자체 생성기로 무작위 생성해 백트래킹 솔버(유일해)와 조합 후보 소거 논리 완주로 사전 검증한 것만 수록 |
+| 크로스 섬 (`js/sum-island.js`) 퍼즐 뱅크·힌트 엔진 | 입문 5×5 8판 · 보통 7×7 90판 · 어려움 9×9 8판(총 106판 · 보통 90판으로 데일리 90일분), 유일해·논리 풀이(단독·합 조합 추론) 검증, 단계별 풀이 힌트 (3단계), 배우기 튜토리얼 | 자체 작성 (`js/sum-island.js`, `js/sum-island-puzzles.js`, `tools/build_sum_island_puzzles.py`) | 자체 작성 · 상업 이용 가능 | 자체 작성 | 수록한 문제는 자체 생성기로 무작위 생성해 백트래킹 솔버(유일해)와 조합 후보 소거 논리 완주로 사전 검증한 것만 수록 |
 | 로직 그리드 픽셀 그림 도안 (`js/logic-grid.js`) | 입문 5×5 8종 · 보통 10×10 90종(기본 13종 + 무늬 14~90 · 데일리 90일분) · 어려움 15×15 8종, 총 106종 픽셀 그림과 제목·색 | 자체 작성 (2026-12-25 · 보통 무늬 2026-12-26 추가) | 자체 작성 · 상업 이용 가능 | 자체 작성 | 도안 106종은 `tools/build_logic_grid_daily.py`로 자체 생성·검증했습니다 — 단서(행·열 숫자)는 그림에서 자동 계산하고, 줄 논리 전파로 끝까지 풀리는지 검증합니다 |
 | 피라미드 카드 배치·규칙 (`js/pyramid.js`) | 시드 셔플 덱(52장), 28장 피라미드·덱·버린 카드 더미, 합 13 짝 판정, 재활용 2·5회, 3단계 힌트, 빛꽃 연출(공용) | 자체 작성 (2026-12-25) | 자체 작성 · 상업 이용 가능 | 자체 작성 | 전통 트럼프 카드와 전통 규칙을 바탕으로 하며, 카드 아트는 자체 제작 트럼프 카드 재사용 |
-| 기억력 카드 (`js/memory.js`) | 자체 작성 트럼프 카드 SVG(52장, 해금형 카드 뒷면 5종) · 쉬움 4×3(6쌍) · 보통 4×4(8쌍) · 어려움 6×4(12쌍) 판, 뒤집기 3D·콤보, 틀리면 잠깐 보여주기, 3단계 이유 설명 힌트, 날짜 시드 오늘의 도전, 배우기 튜토리얼 | 자체 작성 (2026-12-25) | 자체 작성 · 상업 이용 가능 | 자체 작성 | 놀이 규칙은 오래된 ‘카드 짝 맞추기(Concentration)’ 규칙이며, 카드 그림·효과·힌트·문구는 전부 자체 작성입니다 |
+| 기억력 카드 (`js/memory.js`) | 자체 작성 트럼프 카드 SVG(52장, 해금형 카드 뒷면 5종) · 쉬움 4×3(6쌍) · 보통 4×4(8쌍) · 어려움 6×4(12쌍) 판, 뒤집기 3D·콤보, 틀리면 잠깐 보여주기, 단계별 풀이 힌트 (3단계), 날짜 시드 오늘의 도전, 배우기 튜토리얼 | 자체 작성 (2026-12-25) | 자체 작성 · 상업 이용 가능 | 자체 작성 | 놀이 규칙은 오래된 ‘카드 짝 맞추기(Concentration)’ 규칙이며, 카드 그림·효과·힌트·문구는 전부 자체 작성입니다 |
 
 ## 2. 참고한 게임의 기원(규칙 참고 — 전통 놀이 아이디어)
 
@@ -115,7 +115,7 @@
 |---|---|---|---|---|
 | **프리셀** (`free-cells.html` · `js/free-cells.js`) | 전통 프리셀 규칙(§2 기원 표) — 4 프리셀·4 파운데이션·8 캐스케이드 | 시드 `MD.mulberry32` → `buildFcCols`로 52장 분배. `fcSearch`(자체 DFS 해법 탐색)로 풀리는 판만 출제하고, 실패 시 사전 검증 시드 풀 `VERIFIED_POOL`(64시드)만 사용. 풀은 `tools/build_verified_pools.py`가 갱신 | 카드: 7-1 공통 자체 SVG · 퍼즐: 위 시드 분배 · 문구: `free-cells.html`·`js/free-cells.js` · 소리: 공통 Web Audio 합성 | 확인된 복제 없음 — 외부 덱·시드 목록·카드 이미지·코드 없음 |
 | **클론다이크** (`klondike.html` · `js/klondike.js`) | 전통 클론다이크 규칙(§2) — 1장/3장 뽑기, 7열 | `klGen`(시드·뽑기 방식별 생성) → `klVerify` 자체 검증, 사전 검증 시드 풀 `KL_POOL_1`·`KL_POOL_3` 각 32시드(`tools/build_verified_pools.py`) (2026-12-21 `e8b1aa4`) | 공통 자체 카드 SVG · 문구 자체 작성 · 소리 공통 합성 | 확인된 복제 없음 |
-| **스파이더** (`spider.html` · `js/spider.js`) | 전통 스파이더 규칙(§2) — 1·2·4수트, 10열, K→A 세트 제거 | `spGen`(수트 수별 생성) → `spVerify` 자체 검증, 사전 검증 시드 풀 `SP_POOL_1`·`SP_POOL_2`·`SP_POOL_4` 각 24시드(`tools/build_verified_pools.py`) (2026-12-21 `e8b1aa4`) | 공통 자체 카드 SVG · 문구 자체 작성 · 소리 공통 합성 | 확인된 복제 없음 |
+| **스파이더** (`spider.html` · `js/spider.js`) | 전통 스파이더 규칙(§2) — 한·두·네 종류, 10열, K→A 세트 제거 | `spGen`(수트 수별 생성) → `spVerify` 자체 검증, 사전 검증 시드 풀 `SP_POOL_1`·`SP_POOL_2`·`SP_POOL_4` 각 24시드(`tools/build_verified_pools.py`) (2026-12-21 `e8b1aa4`) | 공통 자체 카드 SVG · 문구 자체 작성 · 소리 공통 합성 | 확인된 복제 없음 |
 | **피라미드** (`pyramid.html` · `js/pyramid.js`) | 전통 피라미드 규칙(§2) — 7줄 28장, 합 13 짝 | `buildDeal`이 시드 `MD.mulberry32`와 `MD.shuffle`로 52장을 섞어 28장 피라미드·24장 스톡으로 나눔(별도 해법 검증 없음) (2026-12-25 `6b38c6e`) | 공통 자체 카드 SVG · 문구 자체 작성 · 소리 공통 합성 | 확인된 복제 없음 |
 | **스도쿠** (`sudoku.html` · `js/sudoku.js`) | 전통 스도쿠 규칙(§2) — 9×9, 행·열·3×3 상자 | 실행 시 `fillSolution`로 해답을 만들고 `generatePuzzle`이 칸을 지우며 `countSolutions(puzzle, 2) === 1`(유일해)인 경우만 남김. 쉬움·보통·어려움 3단계, 날짜 시드 오늘의 퍼즐 (2026-12-21 `e8b1aa4`) | 격자·숫자: HTML/CSS·DOM · 퍼즐: 위 실행 시 자체 생성(외부 예제 없음) · 문구 자체 작성 · 소리 공통 합성 | 확인된 복제 없음 — 어떤 문제집·앱·웹사이트의 퍼즐도 복사·변형하지 않음 |
 | **지뢰찾기** (`mine-field.html` · `js/mine-field.js` · `js/mine-field-pool.js`) | 전통 지뢰찾기 규칙(§2) — 초급 9×9·10, 중급 16×16·40, 고급 30×16·99 | `logicSolve`(제약 풀이)와 무추측 사전 생성 풀(`MD_MS_NOGUESS_POOL`: 초급 15대표칸 45판·중급 36대표칸 72판·고급 120대표칸 240판)을 `tools/build_noguess_pool.py`로 생성·검증. 힌트는 `solveStep` 추론 | 위험 표시: `MINE_SVG`(자체 레이더 핑 동심원)·`FLAG_SVG` 인라인 SVG, 칸·숫자는 자체 소프트 타일 CSS와 자체 숫자 팔레트(`--n1`~`--n8`), 새 판 단추는 순환 화살표 아이콘 · 문구 자체 작성 · 소리 공통 합성 | 확인된 복제 없음 — 특정 상용 지뢰찾기의 그래픽(웃는 얼굴 단추·뾰족한 지뢰·입체 회색 버튼·전통 숫자 색)·사운드·코드 미사용 |
@@ -142,12 +142,12 @@
 ## 부록: 로고 · 파비콘 · OG 이미지 제작 경위
 
 - **제작자**: 사이트 운영자(Cool My Brain). 아이콘·로고·OG 대표 이미지는 모두 운영자가 자체 도안·문구로 정하고 도구로 렌더링한 것이며, 외부 일러스트·사진·유료 아이콘 세트를 사용하지 않았습니다.
-- **favicon.svg**: 2026-12-25 고른 아이콘 시안 3안(딥 포레스트 그린 배경 · 둥근 아이보리 타일 · 에메랄드 스페이드 · 금빛 스파크)을 64×64 벡터 SVG로 작성(`assets/favicon.svg`). 헤더·사이드바의 인라인 브랜드 로고도 같은 도안을 `tools/build_pages.py`의 `logo_mark()`가 64×64 인라인 SVG로 재구성한 것입니다.
-- **PWA 아이콘**(`assets/icon-192.png` · `icon-512.png` · `apple-touch-icon.png`): 운영자가 만든 원본 도안 `tools/icon-source-1024.png`(1024×1024)을 `tools/make_icons.py`가 Python Pillow `LANCZOS`로 각 크기로 리샘플링합니다.
-- **OG 대표 이미지**(`assets/og-cover.png`, 1200×630): `tools/make_og.py`가 Python Pillow(PIL)로 배경·도형·글자를 렌더링합니다. 아이콘은 자체 `assets/icon-192.png`를 합성하고, 글자는 빌드 환경에 설치된 다음 두 글꼴 파일로만 래스터화합니다.
+- **favicon.svg**: 2026-12-30 확정 아이콘 v2(뇌 + 스페이드 두 카드 — 짙은 녹색 배경 `#0b4632→#042217` · 금색 테두리 두 카드 · 유기적 뇌 반구 `#2ec7c4→#0b7b7a` · 큰 금색 스페이드 `#fae08c→#dfb14a→#b48322`)를 자체 SVG로 작성(`work/icon-preview/icon-candidate.svg` v2 시안, 128×128)해 `assets/favicon.svg`에 반영했습니다. 헤더·사이드바의 인라인 브랜드 로고도 같은 도안을 `tools/build_pages.py`의 `logo_mark()`가 128×128 인라인 SVG(그라데이션·클립·그림자 id에 지점별 접미사)로 재구성한 것입니다. (2026-12-25 시안 3안은 교체)
+- **PWA 아이콘**(`assets/icon-192.png` · `icon-512.png` · `apple-touch-icon.png`): 위 확정 SVG를 Chromium 캔버스로 1024×1024 PNG(`tools/icon-source-1024.png`)로 렌더한 뒤 `tools/make_icons.py`가 Python Pillow `LANCZOS`로 각 크기로 리샘플링합니다.
+- **OG 대표 이미지**(`assets/og-cover.png`, 1200×630): `tools/make_og.py`가 Python Pillow(PIL)로 배경·도형·글자를 렌더링합니다. 왼쪽 위와 오른쪽 아래에 확정 아이콘(`assets/icon-192.png`)을 합성하고, 글자는 빌드 환경에 설치된 다음 두 글꼴 파일로만 래스터화합니다.
   - `LiberationSerif-Bold.ttf` — 영문 브랜드명 `Cool My Brain` (경로: `/usr/share/fonts/truetype/liberation/LiberationSerif-Bold.ttf`)
   - `NotoSansCJKkr-Regular.ttf` — 한글 슬로건·게임 이름 (경로: `/usr/share/fonts/pickle-hwp/NotoSansCJKkr-Regular.ttf`)
-  - 두 글꼴 파일은 저장소와 사이트에 배포하지 않고 이미지 생성에만 쓰며, `tools/build_pages.py`가 2026-12-29에 `assets/og-cover.png`를 다시 생성했습니다.
+  - 두 글꼴 파일은 저장소와 사이트에 배포하지 않고 이미지 생성에만 쓰며, `tools/build_pages.py`가 2026-12-30에 `assets/og-cover.png`를 다시 생성했습니다.
 - **한계**: 위 두 글꼴 파일의 배포처·패키지 버전·라이선스 사본은 아직 확보하지 못했습니다. 파일명만으로 적용 라이선스나 상업 이용 허용을 단정하지 않으며, 확인 전에는 §1의 OG 이미지 '상업 이용 가능' 표기를 권리 확인 완료로 해석하면 안 됩니다.
 
 ## 2026-12-29 v=20261229f — 모방 이슈 전수 점검·반영
@@ -170,4 +170,14 @@
 - **연상 문구·명칭**: 승리 연출 문구를 '빛꽃'으로, 신기록 배지의 이름·아이콘을 '쉼표 배지'(comma)로, 무추측 판 설정 이름의 영문 병기를 빼고, 옛 자동 정리 버튼 이름을 '마무리 자동 정리'로 바꿨습니다. 승리 연출 옵션 이름은 `lightBloom`으로 정리하고 옛 이름 `cascade`는 호환용으로만 읽습니다.
 - **판 번호**: 프리셀·클론다이크·마작 솔리테어·피라미드·사천성·스파이더의 옛 번호 입력 이름을 '판 번호'로 바꾸고 범위를 1~99,999의 자체 생성 시드로 좁혔습니다. 설명·FAQ·도움말에 자체 시드임을 밝혔습니다.
 - **업데이트 소식·죽은 스타일**: 홈 업데이트 소식을 최근 항목 위주로 정리하고, 사이트에서 이미 빠진 게임의 남은 CSS 블록을 지웠습니다. 지뢰찾기 리셋 안내는 현재의 순환 화살표 아이콘 기준으로 적었습니다.
-- **유지 확인**: 스파이더 10열 동시·천천히 뿌리기(시차 0), 카드 뒷면 세로 핀스트라이프+원형 메달, 승리 빛꽃, 크로스 섬 솔숲색 팔레트, 점수 공식, 지뢰찾기 숫자 색상표, 3단계 이유 설명 힌트, 로직 그리드 106종·크로스 섬 퍼즐 뱅크 자체 생성 스크립트와 기록, 문서의 '독립 검증 아님' 한계 표기는 그대로입니다.
+- **유지 확인**: 스파이더 10열 동시·천천히 뿌리기(시차 0), 카드 뒷면 세로 핀스트라이프+원형 메달, 승리 빛꽃, 크로스 섬 솔숲색 팔레트, 점수 공식, 지뢰찾기 숫자 색상표, 단계별 풀이 힌트 (3단계), 로직 그리드 106종·크로스 섬 퍼즐 뱅크 자체 생성 스크립트와 기록, 문서의 '독립 검증 아님' 한계 표기는 그대로입니다.
+
+## 2026-12-30 v=20261230a — Muse 종합 지시 1~7번 반영
+
+- **힌트 문구·단계 라벨**: 기능 이름을 `단계별 풀이 힌트 (3단계)`, 단계 라벨을 `1단계 · 살펴볼 자리` → `2단계 · 풀이 근거` → `3단계 · 바로 놓기`로 통일하고 HTML·JS·안내 문서에 동일하게 적용했습니다.
+- **지뢰찾기 추측 없는 판 설명**: 문장 자체를 새로 쓴 표현(“첫 칸이 열린 뒤에는 찍기 없이 논리 추론만으로 끝까지 풀 수 있는 판만 생성합니다.”)으로 교체했습니다.
+- **크로스 섬 우측 패널 재배열**: 기록(통계) 카드 → 조작·메모 → 숫자 패드 → 키보드 안내 순서로 카드 분할을 바꿨습니다.
+- **로직 그리드 표현**: 픽셀 그림을 소개하던 문구를 중립 표현 ‘픽셀 그림 도안’으로 바꿨습니다.
+- **게임별 설정 패널**: 공통 설정 패널·안내를 게임별로 필요한 행과 문구만 렌더링하도록 정리했습니다(지뢰찾기 설명, 4색 카드, 카드 뒷면, 자동 도우미 등).
+- **스파이더 난이도 표기**: `한 종류·두 종류·네 종류`로 바꿨습니다.
+- **확정 아이콘(v2)**: 뇌 + 스페이드 두 카드 SVG를 `favicon.svg`·`apple-touch-icon.png`(180×180)·`icon-192.png`·`icon-512.png`·헤더/사이드바 인라인 로고·`og-cover.png`에 반영하고 위 부록에 제작 경위를 기록했습니다.

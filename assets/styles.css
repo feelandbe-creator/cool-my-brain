@@ -2689,7 +2689,7 @@ body[data-page="mine-field"] .sp-mineonly { display: flex !important; }
 /* ---- 사이드바: 매일·공략 그룹 색 ---- */
 .side-group-title.gold { background: var(--gold-soft); color: var(--gold); }
 
-/* ---- 힌트 말풍선: 3단계 스테퍼 (어디를 볼지 → 왜 → 정답) ---- */
+/* ---- 힌트 말풍선: 3단계 스테퍼 (살펴볼 자리 → 풀이 근거 → 바로 놓기) ---- */
 .hint-bubble { pointer-events: none; align-items: center; }
 .hint-bubble.show { pointer-events: auto; }
 .hint-bubble .hb-text { flex: 1 1 auto; min-width: 0; }
@@ -4156,6 +4156,17 @@ html[data-lefthand="on"] .game-toolbar .tb-main { flex-direction: row-reverse; }
 .kk-clue.picked { box-shadow: 0 0 0 3px #fde047; }
 .kk-side { min-width: 220px; display: flex; flex-direction: column; gap: 10px; }
 .kk-side .numpad { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+/* 20261230a · 크로스 섬 우측 패널 재배열 — 기록(통계) 카드 → 조작·메모 → 숫자 패드 → 키보드 안내 순서의 카드 분할 */
+.kk-side-panel { background: #f8fbfa; border: 1px solid #cfe2dc; border-radius: 12px; padding: 10px 12px; }
+.kk-side-panel h3 { margin: 0 0 8px; font-size: 13px; font-weight: 800; color: #14532d; letter-spacing: 0.01em; }
+.kk-side .kk-key-tip { font-weight: 700; opacity: .72; }
+.kk-stats-panel .kk-info-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.kk-stats-panel .kk-info { min-width: 0; display: flex; align-items: baseline; justify-content: space-between; gap: 6px; padding: 5px 9px; }
+.kk-stats-panel .kk-info:last-child { grid-column: 1 / -1; }
+.kk-stats-panel .kk-info b { display: inline; font-size: 14px; }
+.kk-keys-panel .sudoku-keys { margin: 0; }
+[data-theme="dark"] .kk-side-panel { background: #12202a; border-color: #26414c; }
+[data-theme="dark"] .kk-side-panel h3 { color: #7ee2c1; }
 .kk-info-row { display: flex; gap: 8px; flex-wrap: wrap; }
 .kk-info { background: #f1f7f5; border: 1px solid #cde3db; border-radius: 10px; padding: 6px 10px; font-size: 12px; color: #47606a; min-width: 86px; }
 .kk-info b { display: block; font-size: 15px; color: #0f172a; }
@@ -4166,8 +4177,17 @@ html[data-lefthand="on"] .game-toolbar .tb-main { flex-direction: row-reverse; }
 [data-theme="dark"] .kk-info b { color: #e2e8f0; }
 @media (max-width: 720px) {
   .kk-layout { flex-direction: column; align-items: center; }
-  .kk-side { width: 100%; max-width: 420px; }
+  .kk-side { width: 100%; max-width: 420px; gap: 6px; }
   .kk-side .numpad { grid-template-columns: repeat(5, 1fr); }
+  /* 20261230a · 모바일에서는 재배열한 패널을 한 화면에 들어오도록 촘촘히 */
+  body[data-page="sum-island"] .kk-side-panel { padding: 6px 10px; border-radius: 10px; }
+  body[data-page="sum-island"] .kk-side-panel h3 { display: none; }
+  body[data-page="sum-island"] .kk-stats-panel .kk-info-row { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
+  body[data-page="sum-island"] .kk-stats-panel .kk-info { flex-direction: column; align-items: flex-start; gap: 0; padding: 3px 5px; font-size: 10px; border-radius: 8px; }
+  body[data-page="sum-island"] .kk-stats-panel .kk-info:last-child { grid-column: auto; }
+  body[data-page="sum-island"] .kk-stats-panel .kk-info b { font-size: 12.5px; }
+  /* 모바일에는 물리 키보드가 없으므로 키보드 안내 카드는 숨겨 숫자 패드를 엄지 바 위에 둡니다 */
+  body[data-page="sum-island"] .kk-keys-panel { display: none; }
   /* 20261226c · 크로스 섬 모바일 좌우 흔들림 고정 — 보드·측면 패널이 뷰포트 폭을 넘지 않고 페이지가 수평으로 움직이지 않습니다 */
   .kk-layout, .kk-card, .kk-side { max-width: 100%; box-sizing: border-box; }
   .kk-card { min-width: 0; }

@@ -24,7 +24,7 @@ SLOGAN = "뇌를 위한 건강한 휴식"
 SUBLINE = "뇌를 위한 건강한 휴식 · 고전 카드·두뇌 게임 12종 · 무료"
 HEAD1_A, HEAD1_B = "뇌가 좋아하는 ", "똑똑한 쉼표"
 HEAD2 = "부담 없는 한 판, 가볍게 머리를 식히며 쉬어 가는 12종 게임."
-FEATURES = "큰 글씨 · 설명하는 단계별 힌트 · 가입 없이 바로 · 설치 없이 브라우저에서"
+FEATURES = "큰 글씨 · 단계별 풀이 힌트 (3단계) · 가입 없이 바로 · 설치 없이 브라우저에서"
 GAMES_ROW1 = ["프리셀", "클론다이크", "스파이더", "피라미드", "스도쿠", "로직 그리드"]
 GAMES_ROW2 = ["지뢰찾기", "마작 솔리테어", "사천성", "오목", "크로스 섬", "기억력 카드"]
 
@@ -75,23 +75,29 @@ def chips(draw, labels, x0, y0):
         x += w + gap
 
 
+def paste_brand_icon(img, x, y, size, radius):
+    """확정 브랜드 아이콘(assets/icon-192.png, 뇌 + 스페이드 두 카드)을 둥근 모서리로 합성합니다."""
+    if not ICON.exists():
+        return
+    ic = Image.open(ICON).convert("RGBA").resize((size, size), Image.LANCZOS)
+    mask = Image.new("L", (size, size), 0)
+    ImageDraw.Draw(mask).rounded_rectangle([0, 0, size - 1, size - 1], radius=radius, fill=255)
+    img.paste(ic, (x, y), mask)
+
+
 def suits(draw):
-    # 오른쪽 아래 자체 제작 트럼프 카드 4장 (♠ ♥ ♣ ♦)
-    f = font(SANS, 46)
-    cards = [((816, 478), "♠", (20, 26, 40)), ((902, 470), "♥", (200, 40, 60)),
-             ((988, 478), "♣", (20, 26, 40)), ((1074, 470), "♦", (200, 40, 60))]
-    for (x, y), sym, col in cards:
-        rounded(draw, [x, y, x + 68, y + 98], 10, fill=(250, 248, 240), outline=(226, 222, 210), width=2)
-        tw = draw.textlength(sym, font=f)
-        draw.text((x + (68 - tw) / 2, y + 22), sym, font=f, fill=col)
+    # 2026-12-30 · 우측 아래 트럼프 카드 4장 → 확정 브랜드 아이콘(뇌 + 스페이드 두 카드)으로 교체
+    paste_brand_icon(draw._image, 962, 404, 176, 30)
 
 
 def main():
     img = bg().convert("RGBA")
-    # 아이콘 (자체 제작 icon-192.png)
+    # 아이콘 (자체 제작 확정 아이콘 → assets/icon-192.png)
     if ICON.exists():
         ic = Image.open(ICON).convert("RGBA").resize((92, 92), Image.LANCZOS)
-        img.alpha_composite(ic, (58, 60))
+        mask0 = Image.new("L", (92, 92), 0)
+        ImageDraw.Draw(mask0).rounded_rectangle([0, 0, 91, 91], radius=18, fill=255)
+        img.paste(ic, (58, 60), mask0)
     d = ImageDraw.Draw(img)
 
     # 브랜드
