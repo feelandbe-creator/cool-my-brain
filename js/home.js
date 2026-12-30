@@ -200,7 +200,7 @@
     var t = e.target && e.target.closest ? e.target.closest('[data-del-scene]') : null;
     if (!t) return;
     if (window.MD && MD.removeScene) MD.removeScene(t.getAttribute('data-del-scene'));
-    if (window.MD && MD.toast) MD.toast('🗑 저장한 장면을 지웠습니다.');
+    if (window.MD && MD.toast) MD.toast('저장한 장면을 지웠습니다.');
     renderScenes();
   });
   window.addEventListener('md:progress-changed', function () { renderQuick(); });

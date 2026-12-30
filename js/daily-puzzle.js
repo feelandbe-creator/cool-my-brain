@@ -845,7 +845,7 @@
     saveRecord('sudoku', { done: true, kind: sudokuPuzzle.kind, tries: sdState.tries });
     if (!silent) {
       MD.sound && MD.sound('win');
-      MD.toast('🔢 오늘의 스도쿠 문제를 풀었습니다!');
+      MD.toast('오늘의 스도쿠 문제를 풀었습니다!');
       openDoneModal('sudoku');
     }
   }
@@ -910,7 +910,7 @@
     saveRecord('gomoku', { done: true, type: gomokuPuzzle.type, tries: goState.tries });
     if (!silent) {
       MD.sound && MD.sound('win');
-      MD.toast('⚫ 오늘의 오목 문제를 풀었습니다!');
+      MD.toast('오늘의 오목 문제를 풀었습니다!');
       openDoneModal('gomoku');
     }
   }
@@ -1094,7 +1094,7 @@
       saveRecord('shisensho', { done: true, time: Math.max(0, Math.round(ssState.elapsed)), tries: ssState.tries, hints: ssState.hints,
         turns: { s: ssState.turns[0] || 0, o: ssState.turns[1] || 0, t: ssState.turns[2] || 0 } });
       MD.sound && MD.sound('win');
-      MD.toast('🀄 오늘의 사천성 문제를 풀었습니다!');
+      MD.toast('오늘의 사천성 문제를 풀었습니다!');
       openDoneModal('shisensho');
     }
   }
@@ -1172,7 +1172,7 @@
   if (dpShare) dpShare.addEventListener('click', function () {
     var text = 'Cool My Brain 오늘의 3분 한 수 (' + MD.dateLabel(DK) + ') — 스도쿠 결정적 한 칸 · 오목 결정적 한 수 · 사천성 짝 맞추기에 도전해 보세요!\n' + shareUrl();
     MD.copyText(text).then(function (ok) {
-      MD.toast(ok ? '🔗 오늘의 문제 링크를 복사했습니다 — 친구에게 붙여넣어 보내 보세요.' : '링크를 복사하지 못했어요.\n' + text);
+      MD.toast(ok ? '오늘의 문제 링크를 복사했습니다 — 친구에게 붙여넣어 보내 보세요.' : '링크를 복사하지 못했어요.\n' + text);
     });
   });
 
@@ -1247,15 +1247,15 @@
   if (doneCopy) doneCopy.addEventListener('click', function () {
     var text = doneShareText(doneTab);
     MD.copyText(text).then(function (ok) {
-      MD.toast(ok ? '📋 오늘의 결과를 복사했습니다 — 카톡·메시지에 붙여넣어 보내 보세요.' : '복사하지 못했어요.\n' + text);
+      MD.toast(ok ? '오늘의 결과를 복사했습니다 — 카톡·메시지에 붙여넣어 보내 보세요.' : '복사하지 못했어요.\n' + text);
     });
   });
   var doneShare = document.getElementById('dpDoneShare');
   if (doneShare) doneShare.addEventListener('click', function () {
     var text = doneShareText(doneTab);
     MD.shareWithApp(text, { title: 'Cool My Brain 오늘의 3분 한 수' }).then(function (how) {
-      if (how === 'shared') MD.toast('📤 결과를 공유했습니다.');
-      else if (how === 'copied') MD.toast('📋 결과를 복사했어요 — 카톡·메시지에 붙여넣어 보내 보세요.');
+      if (how === 'shared') MD.toast('결과를 공유했습니다.');
+      else if (how === 'copied') MD.toast('결과를 복사했어요 — 카톡·메시지에 붙여넣어 보내 보세요.');
       else if (how === 'failed') MD.toast('공유하지 못했어요.\n' + text);
     });
   });

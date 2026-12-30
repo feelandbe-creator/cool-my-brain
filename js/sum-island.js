@@ -834,26 +834,26 @@
   if (initScene) {
     var okScene = restoreFromSave(initScene.state);
     if (!okScene) startDaily();
-    else MD.toast('📌 저장한 장면을 불러왔습니다 — 이어서 풀어 보세요.');
+    else MD.toast('저장한 장면을 불러왔습니다 — 이어서 풀어 보세요.', { lift: true })
     didInit = true;
   }
   var initShare = MD.shareQuery();
   if (!didInit && initShare.has) {
     var shMode = DIFFS[initShare.mode] ? initShare.mode : (initShare.daily ? 'daily' : diffPref);
     startGame(shMode === 'daily' ? 'daily' : shMode, initShare.seed, shMode === 'daily' ? (initShare.daily || MD.dateKey()) : null);
-    MD.toast('🔗 공유된 퍼즐로 시작했습니다 — 같은 퍼즐에 도전해 보세요.');
+    MD.toast('공유된 퍼즐로 시작했습니다 — 같은 퍼즐에 도전해 보세요.', { lift: true })
     didInit = true;
   }
   if (!didInit) {
     var savedGame = MD.get(SAVE_KEY, null);
     var restoredSaved = false;
     if (savedGame && !savedGame.won) restoredSaved = restoreFromSave(savedGame);
-    if (restoredSaved) MD.toast('↩ 저장해 둔 퍼즐을 이어서 엽니다.');
+    if (restoredSaved) MD.toast('저장해 둔 퍼즐을 이어서 엽니다.', { lift: true })
     else {
       var initDaily = MD.dailyFromQuery();
       if (initDaily && initDaily !== MD.dateKey()) {
         startDaily(initDaily);
-        MD.toast('📅 ' + MD.dateLabel(initDaily) + ' 도전 — 그날의 공용 퍼즐을 불러왔습니다.');
+        MD.toast(MD.dateLabel(initDaily) + ' 도전 — 그날의 공용 퍼즐을 불러왔습니다.', { lift: true })
       } else {
         var sdToday = MD.dailySeedInt('sum-island');
         if (!MD.isDailyDone('sum-island') && !MD.seedWasCleared('sum-island', sdToday)) startDaily();

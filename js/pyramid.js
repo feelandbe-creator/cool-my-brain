@@ -196,7 +196,7 @@
     var el = (typeof sv.elapsed === 'number' && sv.elapsed >= 0) ? sv.elapsed : 0;
     state = {
       mode: 'standard', daily: !!sv.daily, dailyKey: sv.daily ? (sv.dailyKey || null) : null,
-      seed: (sv.seed >>> 0) || 1, recycleLimit: sv.recycleLimit === 5 ? 5 : 2, recycles: Math.max(0, sv.recycles | 0),
+      seed: MD.normalizeSeed(sv.seed || 1, 'pyramid', !!sv.daily, sv.dailyKey || null), recycleLimit: sv.recycleLimit === 5 ? 5 : 2, recycles: Math.max(0, sv.recycles | 0),
       pyramid: pyr, stock: stock, waste: waste,
       moves: Math.max(0, sv.moves | 0), elapsed: el, _t0: el > 0 ? Date.now() : null,
       over: false, won: false, sel: null, hint: null, justRemoved: [], justOpened: []
@@ -899,20 +899,20 @@
   var didInit = false;
   var initScene = MD.takeSceneFromQuery('pyramid');
   if (initScene && restoreFromSave(initScene.state)) {
-    setMsg('📌 저장한 장면을 불러왔습니다 — 이어서 짝을 찾아보세요.');
+    setMsg('저장한 장면을 불러왔습니다 — 이어서 짝을 찾아보세요.');
     didInit = true;
   }
   var initShare = MD.shareQuery();
   if (!didInit && initShare.has) {
     if (initShare.mode === 'daily' || initShare.daily) startDaily(initShare.daily || MD.dateKey(), {});
     else newGame({ seed: initShare.seed, recycleLimit: /5/.test(String(initShare.mode || '')) ? 5 : recyclePref });
-    MD.toast('🔗 공유된 판으로 시작했습니다 — 같은 카드 배치에 도전해 보세요.');
+    MD.toast('공유된 판으로 시작했습니다 — 같은 카드 배치에 도전해 보세요.', { lift: true })
     didInit = true;
   }
   if (!didInit && MD.qStr('resume') === '1') {
     var svR = MD.get(SAVE_KEY, null);
     if (svR && restoreFromSave(svR)) {
-      MD.toast('↩ 하던 판을 이어서 엽니다 — ' + (progressInfo() ? progressInfo().note : ''));
+      MD.toast('하던 판을 이어서 엽니다', { lift: true })
       didInit = true;
     }
   }
@@ -920,7 +920,7 @@
     var initDaily = MD.dailyFromQuery();
     if (initDaily) {
       startDaily(initDaily, {});
-      if (initDaily !== MD.dateKey()) MD.toast('📅 ' + MD.dateLabel(initDaily) + ' 도전 — 그날의 공용 배치를 불러왔습니다.');
+      if (initDaily !== MD.dateKey()) MD.toast(MD.dateLabel(initDaily) + ' 도전 — 그날의 공용 배치를 불러왔습니다.', { lift: true })
       didInit = true;
     }
   }
@@ -929,7 +929,7 @@
     if (saved && restoreFromSave(saved)) {
       setMsg('이어서 하기 — 자동 저장해 둔 판을 불러왔습니다. (이동 ' + state.moves + '수 · 남은 카드 ' +
         (state.pyramid.filter(Boolean).length + state.stock.length + state.waste.length) + '장)');
-      MD.toast('↩ 저장해 둔 판을 이어서 엽니다.');
+      MD.toast('저장해 둔 판을 이어서 엽니다.', { lift: true })
     } else {
       newGame({ recycleLimit: recyclePref });
     }

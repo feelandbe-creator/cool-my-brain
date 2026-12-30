@@ -307,7 +307,7 @@
       render(); stats(); syncButtons(); persistSave();
       if (state.combo >= 2) {
         setMsg('짝 맞춤! ' + state.combo + '연속 콤보예요 — ' + cardKo(ca) + ' 짝을 찾았습니다. 쌍 ' + state.pairsFound + ' / ' + state.pairs);
-        MD.toast('🔥 ' + state.combo + '연속 콤보!', { icon: 'bolt' });
+        MD.toast(state.combo + '연속 콤보!', { icon: 'bolt' });
       } else {
         setMsg('짝 맞춤! ' + cardKo(ca) + ' 짝을 찾았습니다. (쌍 ' + state.pairsFound + ' / ' + state.pairs + ')');
       }
@@ -527,14 +527,14 @@
   if (initScene) {
     var okScene = restoreFromSave(initScene.state);
     if (!okScene) startDaily();
-    else MD.toast('📌 저장한 장면을 불러왔습니다 — 이어서 해 보세요.');
+    else MD.toast('저장한 장면을 불러왔습니다 — 이어서 해 보세요.', { lift: true })
     didInit = true;
   }
   var initShare = MD.shareQuery();
   if (!didInit && initShare.has) {
     var shMode = DIFFS[initShare.mode] ? initShare.mode : (initShare.daily ? 'daily' : diffPref);
     startGame(shMode === 'daily' ? 'daily' : shMode, initShare.seed, shMode === 'daily' ? (initShare.daily || MD.dateKey()) : null);
-    MD.toast('🔗 공유된 판으로 시작했습니다 — 같은 판에 도전해 보세요.');
+    MD.toast('공유된 판으로 시작했습니다 — 같은 판에 도전해 보세요.', { lift: true })
     didInit = true;
   }
   if (!didInit) {
@@ -542,12 +542,12 @@
     var restoredSaved = false;
     if (savedGame && !savedGame.won) restoredSaved = restoreFromSave(savedGame);
     if (restoredSaved) {
-      MD.toast('↩ 저장해 둔 판을 이어서 엽니다.');
+      MD.toast('저장해 둔 판을 이어서 엽니다.', { lift: true })
     } else {
       var initDaily = MD.dailyFromQuery();
       if (initDaily && initDaily !== MD.dateKey()) {
         startDaily(initDaily);
-        MD.toast('📅 ' + MD.dateLabel(initDaily) + ' 도전 — 그날의 공용 판을 불러왔습니다.');
+        MD.toast(MD.dateLabel(initDaily) + ' 도전 — 그날의 공용 판을 불러왔습니다.', { lift: true })
       } else {
         var sdToday = MD.dailySeedInt('memory');
         if (!MD.isDailyDone('memory') && !MD.seedWasCleared('memory', sdToday)) startDaily();

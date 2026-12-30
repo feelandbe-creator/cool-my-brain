@@ -512,6 +512,7 @@
       html += '<button type="button" class="' + cls.join(' ') + '" data-i="' + i + '" aria-label="' + aria + '"' + (i === sel ? ' aria-pressed="true"' : '') + '>' + content + '</button>';
     }
     gridEl.innerHTML = html;
+    gridEl.classList.remove('is-skeleton'); gridEl.removeAttribute('aria-busy'); // 20261230f · 골격 표시 해제
     // 숫자 패드 남은 개수
     if (numpadEl) {
       // 20261226e · 숫자 패드 ‘남은 N’은 정답으로 놓인 칸만 셉니다. 잘못 입력·중복·오답은 차감하지 않습니다.
@@ -843,43 +844,53 @@
   MD.setRestartGuard(function () { return (state && !state.won && state.moves >= 3) ? state.moves : 0; });
 
   // 저장된 진행이 있으면 새로고침·재접속에도 그대로 복원하고, 없을 때만 오늘의 퍼즐로 시작
-  var didInit = false;
-  var initScene = MD.takeSceneFromQuery('sudoku');
-  if (initScene) {
-    var okScene = restoreFromSave(initScene.state);
-    if (!okScene) startDaily();
-    else MD.toast('📌 저장한 장면을 불러왔습니다 — 이어서 풀어 보세요.');
-    didInit = true;
-  }
-  var initShare = MD.shareQuery();
-  if (!didInit && initShare.has) {
-    var shMode = DIFFS[initShare.mode] ? initShare.mode : (initShare.daily ? 'daily' : diffPref);
-    startGame(shMode, initShare.seed, shMode === 'daily' ? (initShare.daily || MD.dateKey()) : null);
-    MD.toast('🔗 공유된 문제로 시작했습니다 — 같은 퍼즐에 도전해 보세요.');
-    didInit = true;
-  }
-  if (!didInit) {
-    var savedGame = MD.get(SAVE_KEY, null);
-    var restoredSaved = false;
-    if (savedGame && !savedGame.won) restoredSaved = restoreFromSave(savedGame);
-    if (restoredSaved) {
-      MD.toast('↩ 저장해 둔 퍼즐을 이어서 엽니다.');
-    } else {
-      var initDaily = MD.dailyFromQuery();
-      if (initDaily && initDaily !== MD.dateKey()) {
-        startDaily(initDaily);
-        MD.toast('📅 ' + MD.dateLabel(initDaily) + ' 퍼즐 — 그날의 공용 퍼즐을 불러왔습니다.');
+  // 20261230f · 보드 골격(빈 9×9 격자 + 숫자 패드 · sudoku.html 정적 마크업)을 먼저 한 프레임 그리고 나서 퍼즐을 만듭니다.
+  //   → 처음 열 때 빈 화면이 보이지 않고, 만드는 동안은 ‘퍼즐을 만들고 있어요…’ 안내가 보입니다.
+  function bootSudoku() {
+    var didInit = false;
+    var initScene = MD.takeSceneFromQuery('sudoku');
+    if (initScene) {
+      var okScene = restoreFromSave(initScene.state);
+      if (!okScene) startDaily();
+      else MD.toast('저장한 장면을 불러왔습니다 — 이어서 풀어 보세요.', { lift: true })
+      didInit = true;
+    }
+    var initShare = MD.shareQuery();
+    if (!didInit && initShare.has) {
+      var shMode = DIFFS[initShare.mode] ? initShare.mode : (initShare.daily ? 'daily' : diffPref);
+      startGame(shMode, initShare.seed, shMode === 'daily' ? (initShare.daily || MD.dateKey()) : null);
+      MD.toast('공유된 문제로 시작했습니다 — 같은 퍼즐에 도전해 보세요.', { lift: true })
+      didInit = true;
+    }
+    if (!didInit) {
+      var savedGame = MD.get(SAVE_KEY, null);
+      var restoredSaved = false;
+      if (savedGame && !savedGame.won) restoredSaved = restoreFromSave(savedGame);
+      if (restoredSaved) {
+        MD.toast('저장해 둔 퍼즐을 이어서 엽니다.', { lift: true })
       } else {
-        var sdToday = MD.dailySeedInt('sudoku');
-        if (!MD.isDailyDone('sudoku') && !MD.seedWasCleared('sudoku', sdToday)) {
-          startDaily();
+        var initDaily = MD.dailyFromQuery();
+        if (initDaily && initDaily !== MD.dateKey()) {
+          startDaily(initDaily);
+          MD.toast(MD.dateLabel(initDaily) + ' 퍼즐 — 그날의 공용 퍼즐을 불러왔습니다.', { lift: true })
         } else {
-          // 20261225c · 오늘의 퍼즐을 이미 완성했으면 같은 퍼즐을 다시 열지 않고 새 퍼즐을 시작합니다.
-          startGame(diffPref, newSeed());
-          MD.toast('오늘의 퍼즐을 이미 완성했어요 — 새 판을 시작합니다.');
+          var sdToday = MD.dailySeedInt('sudoku');
+          if (!MD.isDailyDone('sudoku') && !MD.seedWasCleared('sudoku', sdToday)) {
+            startDaily();
+          } else {
+            // 20261225c · 오늘의 퍼즐을 이미 완성했으면 같은 퍼즐을 다시 열지 않고 새 퍼즐을 시작합니다.
+            startGame(diffPref, newSeed());
+            MD.toast('오늘의 퍼즐을 이미 완성했어요 — 새 판을 시작합니다.');
+          }
         }
       }
     }
+
+  }
+  if (window.requestAnimationFrame) {
+    requestAnimationFrame(function () { setTimeout(bootSudoku, 0); });
+  } else {
+    setTimeout(bootSudoku, 0);
   }
 
   // 장면 저장 · 공유 링크 제공자 + 페이지를 떠날 때 경과 시간까지 저장

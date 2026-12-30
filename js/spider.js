@@ -319,7 +319,7 @@
     clearDealAnimation();
     clearSetSweep();
     suppressDealAnim = true;
-    deal(o.seed >>> 0, !!o.daily, o.dailyKey || null);
+    deal(MD.normalizeSeed(o.seed, 'spider', !!o.daily, o.dailyKey || null), !!o.daily, o.dailyKey || null); // 20261230f · 예전 구간 저장 판 번호 정리
     suppressDealAnim = false;
     state.tab = o.tab.map(function (col) { return (col || []).map(function (c) { return mk(c); }); });
     state.stock = o.stock.map(function (c) { return mk(c, true); });
@@ -1338,7 +1338,7 @@
   var didInit = false;
   var initScene = MD.takeSceneFromQuery('spider');
   if (initScene) {
-    if (restoreFromObject(initScene.state)) setMsg('📌 저장한 장면을 불러왔습니다 — 이어서 풀어 보세요.');
+    if (restoreFromObject(initScene.state)) setMsg('저장한 장면을 불러왔습니다 — 이어서 풀어 보세요.');
     didInit = true;
   }
   var initShare = MD.shareQuery();
@@ -1347,13 +1347,13 @@
     suitPref = shSuits;
     var shDailyK = (initShare.mode === 'daily') || !!initShare.daily;
     deal(initShare.seed, shDailyK, initShare.daily || (shDailyK ? MD.dateKey() : null));
-    MD.toast('🔗 공유된 판으로 시작했습니다 — 같은 번호의 판에 도전해 보세요.');
+    MD.toast('공유된 판으로 시작했습니다 — 같은 번호의 판에 도전해 보세요.', { lift: true })
     didInit = true;
   }
   if (!didInit && MD.qStr('resume') === '1') {
     var pm = MD.getProgressMap();
     if (pm && pm.spider && pm.spider.state && restoreFromObject(pm.spider.state)) {
-      MD.toast('↩ 하던 게임을 이어서 엽니다 — ' + (pm.spider.note || ''));
+      MD.toast('하던 게임을 이어서 엽니다', { lift: true })
       didInit = true;
     }
   }
@@ -1363,7 +1363,7 @@
     if (savedGame && restoreFromObject(savedGame)) {
       var snote = progressInfo() ? progressInfo().note : '';
       setMsg('이어서 하기 — 자동 저장해 둔 판을 불러왔습니다' + (snote ? ' (' + snote + ')' : '') + '.');
-      MD.toast('↩ 자동 저장해 둔 판을 이어서 엽니다' + (snote ? ' — ' + snote : ''));
+      MD.toast('저장해 둔 판을 이어서 엽니다', { lift: true })
       didInit = true;
     }
   }
@@ -1371,7 +1371,7 @@
     var initDaily = MD.dailyFromQuery();
     if (initDaily && initDaily !== MD.dateKey()) {
       deal(MD.dailyNumber('spider', initDaily), true, initDaily);
-      MD.toast('📅 ' + MD.dateLabel(initDaily) + ' 도전 — 그날의 공용 판을 불러왔습니다.');
+      MD.toast(MD.dateLabel(initDaily) + ' 도전 — 그날의 공용 판을 불러왔습니다.', { lift: true })
     } else if (MD.shouldOpenDaily('spider')) {
       deal(MD.dailyNumber('spider'), true);
     } else {

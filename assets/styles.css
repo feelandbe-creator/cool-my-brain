@@ -4,6 +4,8 @@
    ========================================================================= */
 
 :root {
+  /* 20261230f · 이 사이트는 자체 라이트/다크 테마(data-theme)를 쓰므로 브라우저 자동 다크 반전을 막습니다 */
+  color-scheme: light;
   --bg: #f1f5f2;
   --bg-2: #e9f1ec;
   --surface: #ffffff;
@@ -85,6 +87,7 @@
 }
 
 :root[data-theme="dark"] {
+  color-scheme: dark;
   --bg: #0b1220;
   --bg-2: #0f1a2b;
   --surface: #131c2e;
@@ -395,6 +398,8 @@ a { color: inherit; }
 }
 .seg-btn:hover { color: var(--brand-text); }
 .seg-btn[aria-pressed="true"], .seg-btn.on { background: var(--brand); color: #fff; box-shadow: 0 2px 6px rgba(21, 128, 61, 0.25); }
+/* 20261230f · 마작 ‘배치’ · 스파이더 ‘종류 수’ — 고르는 값의 의미를 글자로 구분합니다 */
+.seg-cap { display: inline-flex; align-items: center; font-size: 11.5px; font-weight: 800; color: var(--muted); white-space: nowrap; letter-spacing: -0.01em; }
 .seg-btn:focus-visible { outline: 3px solid rgba(21, 128, 61, 0.4); outline-offset: 1px; }
 
 .num-input {
@@ -1039,6 +1044,31 @@ a { color: inherit; }
 .numpad-btn.memo-on { background: var(--gold-soft); border-color: var(--gold); color: var(--gold); }
 .numpad-btn.erase { font-size: 13px; font-weight: 800; gap: 2px; }
 .numpad-btn.erase svg { width: 20px; height: 20px; }
+/* 20261230f · 스도쿠 화면 차별화 — 3×3 상자(박스)별 색조로 묶은 큰 숫자 알약 키패드 + 황금색 선택 강조.
+   다른 숫자 퍼즐 사이트의 파란 테마와 다른 색·모양으로, 한국어 설명형 힌트를 맨 앞에 둡니다. */
+.numpad-btn { border-radius: 18px; border-width: 2px; font-size: 24px; font-weight: 900; }
+.numpad-btn small { font-size: 10.5px; font-weight: 800; }
+.numpad-btn:nth-child(-n+3) { background: #fff4d6; border-color: #e3b855; color: #6b4500; }
+.numpad-btn:nth-child(n+4):nth-child(-n+6) { background: #dff4ec; border-color: #74c4ab; color: #0c5843; }
+.numpad-btn:nth-child(n+7):nth-child(-n+9) { background: #e6e8fb; border-color: #98a2ea; color: #2b3594; }
+.numpad-btn:nth-child(-n+3) small { color: #8a5d09; }
+.numpad-btn:nth-child(n+4):nth-child(-n+6) small { color: #0f6b52; }
+.numpad-btn:nth-child(n+7):nth-child(-n+9) small { color: #3944a8; }
+.numpad-btn.erase { border-radius: 18px; border-width: 2px; background: var(--surface-2); }
+:root[data-theme="dark"] .numpad-btn:nth-child(-n+3) { background: #3a2c0b; border-color: #a97c22; color: #fde68a; }
+:root[data-theme="dark"] .numpad-btn:nth-child(n+4):nth-child(-n+6) { background: #0e332a; border-color: #2f8f76; color: #a7f3d0; }
+:root[data-theme="dark"] .numpad-btn:nth-child(n+7):nth-child(-n+9) { background: #1e2350; border-color: #5b67c4; color: #c7d2fe; }
+:root[data-theme="dark"] .numpad-btn:nth-child(-n+3) small { color: #fcd34d; }
+:root[data-theme="dark"] .numpad-btn:nth-child(n+4):nth-child(-n+6) small { color: #6ee7b7; }
+:root[data-theme="dark"] .numpad-btn:nth-child(n+7):nth-child(-n+9) small { color: #a5b4fc; }
+/* 선택 칸·같은 숫자·같은 줄 강조를 황금색 계열로 (기본 초록·파랑 계열과 다른 결) */
+.s-cell.sel { background: #ffe9b8; box-shadow: inset 0 0 0 2.5px #d18b09; z-index: 1; }
+.s-cell.same { background: #fdf1cf; }
+.s-cell.peer { background: #f6f1e4; }
+:root[data-theme="dark"] .s-cell.sel { background: #4a3610; box-shadow: inset 0 0 0 2.5px #fbbf24; }
+:root[data-theme="dark"] .s-cell.same { background: #33290f; }
+:root[data-theme="dark"] .s-cell.peer { background: #1b2333; }
+.sudoku-panel h3 .np-hint-note { display: block; margin-top: 2px; font-size: 11.5px; font-weight: 700; color: var(--brand-text); letter-spacing: 0; }
 .tool-toggle-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
 .toggle-btn {
   display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 6px 12px;
@@ -1385,12 +1415,13 @@ a { color: inherit; }
 .site-footer-bottom { font-size: 11.5px; color: var(--muted); line-height: 1.5; }
 .site-footer-bottom b { color: var(--ink-strong); }
 
+/* 20261230f · 토스트를 작게 — 한두 줄 안내로 줄이고(모서리 둥근 직사각형) 보드를 가리지 않게 합니다 */
 #toast {
   position: fixed; left: 50%; bottom: 24px; z-index: 300; transform: translate(-50%, 16px);
-  background: #0f172a; color: #fff; padding: 10px 18px; border-radius: 999px;
-  font-size: 13px; font-weight: 700; opacity: 0; pointer-events: none;
-  transition: opacity 0.2s, transform 0.2s; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.3);
-  max-width: calc(100vw - 32px); text-align: center;
+  background: #0f172a; color: #fff; padding: 7px 14px; border-radius: 12px;
+  font-size: 12.5px; font-weight: 700; line-height: 1.4; opacity: 0; pointer-events: none;
+  transition: opacity 0.2s, transform 0.2s; box-shadow: 0 6px 16px rgba(0, 0, 0, 0.24);
+  max-width: min(360px, calc(100vw - 24px)); text-align: center; word-break: keep-all;
 }
 #toast.show { opacity: 1; transform: translate(-50%, 0); }
 :root[data-theme="dark"] #toast { background: #e2e8f0; color: #0f172a; }
@@ -1528,6 +1559,8 @@ a { color: inherit; }
   .sudoku-side { flex: 0 0 auto; gap: 6px; }
   .sudoku-panel { padding: 6px; border-radius: 14px; }
   .sudoku-panel h3 { display: none; }
+  .sudoku-panel h3.np-head { display: block; margin-bottom: 6px; }
+  .sudoku-panel h3.np-head .np-hint-note { display: inline; margin-left: 6px; font-size: 11px; }
   .numpad { gap: 3px; }
   .numpad-btn { min-height: 36px; border-radius: 9px; font-size: 17px; padding: 1px 0 0; }
   .numpad-btn small { font-size: 8.5px; }
@@ -2634,6 +2667,8 @@ body[data-page="mine-field"] .sp-mineonly { display: flex !important; }
   .sudoku-side { flex: 1 1 auto; max-width: 420px; gap: 6px; }
   .sudoku-panel { padding: 6px; border-radius: 12px; }
   .sudoku-panel h3 { display: none; }
+  .sudoku-panel h3.np-head { display: block; margin-bottom: 6px; }
+  .sudoku-panel h3.np-head .np-hint-note { display: inline; margin-left: 6px; font-size: 11px; }
   .sudoku-side .sudoku-panel + .sudoku-panel { display: none; } /* 전적·키보드 안내는 세로에서 복귀합니다 */
   .numpad { gap: 4px; }
   .numpad-btn { min-height: 34px; border-radius: 9px; font-size: 16px; padding: 1px 0 0; }
@@ -3272,7 +3307,7 @@ body[data-page="mine-field"] .sp-mineonly { display: flex !important; }
   box-shadow: 0 6px 18px rgba(180, 83, 9, 0.10);
   color: var(--ink);
   position: sticky;
-  top: calc(var(--header-h) + 8px);
+  top: calc(max(var(--header-h), var(--header-measured, 0px)) + 8px);
   z-index: 45;
 }
 /* 20261226a · 안내 카드가 화면에 붙어 있어 대상이 아래에 있어도 스크롤해도 지시가 사라지지 않습니다. */
@@ -3772,6 +3807,28 @@ body.tut-active .game-toolbar:has(.tut-target) { opacity: 1; }
     radial-gradient(130% 120% at 50% 0%, var(--felt-1) 0%, var(--felt-2) 58%, var(--felt-3) 100%);
   background-size: auto, 100% 100%, 100% 100%, 100% 100%;
 }
+/* 20261230f · 오목도 테이블 테마 7종을 모두 따릅니다 — 빠져 있던 ‘눈 덮인 산(emerald)’·‘밤하늘(sky)’·‘단풍(gold)’을 추가 */
+:root[data-table-theme="emerald"] .go-frame {
+  --go-1: #3fbf95; --go-2: #1f8a68; --go-3: #0a4a36;
+  --go-line: rgba(6, 40, 30, 0.78); --go-star: #04301f; --go-coord: #eafff5;
+  background: linear-gradient(180deg, rgba(8, 60, 44, 0.55), rgba(3, 30, 22, 0.72));
+}
+:root[data-table-theme="sky"] .go-frame {
+  --go-1: #3c4fa0; --go-2: #232f70; --go-3: #0b1134;
+  --go-line: rgba(226, 232, 255, 0.72); --go-star: #f1f5ff; --go-coord: #e0e7ff;
+  --go-mark: #5eead4; --go-mark-2: #2dd4bf; --go-mark-glow: rgba(94, 234, 212, 0.55);
+  background: linear-gradient(180deg, rgba(14, 22, 66, 0.66), rgba(4, 6, 26, 0.80));
+}
+:root[data-table-theme="gold"] .go-frame {
+  --go-1: #c98a3c; --go-2: #8c5a1e; --go-3: #3d2409;
+  --go-line: rgba(40, 20, 2, 0.82); --go-star: #2a1602; --go-coord: #ffe9c2;
+  background: linear-gradient(180deg, rgba(80, 46, 10, 0.55), rgba(34, 18, 4, 0.72));
+}
+/* 카드 뒷면 마스크(mask-image)를 지원하지 않는 아주 오래된 브라우저에서는 흰 사각형 대신 모티프를 숨깁니다 */
+@supports not ((-webkit-mask-image: linear-gradient(#000, #000)) or (mask-image: linear-gradient(#000, #000))) {
+  .playing-card.back::before, .playing-card .card-flip-cover::before,
+  .playing-card.back::after, .playing-card .card-flip-cover::after { display: none; }
+}
 
 /* ---- 카드 뒷면 테마 5종 (기본 클래식 네이비 + 한지 아이보리 · 다크 에메랄드 · 밤하늘 · 로얄 골드) ----
    모든 테마에서 금색 이중 테두리(--back-gold)는 유지하고, 귀면와 선 색(--back-ink)을 배경에 맞춰 대비 확보
@@ -4030,7 +4087,9 @@ body.tut-active .game-toolbar:has(.tut-target) { opacity: 1; }
   #hintBar .hint-bubble .hb-next { font-size: 11px; padding: 4px 8px; min-height: 28px; }
 }
 
-/* ② 토스트 — 20261228c: 상단 제목·헤더를 가리지 않도록 화면 아래(모바일은 엄지 바·힌트바 위)에 띄웁니다 */
+/* ② 토스트 — 20261228c: 상단 제목·헤더를 가리지 않도록 화면 아래(모바일은 엄지 바·힌트바 위)에 띄웁니다
+   20261230f · 모바일 게임 화면에서는 토스트가 떠 있는 동안 엄지 조작 바를 잠시 내리고 그 자리에 토스트를 띄워
+   게임판과 상태 줄을 가리지 않게 합니다(body.toast-open). */
 #toast {
   top: auto; bottom: 20px; z-index: 330;
   transform: translate(-50%, 16px);
@@ -4038,6 +4097,10 @@ body.tut-active .game-toolbar:has(.tut-target) { opacity: 1; }
 #toast.show { transform: translate(-50%, 0); }
 html[data-thumbbar="on"] body[data-tab="play"] #toast { bottom: calc(72px + env(safe-area-inset-bottom, 0px)); }
 body.hint-open #toast { bottom: calc(92px + env(safe-area-inset-bottom, 0px)); }
+@media (max-width: 720px) {
+  html[data-thumbbar="on"] body[data-tab="play"].toast-open .thumb-bar { display: none !important; }
+  html[data-thumbbar="on"] body[data-tab="play"].toast-open #toast { bottom: calc(10px + env(safe-area-inset-bottom, 0px)); }
+}
 .badge-toast { top: 8px; z-index: 331; padding: 6px 14px 6px 9px; }
 .badge-toast .bt-ico { width: 32px; height: 32px; border-radius: 10px; }
 .badge-toast .bt-text span { font-size: 13.5px; }
@@ -4254,7 +4317,7 @@ html[data-lefthand="on"] .game-toolbar .tb-main { flex-direction: row-reverse; }
    ========================================================================= */
 
 /* ① 보드 로딩 안내 — 게임이 첫 보드를 그리면 MD.clearBoardLoading() 이 지웁니다 */
-html { scroll-padding-top: calc(var(--header-h, 64px) + 12px); }
+html { scroll-padding-top: calc(max(var(--header-h, 64px), var(--header-measured, 0px)) + 12px); }
 .board-loading {
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
   width: 100%; min-height: 200px; padding: 18px 12px; box-sizing: border-box; text-align: center;
@@ -4397,3 +4460,11 @@ html { scroll-padding-top: calc(var(--header-h, 64px) + 12px); }
 html:not([data-game-ready="1"]) .stat-pill b,
 html:not([data-game-ready="1"]) .sudoku-info b,
 html:not([data-game-ready="1"]) .kk-info b { visibility: hidden; }
+
+/* 20261230f · 소개 페이지 라이선스 · 출처 고지 표 (좁은 화면에서는 표 안에서만 가로로 밀어 봅니다) */
+.license-table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 10px 0 14px; border: 1px solid var(--line); border-radius: 12px; max-width: 100%; }
+.license-table { width: 100%; min-width: 640px; border-collapse: collapse; font-size: 13px; line-height: 1.5; }
+.license-table th, .license-table td { padding: 7px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.license-table thead th { background: var(--surface-2); color: var(--ink-strong); font-weight: 800; white-space: nowrap; }
+.license-table tbody tr:last-child td { border-bottom: 0; }
+.license-table code { font-size: 12px; }

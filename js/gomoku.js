@@ -672,7 +672,7 @@
     state = {
       mode: md, level: lv, playerColor: md === 'two' ? BLACK : (o.playerColor === WHITE ? WHITE : BLACK),
       forbidden: !!o.forbidden, daily: !!o.daily, dailyKey: o.daily ? (o.dailyKey || null) : null,
-      seed: (o.seed != null ? (o.seed >>> 0) : 1), grid: new Uint8Array(o.grid),
+      seed: MD.normalizeSeed(o.seed != null ? o.seed : 1, 'gomoku', !!o.daily, o.dailyKey || null), grid: new Uint8Array(o.grid),
       turn: o.turn === WHITE ? WHITE : BLACK,
       history: Array.isArray(o.history) ? o.history.map(function (m) { return { r: m[0] != null ? m[0] : m.r, c: m[1] != null ? m[1] : m.c, p: m[2] != null ? m[2] : m.p }; }) : [],
       lastMove: o.lastMove ? { r: o.lastMove.r, c: o.lastMove.c } : null,
@@ -1179,7 +1179,7 @@
   var didInit = false;
   var initScene = MD.takeSceneFromQuery('gomoku');
   if (initScene) {
-    if (restoreFromObject(initScene.state)) setMsg('📌 저장한 장면을 불러왔습니다 — 이어서 두세요.');
+    if (restoreFromObject(initScene.state)) setMsg('저장한 장면을 불러왔습니다 — 이어서 두세요.');
     didInit = true;
   }
   var initShare = MD.shareQuery();
@@ -1206,13 +1206,13 @@
       turn: hist.length % 2 === 0 ? BLACK : WHITE,
       history: hist.map(function (h) { return { r: h[0], c: h[1], p: h[2] }; }), lastMove: lastM, moves: hist.length, elapsed: 0
     });
-    MD.toast('🔗 공유된 대국으로 시작했습니다 — 같은 자리에서 이어 둘 수 있어요.');
+    MD.toast('공유된 대국으로 시작했습니다 — 같은 자리에서 이어 둘 수 있어요.', { lift: true })
     didInit = true;
   }
   if (!didInit && MD.qStr('resume') === '1') {
     var pm = MD.getProgressMap();
     if (pm && pm.gomoku && pm.gomoku.state && restoreFromObject(pm.gomoku.state)) {
-      MD.toast('↩ 하던 대국을 이어서 엽니다 — ' + (pm.gomoku.note || ''));
+      MD.toast('하던 대국을 이어서 엽니다', { lift: true })
       didInit = true;
     }
   }
@@ -1222,7 +1222,7 @@
     if (savedGame && restoreFromObject(savedGame)) {
       var snote = progressInfo() ? progressInfo().note : '';
       setMsg('이어서 두기 — 자동 저장해 둔 대국을 불러왔습니다' + (snote ? ' (' + snote + ')' : '') + '.');
-      MD.toast('↩ 자동 저장해 둔 대국을 이어서 엽니다' + (snote ? ' — ' + snote : ''));
+      MD.toast('저장해 둔 대국을 이어서 엽니다', { lift: true })
       didInit = true;
     }
   }
@@ -1230,7 +1230,7 @@
     var initDaily = MD.dailyFromQuery();
     if (initDaily && initDaily !== MD.dateKey()) {
       startDaily(initDaily);
-      MD.toast('📅 ' + MD.dateLabel(initDaily) + ' 대결 — 그날의 공용 대결을 불러왔습니다.');
+      MD.toast(MD.dateLabel(initDaily) + ' 대결 — 그날의 공용 대결을 불러왔습니다.', { lift: true })
     } else {
       newGame({ mode: modePref, level: levelPref, color: colorPref });
     }

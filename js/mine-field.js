@@ -107,7 +107,7 @@
     render();
     stats();
     var baseMsg = '첫 칸을 누르면 지뢰가 배치됩니다. 첫 클릭(주변 8칸 포함)은 항상 안전합니다.';
-    if (noGuessOn) baseMsg += ' 🧭 추측 없는 판: 찍기 없이 논리 추론만으로 끝까지 풀 수 있는 판만 생성합니다.';
+    if (noGuessOn) baseMsg += ' 추측 없는 판: 찍기 없이 논리 추론만으로 끝까지 풀 수 있는 판만 생성합니다.';
     if (isRotated()) setMsg('고급 30×16 보드를 세로 화면에 맞게 16열 × 30행 세로 배치로 자동 회전했습니다. ' + baseMsg);
     else setMsg(baseMsg);
     syncButtons();
@@ -116,7 +116,7 @@
       // 시작 칸(가운데)과 주변 8칸을 자동으로 열어 둔 채 시작합니다 — 누구나 같은 출발점, 첫 클릭 안전 보장.
       reveal(dailyStartIdx());
       var dcfg = MODES[state.mode];
-      setMsg('📅 ' + MD.dailyTag(state.dailyKey) + ' — ' + dcfg.name + ' ' + dcfg.w + '×' + dcfg.h + '·지뢰 ' + dcfg.mines + '개 고정 판이에요. 같은 날에는 누가 풀어도 같은 지뢰 배치가 열리고, 가운데 시작 칸이 이미 열려 있어요(추측 없는 판).');
+      setMsg(MD.dailyTag(state.dailyKey) + ' — ' + dcfg.name + ' ' + dcfg.w + '×' + dcfg.h + '·지뢰 ' + dcfg.mines + '개 고정 판이에요. 같은 날에는 누가 풀어도 같은 지뢰 배치가 열리고, 가운데 시작 칸이 이미 열려 있어요(추측 없는 판).');
     }
   }
 
@@ -719,7 +719,7 @@
     setMsg(wasDaily ? ('축하합니다! ' + MD.dailyTag(state.dailyKey) + ' 지뢰찾기(' + cfg.name + ' ' + cfg.w + '×' + cfg.h + ')를 클리어했습니다 — ' + MD.fmtTime(t)) : ('축하합니다! ' + cfg.name + ' 지뢰찾기를 클리어했습니다 — ' + MD.fmtTime(t)));
     var showModal = function () {
       if (!state || state !== wonState || !state.won) return;
-      var dailyBtn = wasDaily ? [{ label: '📤 결과 공유', cls: '', onClick: function () {
+      var dailyBtn = wasDaily ? [{ label: '결과 공유', cls: '', onClick: function () {
         MD.shareDaily({ game: 'mine-field', gameName: '지뢰찾기', seed: state.seed, time: t, dateKey: state.dailyKey, extra: cfg.name + ' ' + cfg.w + '×' + cfg.h });
       } }] : [];
       MD.showOverlay(overlay, {
@@ -795,8 +795,21 @@
       if (fitH > 0) cell = Math.min(cell, fitH);
     }
     var minCell = rot ? 16 : 16;
-    // 20261226b · 모바일 터치: 칸이 너무 작으면(중급·고급 21px) 손가락으로 누르기 어려워 최소 30px까지 키우고 보드 안에서 좌우로 밀어 봅니다.
-    if (mobile && !land) cell = Math.max(cell, 30);
+    // 20261226b · 모바일 터치: 칸이 너무 작으면 손가락으로 누르기 어려워 최소 30px까지 키우고 보드 안에서 좌우로 민다.
+    // 20261230f · 모바일 세로 화면에서는 30px 하한을 두지 않고 화면 폭·높이에 맞춘 칸 크기로 줄여
+    //   고급(16열 × 30행 세로 배치)·중급(16×16) 보드 전체가 한 화면에 들어오게 합니다(엄지 바·가로 변경 안내 없음).
+    if (mobile && !land) {
+      if (rot) {
+        var rowsN = state.w; // 세로 회전: 30행
+        var tb = document.getElementById('thumbBar');
+        var tbH = 0;
+        if (tb && window.getComputedStyle(tb).display !== 'none') { var tbr = tb.getBoundingClientRect(); if (tbr.height > 0) tbH = tbr.height; }
+        var wrapTop = msWrap ? msWrap.getBoundingClientRect().top : 150;
+        var availH = (window.innerHeight || 844) - wrapTop - tbH - 6;
+        var fitH = Math.floor((availH - chrome - gap * (rowsN - 1)) / rowsN);
+        if (fitH > 0) cell = Math.min(cell, fitH);
+      }
+    }
     // 20261226b · 큰 보드 모드(데스크톱): 칸 상한 15% 확대
     var capCell = MODES[state.mode].maxCell;
     if (!mobile && !land && MD.bigBoardOn && MD.bigBoardOn()) capCell = Math.round(capCell * 1.15);
@@ -1032,8 +1045,8 @@
         holdFlagAt = Date.now();
         toggleFlag(idx);
         if (navigator.vibrate) { try { navigator.vibrate(18); } catch (e2) { /* noop */ } }
-        setMsg((state.cells[idx].flagged ? '🚩 깃발을 꽂았습니다.' : '깃발을 해제했습니다.') + ' 길게 누르기로 언제든 깃발을 꽂고 뺄 수 있어요.');
-        MD.toast(state.cells[idx].flagged ? '🚩 깃발 꽂음 (길게 누르기)' : '깃발 해제');
+        setMsg((state.cells[idx].flagged ? '깃발을 꽂았습니다.' : '깃발을 해제했습니다.') + ' 길게 누르기로 언제든 깃발을 꽂고 뺄 수 있어요.');
+        MD.toast(state.cells[idx].flagged ? '깃발 꽂음 (길게 누르기)' : '깃발 해제');
       }, 450);
     });
     msBoard.addEventListener('pointermove', function (e) {
@@ -1069,7 +1082,7 @@
     syncButtons();
     render();
     setMsg(state.flagMode ? '깃발 모드가 켜졌습니다. 칸을 누르면 깃발이 꽂히고, 다시 누르면 해제됩니다. (길게 누르기는 모드와 상관없이 깃발)' : '깃발 모드가 꺼졌습니다. 칸을 누르면 열립니다. (스마트폰은 길게 누르기, PC는 우클릭으로도 깃발)');
-    MD.toast(state.flagMode ? '🚩 깃발 모드 ON — 칸을 누르면 깃발을 꽂습니다.' : '깃발 모드 OFF — 칸을 누르면 엽니다. 길게 누르기로 깃발.');
+    MD.toast(state.flagMode ? '깃발 모드 ON — 칸을 누르면 깃발을 꽂습니다.' : '깃발 모드 OFF — 칸을 누르면 엽니다. 길게 누르기로 깃발.');
   });
   if (newBtn) newBtn.addEventListener('click', function () { if (!state) return; if (state.daily) startDaily(state.dailyKey); else newGame(state.mode); });
   if (btnBeginner) btnBeginner.addEventListener('click', function () { newGame('beginner'); MD.set('mine-field:mode', 'beginner'); });
@@ -1078,15 +1091,15 @@
   // ‘오늘의 도전’ 버튼 — 명시적으로 누르면 이미 깬 오늘의 판도 다시 엽니다.
   if (btnDaily) btnDaily.addEventListener('click', function () {
     startDaily();
-    if (MD.isDailyDone && MD.isDailyDone('mine-field')) MD.toast('📅 오늘의 도전 판을 다시 열었어요 — 같은 판으로 한 번 더 도전해 보세요.');
-    else MD.toast('📅 오늘의 도전 — ' + MD.dateLabel(MD.dateKey()) + ' 고정 판(초급 9×9)이에요.');
+    if (MD.isDailyDone && MD.isDailyDone('mine-field')) MD.toast('오늘의 도전 판을 다시 열었어요 — 같은 판으로 한 번 더 도전해 보세요.');
+    else MD.toast('오늘의 도전 — ' + MD.dateLabel(MD.dateKey()) + ' 고정 판(초급 9×9)이에요.');
   });
   if (btnHint) btnHint.addEventListener('click', showHint);
   if (optNoGuess) optNoGuess.addEventListener('click', function () {
     noGuessOn = !noGuessOn;
     MD.set('mine-field:noguess', noGuessOn ? '1' : '0');
     syncNoGuessBtn();
-    MD.toast(noGuessOn ? '🧭 추측 없는 판 ON — 첫 클릭 뒤 논리만으로 끝까지 풀 수 있는 배치만 냅니다.' : '🧭 추측 없는 판 OFF — 일반 무작위 배치로 진행합니다.');
+    MD.toast(noGuessOn ? '추측 없는 판 ON — 첫 클릭 뒤 논리만으로 끝까지 풀 수 있는 배치만 냅니다.' : '추측 없는 판 OFF — 일반 무작위 배치로 진행합니다.');
     if (state && !state.started) newGame(state.mode);
   });
   syncNoGuessBtn();
@@ -1116,7 +1129,7 @@
   var didInit = false;
   var initScene = MD.takeSceneFromQuery('mine-field');
   if (initScene) {
-    if (restoreFromObject(initScene.state)) setMsg('📌 저장한 장면을 불러왔습니다 — 이어서 풀어 보세요.');
+    if (restoreFromObject(initScene.state)) setMsg('저장한 장면을 불러왔습니다 — 이어서 풀어 보세요.');
     didInit = true;
   }
   var initShare = MD.shareQuery();
@@ -1129,13 +1142,13 @@
     newGame(shDaily ? DAILY_MODE : shMode, { seed: initShare.seed, daily: shDaily, dailyKey: shDaily ? (initShare.daily || MD.dateKey()) : null });
     var firstIdx = MD.qInt('first', 0, 100000);
     if (!shDaily && firstIdx != null && firstIdx >= 0 && firstIdx < state.cells.length) reveal(firstIdx);
-    MD.toast(shDaily ? '🔗 공유된 오늘의 도전 판으로 시작했습니다 — 같은 날 누가 풀어도 같은 판이 열려요.' : '🔗 공유된 판으로 시작했습니다 — 같은 자리를 누르면 같은 판이 열려요.');
+    MD.toast(shDaily ? '공유된 오늘의 도전 판으로 시작했습니다 — 같은 날 누가 풀어도 같은 판이 열려요.' : '공유된 판으로 시작했습니다 — 같은 자리를 누르면 같은 판이 열려요.', { lift: true })
     didInit = true;
   }
   if (!didInit && MD.qStr('resume') === '1') {
     var pm = MD.getProgressMap();
     if (pm && pm['mine-field'] && pm['mine-field'].state && restoreFromObject(pm['mine-field'].state)) {
-      MD.toast('↩ 하던 게임을 이어서 엽니다 — ' + (pm['mine-field'].note || ''));
+      MD.toast('하던 게임을 이어서 엽니다', { lift: true })
       didInit = true;
     }
   }
@@ -1145,7 +1158,7 @@
     if (savedGame && restoreFromObject(savedGame)) {
       var snote = progressInfo() ? progressInfo().note : '';
       setMsg('이어서 하기 — 자동 저장해 둔 판을 불러왔습니다' + (snote ? ' (' + snote + ')' : '') + '.');
-      MD.toast('↩ 자동 저장해 둔 판을 이어서 엽니다' + (snote ? ' — ' + snote : ''));
+      MD.toast('저장해 둔 판을 이어서 엽니다', { lift: true })
       didInit = true;
     }
   }
@@ -1157,7 +1170,7 @@
     var explicitToday = (qDaily === '1' || qDaily === 'today');
     if (initDaily && initDaily !== MD.dateKey()) {
       startDaily(initDaily);
-      MD.toast('📅 ' + MD.dateLabel(initDaily) + ' 도전 — 그날의 공용 판을 불러왔습니다.');
+      MD.toast(MD.dateLabel(initDaily) + ' 도전 — 그날의 공용 판을 불러왔습니다.', { lift: true })
     } else if (explicitToday || MD.shouldOpenDaily('mine-field')) {
       startDaily();
     } else {

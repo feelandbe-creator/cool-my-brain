@@ -873,6 +873,16 @@
     }
     return 1 + Math.floor(Math.random() * max);
   }
+  // 20261230f · 판 번호 구간(1~99,999) 정리 — 예전 버전(1~1,000,000 구간)에서 저장된 판을 이어 받으면 범위 밖 번호가 남을 수 있어,
+  //   복원할 때 범위 안 번호로 다시 맞춥니다(오늘의 도전은 그 날짜의 번호, 일반 판은 새 무작위 번호).
+  function seedInRange(n) {
+    n = Number(n);
+    return isFinite(n) && n >= 1 && n <= 99999;
+  }
+  function normalizeSeed(seed, game, daily, dailyKey) {
+    if (seedInRange(seed)) return Math.floor(Number(seed));
+    return daily ? dailyNumber(game, dailyKey) : freshSeed(game);
+  }
   // 일반 진입(저장 복원·장면·공유 링크 없음)에서 오늘의 도전을 열어도 되는지 — 이미 깼거나 그 시드를 클리어했으면 false
   function shouldOpenDaily(game, dk) {
     dk = dk || dateKey();
@@ -1024,17 +1034,21 @@
     var m = Math.max(0, Math.round(moves || 0));
     return Math.max(0, 10000 - t * 4 - m * 20);
   }
-  function toast(msg) {
+  function toast(msg, opts) {
     var el = document.getElementById('toast');
     if (!el) return;
     el.textContent = msg;
-    var dur = Math.max(2200, Math.min(4200, 1400 + String(msg || '').length * 28));
+    // 20261230f · 작게 줄인 토스트 — 자동 소멸을 짧게(약 1.5~2.4초) 하고, opts.lift 를 준 토스트(이어하기·장면/공유 판 불러오기처럼
+    //   글이 길어 두 줄이 되는 순간)는 모바일에서 엄지 조작 바를 잠시 내려 그 자리에 띄웁니다(body.toast-open) — 게임판과 상태 줄을 가리지 않게 합니다.
+    var dur = Math.max(1500, Math.min(2400, 1000 + String(msg || '').length * 22));
+    var lift = !!(opts && opts.lift);
     el.classList.remove('show');
     void el.offsetWidth;
     el.classList.add('show');
     el.dataset.hideAt = String(Date.now() + dur);
+    if (lift && document.body) document.body.classList.add('toast-open');
     clearTimeout(toast._t);
-    toast._t = setTimeout(function () { el.classList.remove('show'); }, dur);
+    toast._t = setTimeout(function () { el.classList.remove('show'); if (document.body) document.body.classList.remove('toast-open'); }, dur);
   }
   // 20261226b · 토스트 잔류 방지 감시기 — 타이머가 탭 숨김·중복 호출 등으로 늦어도 제때 사라지게 합니다.
   function sweepToasts() {
@@ -1043,7 +1057,7 @@
       var t = document.getElementById('toast');
       if (t && t.classList.contains('show')) {
         var until = Number(t.dataset.hideAt || 0);
-        if (until && now > until + 600) t.classList.remove('show');
+        if (until && now > until + 600) { t.classList.remove('show'); if (document.body) document.body.classList.remove('toast-open'); }
       }
       var b = document.getElementById('badgeToast');
       if (b && b.classList.contains('show')) {
@@ -1745,21 +1759,21 @@
       var next = !autoFoundOn();
       setAutoFound(next);
       syncSettingsUI();
-      toast(next ? '🪄 안전한 카드 자동 올리기 켜짐 — A·2 등 안전한 카드는 파운데이션으로 자동으로 올라갑니다.' : '안전한 카드 자동 올리기 꺼짐.');
+      toast(next ? '안전한 카드 자동 올리기 켜짐 — A·2 등 안전한 카드는 파운데이션으로 자동으로 올라갑니다.' : '안전한 카드 자동 올리기 꺼짐.');
     });
     var ac = document.getElementById('opt-autocomplete');
     if (ac) ac.addEventListener('click', function () {
       var next = !autoCompleteOn();
       setAutoComplete(next);
       syncSettingsUI();
-      toast(next ? '⚡ 마무리 자동 정리 켜짐 — 남은 카드를 모두 정리할 수 있게 되면 저절로 정리합니다.' : '마무리 자동 정리 꺼짐.');
+      toast(next ? '마무리 자동 정리 켜짐 — 남은 카드를 모두 정리할 수 있게 되면 저절로 정리합니다.' : '마무리 자동 정리 꺼짐.');
     });
     var fc = document.getElementById('opt-fourcolor');
     if (fc) fc.addEventListener('click', function () {
       var next = !fourColorOn();
       setFourColor(next);
       syncSettingsUI();
-      toast(next ? '🎨 4색 카드 켜짐 — ♦ 다이아는 파랑, ♣ 클럽은 초록으로 표시합니다.' : '🎨 4색 카드 꺼짐 — 기본 빨강·검정 두 색으로 표시합니다.');
+      toast(next ? '4색 카드 켜짐 — ♦ 다이아는 파랑, ♣ 클럽은 초록으로 표시합니다.' : '4색 카드 꺼짐 — 기본 빨강·검정 두 색으로 표시합니다.');
     });
     var th = document.getElementById('opt-thumbbar');
     if (th) th.addEventListener('click', function () {
@@ -1767,7 +1781,7 @@
       set('thumbbar', next ? '1' : '0');
       applyThumbBar();
       syncSettingsUI();
-      toast(next ? '📱 엄지 조작 바 켜짐 — 화면 아래 버튼을 손가락으로 바로 누를 수 있습니다.' : '📱 엄지 조작 바 꺼짐.');
+      toast(next ? '엄지 조작 바 켜짐 — 화면 아래 버튼을 손가락으로 바로 누를 수 있습니다.' : '엄지 조작 바 꺼짐.');
     });
     // 20261226b · 화면 보기 옵션: 큰 보드 모드 · 보드 줌 · 왼손잡이 모드 · 전체화면
     var bbo = document.getElementById('opt-bigboard');
@@ -1832,7 +1846,7 @@
         var m = b.getAttribute('data-ambient');
         setAmbient(m);
         syncSettingsUI();
-        toast(m === 'off' ? '집중 사운드를 껐습니다.' : (m === 'rain' ? '🌧️ 빗소리 집중 사운드를 켰습니다.' : '🔥 화이트노이즈 집중 사운드를 켰습니다.'));
+        toast(m === 'off' ? '집중 사운드를 껐습니다.' : (m === 'rain' ? '빗소리 집중 사운드를 켰습니다.' : '화이트노이즈 집중 사운드를 켰습니다.'));
       });
     });
     syncSettingsUI();
@@ -3671,7 +3685,7 @@
     out.value = buildBackupCode();
     el.querySelector('#backupCopy').addEventListener('click', function () {
       copyText(out.value).then(function (ok) {
-        toast(ok ? '📋 백업 코드를 복사했습니다 — 다른 기기의 ‘백업 코드로 복원하기’에 붙여넣어 주세요.' : '복사하지 못했어요. 코드를 길게 눌러 직접 복사해 주세요.');
+        toast(ok ? '백업 코드를 복사했습니다 — 다른 기기의 ‘백업 코드로 복원하기’에 붙여넣어 주세요.' : '복사하지 못했어요. 코드를 길게 눌러 직접 복사해 주세요.');
       });
     });
     var inp = el.querySelector('#backupIn');
@@ -3683,7 +3697,7 @@
     inp.addEventListener('input', resetPreview);
     function paintError(msg) {
       backupPending = null; prev.hidden = false; prev.classList.remove('ok'); prev.classList.add('error');
-      prev.textContent = '⚠️ ' + msg; acts.hidden = true;
+      prev.textContent = msg; acts.hidden = true;
     }
     function paintPreview(r, prefix) {
       backupPending = r.snap;
@@ -3706,8 +3720,8 @@
     el.querySelector('#backupFileSave').addEventListener('click', function () {
       var res = downloadBackupFile();
       if (res.ok) {
-        note.textContent = '💾 ' + res.name + ' 파일을 저장했습니다 — 다른 기기에서는 ‘백업 파일 불러오기’로 올려 주세요.';
-        toast('💾 백업 파일을 저장했습니다 — ' + res.name);
+        note.textContent = res.name + ' 파일을 저장했습니다 — 다른 기기에서는 ‘백업 파일 불러오기’로 올려 주세요.';
+        toast('백업 파일을 저장했습니다 — ' + res.name);
       } else { note.textContent = res.error; toast(res.error); }
     });
     // 📂 백업 파일 불러오기
@@ -3719,7 +3733,7 @@
       function handle(txt) {
         var r = parseBackupFileText(txt);
         if (!r.ok) { note.textContent = name + ' — ' + r.error; paintError(r.error); return; }
-        note.textContent = '📂 ' + name + ' 파일을 불러왔습니다 — 아래에서 ‘합치기’ 또는 ‘덮어쓰기’를 골라 주세요.';
+        note.textContent = name + ' 파일을 불러왔습니다 — 아래에서 ‘합치기’ 또는 ‘덮어쓰기’를 골라 주세요.';
         paintPreview(r, '백업 파일 확인 완료 (' + name + ')');
       }
       try {
@@ -3774,7 +3788,7 @@
       notifyStatsChanged();
       resetPreview();
       out.value = buildBackupCode();
-      toast(mode === 'merge' ? '✅ 기록을 합쳐 복원했습니다.' : '✅ 기록을 덮어쓰기로 복원했습니다.');
+      toast(mode === 'merge' ? '기록을 합쳐 복원했습니다.' : '기록을 덮어쓰기로 복원했습니다.');
       try { window.dispatchEvent(new CustomEvent('md:stats-restored')); } catch (eEv) { /* noop */ }
     }
     el.querySelector('#backupMerge').addEventListener('click', function () { applyRestore('merge'); });
@@ -3865,7 +3879,7 @@
   function shareDaily(o) {
     var text = dailyShareText(o);
     function done(ok) {
-      toast(ok ? '📋 결과를 복사했습니다 — 카톡·메시지에 붙여넣어 보내 보세요.' : '결과를 복사하지 못했어요. 아래 결과를 길게 눌러 복사해 주세요.\n' + text);
+      toast(ok ? '결과를 복사했습니다 — 카톡·메시지에 붙여넣어 보내 보세요.' : '결과를 복사하지 못했어요. 아래 결과를 길게 눌러 복사해 주세요.\n' + text);
     }
     if (isMobileLike() && typeof navigator.share === 'function') {
       try {
@@ -3910,7 +3924,7 @@
     el.setAttribute('aria-labelledby', 'calTitle');
     el.innerHTML =
       '<div class="md-modal-card cal-card">' +
-        '<button type="button" class="md-modal-close" id="calClose" aria-label="닫기">✕</button>' +
+        '<button type="button" class="md-modal-close" id="calClose" aria-label="닫기">' + icon('close', 14) + '</button>' +
         '<h3 id="calTitle">' + icon('calendarCheck', 18) + ' 지난 도전</h3>' +
         '<p class="md-modal-desc">날짜를 누르면 그날의 오늘의 도전 판이 바로 열립니다. 이미 클리어한 날짜에는 ✓가 표시돼요. 로그인 없이 이 기기 기록만으로 동작합니다.</p>' +
         '<div class="cal-games" id="calGames" role="group" aria-label="게임 선택"></div>' +
@@ -3994,7 +4008,7 @@
     if (sumEl) {
       var streak = calStreak(calGame);
       var info = dailyGameInfo(calGame);
-      sumEl.textContent = '이번 달 ' + (info ? info.name : '') + ' 클리어 ' + clearedCount + '일' + (streak > 0 ? ' · 연속 ' + streak + '일 🔥' : '') + ' — 클리어한 날짜도 다시 눌러 도전할 수 있어요.';
+      sumEl.textContent = '이번 달 ' + (info ? info.name : '') + ' 클리어 ' + clearedCount + '일' + (streak > 0 ? ' · 연속 ' + streak + '일' : '') + ' — 클리어한 날짜도 다시 눌러 도전할 수 있어요.';
     }
   }
   function selectCalGame(gid) {
@@ -4118,7 +4132,7 @@
   function shareGameLink(o) {
     var text = o && o.text ? o.text : shareTextFor(o || {});
     copyText(text).then(function (ok) {
-      toast(ok ? '🔗 이 판 링크를 복사했습니다 — 친구에게 붙여넣어 보내 보세요.' : '링크를 복사하지 못했어요.\n' + text);
+      toast(ok ? '이 판 링크를 복사했습니다 — 친구에게 붙여넣어 보내 보세요.' : '링크를 복사하지 못했어요.\n' + text);
     });
     return text;
   }
@@ -4159,7 +4173,7 @@
     var text = opts && opts.text ? opts.text : seedShareText(o);
     return shareWithApp(text, { title: 'Cool My Brain' }).then(function (how) {
       if (how === 'shared') toast('공유 창에서 카카오톡을 골라 보내 보세요.');
-      else if (how === 'copied') toast('💬 클립보드에 복사했어요 — 카카오톡 대화방에 붙여넣어 보내세요.');
+      else if (how === 'copied') toast('클립보드에 복사했어요 — 카카오톡 대화방에 붙여넣어 보내세요.');
       else if (how === 'failed') toast('공유하지 못했어요.\n' + text);
       return how;
     });
@@ -4168,7 +4182,7 @@
     o = o || {};
     var text = seedShareText(o);
     return copyText(text).then(function (ok) {
-      toast(ok ? '🔢 판 번호와 링크를 복사했습니다 — 친구에게 붙여넣어 보내 보세요.' : '복사하지 못했어요.\n' + text);
+      toast(ok ? '판 번호와 링크를 복사했습니다 — 친구에게 붙여넣어 보내 보세요.' : '복사하지 못했어요.\n' + text);
       return ok ? 'copied' : 'failed';
     });
   }
@@ -4244,7 +4258,7 @@
     try { info = sceneProvider(); } catch (e) { info = null; }
     if (!info || !info.game) { toast('지금 저장할 장면이 없어요.'); return null; }
     var item = saveScene(info.game, info);
-    toast('📌 이 장면을 저장했습니다 — 홈의 ‘막힌 장면 다시 풀기’에서 다시 도전할 수 있어요.');
+    toast('이 장면을 저장했습니다 — 홈의 ‘막힌 장면 다시 풀기’에서 다시 도전할 수 있어요.');
     try { window.dispatchEvent(new CustomEvent('md:scenes-changed')); } catch (e2) { /* noop */ }
     return item;
   }
@@ -4391,7 +4405,7 @@
     if (!info) return null;
     var parts = [], floatParts = [], kinds = [];
     if (info.newTime && info.timeDelta > 0) {
-      var tTxt = '내 최고 기록보다 ' + fmtDelta(info.timeDelta) + ' 빨라졌어요! 🔥';
+      var tTxt = '내 최고 기록보다 ' + fmtDelta(info.timeDelta) + ' 빨라졌어요!';
       parts.push(tTxt); floatParts.push(tTxt); kinds.push('time');
     }
     if (info.newScore && info.scoreDelta > 0) {
@@ -4400,7 +4414,7 @@
       kinds.push('score');
     }
     if (info.newMoves && info.movesDelta > 0) {
-      var mTxt = '이동 수 ' + info.movesDelta + '수 줄었어요! 🔥';
+      var mTxt = '이동 수 ' + info.movesDelta + '수 줄었어요!';
       parts.push(mTxt); floatParts.push(mTxt); kinds.push('moves');
     }
     if (!parts.length) return null;
@@ -4873,6 +4887,20 @@
   // 초기 적용: 큰 글씨 모드 · 테이블 테마 · 카드 뒷면 · 4색 카드 · 엄지 조작 바 · 챌린지 UI
   try { applyBigFont(); document.documentElement.dataset.tableTheme = tableTheme(); applyCardBack(); } catch (e) { /* noop */ }
   try { applyViewOptions(); } catch (eVo) { /* noop */ }
+  // 20261230f · 붙박이 헤더의 실제 높이를 --header-measured 에 재어 둡니다 — 헤더가 두 줄이 되거나 글꼴이 큰 환경에서도
+  //   앵커 이동(scroll-padding)·튜토리얼 카드 위치가 헤더에 가리지 않게 합니다. (헤더 자체 min-height 에는 쓰지 않아 되먹임이 없습니다)
+  try {
+    var __hdEl = document.querySelector('.site-header');
+    var __syncHeaderH = function () {
+      if (!__hdEl) return;
+      var hh = Math.round(__hdEl.getBoundingClientRect().height);
+      if (hh > 0) document.documentElement.style.setProperty('--header-measured', hh + 'px');
+    };
+    __syncHeaderH();
+    window.addEventListener('resize', __syncHeaderH);
+    window.addEventListener('load', __syncHeaderH);
+    if (__hdEl && window.ResizeObserver) { try { new ResizeObserver(__syncHeaderH).observe(__hdEl); } catch (eR0) { /* noop */ } }
+  } catch (eHd) { /* noop */ }
   try { applyFourColor(); applyThumbBar(); buildThumbBar(); buildLandscapeChips(); } catch (eFc) { /* noop */ }
   try { if (!(typeof TUT !== 'undefined' && TUT.active)) checkUnlocks({ silent: true }); } catch (eUnl0) { /* noop */ }
   try { if (!(typeof TUT !== 'undefined' && TUT.active)) checkBackupNudge(); } catch (eNudge) { /* noop */ }
@@ -5698,6 +5726,7 @@
     get: get, set: set, getStats: getStats, recordWin: recordWin, recordLose: recordLose,
     resetStreak: resetStreak, getRecent: getRecent, isDailyDone: isDailyDone,
     clearedSeeds: clearedSeeds, markClearedSeed: markClearedSeed, seedWasCleared: seedWasCleared, freshSeed: freshSeed, shouldOpenDaily: shouldOpenDaily,
+    seedInRange: seedInRange, normalizeSeed: normalizeSeed,
     GAME_IDS: GAME_IDS, GAME_MODES: GAME_MODES, LEGACY_MODE: LEGACY_MODE, normalizeMode: normalizeMode,
     renderGameStats: renderGameStats,
     fmtTime: fmtTime, commaNum: commaNum, calcScore: calcScore,

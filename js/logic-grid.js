@@ -539,8 +539,8 @@
           onNew: function () { newGame({ mode: modePref }); },
           onReplay: function () { if (state === wonState) replaySame(wonState); },
           extra: [
-            { label: '🖼️ 그림 도감 보기', cls: '', onClick: function () { openGallery(); } },
-            { label: '📤 결과 공유', cls: '', onClick: function () {
+            { label: '그림 도감 보기', cls: '', onClick: function () { openGallery(); } },
+            { label: '결과 공유', cls: '', onClick: function () {
               MD.shareDaily({ game: 'logic-grid', gameName: '로직 그리드', seed: wonState.seed, time: t, moves: wonState.moves, movesLabel: '칠한 횟수', dateKey: wonState.dailyKey || undefined });
             } }
           ]
@@ -906,28 +906,28 @@
   // -----------------------------------------------------------------------
   var didInit = false;
   var initScene = MD.takeSceneFromQuery('logic-grid');
-  if (initScene && restoreFromSave(initScene.state)) { setMsg('📌 저장한 장면을 불러왔습니다 — 이어서 완성해 보세요.'); didInit = true; }
+  if (initScene && restoreFromSave(initScene.state)) { setMsg('저장한 장면을 불러왔습니다 — 이어서 완성해 보세요.'); didInit = true; }
   var initShare = MD.shareQuery();
   if (!didInit && initShare.has) {
     var shMode = (initShare.mode === 'easy' || initShare.mode === 'hard' || initShare.mode === 'medium') ? initShare.mode : 'medium';
     if (initShare.mode === 'daily' || initShare.daily) startDaily(initShare.daily || MD.dateKey());
     else newGame({ mode: shMode, seed: initShare.seed });
-    MD.toast('🔗 공유된 퍼즐로 시작했습니다 — 같은 그림에 도전해 보세요.');
+    MD.toast('공유된 퍼즐로 시작했습니다 — 같은 그림에 도전해 보세요.', { lift: true })
     didInit = true;
   }
   if (!didInit && MD.qStr('resume') === '1') {
     var svR = MD.get(SAVE_KEY, null);
-    if (svR && restoreFromSave(svR)) { MD.toast('↩ 하던 퍼즐을 이어서 엽니다.'); didInit = true; }
+    if (svR && restoreFromSave(svR)) { MD.toast('하던 퍼즐을 이어서 엽니다.', { lift: true }); didInit = true; }
   }
   if (!didInit) {
     var initDaily = MD.dailyFromQuery();
-    if (initDaily) { startDaily(initDaily); if (initDaily !== MD.dateKey()) MD.toast('📅 ' + MD.dateLabel(initDaily) + ' 오늘의 퍼즐을 불러왔습니다.'); didInit = true; }
+    if (initDaily) { startDaily(initDaily); if (initDaily !== MD.dateKey()) MD.toast(MD.dateLabel(initDaily) + ' 오늘의 퍼즐을 불러왔습니다.', { lift: true }); didInit = true; }
   }
   if (!didInit) {
     var saved = MD.get(SAVE_KEY, null);
     if (saved && restoreFromSave(saved)) {
       setMsg('이어서 풀기 — 자동 저장해 둔 퍼즐을 불러왔습니다. (' + modeLabel(state) + ' · ' + MD.fmtTime(getElapsed()) + ')');
-      MD.toast('↩ 저장해 둔 퍼즐을 이어서 엽니다.');
+      MD.toast('저장해 둔 퍼즐을 이어서 엽니다.', { lift: true })
     } else {
       newGame({ mode: modePref });
     }

@@ -258,7 +258,7 @@
   function restoreFromObject(o) {
     if (!o || typeof o !== 'object' || !Array.isArray(o.tab) || o.tab.length !== 8 || !Array.isArray(o.free) || !Array.isArray(o.found)) return false;
     function mk(c) { return c ? { id: c.r + '-' + c.s, r: c.r, s: c.s } : null; }
-    deal(o.seed >>> 0, !!o.daily, o.dailyKey || null);
+    deal(MD.normalizeSeed(o.seed, 'free-cells', !!o.daily, o.dailyKey || null), !!o.daily, o.dailyKey || null); // 20261230f · 예전 구간(1~1,000,000) 저장 판 번호를 1~99,999 안으로 맞춤
     state.tab = o.tab.map(function (col) { return (col || []).map(mk); });
     state.free = o.free.map(mk);
     state.found = o.found.slice(0, 4).map(function (x) { return x || 0; });
@@ -639,7 +639,7 @@
       MD.sound('place');
       if (allFound()) { clearInterval(autoTimer); autoTimer = null; win(); return; }
       render();
-      setMsg('🪄 ' + MD.cardText(best.card) + ' 카드를 파운데이션으로 자동으로 올렸습니다.');
+      setMsg(MD.cardText(best.card) + ' 카드를 파운데이션으로 자동으로 올렸습니다.');
       if (MD.autoFoundComboFx) MD.autoFoundComboFx(best.card.s);
       persistSave();
     }, MD.AUTO_STEP_MS || 180);
@@ -1218,20 +1218,20 @@
   var didInit = false;
   var initScene = MD.takeSceneFromQuery('free-cells');
   if (initScene) {
-    if (restoreFromObject(initScene.state)) SD_MSG('📌 저장한 장면을 불러왔습니다 — 이어서 풀어 보세요.');
+    if (restoreFromObject(initScene.state)) SD_MSG('저장한 장면을 불러왔습니다 — 이어서 풀어 보세요.');
     didInit = true;
   }
   var initShare = MD.shareQuery();
   if (!didInit && initShare.has) {
     var shDaily = (initShare.mode === 'daily') || !!initShare.daily;
     deal(initShare.seed, shDaily, initShare.daily || (shDaily ? MD.dateKey() : null));
-    if (typeof MD.toast === 'function') MD.toast('🔗 공유된 판으로 시작했습니다 — 같은 번호의 판에 도전해 보세요.');
+    if (typeof MD.toast === 'function') MD.toast('공유된 판으로 시작했습니다 — 같은 번호의 판에 도전해 보세요.', { lift: true })
     didInit = true;
   }
   if (!didInit && MD.qStr('resume') === '1') {
     var pm = MD.getProgressMap();
     if (pm && pm['free-cells'] && pm['free-cells'].state && restoreFromObject(pm['free-cells'].state)) {
-      MD.toast('↩ 하던 게임을 이어서 엽니다 — ' + (pm['free-cells'].note || ''));
+      MD.toast('하던 게임을 이어서 엽니다', { lift: true })
       didInit = true;
     }
   }
@@ -1241,7 +1241,7 @@
     if (savedGame && restoreFromObject(savedGame)) {
       var snote = progressInfo() ? progressInfo().note : '';
       setMsg('이어서 하기 — 자동 저장해 둔 판을 불러왔습니다' + (snote ? ' (' + snote + ')' : '') + '.');
-      MD.toast('↩ 자동 저장해 둔 판을 이어서 엽니다' + (snote ? ' — ' + snote : ''));
+      MD.toast('저장해 둔 판을 이어서 엽니다', { lift: true })
       didInit = true;
     }
   }
@@ -1249,7 +1249,7 @@
     var initDaily = MD.dailyFromQuery();
     if (initDaily && initDaily !== MD.dateKey()) {
       deal(MD.dailyNumber('free-cells', initDaily), true, initDaily);
-      MD.toast('📅 ' + MD.dateLabel(initDaily) + ' 도전 — 그날의 공용 판을 불러왔습니다.');
+      MD.toast(MD.dateLabel(initDaily) + ' 도전 — 그날의 공용 판을 불러왔습니다.', { lift: true })
     } else if (MD.shouldOpenDaily('free-cells')) {
       deal(MD.dailyNumber('free-cells'), true);
     } else {

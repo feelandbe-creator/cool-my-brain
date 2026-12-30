@@ -279,7 +279,7 @@
     if (!o || typeof o !== 'object' || !Array.isArray(o.tab) || o.tab.length !== 7 || !Array.isArray(o.stock) || !Array.isArray(o.waste) || !Array.isArray(o.found)) return false;
     function mk(c, forceDown) { return c ? { id: c.r + '-' + c.s, r: c.r, s: c.s, faceUp: forceDown ? false : (c.faceUp !== false) } : null; }
     drawPref = o.drawMode === 3 ? 3 : 1;
-    deal(o.seed >>> 0, !!o.daily, o.dailyKey || null);
+    deal(MD.normalizeSeed(o.seed, 'klondike', !!o.daily, o.dailyKey || null), !!o.daily, o.dailyKey || null); // 20261230f · 예전 구간 저장 판 번호 정리
     state.tab = o.tab.map(function (col) { return (col || []).map(function (c) { return mk(c); }); });
     state.stock = o.stock.map(function (c) { return mk(c, true); });
     state.waste = o.waste.map(function (c) { return mk(c); });
@@ -722,7 +722,7 @@
       MD.sound('place');
       if (state.found[0] === 13 && state.found[1] === 13 && state.found[2] === 13 && state.found[3] === 13) { clearInterval(autoTimer); autoTimer = null; win(); return; }
       render();
-      setMsg('🪄 ' + MD.cardText(best.card) + ' 카드를 파운데이션으로 자동으로 올렸습니다.');
+      setMsg(MD.cardText(best.card) + ' 카드를 파운데이션으로 자동으로 올렸습니다.');
       if (MD.autoFoundComboFx) MD.autoFoundComboFx(best.card.s);
       persistSave();
     }, MD.AUTO_STEP_MS || 180);
@@ -1369,7 +1369,7 @@
   var didInit = false;
   var initScene = MD.takeSceneFromQuery('klondike');
   if (initScene) {
-    if (restoreFromObject(initScene.state)) setMsg('📌 저장한 장면을 불러왔습니다 — 이어서 풀어 보세요.');
+    if (restoreFromObject(initScene.state)) setMsg('저장한 장면을 불러왔습니다 — 이어서 풀어 보세요.');
     didInit = true;
   }
   var initShare = MD.shareQuery();
@@ -1378,13 +1378,13 @@
     drawPref = shDraw;
     var shDailyK = (initShare.mode === 'daily') || !!initShare.daily;
     deal(initShare.seed, shDailyK, initShare.daily || (shDailyK ? MD.dateKey() : null));
-    MD.toast('🔗 공유된 판으로 시작했습니다 — 같은 번호의 판에 도전해 보세요.');
+    MD.toast('공유된 판으로 시작했습니다 — 같은 번호의 판에 도전해 보세요.', { lift: true })
     didInit = true;
   }
   if (!didInit && MD.qStr('resume') === '1') {
     var pm = MD.getProgressMap();
     if (pm && pm.klondike && pm.klondike.state && restoreFromObject(pm.klondike.state)) {
-      MD.toast('↩ 하던 게임을 이어서 엽니다 — ' + (pm.klondike.note || ''));
+      MD.toast('하던 게임을 이어서 엽니다', { lift: true })
       didInit = true;
     }
   }
@@ -1394,7 +1394,7 @@
     if (savedGame && restoreFromObject(savedGame)) {
       var snote = progressInfo() ? progressInfo().note : '';
       setMsg('이어서 하기 — 자동 저장해 둔 판을 불러왔습니다' + (snote ? ' (' + snote + ')' : '') + '.');
-      MD.toast('↩ 자동 저장해 둔 판을 이어서 엽니다' + (snote ? ' — ' + snote : ''));
+      MD.toast('저장해 둔 판을 이어서 엽니다', { lift: true })
       didInit = true;
     }
   }
@@ -1402,7 +1402,7 @@
     var initDaily = MD.dailyFromQuery();
     if (initDaily && initDaily !== MD.dateKey()) {
       deal(MD.dailyNumber('klondike', initDaily), true, initDaily);
-      MD.toast('📅 ' + MD.dateLabel(initDaily) + ' 도전 — 그날의 공용 판을 불러왔습니다.');
+      MD.toast(MD.dateLabel(initDaily) + ' 도전 — 그날의 공용 판을 불러왔습니다.', { lift: true })
     } else if (MD.shouldOpenDaily('klondike')) {
       deal(MD.dailyNumber('klondike'), true);
     } else {

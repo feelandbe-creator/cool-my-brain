@@ -7,7 +7,7 @@
 // =========================================================================
 'use strict';
 
-const VERSION = '20261230e';
+const VERSION = '20261230f';
 const CACHE_PREFIX = 'minddeck-static-';
 const CACHE_NAME = CACHE_PREFIX + VERSION;
 
@@ -31,33 +31,34 @@ const PRECACHE = [
   'memory.html',
   'daily-puzzle.html',
   'guides.html',
-  'manifest.json',
-  'assets/styles.css',
-  'assets/site.js',
-  'assets/games-common.js',
-  'assets/favicon.svg',
+  'manifest.json?v=20261230f',
+  'assets/styles.css?v=20261230f',
+  'assets/site.js?v=20261230f',
+  'assets/games-common.js?v=20261230f',
+  'assets/favicon.svg?v=20261230f',
+  'assets/apple-touch-icon.png?v=20261230f',
+  'js/free-cells.js?v=20261230f',
+  'js/klondike.js?v=20261230f',
+  'js/spider.js?v=20261230f',
+  'js/sudoku.js?v=20261230f',
+  'js/mine-field-pool.js?v=20261230f',
+  'js/mine-field.js?v=20261230f',
+  'js/mahjong.js?v=20261230f',
+  'js/shisensho.js?v=20261230f',
+  'js/gomoku.js?v=20261230f',
+  'js/pyramid.js?v=20261230f',
+  'js/sum-island.js?v=20261230f',
+  'js/sum-island-puzzles.js?v=20261230f',
+  'js/memory.js?v=20261230f',
+  'js/logic-grid.js?v=20261230f',
+  'js/home.js?v=20261230f',
+  'js/daily-puzzle.js?v=20261230f',
+  'js/guides.js?v=20261230f',
   'assets/icon-192.png',
   'assets/icon-512.png',
-  'assets/apple-touch-icon.png',
   'assets/og-cover.png',
   'assets/card-back-gwimyeonwa.svg',
-  'js/free-cells.js',
-  'js/klondike.js',
-  'js/spider.js',
-  'js/sudoku.js',
-  'js/mine-field-pool.js',
-  'js/mine-field.js',
-  'js/mahjong.js',
-  'js/shisensho.js',
-  'js/gomoku.js',
-  'js/pyramid.js',
-  'js/sum-island.js',
-  'js/sum-island-puzzles.js',
-  'js/memory.js',
-  'js/logic-grid.js',
-  'js/home.js',
-  'js/daily-puzzle.js',
-  'js/guides.js'
+  'assets/favicon.svg'
 ];
 
 self.addEventListener('install', (event) => {
@@ -105,8 +106,9 @@ self.addEventListener('fetch', (event) => {
   }
 
   // 정적 자산: 캐시 우선 + 백그라운드 갱신
+  //   20261230f · 요청 주소 그대로(?v=버전 포함) 찾습니다 — 버전이 다른 옛 CSS·JS 가 섞여 나오지 않게.
   event.respondWith(
-    caches.match(req, { ignoreSearch: true }).then((cached) => {
+    caches.match(req).then((cached) => {
       const network = fetch(req)
         .then((res) => {
           if (res && res.ok) {

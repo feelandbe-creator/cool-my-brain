@@ -15,7 +15,7 @@ BRAND = "Cool My Brain"
 SLOGAN = "뇌를 위한 건강한 휴식"
 HOME_H1 = "뇌가 좋아하는 똑똑한 쉼표"
 SITE = "https://feelandbe-creator.github.io/cool-my-brain/"
-VERSION = "20261230e"
+VERSION = "20261230f"
 MAIL = "j2doc@naver.com"
 MAIL_SUBJECT = quote(BRAND + " 문의")
 OG_IMAGE = SITE + "assets/og-cover.png"
@@ -236,7 +236,7 @@ def plain_ui(text):
 STAT_MODES = {
     "free-cells": [("standard", "기본"), ("daily", "오늘의 도전")],
     "klondike": [("1", "1장"), ("3", "3장")],
-    "spider": [("1", "1무늬"), ("2", "2무늬"), ("4", "4무늬")],
+    "spider": [("1", "한 종류"), ("2", "두 종류"), ("4", "네 종류")],
     "sudoku": [("easy", "쉬움"), ("medium", "보통"), ("hard", "어려움")],
 
     "sum-island": [("easy", "입문 5×5"), ("medium", "보통 7×7"), ("hard", "어려움 9×9"), ("daily", "오늘의 도전")],
@@ -933,7 +933,7 @@ GUIDE["mine-field"] = [
 <ul class="tip-list">
   <li><b>초급</b> — 9×9, 지뢰 10개. 처음 시작하기 좋습니다.</li>
   <li><b>중급</b> — 16×16, 지뢰 40개. 추리의 재미가 본격적으로 살아납니다.</li>
-  <li><b>고급</b> — 30×16, 지뢰 99개. 넓은 보드에서 긴 추리와 집중력을 요구합니다. 모바일(폭 720px 이하)이나 세로 화면에서는 가로로 잘리지 않도록 자동으로 <b>16열 × 30행 세로 배치</b>로 회전해 보여 줍니다.</li>
+  <li><b>고급</b> — 30×16, 지뢰 99개. 넓은 보드에서 긴 추리와 집중력을 요구합니다. 모바일 세로 화면(폭 720px 이하)에서는 <b>16열 × 30행 세로 배치</b>로 회전하고 칸 크기를 화면 폭·높이에 맞춰 줄여 한 화면에 보드 전체가 들어옵니다. 가로 화면·PC에서는 30×16 그대로 보입니다.</li>
 </ul>
 """),
     ("🎯", "공략 팁", """
@@ -963,7 +963,7 @@ FAQ["mine-field"] = [
     ("깃발 모드는 무엇인가요?", "스마트폰처럼 오른쪽 클릭이 어려운 기기를 위한 기능입니다. ‘🚩 깃발 모드’를 켜면 칸을 누를 때 깃발이 꽂히고 다시 누르면 해제됩니다. 게임을 새로 시작해도 깃발 모드 설정은 유지됩니다."),
     ("남은 지뢰 수가 −로 표시될 수 있나요?", "깃발을 지뢰 개수보다 많이 꽂으면 음수가 표시됩니다. 깃발은 추측을 돕기 위한 표시일 뿐이므로, 잘못 꽂은 깃발은 다시 눌러 해제하면 됩니다."),
     ("숫자 칸을 두 번 누르면 어떻게 되나요?", "주변에 꽂힌 깃발의 수가 그 숫자와 정확히 같으면, 깃발이 없는 주변 칸들을 한 번에 열어 줍니다. 이를 ‘동시 열기’라고 합니다. 깃발이 틀린 곳에 꽂혀 있었다면 지뢰를 밟을 수 있으니 주의하세요."),
-    ("고급 난이도는 화면이 작은 기기에서도 되나요?", "네. 고급(30×16) 보드는 화면 폭이 좁은 모바일·세로 화면에서 가로로 잘리지 않도록 16열 × 30행 세로 배치로 자동 회전해 보여 줍니다. 가로 화면·PC에서는 30×16 그대로 보이고, 가로로 스크롤할 수도 있습니다."),
+    ("고급 난이도는 화면이 작은 기기에서도 되나요?", "네. 고급(30×16) 보드는 모바일 세로 화면(폭 720px 이하)에서는 16열 × 30행 세로 배치로 자동 회전하고, 칸 크기를 화면 폭·높이에 맞춰 줄여 한 화면에 보드 전체가 들어옵니다. 가로 화면·PC에서는 30×16 그대로 보입니다."),
     ("기록은 어디에 저장되나요?", "승리 횟수와 난이도별 최고 기록이 브라우저의 로컬 저장소에 저장됩니다. 서버로 전송되지 않으며 브라우저 데이터를 지우면 사라집니다. 다만 게임 화면의 ‘⚙️ 화면·테마’ 설정 안 ‘기록 백업·복원’에서 받은 기록 백업 코드를 저장해 두셨다면 언제든 복원할 수 있습니다."),
     ("힌트 버튼은 어떤 칸을 알려 주나요?", "‘💡 힌트’를 누르면 ① 살펴볼 자리(칸 강조) → ② 풀이 근거(주변 숫자와 깃발, 남은 지뢰 수를 따져 안전이나 지뢰가 확정된 근거) → ③ 바로 놓기(안전이면 그 칸을 바로 열고, 지뢰면 깃발을 바로 꽂아요) 순서로 말풍선의 ‘다음 단계’ 버튼과 함께 단계별로 안내합니다. 첫 클릭 전에는 ‘첫 클릭은 항상 안전해요’를 안내합니다."),
     ("추측 없는 판은 추측 없이 풀리나요?", "추측 없는 판을 켜면 첫 클릭 안전 구역(첫 클릭 칸과 주변 8칸)을 피해 지뢰를 배치하고, 숫자만으로 끝까지 풀 수 있는지 계산으로 확인한 판만 냅니다. 빠른 탐색에서 좋은 배치를 찾지 못하면 미리 만들어 검증해 둔 무추측 배치 풀(대칭 변환으로 클릭한 칸에 맞춤)에서 가져오므로, 일반 무작위 판으로 넘어가지 않고 추측 없는 판으로 시작합니다."),
@@ -1544,7 +1544,8 @@ PLAY["spider"] = f"""
           <button type="button" class="btn small icon-btn sound-toggle" id="btn-sound" aria-pressed="true" aria-label="효과음 끄기" title="효과음 끄기">{ui('soundOn', 16)}</button>
         </div>
         <div class="toolbar-group tb-extra">
-          <div class="seg" role="group" aria-label="난이도 (카드 종류 수)">
+          <span class="seg-cap" id="spiderSuitCap">종류 수</span>
+          <div class="seg" role="group" aria-labelledby="spiderSuitCap" aria-label="종류 수 (난이도)">
             <button type="button" class="seg-btn" id="btn-suit1" aria-pressed="true">한 종류 쉬움</button>
             <button type="button" class="seg-btn" id="btn-suit2" aria-pressed="false">두 종류 보통</button>
             <button type="button" class="seg-btn" id="btn-suit4" aria-pressed="false">네 종류 어려움</button>
@@ -1569,6 +1570,37 @@ PLAY["spider"] = f"""
 {BOARD_CARD.format(cls='spider')}
       <div class="status-line"><span class="hint-msg" id="status-msg"></span><span class="status-stats" id="statusStats"></span></div>"""
 
+# 20261230f · 스도쿠 보드 골격 — 첫 화면에서 빈 곳이 보이지 않도록 9×9 빈 격자와 숫자 패드를 HTML 에 미리 그립니다.
+def _sudoku_skeleton_cells():
+    out = []
+    for i in range(81):
+        r, c = divmod(i, 9)
+        cls = ["s-cell"]
+        if c % 3 == 2 and c != 8:
+            cls.append("b-right")
+        if r % 3 == 2 and r != 8:
+            cls.append("b-bottom")
+        if c == 8:
+            cls.append("no-right")
+        if r == 8:
+            cls.append("no-bottom")
+        out.append(f'<button type="button" class="{" ".join(cls)}" data-i="{i}" aria-label="행 {r + 1} 열 {c + 1}, 빈칸"></button>')
+    return "".join(out)
+
+
+def _sudoku_skeleton_pad():
+    out = []
+    for n in range(1, 10):
+        out.append(f'<button type="button" class="numpad-btn" data-n="{n}" aria-label="숫자 {n} 입력"><span>{n}</span><small>남은 9</small></button>')
+    out.append('<button type="button" class="numpad-btn erase" data-erase="1" aria-label="지우기">'
+               '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+               '<path d="M9 4h10a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H9l-6-8 6-8Z"/><path d="m12 9 5 6M17 9l-5 6"/></svg>지우기</button>')
+    return "".join(out)
+
+
+SUDOKU_SKELETON_CELLS = _sudoku_skeleton_cells()
+SUDOKU_SKELETON_PAD = _sudoku_skeleton_pad()
+
 PLAY["sudoku"] = f"""
       <div class="game-toolbar">
         <div class="toolbar-group tb-primary">
@@ -1590,13 +1622,13 @@ PLAY["sudoku"] = f"""
       {SETTINGS_POP}
       <div class="sudoku-layout">
         <div class="sudoku-board-card">
-          <div class="sudoku-grid" id="sudokuGrid" role="grid" aria-label="스도쿠 퍼즐"></div>
+          <div class="sudoku-grid is-skeleton" id="sudokuGrid" role="grid" aria-label="스도쿠 퍼즐" aria-busy="true">{SUDOKU_SKELETON_CELLS}</div>
           <div class="game-overlay" id="overlay" hidden></div>
         </div>
         <aside class="sudoku-side" aria-label="숫자 입력과 도구">
           <div class="sudoku-panel">
-            <h3>숫자 입력</h3>
-            <div class="numpad" id="numpad"></div>
+            <h3 class="np-head">큰 숫자 키패드 <span class="np-hint-note">막히면 힌트 — 한국어로 차근차근 설명해 드려요</span></h3>
+            <div class="numpad" id="numpad">{SUDOKU_SKELETON_PAD}</div>
             <div class="tool-toggle-row">
               <button type="button" class="toggle-btn gold" id="btn-memo" aria-pressed="false">{ui('pencil', 14)} 메모<span class="tb-hide"> (연필)</span></button>
               <button type="button" class="toggle-btn" id="btn-mistake" aria-pressed="true">{ui('check', 14)} 실수 체크</button>
@@ -1680,7 +1712,8 @@ PLAY["mahjong"] = f"""
         {MORE_BTN}
         <div class="toolbar-group tb-extra">
           <button type="button" class="btn small" id="btn-shuffle">{ui('shuffle', 14)} 섞기</button>
-          <div class="seg" role="group" aria-label="레이아웃">
+          <span class="seg-cap" id="mahjongLayCap">배치</span>
+          <div class="seg" role="group" aria-labelledby="mahjongLayCap" aria-label="배치">
             <button type="button" class="seg-btn" id="btn-lay-turtle" aria-pressed="true">거북이</button>
             <button type="button" class="seg-btn" id="btn-lay-fortress" aria-pressed="false">성</button>
             <button type="button" class="seg-btn" id="btn-lay-pyramid" aria-pressed="false">피라미드</button>
@@ -1758,7 +1791,7 @@ PLAY["shisensho"] = f"""
         <div class="ss-pickbar" id="ssPickBar" hidden aria-live="polite">
           <span class="spb-chip" id="ssPickChip" aria-hidden="true"></span>
           <span class="spb-txt"><b id="ssPickName">선택한 패</b><small>같은 패 한 장을 고르세요</small></span>
-          <button type="button" class="spb-x" id="ssPickCancel" aria-label="선택 취소">✕</button>
+          <button type="button" class="spb-x" id="ssPickCancel" aria-label="선택 취소">{ui('close', 15)}</button>
         </div>
         <div class="ss-scroll" id="ssScroll">
           <div class="ss-board" id="ssBoard" role="group" aria-label="사천성 패판">
@@ -2144,10 +2177,15 @@ for _k in list(PLAY.keys()):
     PLAY[_k] = _restructure_toolbar(PLAY[_k])
 
 
+# 20261230f · 게임마다 다른 의미의 고르기 줄을 전적표 머리말에서 구분합니다(마작=배치, 스파이더=종류 수, 나머지=난이도)
+STAT_HEAD = {"mahjong": "배치", "spider": "종류 수"}
+
+
 def game_stats_block(gid):
     """게임 페이지 — 게임판(#status-msg) 아래 · 접힌 규칙/FAQ 위의 컴팩트 전적 블록."""
     g = GAME_BY_ID[gid]
     title_html = g["title"]
+    stat_head = STAT_HEAD.get(gid, "난이도")
     rows = []
     for mid, mname in STAT_MODES[gid]:
         rows.append(f"""<div class="gs-row" data-gs-row="{mid}">
@@ -2163,7 +2201,7 @@ def game_stats_block(gid):
           <span class="gs-total" data-gs-total>오늘 0승 · 누적 0승</span>
         </div>
         <div class="gs-table">
-          <div class="gs-row gs-row-head" aria-hidden="true"><span>난이도</span><span>오늘</span><span>누적</span></div>
+          <div class="gs-row gs-row-head" aria-hidden="true"><span>{stat_head}</span><span>오늘</span><span>누적</span></div>
           {rows_html}
         </div>
         <div class="gs-brain" data-gs-brain aria-label="플레이 점수와 티어"></div>
@@ -3024,13 +3062,14 @@ def build_home():
               <span class="ud-arrow" aria-hidden="true">{ui('next', 14)}</span>
             </summary>
             <ul class="update-list">
+              <li><b>2026-12-30</b><span>첫인상·모바일 완성도 손질 — 카드 뒷면 기본값을 쪽빛 네이비 ‘클래식 네이비’로 통일하고, 오목도 테이블 테마 7종(솔숲·바다·눈 덮인 산·한옥 마당·밤하늘·미니멀 화이트·단풍)을 모두 따르게 했어요. 저장해 둔 판을 이어 여는 안내 토스트는 화면 아래에 작게 잠깐 떴다 사라지고(모바일에서는 엄지 조작 바를 잠시 내려 게임판을 가리지 않아요), 스도쿠는 빈 9×9 격자와 숫자 패드를 먼저 보여 준 뒤 퍼즐을 채워요. 모바일 지뢰찾기 고급(16열 × 30행 회전)은 칸을 화면에 맞춰 줄여 한 화면에 통째로 들어오고, 저장해 둔 옛 판 번호도 1~99,999 안으로 맞춰 보여요.</span></li>
               <li><b>2026-12-29</b><span>표시·이름 다듬기 — 오목 마지막 착수는 브랜드 청록색 고리, 5목 완성은 청록색 선과 쉼표 마커로, 사천성 연결 빔도 브랜드 청록색으로 바꿨어요. 테이블 테마 이름을 솔숲·한옥 마당·바다·단풍·밤하늘·눈 덮인 산·미니멀 화이트로 통일하고, 판 번호는 1~99,999의 자체 시드로 정리했어요.</span></li>
               <li><b>2026-12-29</b><span>표시명 통일 — 12종 게임 이름을 한국어 이름과 짧은 부제로 통일했어요(예: 프리셀 <em>(빈칸 카드 옮기기)</em>, 스도쿠 <em>(숫자 채우기)</em>, 기억력 카드 <em>(뒤집어 짝 찾기)</em>). 영어 이름 병기는 쓰지 않고, 홈 목록·게임 제목·설명·공략까지 같은 이름으로 맞췄어요.</span></li>
               <li><b>2026-12-29</b><span>이름·주소 정리 — 크로스 섬은 <code>sum-island.html</code>, 로직 그리드는 <code>logic-grid.html</code>, 지뢰찾기는 <code>mine-field.html</code>, 프리셀은 <code>free-cells.html</code>로 주소를 다듬고 게임 이름은 한글만 쓰도록 정리했어요. 크로스 섬·로직 그리드·지뢰찾기·프리셀은 새 주소와 새 기록으로 시작하며, 지뢰찾기 화면도 자체 디자인(레이더 아이콘·소프트 타일)으로 새로 꾸몄어요.</span></li>
               <li><b>2026-12-28</b><span>전면 점검 반영 — 탭 제목·상단 부제·소개·업데이트 소식의 대표 슬로건을 ‘뇌를 위한 건강한 휴식’으로 하나로 맞추고, 홈 제목의 ‘뇌가 좋아하는 똑똑한 쉼표’는 홈 전용 표현으로 남겼어요. 크로스 섬 퍼즐 뱅크를 새로 준비해 모든 퍼즐의 정답이 하나뿐임을 확인했고, 힌트는 확정된 칸만 정답을 알려 주며 후보가 여럿이면 후보만 좁혀 안내해요. 로직 그리드 힌트는 칠할 칸과 X 칸을 다른 색으로 구분하고, 스파이더·클론다이크·지뢰찾기·오목 등 자잘한 불편도 함께 고쳤어요.</span></li>
               <li><b>2026-12-28</b><span>브랜드·문구 새 단장 — 사이트 이름을 ‘Cool My Brain’, 슬로건을 ‘뇌를 위한 건강한 휴식’으로 바꾸고 홈 제목은 ‘뇌가 좋아하는 똑똑한 쉼표’로, 홈 부제와 소개 문구도 새로 다듬었어요. 게임에 들어가면 멈췄던 판을 자동으로 이어서 엽니다.</span></li>
               <li><b>2026-12-26</b><span>새 게임 — <b>크로스 섬</b>과 <b>기억력 카드</b>를 새로 넣었어요. 크로스 섬은 입문 5×5·보통 7×7·어려움 9×9(유일해·논리 풀이 검증), 기억력 카드는 쉬움 4×3·보통 4×4·어려움 6×4이며 둘 다 단계별 풀이 힌트 (3단계)·배우기 튜토리얼·오늘의 도전·자동 저장을 갖췄어요.</span></li>
-              <li><b>2026-12-26</b><span>뮤즈 점검 반영 — 힌트 안내를 보드 아래 안내바로 내리고 토스트를 화면 위로 옮겨 게임판을 가리지 않게 했어요. 문구·조사(을/를·이/가) 전수 교정, 스파이더 힌트 품질 개선, 피라미드 수 세기 정확성 점검, 스도쿠 ‘지우기’ 중복 정리, 모바일 지뢰찾기·사천성 칸 확대(줌·가로 스크롤), 큰 보드 모드(기본 켜짐)·보드 줌·전체화면·왼손잡이 모드, 판 번호·카카오톡 공유 버튼, 12종 ‘배우기’ 초보자 눈높이 개편을 담았어요.</span></li>
+              <li><b>2026-12-26</b><span>뮤즈 점검 반영 — 힌트 안내를 보드 아래 안내바로 내리고 토스트는 화면 아래에 작게 띄워 게임판을 가리지 않게 했어요. 문구·조사(을/를·이/가) 전수 교정, 스파이더 힌트 품질 개선, 피라미드 수 세기 정확성 점검, 스도쿠 ‘지우기’ 중복 정리, 모바일 지뢰찾기·사천성 칸 확대(줌·가로 스크롤), 큰 보드 모드(기본 켜짐)·보드 줌·전체화면·왼손잡이 모드, 판 번호·카카오톡 공유 버튼, 12종 ‘배우기’ 초보자 눈높이 개편을 담았어요.</span></li>
               <li><b>2026-12-25</b><span>도파민 보상 4종 — 🧠 플레이 점수·티어 승급(브론즈→실버→골드→플래티넘→마스터), 승리·연속 달성으로 여는 카드 뒷면·보드 테마 12종 해금, 로직 그리드 완성 그림 도감(106종), 직전 기록을 넘어서면 ‘신기록 갱신!’ 쉼표 배지·보드 반짝임·실시간 페이스 비교까지 더했어요. 기록 백업에 플레이 점수·해금 테마·도감을 모두 담고, 백업 파일(.json) 저장·불러오기도 추가했어요.</span></li>
               <li><b>2026-12-25</b><span>문구 다듬기 — 홈 태그라인을 새 문구로 바꾸고, 사이트 곳곳의 안내 문구를 더 쉽고 간단하게 다듬었어요. 휴대폰 가로 화면에서도 공략·소개·문의·개인정보 페이지를 그대로 볼 수 있어요.</span></li>
               <li><b>2026-12-24</b><span>도파민 업그레이드 — 승리 빛꽃·팡파레, 콤보 음정 상승·플로팅 점수(+스도쿠 숫자 9칸 완성 반짝임·‘숫자 N 완성!’ 배지), 연속 달성(스트릭)·배지 12종, 새 최고 기록 강조·‘아깝다’ 격려, 선택형 무힌트 챌린지·3분 타임어택.</span></li>
@@ -3118,9 +3157,29 @@ def build_about():
               <li>브라우저 메뉴의 ‘홈 화면에 추가’를 고르면 앱처럼 열 수 있어요.</li>
             </ol>
 
+            <h2 id="license">라이선스 · 출처 고지</h2>
+            <p>이 사이트는 외부 게임 라이브러리·글꼴 파일·이미지를 불러오지 않으며, <b>사이트 실행에 필요한 외부 라이브러리는 0종</b>입니다. 사용한 공개 알고리즘과 개발 도구는 아래와 같습니다.</p>
+            <div class="license-table-scroll" tabindex="0" role="region" aria-label="라이선스 · 출처 고지 표">
+            <table class="license-table">
+              <thead><tr><th scope="col">이름</th><th scope="col">버전</th><th scope="col">출처</th><th scope="col">라이선스</th><th scope="col">고지 위치</th></tr></thead>
+              <tbody>
+                <tr><td>Mulberry32 (난수 섞기 알고리즘)</td><td>공개 알고리즘(참고 구현: bryc/code PRNGs.md)</td><td><a href="https://github.com/bryc/code/blob/master/jshash/PRNGs.md#mulberry32">bryc/code · PRNGs.md</a></td><td>참고 구현 Public domain 표기 · 사이트는 상수와 연산 구조만 같은 자체 코드</td><td>이 절 · <code>CREDITS_AND_RIGHTS.md</code></td></tr>
+                <tr><td>Web Audio API</td><td>브라우저 내장 표준 API</td><td>W3C Web Audio 표준(브라우저가 제공)</td><td>라이브러리 아님(브라우저 내장 API)</td><td>이 절 · <code>assets/games-common.js</code> 소리 합성</td></tr>
+                <tr><td>글꼴</td><td>파일 배포 없음</td><td>기기 시스템 글꼴 스택(Pretendard · Apple SD Gothic Neo · Noto Sans KR · Malgun Gothic 등 이름만 지정)</td><td>해당 없음 — 사이트는 어떤 글꼴 파일도 배포·내려받지 않음</td><td>이 절 · <code>assets/styles.css</code> <code>--font</code></td></tr>
+                <tr><td>Playwright</td><td>개발·검증용(배포 파일에 없음)</td><td>playwright.dev</td><td>Apache-2.0</td><td>이 절 · <code>README.md</code> 검증 절</td></tr>
+                <tr><td>Pillow</td><td>개발용 이미지 도구(로컬만 · 배포 파일에 없음)</td><td>python-pillow.org</td><td>HPND</td><td>이 절 · <code>tools/make_icons.py</code> · <code>tools/make_og.py</code></td></tr>
+                <tr><td>GitHub Pages</td><td>정적 호스팅</td><td>github.com</td><td>GitHub 서비스 약관</td><td>이 절 · <code>README.md</code> 배포 절</td></tr>
+              </tbody>
+            </table>
+            </div>
+            <p>사이트의 코드·그래픽·문구·효과음은 자체 작성이며, 자산마다의 제작 방식·제작일·원본 경로는 <code>docs/asset-provenance.md</code>와 <code>CREDITS_AND_RIGHTS.md</code>에 기록했습니다.</p>
+
+            <h2 id="trademark">상표 안내</h2>
+            <p>‘Cool My Brain’은 이 사이트의 이름입니다. 페이지 안내에 쓰인 카카오톡 · Chrome · Safari · Edge · Firefox · Google · GitHub · Cloudflare 같은 이름은 기능(공유 방법·지원 브라우저·호스팅)을 설명하기 위한 최소한의 표기이며, 해당 회사들과 이 사이트는 <b>제휴·후원·보증 관계가 없습니다</b>. 게임 이름(프리셀·클론다이크·스파이더·피라미드·스도쿠·지뢰찾기·마작 솔리테어·사천성·오목·크로스 섬·로직 그리드·기억력 카드)은 전통 놀이의 규칙을 가리키는 일반 명칭으로만 씁니다.</p>
+
             <h2>문의</h2>
             <p>버그 신고, 기능 제안, 기타 문의는 <a href="contact.html">문의 페이지</a> 또는 <a href="mailto:{MAIL}">{MAIL}</a>로 보내 주세요.</p>
-            <p class="prose-meta">최종 업데이트: 2026년 12월 29일</p>
+            <p class="prose-meta">최종 업데이트: 2026년 12월 30일</p>
           </div>
         </div>
       </div>
@@ -3167,6 +3226,7 @@ def build_privacy():
             <h2>4. 쿠키 · 광고 · 분석 도구</h2>
             <p>현재 {BRAND}은 쿠키를 사용하지 않으며, Google Analytics 같은 제3자 방문 통계 분석 도구도 사용하지 않습니다. 게임별 이용 횟수만 1항에서 안내한 대로 게임 식별자 하나를 익명으로 집계합니다.</p>
             <p>지금은 광고를 게재하지 않습니다. 운영을 위해 추후 Google AdSense 등 제3자 광고를 도입할 경우, Google 등 광고 사업자가 쿠키를 사용해 광고를 게재할 수 있습니다. 이 경우 광고를 붙이기 전에 이 방침과 사이트 안내를 실제 상태에 맞게 갱신해 안내하며, 이용자는 브라우저 설정이나 <a href="https://adssettings.google.com" rel="noopener noreferrer" target="_blank">Google 광고 설정</a>에서 맞춤 광고를 거부할 수 있습니다.</p>
+            <p>페이지 안내에 쓰인 Google · GitHub · Cloudflare 같은 제3자 이름은 기능(통계·호스팅)을 설명하기 위한 표기이며, 해당 회사들과 이 사이트는 제휴·후원·보증 관계가 없습니다.</p>
             <h2>5. 제3자 제공 및 위탁</h2>
             <p>{BRAND}은 이용자의 개인정보를 수집하지 않으므로 제3자에게 제공하거나 처리를 위탁하지 않습니다. 사이트는 GitHub Pages의 정적 호스팅을 이용하므로 페이지 접속 시 GitHub의 서버가 접속 로그(IP 주소, 브라우저 정보 등)를 GitHub의 정책에 따라 처리할 수 있습니다. 게임별 익명 이용 횟수는 Cloudflare Workers와 그 저장소(KV)에 게임 식별자별 숫자만 집계하며, IP 주소·쿠키·기기 식별 정보는 저장·기록하지 않습니다.</p>
             <h2>6. 이용자의 권리</h2>
@@ -3322,7 +3382,7 @@ def build_daily_puzzle():
 
     <div class="md-modal" id="dpDoneModal" hidden role="dialog" aria-modal="true" aria-labelledby="dpDoneTitle">
       <div class="md-modal-card dp-done-card">
-        <button type="button" class="md-modal-close" id="dpDoneClose" aria-label="닫기">✕</button>
+        <button type="button" class="md-modal-close" id="dpDoneClose" aria-label="닫기">{ui('close', 14)}</button>
         <span class="dp-done-badge" id="dpDoneBadge">스도쿠 · 결정적 한 칸</span>
         <h3 id="dpDoneTitle">오늘의 3분 한 수 완료!</h3>
         <p class="dp-done-sum" id="dpDoneSummary"></p>
@@ -3510,19 +3570,27 @@ def build_sitemap():
 
 
 def build_sw():
+    # 20261230f · 프리캐시 키를 HTML 이 실제로 요청하는 주소(?v=버전 포함)와 똑같이 맞춥니다.
+    #  예전에는 버전 없는 'assets/styles.css' 로 캐시하고 ignoreSearch 로 찾았더니, 버전을 올린 뒤 첫 방문에서
+    #  새 HTML·JS 와 예전 CSS 가 짝지어져(예: 카드 뒷면 테마 어긋남·옛 보드) 한 번은 옛 화면이 나왔습니다.
     precache = [
         "./", "index.html", "about.html", "contact.html", "privacy.html",
         "free-cells.html", "klondike.html", "spider.html", "sudoku.html", "mine-field.html",
         "mahjong.html", "shisensho.html", "gomoku.html", "pyramid.html", "sum-island.html",
         "logic-grid.html", "memory.html", "daily-puzzle.html", "guides.html",
+    ]
+    versioned = [
         "manifest.json", "assets/styles.css", "assets/site.js", "assets/games-common.js",
-        "assets/favicon.svg", "assets/icon-192.png", "assets/icon-512.png",
-        "assets/apple-touch-icon.png", "assets/og-cover.png", "assets/card-back-gwimyeonwa.svg",
+        "assets/favicon.svg", "assets/apple-touch-icon.png",
         "js/free-cells.js", "js/klondike.js", "js/spider.js", "js/sudoku.js",
         "js/mine-field-pool.js", "js/mine-field.js", "js/mahjong.js", "js/shisensho.js",
         "js/gomoku.js", "js/pyramid.js", "js/sum-island.js", "js/sum-island-puzzles.js",
         "js/memory.js", "js/logic-grid.js", "js/home.js", "js/daily-puzzle.js", "js/guides.js",
     ]
+    precache += [f"{f}?v={VERSION}" for f in versioned]
+    # manifest.json 아이콘·CSS 배경 마스크·OG 이미지처럼 버전 없이 요청되는 자산
+    precache += ["assets/icon-192.png", "assets/icon-512.png", "assets/og-cover.png", "assets/card-back-gwimyeonwa.svg",
+                 "assets/favicon.svg"]
     files = ",\n".join(f"  '{f}'" for f in precache)
     return f"""// =========================================================================
 // Cool My Brain — Service Worker (PWA 오프라인 실행)
@@ -3586,8 +3654,9 @@ self.addEventListener('fetch', (event) => {{
   }}
 
   // 정적 자산: 캐시 우선 + 백그라운드 갱신
+  //   20261230f · 요청 주소 그대로(?v=버전 포함) 찾습니다 — 버전이 다른 옛 CSS·JS 가 섞여 나오지 않게.
   event.respondWith(
-    caches.match(req, {{ ignoreSearch: true }}).then((cached) => {{
+    caches.match(req).then((cached) => {{
       const network = fetch(req)
         .then((res) => {{
           if (res && res.ok) {{

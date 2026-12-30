@@ -493,7 +493,7 @@
   }
   function restoreFromObject(o) {
     if (!o || typeof o !== 'object' || !SHAPES[o.shape] || !Array.isArray(o.kinds) || !Array.isArray(o.present)) return false;
-    deal(o.seed >>> 0, !!o.daily, o.shape, o.dailyKey || null);
+    deal(MD.normalizeSeed(o.seed, 'shisensho', !!o.daily, o.dailyKey || null), !!o.daily, o.shape, o.dailyKey || null); // 20261230f · 예전 구간 저장 판 번호 정리
     var n = state.cols * state.rows;
     if (o.kinds.length !== n || o.present.length !== n) return false;
     state.kinds = o.kinds.slice();
@@ -930,8 +930,8 @@
     }
     if (state.remaining === 0) { win(); return; }
     if (state.pairs.length === 0) {
-      setMsg('아깝다! 막혔습니다 — 💡 힌트로 확인하거나 🔀 섞기로 남은 패를 다시 풀 수 있는 배치로 바꿔 보세요.');
-      MD.toast('아깝다! 지금 이을 수 있는 쌍이 없습니다 — 🔀 섞기 또는 ↶ 되돌리기로 다시 도전해 보세요.');
+      setMsg('아깝다! 막혔습니다 — 힌트로 확인하거나 섞기로 남은 패를 다시 풀 수 있는 배치로 바꿔 보세요.');
+      MD.toast('아깝다! 지금 이을 수 있는 쌍이 없습니다 — 섞기 또는 되돌리기로 다시 도전해 보세요.');
       if (reviewCta) reviewCta.hidden = false;
     } else {
       if (reviewCta) reviewCta.hidden = true;
@@ -976,13 +976,13 @@
     state.hintUsed = true;
     if (!state.pairs.length) {
       MD.sound('invalid');
-      var noMsg = '지금 바로 이을 수 있는 쌍이 없어요 — 🔀 섞기로 남은 패를 다시 배치해 보세요.';
+      var noMsg = '지금 바로 이을 수 있는 쌍이 없어요 — 섞기로 남은 패를 다시 배치해 보세요.';
       MD.hintFlow({
         where: '남은 패를 둘러보세요 — 지금은 2번 이하로 꺾어 이을 수 있는 쌍이 없어요.',
         why: noMsg,
-        answer: '🔀 섞기로 남은 패를 다시 배치해 보세요.'
+        answer: '섞기로 남은 패를 다시 배치해 보세요.'
       });
-      MD.toast('이을 수 있는 쌍이 없습니다 — 🔀 섞기를 사용해 보세요.');
+      MD.toast('이을 수 있는 쌍이 없습니다 — 섞기를 사용해 보세요.');
       return;
     }
     var pairs = state.pairs.slice();
@@ -1055,7 +1055,7 @@
     }
     if (!order) {
       MD.sound('invalid');
-      MD.toast('지금은 섞을 수 없습니다 — ↶ 되돌리기로 이전 상태로 돌아가 보세요.');
+      MD.toast('지금은 섞을 수 없습니다 — 되돌리기로 이전 상태로 돌아가 보세요.');
       return;
     }
     var pairs = pairTypesFromRemaining(present, state.kinds, rng);
@@ -1204,13 +1204,13 @@
     var what = nameA === nameB ? nameA + ' 두 장' : nameA + ' · ' + nameB;
     var note = step + '번째 수: ' + what + '을 ' + turnsTxt + '제거 — 남은 패 ' + left + '장, 이을 수 있는 쌍 ' + snap.pairsN + '쌍.';
     if (step === rv.culprit && rv.dead) {
-      note += ' ⚠ 이 수에서 같은 ' + rv.dead.name + ' 두 장을 먼저 지워 남은 ' + rv.dead.name + ' 두 장이 고립됐어요.';
+      note += ' 이 수에서 같은 ' + rv.dead.name + ' 두 장을 먼저 지워 남은 ' + rv.dead.name + ' 두 장이 고립됐어요.';
       if (rv.dead.blockerNames.length) note += ' ' + rv.dead.blockerNames.join('·') + ' 패 쪽 길을 먼저 비웠어야 해요.';
       else note += ' 남은 패들 사이 길을 먼저 열었어야 해요.';
     } else if (step === rv.total && rv.dead) {
-      note += ' ⚠ 막힘 — 남은 ' + rv.dead.name + ' 두 장은 이제 이을 수 없는 죽은 짝이에요.';
+      note += ' 막힘 — 남은 ' + rv.dead.name + ' 두 장은 이제 이을 수 없는 죽은 짝이에요.';
     } else if (step === rv.total && state.won) {
-      note += ' 🏆 144패를 모두 이어 없앴습니다!';
+      note += ' 144패를 모두 이어 없앴습니다!';
     } else if (snap.pairsN === 0 && left > 0) {
       note += ' 이 시점에 이을 수 있는 쌍이 0쌍이에요.';
     }
@@ -1501,7 +1501,7 @@
   var didInit = false;
   var initScene = MD.takeSceneFromQuery('shisensho');
   if (initScene) {
-    if (restoreFromObject(initScene.state)) setMsg('📌 저장한 장면을 불러왔습니다 — 이어서 풀어 보세요.');
+    if (restoreFromObject(initScene.state)) setMsg('저장한 장면을 불러왔습니다 — 이어서 풀어 보세요.');
     didInit = true;
   }
   var initShare = MD.shareQuery();
@@ -1509,13 +1509,13 @@
     var shShape = SHAPES[initShare.mode] ? initShare.mode : autoShape();
     var shDaily = !!initShare.daily;
     deal(initShare.seed, shDaily, shShape, initShare.daily || null);
-    MD.toast('🔗 공유된 판으로 시작했습니다 — 같은 번호의 판에 도전해 보세요.');
+    MD.toast('공유된 판으로 시작했습니다 — 같은 번호의 판에 도전해 보세요.', { lift: true })
     didInit = true;
   }
   if (!didInit && MD.qStr('resume') === '1') {
     var pm = MD.getProgressMap();
     if (pm && pm.shisensho && pm.shisensho.state && restoreFromObject(pm.shisensho.state)) {
-      MD.toast('↩ 하던 게임을 이어서 엽니다 — ' + (pm.shisensho.note || ''));
+      MD.toast('하던 게임을 이어서 엽니다', { lift: true })
       didInit = true;
     }
   }
@@ -1525,7 +1525,7 @@
     if (savedGame && restoreFromObject(savedGame)) {
       var snote = progressInfo() ? progressInfo().note : '';
       setMsg('이어서 하기 — 자동 저장해 둔 판을 불러왔습니다' + (snote ? ' (' + snote + ')' : '') + '.');
-      MD.toast('↩ 자동 저장해 둔 판을 이어서 엽니다' + (snote ? ' — ' + snote : ''));
+      MD.toast('저장해 둔 판을 이어서 엽니다', { lift: true })
       didInit = true;
     }
   }
@@ -1533,7 +1533,7 @@
     var initDaily = MD.dailyFromQuery();
     if (initDaily && initDaily !== MD.dateKey()) {
       deal(MD.dailyNumber('shisensho', initDaily), true, autoShape(), initDaily);
-      MD.toast('📅 ' + MD.dateLabel(initDaily) + ' 도전 — 그날의 공용 판을 불러왔습니다.');
+      MD.toast(MD.dateLabel(initDaily) + ' 도전 — 그날의 공용 판을 불러왔습니다.', { lift: true })
     } else if (MD.shouldOpenDaily('shisensho')) {
       deal(MD.dailyNumber('shisensho'), true, autoShape());
     } else {
