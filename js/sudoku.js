@@ -484,6 +484,7 @@
     for (var i = 0; i < 81; i++) {
       var r = Math.floor(i / 9), c = i % 9, b = boxOf(i);
       var cls = ['s-cell'];
+      if (((Math.floor(r / 3) + Math.floor(c / 3)) % 2) === 0) cls.push('box-a'); // 20261231e · 3×3 교차 박스 미세 음영(다크 모드 색 구분)
       if (c % 3 === 2 && c !== 8) cls.push('b-right');
       if (r % 3 === 2 && r !== 8) cls.push('b-bottom');
       if (c === 8) cls.push('no-right');

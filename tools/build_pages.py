@@ -15,7 +15,7 @@ BRAND = "Cool My Brain"
 SLOGAN = "뇌를 위한 건강한 휴식"
 HOME_H1 = "뇌가 좋아하는 똑똑한 쉼표"
 SITE = "https://feelandbe-creator.github.io/cool-my-brain/"
-VERSION = "20261231d"
+VERSION = "20261231e"
 MAIL = "j2doc@naver.com"
 MAIL_SUBJECT = quote(BRAND + " 문의")
 OG_IMAGE = SITE + "assets/og-cover.png"
@@ -2373,10 +2373,12 @@ def _pv_free_cells():
                  % (x + cw / 2 - 4.5, ytop + ch // 2, x + cw / 2, ytop + ch // 2 - 4.5))
     for i, s in enumerate("SHDC"):
         p.append(_pv_suit_slot(x0 + (4 + i) * (cw + gap), ytop, cw, ch, s))
+    # 20261231e · 두 동작 — ① 4번째 열 맨 위 J♥를 2번째 빈칸(프리셀)으로 치움(자리가 비며 아래 4♥가 드러남)
+    #              ② 3번째 열 맨 위 3♣(검정)를 방금 비운 그 자리(4♥ 빨강 위)에 착! — 빨강/검정 교대 + 한 숫자 작음(4→3)으로 합법!
     cols = [
         [("7", "S"), ("4", "S"), ("3", "D"), ("4", "C"), ("2", "D")],
         [("8", "S"), ("K", "D"), ("10", "C"), ("A", "C"), ("K", "H")],
-        [("3", "C"), ("A", "D"), ("10", "D"), ("9", "C"), ("5", "S")],
+        [("A", "D"), ("10", "D"), ("9", "C"), ("5", "S"), ("3", "C")],
         [("5", "D"), ("10", "S"), ("9", "D"), ("8", "H"), ("6", "H")],
         [("7", "H"), ("10", "H"), ("J", "S"), ("9", "S"), ("4", "H"), ("J", "H")],
         [("5", "H"), ("K", "S"), ("2", "H"), ("Q", "D"), ("Q", "C")],
@@ -2384,22 +2386,33 @@ def _pv_free_cells():
         [("4", "D"), ("5", "C"), ("6", "S"), ("7", "C"), ("2", "S")],
     ]
     ytab, off = 62, 11
-    fx = fy = 0.0
+    fx = fy = mx = my = 0.0
     for c, col in enumerate(cols):
         x = x0 + c * (cw + gap)
         for k, (rk, st) in enumerate(col):
+            y = ytab + k * off
             if c == 4 and k == len(col) - 1:
-                fx, fy = x, ytab + k * off   # 20261231d · 4번째 열 맨 위 J♥ — 빈칸으로 옮겨 갈 카드
+                fx, fy = x, y     # J♥ — 동작 1 카드
                 continue
-            p.append(_pv_card(x, ytab + k * off, cw, ch, rk, st))
-    tx, ty = x0 + (cw + gap), ytop   # 2번째 빈칸(프리셀)
-    # 20261231d · J♥ 가 아래 열에서 2번째 빈칸으로 쭉! 올라가 금빛 강조 링·별 반짝임, 부드럽게 복귀(2.4초 루프)
-    p.append('<rect class="gc-mo gc-mo-fc-ring" x="%.2f" y="%.2f" width="%d" height="%d" rx="6" fill="#fde047" fill-opacity="0.2" stroke="#ffe066" stroke-width="2.4"/>'
+            if c == 2 and k == len(col) - 1:
+                mx, my = x, y     # 3♣ — 동작 2 카드
+                continue
+            p.append(_pv_card(x, y, cw, ch, rk, st))
+    tx, ty = x0 + (cw + gap), ytop       # 2번째 빈칸(프리셀)
+    lx, ly = x0 + 4 * (cw + gap), fy     # J♥가 비운 4번째 열 맨 위 자리
+    # 동작 1 — J♥가 치워진 뒤의 빈자리(점선) + 빈칸에 들어간 J♥ 자리 강조 링
+    p.append('<rect class="gc-mo gc-mo-fc-slot" x="%.1f" y="%.1f" width="%d" height="%d" rx="4" fill="#0c3d2a" fill-opacity="0.55" stroke="#ffe066" stroke-width="1.5" stroke-dasharray="3.4 2.4"/>'
+             % (lx, ly, cw, ch))
+    p.append('<rect class="gc-mo gc-mo-fc-ring1" x="%.2f" y="%.2f" width="%d" height="%d" rx="6" fill="none" stroke="#fff7cc" stroke-width="2.2"/>'
              % (tx - 2.5, ty - 2.5, cw + 5, ch + 5))
-    for (sx, sy, k, colr) in ((tx - 8, ty + 9, 1.0, "#ffe066"), (tx + cw + 6, ty + 7, 0.9, "#ffffff"),
-                              (tx + cw / 2, ty + ch + 7, 1.0, "#fde047"), (tx + cw + 5, ty + ch - 5, 0.95, "#ffe066")):
+    # 동작 2 — 3♣가 4♥ 위에 착! 안착 금빛 글로우 + 별 반짝임
+    p.append('<rect class="gc-mo gc-mo-fc-glow" x="%.2f" y="%.2f" width="%d" height="%d" rx="7" fill="#fde047" fill-opacity="0.28" stroke="#ffe066" stroke-width="2.6"/>'
+             % (lx - 3.0, ly - 3.0, cw + 6, ch + 6))
+    for (sx, sy, k, colr) in ((lx - 8, ly + 9, 1.0, "#ffe066"), (lx + cw + 6, ly + 8, 0.9, "#ffffff"),
+                              (lx + cw / 2, ly + ch + 6, 1.05, "#fde047"), (lx + cw + 5, ly - 1, 0.95, "#ffe066")):
         p.append(_pv_star(sx, sy, "gc-mo-fc-sp", colr, k))
-    p.append('<g class="gc-mo gc-mo-fc-move">' + _pv_card(fx, fy, cw, ch, "J", "H") + '</g>')
+    p.append('<g class="gc-mo gc-mo-fc-j">' + _pv_card(fx, fy, cw, ch, "J", "H") + '</g>')
+    p.append('<g class="gc-mo gc-mo-fc-c3x"><g class="gc-mo gc-mo-fc-c3y">' + _pv_card(mx, my, cw, ch, "3", "C") + '</g></g>')
     return "".join(p)
 def _pv_klondike():
     pid = "pvkl"
@@ -2419,9 +2432,10 @@ def _pv_klondike():
              % (x0 + 2 * (cw + gap), ytop, cw, ch))
     for i, s in enumerate("SHDC"):
         p.append(_pv_suit_slot(x0 + (3 + i) * (cw + gap), ytop, cw, ch, s))
+    # 20261231e · 두 동작 — ① 5번째 열 3♦(빨강)를 6번째 열 4♠(검정) 위로 옮겨 착! ② 2번째 열 2♠(검정)를 그 3♦ 위에 착! (교대 색 + 한 숫자 작음으로 합법)
     tab = [
         (0, [("7", "D")]),
-        (0, [("J", "S")]),
+        (0, [("2", "S")]),
         (2, [("10", "C")]),
         (3, [("4", "C")]),
         (4, [("3", "D")]),
@@ -2429,8 +2443,7 @@ def _pv_klondike():
         (6, [("5", "D")]),
     ]
     ytab = 66
-    fly_col = 5
-    fly_y = 0.0
+    a1 = a2 = b1 = b2 = 0.0
     for c, (nd, ups) in enumerate(tab):
         x = x0 + c * (cw + gap)
         y = ytab
@@ -2438,21 +2451,30 @@ def _pv_klondike():
             p.append(_pv_back(x, y, cw, ch, pid))
             y += 6.5
         for i, (rk, st) in enumerate(ups):
-            if c == fly_col:
-                fly_y = y   # 4♠ — 3♥ 가 착! 내려앉을 자리
+            if c == 4:
+                a1, a2 = x, y      # 3♦ — 동작 1 카드
+                continue
+            if c == 1:
+                b1, b2 = x, y      # 2♠ — 동작 2 카드
+                continue
             p.append(_pv_card(x, y, cw, ch, rk, st))
             y += 12.5
-    # 20261231d · 버린 더미 위 3♥ 한 장 — PC 마우스를 올리면 덱 자리에서 뚜렷한 호를 그리며 6번째 열 4♠ 위로 착! 내려앉아
-    # 금빛 링·별 반짝임으로 합쳐진 카드를 축하한 뒤, 다시 호를 그리며 제자리로 돌아갑니다(2.6초 루프).
-    wx, wy = x0 + (cw + gap), ytop
-    lx, ly = x0 + fly_col * (cw + gap), fly_y + 12.5
-    p.append('<rect class="gc-mo gc-mo-kd-hi" x="%.2f" y="%.2f" width="%d" height="%d" rx="6" fill="#fde047" fill-opacity="0.2" stroke="#ffe066" stroke-width="2.4"/>'
-             % (lx - 2.5, ly - 2.5, cw + 5, ch + 5))
-    for (sx, sy, k, colr) in ((lx - 7, ly - 3, 1.05, "#ffe066"), (lx + cw + 5, ly + 5, 0.9, "#ffffff"),
-                              (lx + cw - 2, ly + ch + 3, 1.0, "#fde047"), (lx - 8, ly + ch - 6, 0.85, "#ffffff")):
+    lx = x0 + 5 * (cw + gap)
+    ly1 = ytab + 5 * 6.5 + 12.5      # 3♦가 4♠ 위에 내려앉을 자리
+    ly2 = ly1 + 12.5                 # 2♠가 3♦ 위에 착! 할 자리
+    # 동작 1 착지 반짝(짧은 흰빛 링)
+    p.append('<rect class="gc-mo gc-mo-kd-hi1" x="%.2f" y="%.2f" width="%d" height="%d" rx="6" fill="#ffffff" fill-opacity="0.14" stroke="#fff7cc" stroke-width="2.2"/>'
+             % (lx - 2.5, ly1 - 2.5, cw + 5, ch + 5))
+    # 동작 2 — 쌓인 기둥 금빛 글로우 + 맨 위 2♠ 금빛 링 + 별 반짝임
+    p.append('<rect class="gc-mo gc-mo-kd-glow" x="%.2f" y="%.2f" width="%d" height="%d" rx="8" fill="#fde047" fill-opacity="0.20" stroke="#ffe066" stroke-width="1.8" stroke-opacity="0.7"/>'
+             % (lx - 4.0, ly1 - 4.0, cw + 8, (ly2 + ch) - ly1 + 8))
+    p.append('<rect class="gc-mo gc-mo-kd-hi" x="%.2f" y="%.2f" width="%d" height="%d" rx="6" fill="#fde047" fill-opacity="0.22" stroke="#ffe066" stroke-width="2.6"/>'
+             % (lx - 2.5, ly2 - 2.5, cw + 5, ch + 5))
+    for (sx, sy, k, colr) in ((lx - 8, ly2 + 14, 1.05, "#ffe066"), (lx + cw + 6, ly2 + 18, 0.9, "#ffffff"),
+                              (lx + cw - 4, ly2 - 6, 0.95, "#fde047"), (lx + cw / 2, ly2 + ch + 4, 1.0, "#ffe066")):
         p.append(_pv_star(sx, sy, "gc-mo-kd-sp", colr, k))
-    p.append('<g class="gc-mo gc-mo-kd-x"><g class="gc-mo gc-mo-kd-y"><g class="gc-mo gc-mo-kd-rot">'
-             + _pv_card(wx, wy, cw, ch, "3", "H") + '</g></g></g>')
+    p.append('<g class="gc-mo gc-mo-kd-a-x"><g class="gc-mo gc-mo-kd-a-y">' + _pv_card(a1, a2, cw, ch, "3", "D") + '</g></g>')
+    p.append('<g class="gc-mo gc-mo-kd-b-x"><g class="gc-mo gc-mo-kd-b-y">' + _pv_card(b1, b2, cw, ch, "2", "S") + '</g></g>')
     return "".join(p)
 def _pv_spider():
     pid = "pvsp"
@@ -2463,12 +2485,14 @@ def _pv_spider():
     for i in range(4):
         p.append(_pv_back(x0 - 0.9 + i * 1.4, 6.2 - i * 1.3, cw, ch, pid, lift=(i == 0)))
     downs = [4, 4, 4, 4, 5, 4, 4, 4, 4, 4]
+    # 20261231e · 두 동작 — ① 8번째 열(오른쪽) 3♠를 6번째 열 4♠ 위로 착! ② 2번째 열(왼쪽) 2♠를 그 3♠ 위에 차례로 착!
+    #               같은 무늬 ♠ 내림차순 4♠ → 3♠ → 2♠ 로 스파이더 규칙에 맞는 두 수
     ups = [
-        [("Q", "S")], [("5", "S")], [("A", "S")], [("9", "S")], [("J", "S")],
-        [("2", "S")], [("10", "S"), ("9", "S"), ("8", "S")], [("3", "S")], [("Q", "S")], [("A", "S")],
+        [("Q", "S")], [("2", "S")], [("A", "S")], [("9", "S")], [("J", "S")],
+        [("4", "S")], [("10", "S"), ("9", "S"), ("8", "S")], [("3", "S")], [("Q", "S")], [("A", "S")],
     ]
     ytab = 54
-    fx = fy = 0.0
+    ax = ay = bx = by = 0.0
     for c in range(10):
         x = x0 + c * (cw + gap)
         y = ytab
@@ -2476,27 +2500,45 @@ def _pv_spider():
             p.append(_pv_back(x, y, cw, ch, pid))
             y += 6.2
         for i, (rk, st) in enumerate(ups[c]):
-            if c == 5 and i == len(ups[c]) - 1:
-                fx, fy = x, y   # 20261231d · 6번째 열 맨 위 2♠ — 같은 무늬 3♠ 위로 날아갈 카드
+            if c == 7 and i == len(ups[c]) - 1:
+                ax, ay = x, y    # 3♠ — 동작 1 카드 (오른쪽 열)
+                continue
+            if c == 1 and i == len(ups[c]) - 1:
+                bx, by = x, y    # 2♠ — 동작 2 카드 (왼쪽 열)
                 continue
             p.append(_pv_card(x, y, cw, ch, rk, st))
             y += 10.5
-    tx, ty = x0 + 7 * (cw + gap), ytab + downs[7] * 6.2 + 10.5   # 8번째 열 3♠ 바로 위 착지 자리
-    # 20261231d · 2♠ 가 같은 무늬 3♠ 위로 뚜렷하게 날아가 착! — 금빛 링·별 반짝임 뒤 제자리 복귀(2.4초 루프)
-    p.append('<rect class="gc-mo gc-mo-sp-hi" x="%.2f" y="%.2f" width="%d" height="%d" rx="5" fill="#fde047" fill-opacity="0.2" stroke="#ffe066" stroke-width="2.4"/>'
-             % (tx - 2.5, ty - 2.5, cw + 5, ch + 5))
-    for (sx, sy, k, colr) in ((tx - 6, ty - 4, 1.0, "#ffe066"), (tx + cw + 5, ty + 8, 0.9, "#ffffff"),
-                              (tx + cw / 2, ty + ch + 4, 1.0, "#fde047"), (tx + cw - 3, ty - 4, 0.85, "#ffe066")):
+    tx = x0 + 5 * (cw + gap)
+    ty1 = ytab + downs[5] * 6.2 + 10.5   # 3♠가 4♠ 위에 내려앉을 자리
+    ty2 = ty1 + 10.5                     # 2♠가 3♠ 위에 착! 할 자리
+    # 동작 1 착지 반짝(짧은 흰빛 링)
+    p.append('<rect class="gc-mo gc-mo-sp-hi1" x="%.2f" y="%.2f" width="%d" height="%d" rx="5" fill="#ffffff" fill-opacity="0.14" stroke="#fff7cc" stroke-width="2"/>'
+             % (tx - 2.5, ty1 - 2.5, cw + 5, ch + 5))
+    # 동작 2 — 쌓인 기둥 금빛 글로우 + 맨 위 2♠ 금빛 링 + 별 반짝임
+    p.append('<rect class="gc-mo gc-mo-sp-glow" x="%.2f" y="%.2f" width="%d" height="%d" rx="7" fill="#fde047" fill-opacity="0.20" stroke="#ffe066" stroke-width="1.8" stroke-opacity="0.7"/>'
+             % (tx - 4.0, ty1 - 4.0, cw + 8, (ty2 + ch) - ty1 + 8))
+    p.append('<rect class="gc-mo gc-mo-sp-hi" x="%.2f" y="%.2f" width="%d" height="%d" rx="5" fill="#fde047" fill-opacity="0.22" stroke="#ffe066" stroke-width="2.6"/>'
+             % (tx - 2.5, ty2 - 2.5, cw + 5, ch + 5))
+    for (sx, sy, k, colr) in ((tx - 7, ty2 + 10, 1.0, "#ffe066"), (tx + cw + 5, ty2 + 12, 0.9, "#ffffff"),
+                              (tx + cw - 3, ty2 - 5, 0.85, "#fde047"), (tx + cw / 2, ty2 + ch + 4, 1.0, "#ffe066")):
         p.append(_pv_star(sx, sy, "gc-mo-sp-sp", colr, k))
-    p.append('<g class="gc-mo gc-mo-sp-x"><g class="gc-mo gc-mo-sp-y"><g class="gc-mo gc-mo-sp-rot">'
-             + _pv_card(fx, fy, cw, ch, "2", "S") + '</g></g></g>')
+    p.append('<g class="gc-mo gc-mo-sp-a-x"><g class="gc-mo gc-mo-sp-a-y">' + _pv_card(ax, ay, cw, ch, "3", "S") + '</g></g>')
+    p.append('<g class="gc-mo gc-mo-sp-b-x"><g class="gc-mo gc-mo-sp-b-y">' + _pv_card(bx, by, cw, ch, "2", "S") + '</g></g>')
     return "".join(p)
 def _pv_sudoku():
     pid = "pvsu"
     s = 19.4
     bx = (PV_W - s * 9) / 2
     by = (PV_H - s * 9) / 2
-    p = ['<defs><linearGradient id="%s-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef7f4"/><stop offset="1" stop-color="#d6ebe3"/></linearGradient></defs>' % pid,
+    sel_r, sel_c = 4, 5          # 20261231e · 가운데 줄(5번째 행) 마지막 빈칸 (4,5) — 여기에 6이 딱! 채워지며 한 줄이 완성됩니다
+    rowy = by + sel_r * s
+    selx, sely = bx + sel_c * s, rowy
+    p = ['<defs>'
+         '<linearGradient id="%s-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef7f4"/><stop offset="1" stop-color="#d6ebe3"/></linearGradient>'
+         '<linearGradient id="%s-rowgrad" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fde047"/><stop offset="0.5" stop-color="#86efac"/><stop offset="1" stop-color="#fde047"/></linearGradient>'
+         '<linearGradient id="%s-sweep" x1="0" y1="0" x2="1" y2="0.6"><stop offset="0" stop-color="#ffffff" stop-opacity="0"/><stop offset="0.42" stop-color="#fef9c3" stop-opacity="0.78"/><stop offset="0.58" stop-color="#86efac" stop-opacity="0.70"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient>'
+         '<clipPath id="%s-rowclip"><rect x="%.2f" y="%.2f" width="%.2f" height="%.2f" rx="5"/></clipPath>'
+         '</defs>' % (pid, pid, pid, pid, bx, rowy, s * 9, s),
          '<rect width="%d" height="%d" rx="10" fill="url(#%s-bg)"/>' % (PV_W, PV_H, pid)]
     p.append('<rect x="%.2f" y="%.2f" width="%.2f" height="%.2f" rx="7" fill="#ffffff" stroke="#9fc9bd" stroke-width="1.4"/>'
              % (bx - 5, by - 5, s * 9 + 10, s * 9 + 10))
@@ -2506,35 +2548,34 @@ def _pv_sudoku():
             if (br + bc) % 2 == 0:
                 p.append('<rect x="%.2f" y="%.2f" width="%.2f" height="%.2f" fill="#f2f9f7"/>'
                          % (bx + bc * 3 * s, by + br * 3 * s, 3 * s, 3 * s))
-    # 선택 칸 (2,3) — 행·열 옅은 파랑 + 칸 강조
-    sel_r, sel_c = 2, 3
-    p.append('<rect x="%.2f" y="%.2f" width="%.2f" height="%.2f" fill="#dbeafe"/>' % (bx, by + sel_r * s, 9 * s, s))
-    p.append('<rect x="%.2f" y="%.2f" width="%.2f" height="%.2f" fill="#dbeafe"/>' % (bx + sel_c * s, by, s, 9 * s))
-    # 격자선
+    # 선택 칸 (4,5) — 행·열 옅은 파랑 + 칸 강조
+    p.append('<rect x="%.2f" y="%.2f" width="%.2f" height="%.2f" fill="#dbeafe"/>' % (bx, rowy, 9 * s, s))
+    p.append('<rect x="%.2f" y="%.2f" width="%.2f" height="%.2f" fill="#dbeafe"/>' % (selx, by, s, 9 * s))
+    # 격자선 (굵기·색 그대로)
     for i in range(1, 9):
         w = 1.5 if i % 3 == 0 else 0.5
         op = 0.95 if i % 3 == 0 else 0.55
         p.append('<path d="M%.2f %.2fV%.2fM%.2f %.2fH%.2f" stroke="#42786e" stroke-width="%.2f" opacity="%.2f"/>'
                  % (bx + s * i, by, by + s * 9, bx, by + s * i, bx + s * 9, w, op))
     p.append('<rect x="%.2f" y="%.2f" width="%.2f" height="%.2f" fill="none" stroke="#2d5f56" stroke-width="1.7"/>' % (bx, by, s * 9, s * 9))
-    # 20261231d · 선택 칸(파랑) → 숫자가 딱! 채워지면 초록 칸으로 바뀌며 축하 링·별이 퍼집니다(2.4초 루프)
-    selx, sely = bx + sel_c * s, by + sel_r * s
+    # 20261231e · 가운데 줄 8칸이 이미 채워진 상태 → 마지막 빈칸에 6이 딱! 채워지고 그 한 줄(9칸) 전체에 초록/금빛 완성 스윕 글로우·별 반짝임(3.0초 루프)
     p.append('<g class="gc-mo gc-mo-su-sel"><rect x="%.2f" y="%.2f" width="%.2f" height="%.2f" fill="#93c5fd"/>'
              '<rect x="%.2f" y="%.2f" width="%.2f" height="%.2f" fill="none" stroke="#1d4ed8" stroke-width="1.7"/></g>'
              % (selx, sely, s, s, selx, sely, s, s))
     p.append('<g class="gc-mo gc-mo-su-ok"><rect x="%.2f" y="%.2f" width="%.2f" height="%.2f" fill="#bbf7d0"/>'
              '<rect x="%.2f" y="%.2f" width="%.2f" height="%.2f" fill="none" stroke="#16a34a" stroke-width="1.7"/></g>'
              % (selx, sely, s, s, selx, sely, s, s))
+    # 정답 격자에서 가져온 실제 값 — 모든 행·열·3×3 상자에 중복이 없습니다(5번째 행은 8칸 채워짐, 빈칸의 답 = 6)
     rows = [
-        ["u4", "u2", "", "9", "", "", "3", "7", ""],
-        ["", "1", "", "", "", "", "5", "", "8"],
-        ["3", "u7", "5", "", "6", "", "", "", "2"],
-        ["", "", "", "", "4", "", "", "9", "7"],
-        ["7", "", "3", "", "1", "", "8", "", "4"],
-        ["9", "4", "", "5", "", "", "", "", ""],
-        ["4", "", "", "", "5", "", "7", "", "3"],
-        ["6", "", "7", "", "", "", "", "8", ""],
-        ["", "8", "1", "", "", "", "7", "", ""],
+        ["1", "", "", "9", "", "2", "8", "5", ""],
+        ["", "9", "u2", "", "3", "", "7", "", "u1"],
+        ["3", "", "u8", "4", "", "7", "", "9", ""],
+        ["", "2", "", "u8", "4", "", "1", "", "9"],
+        ["9", "u7", "1", "u2", "5", "", "u3", "8", "u4"],
+        ["4", "", "3", "", "9", "", "6", "", "5"],
+        ["", "1", "", "6", "", "5", "", "3", ""],
+        ["7", "", "4", "", "2", "", "5", "", "8"],
+        ["", "", "5", "3", "", "", "9", "", "2"],
     ]
     for r, row in enumerate(rows):
         for c, v in enumerate(row):
@@ -2548,18 +2589,24 @@ def _pv_sudoku():
             else:
                 p.append('<text x="%.2f" y="%.2f" font-size="13.2" font-weight="800" text-anchor="middle" fill="#1e293b">%s</text>'
                          % (cx, cy, v))
-    # 메모(연필) 칸 (8,4): 작은 숫자 1·4·5·6
-    nr, nc = 8, 4
-    for txt, dr, dc in (("1", 0, 0), ("4", 0, 2), ("5", 1, 1), ("6", 2, 2)):
+    # 메모(연필) 칸 (8,5): 작은 숫자 1·4·8 (이 칸의 실제 후보)
+    nr, nc = 8, 5
+    for txt, dr, dc in (("1", 0, 0), ("4", 0, 2), ("8", 1, 1)):
         p.append('<text x="%.2f" y="%.2f" font-size="6.2" font-weight="700" text-anchor="middle" fill="#64748b">%s</text>'
                  % (bx + nc * s + (dc + 0.5) * s / 3, by + nr * s + (dr + 0.92) * s / 3, txt))
+    # 완성된 한 줄 전체(9칸) 글로우 + 왼쪽→오른쪽 스윕 빛줄기
+    p.append('<rect class="gc-mo gc-mo-su-rowglow" x="%.2f" y="%.2f" width="%.2f" height="%.2f" rx="7" fill="#fde047" fill-opacity="0.16" stroke="url(#%s-rowgrad)" stroke-width="2.6"/>'
+             % (bx - 2.5, rowy - 2.5, s * 9 + 5, s + 5, pid))
+    p.append('<g clip-path="url(#%s-rowclip)"><rect class="gc-mo gc-mo-su-sweep" x="%.2f" y="%.2f" width="72" height="%.2f" fill="url(#%s-sweep)"/></g>'
+             % (pid, bx - 72, rowy, s, pid))
     ccx, ccy = selx + s / 2, sely + s / 2
-    p.append('<circle class="gc-mo gc-mo-su-r1" cx="%.2f" cy="%.2f" r="10" fill="none" stroke="#f59e0b" stroke-width="2"/>' % (ccx, ccy))
-    p.append('<circle class="gc-mo gc-mo-su-r2" cx="%.2f" cy="%.2f" r="11" fill="none" stroke="#16a34a" stroke-width="1.8"/>' % (ccx, ccy))
-    for (sx, sy, k, colr) in ((ccx - 22, ccy - 16, 1.1, "#fbbf24"), (ccx + 20, ccy - 19, 1.0, "#22c55e"),
-                              (ccx - 21, ccy + 16, 1.0, "#22c55e"), (ccx + 23, ccy + 14, 1.1, "#fbbf24")):
+    p.append('<rect class="gc-mo gc-mo-su-cell" x="%.2f" y="%.2f" width="%.2f" height="%.2f" rx="4" fill="none" stroke="#f59e0b" stroke-width="2.3"/>'
+             % (selx - 1.6, sely - 1.6, s + 3.2, s + 3.2))
+    for (sx, sy, k, colr) in ((bx - 7, rowy + 5, 1.1, "#fbbf24"), (bx + 9 * s + 6, rowy + 7, 1.0, "#22c55e"),
+                              (bx + 9 * s - 8, rowy - 5, 0.95, "#fbbf24"), (bx + 12, rowy + s + 5, 1.0, "#22c55e"),
+                              (bx + 9 * s - 16, rowy + s + 5, 1.05, "#fbbf24")):
         p.append(_pv_star(sx, sy, "gc-mo-su-sp", colr, k))
-    p.append('<g class="gc-mo gc-mo-su-pop"><text x="%.2f" y="%.2f" font-size="13.6" font-weight="800" text-anchor="middle" fill="#15803d">4</text></g>'
+    p.append('<g class="gc-mo gc-mo-su-pop"><text x="%.2f" y="%.2f" font-size="13.6" font-weight="800" text-anchor="middle" fill="#15803d">6</text></g>'
              % (ccx, ccy + 4.8))
     return "".join(p)
 def _pv_mine_field():
@@ -2963,9 +3010,11 @@ def _pv_pyramid():
         [("2", "H"), ("7", "S"), ("6", "H"), ("7", "D"), ("9", "C"), ("3", "S"), ("5", "D")],
     ]
     removed = {(2, 0), (3, 3), (4, 0), (5, 4), (6, 0), (6, 6)}
-    hi = {(6, 2), (6, 3)}
+    # 20261231e · 두 동작 — ① 6♥ 먼저 선택(강조 테두리·살짝 들림) ② 합 13 짝 7♦ 선택(강조 테두리·살짝 들림)
+    #              → "6 + 7 = 13" 맥박 → 두 장이 함께 반짝이며 페이드아웃 제거 → 별 반짝임 (3.2초 루프)
+    sel = {(6, 2): 1, (6, 3): 2}
     y0 = 5.0
-    hx0 = hy0 = 0.0
+    c1x = c1y = c2x = c2y = 0.0
     for r, row in enumerate(rows):
         cnt = len(row)
         total = (cnt - 1) * xs + cw
@@ -2976,22 +3025,26 @@ def _pv_pyramid():
             if (r, c) in removed:
                 p.append('<rect x="%.2f" y="%.2f" width="%.2f" height="%.2f" rx="2.5" fill="#0e4532" stroke="#2c7a5b" stroke-width="0.7" stroke-dasharray="2 1.6" opacity="0.9"/>' % (x, y, cw, ch))
                 continue
-            if (r, c) in hi:
-                # 20261231d · 합 13 짝 카드 두 장(6♥+7♦) — 함께 들려 반짝인 뒤 페이드아웃, 부드럽게 돌아옵니다(2.5초 루프)
-                if (r, c) == (6, 2):
-                    hx0, hy0 = x, y
-                p.append('<g class="gc-mo gc-mo-py-lift">'
-                         '<rect class="gc-mo gc-mo-py-glow" x="%.2f" y="%.2f" width="%.2f" height="%.2f" rx="4" fill="#fde047" opacity="0.36"/>'
-                         % (x - 2.4, y - 2.4, cw + 4.8, ch + 4.8))
-                p.append(_pv_card(x, y, cw, ch, rk, st))
-                p.append('<rect x="%.2f" y="%.2f" width="%.2f" height="%.2f" rx="3.2" fill="none" stroke="#fde047" stroke-width="1.7"/></g>' % (x - 1.0, y - 1.0, cw + 2.0, ch + 2.0))
+            if (r, c) in sel:
+                n = sel[(r, c)]
+                if n == 1:
+                    c1x, c1y = x, y
+                else:
+                    c2x, c2y = x, y
+                p.append('<g class="gc-mo gc-mo-py-lift%d">' % n
+                         + '<rect class="gc-mo gc-mo-py-glow%d" x="%.2f" y="%.2f" width="%.2f" height="%.2f" rx="4" fill="#fde047" fill-opacity="0.55"/>'
+                         % (n, x - 2.6, y - 2.6, cw + 5.2, ch + 5.2)
+                         + _pv_card(x, y, cw, ch, rk, st)
+                         + '<rect class="gc-mo gc-mo-py-sel%d" x="%.2f" y="%.2f" width="%.2f" height="%.2f" rx="3.6" fill="none" stroke="#fde047" stroke-width="2.1"/>'
+                         % (n, x - 1.3, y - 1.3, cw + 2.6, ch + 2.6)
+                         + '</g>')
                 continue
             p.append(_pv_card(x, y, cw, ch, rk, st))
     # 짝이 사라지는 순간의 반짝 플래시 + 별 4개
     p.append('<rect class="gc-mo gc-mo-py-flash" x="%.2f" y="%.2f" width="%.2f" height="%.2f" rx="6" fill="#fff7cc" stroke="#ffe066" stroke-width="1.8"/>'
-             % (hx0 - 4, hy0 - 4, xs + cw + 8, ch + 8))
-    for (sx, sy, k, colr) in ((hx0 - 9, hy0 - 3, 1.05, "#ffe066"), (hx0 + xs + cw + 8, hy0 - 4, 1.0, "#ffffff"),
-                              (hx0 - 8, hy0 + ch + 4, 1.0, "#fde047"), (hx0 + xs + cw + 9, hy0 + ch + 3, 1.05, "#ffe066")):
+             % (c1x - 4, c1y - 4, xs + cw + 8, ch + 8))
+    for (sx, sy, k, colr) in ((c1x - 8, c1y - 2, 1.05, "#ffe066"), (c2x + cw + 8, c2y - 3, 1.0, "#ffffff"),
+                              (c1x - 7, c1y + ch + 4, 1.0, "#fde047"), (c2x + cw + 8, c2y + ch + 3, 1.05, "#ffe066")):
         p.append(_pv_star(sx, sy, "gc-mo-py-sp", colr, k))
     by = 150.0
     p.append(_pv_back(112, by, cw, ch, pid))
@@ -3000,6 +3053,63 @@ def _pv_pyramid():
     p.append(_pv_card(166, by, cw, ch, "4", "D"))
     p.append(_pv_card(186, by, cw, ch, "2", "H"))
     p.append('<text class="gc-mo gc-mo-py-sum" x="%.1f" y="%.1f" font-size="9" text-anchor="middle" fill="#fde68a" font-weight="800">6 + 7 = 13</text>' % (244, 175.5))
+    return "".join(p)
+def _pv_mem_cleared(x, y, w, h):
+    """짝을 맞춰 지운 자리 — 체크 배지가 붙은 빈 자리(정적 화면에서 앞면 카드가 겹쳐 열려 보이지 않도록)."""
+    cx, cy = x + w / 2, y + h / 2
+    r = round(w * 0.115, 2)
+    return ('<rect x="%.2f" y="%.2f" width="%.2f" height="%.2f" rx="%.2f" fill="#0c3d2a" fill-opacity="0.55" stroke="#3f9e78" stroke-width="1" stroke-dasharray="3 2"/>'
+            % (x, y, w, h, r)
+            + '<circle cx="%.2f" cy="%.2f" r="6.6" fill="#16a34a" stroke="#ffffff" stroke-width="1.1"/>' % (cx, cy)
+            + '<path d="M%.2f %.2f l2.6 2.7 4.9 -5.2" fill="none" stroke="#ffffff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>' % (cx - 3.8, cy + 0.2))
+def _pv_memory():
+    pid = "pvmm"
+    p = [_pv_shell(pid, _pv_back_pattern(pid))]
+    cw, ch = 30.0, 42.0
+    gap = 7.0
+    cols, rows = 4, 3
+    totalW = cols * cw + (cols - 1) * gap
+    x0 = (PV_W - totalW) / 2.0
+    y0 = (PV_H - (rows * ch + (rows - 1) * gap)) / 2.0 - 6
+    # 20261231e · 정적 화면 — 앞면을 보여 주는 카드는 서로 다른 4장(Q♠·A♦·7♥·K♣)뿐!
+    #   이미 짝을 맞춰 지운 두 자리(0,0)·(0,1)는 체크 배지가 붙은 빈자리로 표시해 같은 카드가 두 장 열려 보이는 오류를 없앴습니다.
+    cleared = {(0, 0), (0, 1)}
+    faces = {(0, 2): ("Q", "S"), (1, 0): ("A", "D"), (1, 3): ("7", "H"), (2, 0): ("K", "C")}
+    # 호버 때 (1,1) → (1,2) 두 장이 차례로 뒤집혀 같은 9♣ 짝 → 금빛 링·체크·별 → 두 장이 함께 사라져 빈자리(매칭 완료) → 복귀
+    flip = {(1, 1): 1, (1, 2): 2}
+    fx1 = fy1 = fx2 = fy2 = 0.0
+    for r in range(rows):
+        for c in range(cols):
+            x = x0 + c * (cw + gap); y = y0 + r * (ch + gap)
+            if (r, c) in cleared:
+                p.append(_pv_mem_cleared(x, y, cw, ch))
+                continue
+            if (r, c) in flip:
+                n = flip[(r, c)]
+                if n == 1:
+                    fx1, fy1 = x, y
+                else:
+                    fx2, fy2 = x, y
+                p.append('<g class="gc-mo gc-mo-mm-back%d">' % n + _pv_back(x, y, cw, ch, pid, lift=False) + '</g>')
+                p.append('<g class="gc-mo gc-mo-mm-front%d">' % n + _pv_card(x, y, cw, ch, "9", "C") + '</g>')
+                p.append('<g class="gc-mo gc-mo-mm-gone">' + _pv_mem_cleared(x, y, cw, ch) + '</g>')
+                continue
+            if (r, c) in faces:
+                rk, st = faces[(r, c)]
+                p.append(_pv_card(x, y, cw, ch, rk, st))
+            else:
+                p.append(_pv_back(x, y, cw, ch, pid, lift=False))
+    # 짝 맞음 — 두 카드 금빛 링 + 가운데 초록 체크 배지 + 별 반짝임
+    for (fx, fy) in ((fx1, fy1), (fx2, fy2)):
+        p.append('<rect class="gc-mo gc-mo-mm-ring" x="%.2f" y="%.2f" width="%.2f" height="%.2f" rx="6" fill="#fde047" fill-opacity="0.2" stroke="#ffe066" stroke-width="2.6"/>' % (fx - 2.5, fy - 2.5, cw + 5, ch + 5))
+    mcx, mcy = (fx1 + cw + fx2) / 2, fy1 + ch / 2
+    p.append('<g class="gc-mo gc-mo-mm-check"><circle cx="%.2f" cy="%.2f" r="9.5" fill="#16a34a" stroke="#ffffff" stroke-width="1.6"/>'
+             '<path d="M%.2f %.2f l3 3 5.6 -5.8" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></g>'
+             % (mcx, mcy, mcx - 4.4, mcy + 0.2))
+    for (sx, sy, k, colr) in ((fx1 - 6, fy1 - 5, 1.05, "#ffe066"), (mcx, fy1 - 10, 1.15, "#ffffff"),
+                              (fx2 + cw + 6, fy1 - 5, 1.0, "#fde047"), (mcx, fy1 + ch + 7, 1.05, "#ffe066")):
+        p.append(_pv_star(sx, sy, "gc-mo-mm-sp", colr, k))
+    p.append('<text x="160" y="181" font-size="8.4" font-weight="800" fill="#fde68a" text-anchor="middle">두 장씩 뒤집어 같은 짝을 찾아요!</text>')
     return "".join(p)
 def _pv_logic_grid():
     p = ['<rect width="%d" height="%d" rx="10" fill="#f7f4ea"/>' % (PV_W, PV_H),
@@ -3071,52 +3181,6 @@ def _pv_logic_grid():
     for (sx, sy, k, colr) in ((89, 33, 1.05, "#f59e0b"), (191, 35, 1.0, "#22c55e"), (89, 125, 1.0, "#f59e0b"),
                               (192, 124, 1.05, "#22c55e"), (141, 132, 1.1, "#f59e0b")):
         p.append(_pv_star(sx, sy, "gc-mo-lg-sp", colr, k))
-    return "".join(p)
-def _pv_memory():
-    pid = "pvmm"
-    p = [_pv_shell(pid, _pv_back_pattern(pid))]
-    cw, ch = 30.0, 42.0
-    gap = 7.0
-    cols, rows = 4, 3
-    totalW = cols * cw + (cols - 1) * gap
-    x0 = (PV_W - totalW) / 2.0
-    y0 = (PV_H - (rows * ch + (rows - 1) * gap)) / 2.0 - 6
-    faces = {(0, 1): ("Q", "S"), (1, 0): ("7", "H"), (1, 3): ("A", "D"), (2, 2): ("7", "H"), (2, 0): ("Q", "S")}
-    matched = {(0, 1), (1, 0), (2, 2), (1, 3), (2, 0)}
-    # 20261231d · 가운데 두 장(1,1)·(1,2)은 뒷면으로 덮여 있다가 차례로 뒤집혀 같은 9♣ 짝이 드러납니다(2.6초 루프)
-    flip = {(1, 1): 1, (1, 2): 2}
-    fx1 = fy1 = fx2 = fy2 = 0.0
-    for r in range(rows):
-        for c in range(cols):
-            x = x0 + c * (cw + gap); y = y0 + r * (ch + gap)
-            if (r, c) in flip:
-                n = flip[(r, c)]
-                if n == 1:
-                    fx1, fy1 = x, y
-                else:
-                    fx2, fy2 = x, y
-                dly = ' style="animation-delay:.42s"' if n == 2 else ''   # 두 번째 카드는 0.42초 뒤에 뒤집힙니다(차례로)
-                p.append('<g class="gc-mo gc-mo-mm-back%d"%s>' % (n, dly) + _pv_back(x, y, cw, ch, pid, lift=False) + '</g>')
-                p.append('<g class="gc-mo gc-mo-mm-front%d"%s>' % (n, dly) + _pv_card(x, y, cw, ch, "9", "C") + '</g>')
-                continue
-            if (r, c) in faces:
-                rk, st = faces[(r, c)]
-                p.append(_pv_card(x, y, cw, ch, rk, st))
-                if (r, c) in matched:
-                    p.append('<rect x="%.2f" y="%.2f" width="%.2f" height="%.2f" rx="4" fill="none" stroke="#fde047" stroke-width="2.2"/>' % (x - 2, y - 2, cw + 4, ch + 4))
-            else:
-                p.append(_pv_back(x, y, cw, ch, pid, lift=False))
-    # 짝 맞음 — 두 카드 금빛 링 + 가운데 초록 체크 배지 + 별 반짝임
-    for (fx, fy) in ((fx1, fy1), (fx2, fy2)):
-        p.append('<rect class="gc-mo gc-mo-mm-ring" x="%.2f" y="%.2f" width="%.2f" height="%.2f" rx="6" fill="#fde047" fill-opacity="0.2" stroke="#ffe066" stroke-width="2.6"/>' % (fx - 2.5, fy - 2.5, cw + 5, ch + 5))
-    mcx, mcy = (fx1 + cw + fx2) / 2, fy1 + ch / 2
-    p.append('<g class="gc-mo gc-mo-mm-check"><circle cx="%.2f" cy="%.2f" r="9.5" fill="#16a34a" stroke="#ffffff" stroke-width="1.6"/>'
-             '<path d="M%.2f %.2f l3 3 5.6 -5.8" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></g>'
-             % (mcx, mcy, mcx - 4.4, mcy + 0.2))
-    for (sx, sy, k, colr) in ((fx1 - 6, fy1 - 5, 1.05, "#ffe066"), (mcx, fy1 - 10, 1.15, "#ffffff"),
-                              (fx2 + cw + 6, fy1 - 5, 1.0, "#fde047"), (mcx, fy1 + ch + 7, 1.05, "#ffe066")):
-        p.append(_pv_star(sx, sy, "gc-mo-mm-sp", colr, k))
-    p.append('<text x="160" y="181" font-size="8.4" font-weight="800" fill="#fde68a" text-anchor="middle">두 장씩 뒤집어 같은 짝을 찾아요!</text>')
     return "".join(p)
 def game_preview_svg(gid):
     """홈 카드용 — 실제 게임 화면을 축소한 320×184 미리보기 SVG (표시 비율 160/92와 동일)."""
@@ -3239,6 +3303,7 @@ def build_home():
               <span class="ud-arrow" aria-hidden="true">{ui('next', 14)}</span>
             </summary>
             <ul class="update-list">
+              <li><b>2026-12-31</b><span>두 동작 모션과 스도쿠 다크 색 구분 — 홈 게임 카드의 프리셀·클론다이크·스파이더·피라미드·스도쿠·기억력 카드 미리보기를 <b>두 동작</b> 장면으로 다시 만들었어요. 프리셀은 J♥를 빈칸으로 치운 뒤 3♣가 그 자리에 착!, 클론다이크는 3♦를 4♠ 위에 올린 뒤 2♠가 그 위에 착!, 스파이더는 3♠에 이어 2♠가 차례로 착! 붙어요. 피라미드는 6♥·7♦를 차례로 선택한 뒤 함께 사라지고, 스도쿠는 8칸이 채워진 가운데 줄의 마지막 빈칸에 6이 딱! 채워지며 한 줄 전체에 초록·금빛 완성 빛이 쓸려요. 기억력 카드는 같은 카드가 두 장씩 열려 보이던 화면 오류를 고쳐, 평소에는 서로 다른 카드만 보이고 마우스를 올리면 두 장이 차례로 뒤집혀 짝을 맞춰 사라져요. 스도쿠 다크 모드에서는 선 굵기는 그대로 두고 색으로 칸 구분을 또렷하게 했고(선택 칸·연관 칸·같은 숫자·3×3 박스), 키패드 ‘지우기’ 버튼이 세로로 찌그러지던 문제도 고쳤어요.</span></li>
               <li><b>2026-12-31</b><span>홈 카드 미니 플레이 모션 — 홈 게임 카드 12종에 마우스를 올리면 각 게임의 성공·완성 장면이 2.4~2.8초 동안 재생돼요. 클론다이크 카드가 호를 그리며 착! 놓이기, 프리셀 카드가 빈칸으로 쭉! 옮겨지기, 피라미드·마작·사천성이 짝을 맞춰 반짝이며 지워지기, 스도쿠 빈칸에 숫자가 딱! 채워지며 축하 링이 퍼지기, 지뢰찾기 빈칸이 물결처럼 싹! 열리기, 오목 5번째 돌이 놓이며 5목 완성·승리 링, 크로스 섬 두 칸 채우기, 기억력 카드 뒤집어 짝 맞추기, 로직 그리드가 하트 그림을 완성하는 장면까지 담았어요. 평소와 휴대폰에서는 가만히 있고, 마우스를 올렸을 때만 움직이며 움직임을 줄이는 설정에서는 멈춰요.</span></li>
               <li><b>2026-12-31</b><span>해금 보상과 홈 카드 손질 — 해금 축하 안내에 <b>바로 적용</b> 버튼을 더해 누르면 그 자리에서 테마·카드 뒷면이 바뀌고(자동으로 바뀌지 않아요), 안내는 넉넉히 보여 드려요. 카드 뒷면 해금 조건은 누적 5승(한지 아이보리)·7일 연속(다크 에메랄드)·누적 15승(밤하늘)·누적 30승(로얄 골드)으로 차근차근 오르도록 조정했어요(이미 연 것은 그대로). 홈 게임 카드에 마우스를 올리면 카드가 살짝 들리거나 돌·패·칸이 잔잔하게 움직이는 작은 미리보기를 더했어요.</span></li>
               <li><b>2026-12-30</b><span>첫인상·모바일 완성도 손질 — 카드 뒷면 기본값을 쪽빛 네이비 ‘클래식 네이비’로 통일하고, 오목도 테이블 테마 7종(솔숲·바다·눈 덮인 산·한옥 마당·밤하늘·미니멀 화이트·단풍)을 모두 따르게 했어요. 저장해 둔 판을 이어 여는 안내 토스트는 화면 아래에 작게 잠깐 떴다 사라지고(모바일에서는 엄지 조작 바를 잠시 내려 게임판을 가리지 않아요), 스도쿠는 빈 9×9 격자와 숫자 패드를 먼저 보여 준 뒤 퍼즐을 채워요. 모바일 지뢰찾기 고급(16열 × 30행 회전)은 칸을 화면에 맞춰 줄여 한 화면에 통째로 들어오고, 저장해 둔 옛 판 번호도 1~99,999 안으로 맞춰 보여요.</span></li>

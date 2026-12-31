@@ -3,3 +3,7 @@ preview-*.png
 screenshot-*.png
 preview-*.jpg
 preview-*.webp
+
+# 파이썬 캐시 (20261231e)
+__pycache__/
+*.pyc

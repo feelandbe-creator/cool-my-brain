@@ -1003,8 +1003,8 @@ a { color: inherit; }
 .numpad-btn:focus-visible { outline: 3px solid rgba(21, 128, 61, 0.4); outline-offset: 2px; }
 .numpad-btn.done { opacity: 0.45; }
 .numpad-btn.memo-on { background: var(--gold-soft); border-color: var(--gold); color: var(--gold); }
-.numpad-btn.erase { font-size: 13px; font-weight: 800; gap: 2px; }
-.numpad-btn.erase svg { width: 20px; height: 20px; }
+.numpad-btn.erase { font-size: 12.5px; font-weight: 800; gap: 1px; white-space: nowrap; letter-spacing: -0.02em; }
+.numpad-btn.erase svg { width: 18px; height: 18px; flex: 0 0 auto; }
 /* 20261230f · 스도쿠 화면 차별화 — 3×3 상자(박스)별 색조로 묶은 큰 숫자 알약 키패드 + 황금색 선택 강조.
    다른 숫자 퍼즐 사이트의 파란 테마와 다른 색·모양으로, 한국어 설명형 힌트를 맨 앞에 둡니다. */
 .numpad-btn { border-radius: 18px; border-width: 2px; font-size: 24px; font-weight: 900; }
@@ -1026,9 +1026,21 @@ a { color: inherit; }
 .s-cell.sel { background: #ffe9b8; box-shadow: inset 0 0 0 2.5px #d18b09; z-index: 1; }
 .s-cell.same { background: #fdf1cf; }
 .s-cell.peer { background: #f6f1e4; }
-:root[data-theme="dark"] .s-cell.sel { background: #4a3610; box-shadow: inset 0 0 0 2.5px #fbbf24; }
-:root[data-theme="dark"] .s-cell.same { background: #33290f; }
-:root[data-theme="dark"] .s-cell.peer { background: #1b2333; }
+/* 20261231e · 스도쿠 다크 모드 — 선 굵기는 그대로 두고 '색·명도'만으로 한눈에 구분되게:
+   일반 칸(짙은 남색) < 3×3 교차 박스(은은한 톤 차이) < 연관 행·열·박스(분명한 밝은 남청) < 같은 숫자(뚜렷한 틸) < 선택 칸(선명한 황금 테두리 + 따뜻한 호박색 바탕) */
+:root[data-theme="dark"] .sudoku-grid { background: #0b1322; }
+:root[data-theme="dark"] .s-cell { background: #131b2c; border-right-color: #2d3f5e; border-bottom-color: #2d3f5e; }
+:root[data-theme="dark"] .s-cell.box-a { background: #1c2a45; }
+:root[data-theme="dark"] .s-cell.b-right { border-right-color: #cbd5e1; }
+:root[data-theme="dark"] .s-cell.b-bottom { border-bottom-color: #cbd5e1; }
+:root[data-theme="dark"] .s-cell.given { color: #f8fafc; }
+:root[data-theme="dark"] .s-cell.user { color: #5eead4; }
+:root[data-theme="dark"] .s-cell.peer { background: #24508a; }
+:root[data-theme="dark"] .s-cell.same { background: #0f6f68; }
+:root[data-theme="dark"] .s-cell.sel { background: #915b07; box-shadow: inset 0 0 0 2.5px #fde047; }
+:root[data-theme="dark"] .s-cell.wrong { color: #fecaca; background: #5b1c1c; }
+:root[data-theme="dark"] .s-cell.conflict { color: #ff9e9e; }
+:root[data-theme="dark"] .s-cell.wrong.sel { background: #6b2517; box-shadow: inset 0 0 0 2.5px #fca5a5; }
 .sudoku-panel h3 .np-hint-note { display: block; margin-top: 2px; font-size: 11.5px; font-weight: 700; color: var(--brand-text); letter-spacing: 0; }
 .tool-toggle-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
 .toggle-btn {
@@ -4429,201 +4441,321 @@ html:not([data-game-ready="1"]) .kk-info b { visibility: hidden; }
 .license-table code { font-size: 12px; }
 
 /* =========================================================================
-   20261231d · 홈 게임 카드 12종 "미니 플레이" 모션
+   20261231e · 홈 게임 카드 12종 "미니 플레이" 모션 — 두 동작 개편(프리셀·클론다이크·스파이더·피라미드·스도쿠) + 기억력 카드 수정
    · 평소(비호버 · 터치 기기)에는 완전 정적 — 아래 @media (hover: hover) and (pointer: fine) 안에서만
-     .game-card:hover / :focus-visible 일 때 2.4~2.8초 루프로 미니 플레이 장면이 재생됩니다.
+     .game-card:hover / :focus-visible 일 때 2.4~3.2초 루프로 미니 플레이 장면이 재생됩니다.
+   · 20261231e 다시 만든 6종(프리셀 3.0s · 클론다이크 3.2s · 스파이더 3.0s · 피라미드 3.2s · 스도쿠 3.0s · 기억력 카드 3.0s)은
+     "동작 1 → 동작 2 → 축하"가 차례로 보이는 두 동작 장면이고, 나머지 6종(지뢰찾기·마작·사천성·오목·크로스 섬·로직 그리드)은 20261231d 그대로입니다.
    · 자체 CSS/SVG만 사용(외부 이미지·스크립트·SMIL 0), transform·opacity·scale·stroke-dashoffset만 바꿉니다.
-   · 모든 장면은 성공·완성·승리·짝 맞춤의 축하(금빛/초록 링 · 반짝이 별 · 완성 하이라이트)로 끝납니다.
    · prefers-reduced-motion: reduce 에서는 모두 정지.
    ========================================================================= */
 .gc-mo { transform-box: fill-box; transform-origin: 50% 50%; }
 
 /* --- 평소에는 숨겨 두는 ‘연출용’ 조각(정적 미리보기와 똑같이 보이게) --- */
-.gc-mo-kd-hi, .gc-mo-kd-sp, .gc-mo-fc-ring, .gc-mo-fc-sp,
-.gc-mo-sp-hi, .gc-mo-sp-sp, .gc-mo-py-flash, .gc-mo-py-sp,
-.gc-mo-su-ok, .gc-mo-su-pop, .gc-mo-su-r1, .gc-mo-su-r2, .gc-mo-su-sp,
+.gc-mo-kd-hi, .gc-mo-kd-hi1, .gc-mo-kd-glow, .gc-mo-kd-sp,
+.gc-mo-fc-slot, .gc-mo-fc-ring1, .gc-mo-fc-glow, .gc-mo-fc-sp,
+.gc-mo-sp-hi, .gc-mo-sp-hi1, .gc-mo-sp-glow, .gc-mo-sp-sp,
+.gc-mo-py-sel1, .gc-mo-py-sel2, .gc-mo-py-glow1, .gc-mo-py-glow2, .gc-mo-py-flash, .gc-mo-py-sp,
+.gc-mo-su-ok, .gc-mo-su-pop, .gc-mo-su-rowglow, .gc-mo-su-sweep, .gc-mo-su-cell, .gc-mo-su-sp,
 .gc-mo-ms-cell, .gc-mo-ms-rip, .gc-mo-ms-rip2, .gc-mo-ms-sp,
 .gc-mo-mj-hi, .gc-mo-mj-sp,
 .gc-mo-ss-ring, .gc-mo-ss-sp,
 .gc-mo-go-fade, .gc-mo-go-line, .gc-mo-go-glow, .gc-mo-go-r1, .gc-mo-go-r2, .gc-mo-go-sp,
 .gc-mo-kk-fill, .gc-mo-kk-num, .gc-mo-kk-sum, .gc-mo-kk-row, .gc-mo-kk-sp,
 .gc-mo-lg-cell, .gc-mo-lg-glow, .gc-mo-lg-sp,
-.gc-mo-mm-front1, .gc-mo-mm-front2, .gc-mo-mm-ring, .gc-mo-mm-check, .gc-mo-mm-sp { opacity: 0; }
+.gc-mo-mm-front1, .gc-mo-mm-front2, .gc-mo-mm-ring, .gc-mo-mm-check, .gc-mo-mm-sp, .gc-mo-mm-gone { opacity: 0; }
 .gc-mo-mm-front1, .gc-mo-mm-front2 { transform: scaleX(0); }
 .gc-mo-ss-dash { stroke-dasharray: 136; }
 .gc-mo-go-dash { stroke-dasharray: 46; }
 
-/* ① 클론다이크 — 덱 자리 3♥ 가 호를 그리며 6번째 열 4♠ 위로 착!, 금빛 링·별 반짝임, 다시 호를 그리며 복귀 (2.6s) */
-@keyframes pvKdX {
-  0%, 6% { transform: translateX(0); animation-timing-function: cubic-bezier(.4, 0, .55, 1); }
-  34%, 58% { transform: translateX(164px); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
-  86%, 100% { transform: translateX(0); }
+/* ① 프리셀 — 두 동작 (3.0s): ① 4번째 열 맨 위 J♥를 2번째 빈칸(프리셀)으로 치움(빈자리 점선 표시·4♥ 노출)
+   ② 3번째 열 맨 위 3♣가 방금 비운 그 자리(4♥ 빨강 위)에 착! — 빨강/검정 교대·한 숫자 작음(4→3)으로 합법 → 금빛 글로우·별, 복귀 */
+@keyframes pvFcJ {
+  0%, 3% { transform: translate(0, 0); animation-timing-function: cubic-bezier(.35, 0, .25, 1); }
+  21% { transform: translate(-108px, -108px); animation-timing-function: ease-out; }
+  24% { transform: translate(-108px, -104px); animation-timing-function: ease-in; }
+  27%, 80% { transform: translate(-108px, -108px); animation-timing-function: cubic-bezier(.4, 0, .3, 1); }
+  97%, 100% { transform: translate(0, 0); }
 }
-@keyframes pvKdY {
-  0%, 6% { transform: translateY(0); animation-timing-function: cubic-bezier(.3, 0, .5, 1); }
-  15% { transform: translateY(-24px); animation-timing-function: cubic-bezier(.5, .05, .8, .55); }
-  34% { transform: translateY(103px); animation-timing-function: ease-out; }
-  37% { transform: translateY(96px); animation-timing-function: ease-in; }
-  41%, 58% { transform: translateY(103px); animation-timing-function: cubic-bezier(.4, 0, .5, 1); }
-  67% { transform: translateY(-16px); animation-timing-function: cubic-bezier(.35, 0, .65, .9); }
-  86%, 100% { transform: translateY(0); }
+@keyframes pvFcSlot {
+  0%, 19% { opacity: 0; }
+  25%, 41% { opacity: 1; }
+  46%, 100% { opacity: 0; }
 }
-@keyframes pvKdRot {
-  0%, 6% { transform: rotate(0deg); }
-  15% { transform: rotate(-8deg); }
-  30% { transform: rotate(6deg); }
-  38%, 58% { transform: rotate(0deg); }
-  67% { transform: rotate(7deg); }
-  86%, 100% { transform: rotate(0deg); }
+@keyframes pvFcRing1 {
+  0%, 19% { opacity: 0; transform: scale(.8); }
+  24% { opacity: 1; transform: scale(1.12); }
+  29%, 40% { opacity: 1; transform: scale(1); }
+  48%, 100% { opacity: 0; transform: scale(1.05); }
 }
-@keyframes pvKdHi {
-  0%, 32% { opacity: 0; transform: scale(.84); }
-  37% { opacity: 1; transform: scale(1.1); }
-  42%, 54% { opacity: 1; transform: scale(1); }
-  64%, 100% { opacity: 0; transform: scale(1.05); }
+@keyframes pvFcC3X {
+  0%, 28% { transform: translateX(0); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  46%, 80% { transform: translateX(72px); animation-timing-function: cubic-bezier(.45, 0, .3, 1); }
+  92%, 100% { transform: translateX(0); }
 }
-@keyframes pvKdSp {
-  0%, 34% { opacity: 0; transform: scale(.25) rotate(0deg); }
-  41% { opacity: 1; transform: scale(1.2) rotate(28deg); }
-  47% { opacity: .8; transform: scale(.88) rotate(48deg); }
-  55% { opacity: 1; transform: scale(1.12) rotate(70deg); }
-  68%, 100% { opacity: 0; transform: scale(.35) rotate(95deg); }
+@keyframes pvFcC3Y {
+  0%, 28% { transform: translateY(0); animation-timing-function: cubic-bezier(.3, 0, .5, 1); }
+  36% { transform: translateY(-14px); animation-timing-function: cubic-bezier(.45, .05, .8, .6); }
+  46% { transform: translateY(11px); animation-timing-function: ease-out; }
+  50% { transform: translateY(6px); animation-timing-function: ease-in; }
+  54%, 80% { transform: translateY(11px); animation-timing-function: cubic-bezier(.4, 0, .5, 1); }
+  87% { transform: translateY(-7px); animation-timing-function: cubic-bezier(.35, 0, .65, .9); }
+  92%, 100% { transform: translateY(0); }
 }
-
-/* ② 프리셀 — 4번째 열 맨 위 J♥ 가 2번째 빈칸으로 쭉! 올라가 금빛 강조 링·별, 제자리 복귀 (2.4s) */
-@keyframes pvFcMove {
-  0%, 8% { transform: translate(0, 0) scale(1); animation-timing-function: cubic-bezier(.42, 0, .2, 1); }
-  34% { transform: translate(-108px, -108px) scale(1.12); animation-timing-function: ease-out; }
-  40%, 58% { transform: translate(-108px, -108px) scale(1.04); animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
-  86%, 100% { transform: translate(0, 0) scale(1); }
-}
-@keyframes pvFcRing {
-  0%, 32% { opacity: 0; transform: scale(.8); }
-  38% { opacity: 1; transform: scale(1.14); }
-  44%, 56% { opacity: 1; transform: scale(1); }
-  66%, 100% { opacity: 0; transform: scale(1.06); }
+@keyframes pvFcGlow {
+  0%, 44% { opacity: 0; transform: scale(.82); }
+  50% { opacity: 1; transform: scale(1.14); }
+  56% { opacity: .7; transform: scale(1); }
+  64% { opacity: 1; transform: scale(1.06); }
+  71% { opacity: .75; transform: scale(1); }
+  80%, 100% { opacity: 0; transform: scale(1.04); }
 }
 @keyframes pvFcSp {
-  0%, 34% { opacity: 0; transform: scale(.25) rotate(0deg); }
-  41% { opacity: 1; transform: scale(1.2) rotate(28deg); }
-  47% { opacity: .8; transform: scale(.88) rotate(48deg); }
-  55% { opacity: 1; transform: scale(1.12) rotate(70deg); }
-  68%, 100% { opacity: 0; transform: scale(.35) rotate(95deg); }
+  0%, 44% { opacity: 0; transform: scale(.25) rotate(0deg); }
+  51% { opacity: 1; transform: scale(1.2) rotate(28deg); }
+  57% { opacity: .8; transform: scale(.88) rotate(48deg); }
+  65% { opacity: 1; transform: scale(1.12) rotate(70deg); }
+  78%, 100% { opacity: 0; transform: scale(.35) rotate(95deg); }
 }
 
-/* ③ 스파이더 — 6번째 열 맨 위 2♠ 가 같은 무늬 3♠ 위로 뚜렷하게 날아가 착!, 금빛 링·별, 복귀 (2.4s) */
-@keyframes pvSpX {
-  0%, 8% { transform: translateX(0); animation-timing-function: cubic-bezier(.35, 0, .65, 1); }
-  36%, 58% { transform: translateX(62px); animation-timing-function: cubic-bezier(.5, 0, .4, 1); }
-  86%, 100% { transform: translateX(0); }
+/* ② 클론다이크 — 두 동작 (3.2s): ① 5번째 열 3♦를 6번째 열 4♠ 위로 착! ② 2번째 열 2♠를 그 3♦ 위에 착!
+   — 빨강/검정 교대·한 숫자 작음(4→3→2)으로 클론다이크 규칙에 맞는 두 수 → 금빛 글로우·링·별, 복귀 */
+@keyframes pvKdAX {
+  0%, 3% { transform: translateX(0); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  20%, 78% { transform: translateX(41px); animation-timing-function: cubic-bezier(.45, 0, .3, 1); }
+  88%, 100% { transform: translateX(0); }
 }
-@keyframes pvSpY {
-  0%, 8% { transform: translateY(0); animation-timing-function: cubic-bezier(.3, 0, .5, 1); }
-  20% { transform: translateY(-30px); animation-timing-function: cubic-bezier(.45, 0, .85, .6); }
-  36% { transform: translateY(10.5px); animation-timing-function: ease-out; }
-  39% { transform: translateY(5.5px); animation-timing-function: ease-in; }
-  42%, 58% { transform: translateY(10.5px); animation-timing-function: cubic-bezier(.4, 0, .5, 1); }
-  68% { transform: translateY(-22px); animation-timing-function: cubic-bezier(.3, 0, .7, .9); }
-  86%, 100% { transform: translateY(0); }
+@keyframes pvKdAY {
+  0%, 3% { transform: translateY(0); animation-timing-function: cubic-bezier(.3, 0, .5, 1); }
+  11% { transform: translateY(-14px); animation-timing-function: cubic-bezier(.45, .05, .8, .6); }
+  20% { transform: translateY(19px); animation-timing-function: ease-out; }
+  23% { transform: translateY(14px); animation-timing-function: ease-in; }
+  26%, 78% { transform: translateY(19px); animation-timing-function: cubic-bezier(.4, 0, .5, 1); }
+  84% { transform: translateY(-8px); animation-timing-function: cubic-bezier(.35, 0, .65, .9); }
+  88%, 100% { transform: translateY(0); }
 }
-@keyframes pvSpRot {
-  0%, 8% { transform: rotate(0deg); }
-  20% { transform: rotate(-9deg); }
-  34% { transform: rotate(6deg); }
-  40%, 58% { transform: rotate(0deg); }
-  68% { transform: rotate(7deg); }
-  86%, 100% { transform: rotate(0deg); }
+@keyframes pvKdBX {
+  0%, 26% { transform: translateX(0); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  46%, 78% { transform: translateX(164px); animation-timing-function: cubic-bezier(.45, 0, .3, 1); }
+  92%, 100% { transform: translateX(0); }
+}
+@keyframes pvKdBY {
+  0%, 26% { transform: translateY(0); animation-timing-function: cubic-bezier(.3, 0, .5, 1); }
+  34% { transform: translateY(-26px); animation-timing-function: cubic-bezier(.45, .05, .8, .6); }
+  46% { transform: translateY(57.5px); animation-timing-function: ease-out; }
+  49% { transform: translateY(52px); animation-timing-function: ease-in; }
+  52%, 78% { transform: translateY(57.5px); animation-timing-function: cubic-bezier(.4, 0, .5, 1); }
+  86% { transform: translateY(-14px); animation-timing-function: cubic-bezier(.35, 0, .65, .9); }
+  92%, 100% { transform: translateY(0); }
+}
+@keyframes pvKdHi1 {
+  0%, 17% { opacity: 0; transform: scale(.84); }
+  22% { opacity: 1; transform: scale(1.12); }
+  27% { opacity: 1; transform: scale(1); }
+  34%, 100% { opacity: 0; transform: scale(1); }
+}
+@keyframes pvKdHi {
+  0%, 44% { opacity: 0; transform: scale(.84); }
+  50% { opacity: 1; transform: scale(1.12); }
+  55% { opacity: 1; transform: scale(1); }
+  73% { opacity: 1; transform: scale(1); }
+  84%, 100% { opacity: 0; transform: scale(1.05); }
+}
+@keyframes pvKdGlow {
+  0%, 44% { opacity: 0; transform: scale(.9); }
+  50% { opacity: 1; transform: scale(1.06); }
+  56% { opacity: .7; transform: scale(1); }
+  64% { opacity: 1; transform: scale(1.03); }
+  72% { opacity: .8; transform: scale(1); }
+  84%, 100% { opacity: 0; transform: scale(1); }
+}
+@keyframes pvKdSp {
+  0%, 45% { opacity: 0; transform: scale(.25) rotate(0deg); }
+  52% { opacity: 1; transform: scale(1.2) rotate(28deg); }
+  58% { opacity: .8; transform: scale(.88) rotate(48deg); }
+  66% { opacity: 1; transform: scale(1.12) rotate(70deg); }
+  79%, 100% { opacity: 0; transform: scale(.35) rotate(95deg); }
+}
+
+/* ③ 스파이더 — 두 동작 (3.0s): ① 오른쪽 8번째 열 3♠를 6번째 열 4♠ 위로 착! ② 왼쪽 2번째 열 2♠를 그 3♠ 위에 차례로 착!
+   — 같은 무늬 ♠ 내림차순 4♠→3♠→2♠(스파이더 규칙) → 금빛 글로우·링·별, 복귀 */
+@keyframes pvSpAX {
+  0%, 3% { transform: translateX(0); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  19%, 78% { transform: translateX(-62px); animation-timing-function: cubic-bezier(.45, 0, .3, 1); }
+  88%, 100% { transform: translateX(0); }
+}
+@keyframes pvSpAY {
+  0%, 3% { transform: translateY(0); animation-timing-function: cubic-bezier(.3, 0, .5, 1); }
+  11% { transform: translateY(-24px); animation-timing-function: cubic-bezier(.45, .05, .8, .6); }
+  19% { transform: translateY(10.5px); animation-timing-function: ease-out; }
+  22% { transform: translateY(6px); animation-timing-function: ease-in; }
+  25%, 78% { transform: translateY(10.5px); animation-timing-function: cubic-bezier(.4, 0, .5, 1); }
+  84% { transform: translateY(-8px); animation-timing-function: cubic-bezier(.35, 0, .65, .9); }
+  88%, 100% { transform: translateY(0); }
+}
+@keyframes pvSpBX {
+  0%, 26% { transform: translateX(0); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  45%, 78% { transform: translateX(124px); animation-timing-function: cubic-bezier(.45, 0, .3, 1); }
+  92%, 100% { transform: translateX(0); }
+}
+@keyframes pvSpBY {
+  0%, 26% { transform: translateY(0); animation-timing-function: cubic-bezier(.3, 0, .5, 1); }
+  34% { transform: translateY(-28px); animation-timing-function: cubic-bezier(.45, .05, .8, .6); }
+  45% { transform: translateY(21px); animation-timing-function: ease-out; }
+  48% { transform: translateY(16px); animation-timing-function: ease-in; }
+  51%, 78% { transform: translateY(21px); animation-timing-function: cubic-bezier(.4, 0, .5, 1); }
+  86% { transform: translateY(-12px); animation-timing-function: cubic-bezier(.35, 0, .65, .9); }
+  92%, 100% { transform: translateY(0); }
+}
+@keyframes pvSpHi1 {
+  0%, 16% { opacity: 0; transform: scale(.84); }
+  21% { opacity: 1; transform: scale(1.12); }
+  26% { opacity: 1; transform: scale(1); }
+  33%, 100% { opacity: 0; transform: scale(1); }
 }
 @keyframes pvSpHi {
-  0%, 33% { opacity: 0; transform: scale(.84); }
-  38% { opacity: 1; transform: scale(1.1); }
-  43%, 54% { opacity: 1; transform: scale(1); }
-  64%, 100% { opacity: 0; transform: scale(1.05); }
+  0%, 43% { opacity: 0; transform: scale(.84); }
+  49% { opacity: 1; transform: scale(1.12); }
+  54% { opacity: 1; transform: scale(1); }
+  73% { opacity: 1; transform: scale(1); }
+  84%, 100% { opacity: 0; transform: scale(1.05); }
+}
+@keyframes pvSpGlow {
+  0%, 43% { opacity: 0; transform: scale(.9); }
+  49% { opacity: 1; transform: scale(1.06); }
+  56% { opacity: .7; transform: scale(1); }
+  64% { opacity: 1; transform: scale(1.03); }
+  72% { opacity: .8; transform: scale(1); }
+  84%, 100% { opacity: 0; transform: scale(1); }
 }
 @keyframes pvSpSp {
-  0%, 35% { opacity: 0; transform: scale(.25) rotate(0deg); }
-  42% { opacity: 1; transform: scale(1.2) rotate(28deg); }
-  48% { opacity: .8; transform: scale(.88) rotate(48deg); }
-  56% { opacity: 1; transform: scale(1.12) rotate(70deg); }
-  69%, 100% { opacity: 0; transform: scale(.35) rotate(95deg); }
+  0%, 44% { opacity: 0; transform: scale(.25) rotate(0deg); }
+  51% { opacity: 1; transform: scale(1.2) rotate(28deg); }
+  57% { opacity: .8; transform: scale(.88) rotate(48deg); }
+  65% { opacity: 1; transform: scale(1.12) rotate(70deg); }
+  78%, 100% { opacity: 0; transform: scale(.35) rotate(95deg); }
 }
 
-/* ④ 피라미드 — 합 13 짝(6♥+7♦) 두 장이 함께 들려 반짝인 뒤 페이드아웃, 부드럽게 복귀 (2.5s) */
-@keyframes pvPyLift {
-  0%, 8% { transform: translateY(0) scale(1); opacity: 1; animation-timing-function: cubic-bezier(.3, 0, .25, 1); }
-  22% { transform: translateY(-10px) scale(1.14); opacity: 1; }
-  28% { transform: translateY(-8px) scale(1.08); }
-  46% { transform: translateY(-8px) scale(1.08); opacity: 1; animation-timing-function: ease-in; }
-  64% { transform: translateY(-15px) scale(.96); opacity: 0; }
-  82% { transform: translateY(0) scale(1); opacity: 0; animation-timing-function: ease-out; }
-  94%, 100% { transform: translateY(0) scale(1); opacity: 1; }
+/* ④ 피라미드 — 순차 선택 후 제거 (3.2s): ① 6♥ 선택(강조 테두리·살짝 들림) ② 합 13 짝 7♦ 선택(강조 테두리·살짝 들림)
+   → "6 + 7 = 13" 맥박 → 두 장이 함께 반짝이며 페이드아웃 제거 → 별 반짝임, 복귀 */
+@keyframes pvPyLift1 {
+  0%, 3% { transform: translateY(0) scale(1); opacity: 1; animation-timing-function: cubic-bezier(.3, 0, .25, 1); }
+  11% { transform: translateY(-5px) scale(1.08); opacity: 1; }
+  15%, 40% { transform: translateY(-4px) scale(1.05); }
+  50% { transform: translateY(-5px) scale(1.08); }
+  56% { transform: translateY(-6px) scale(1.1); opacity: 1; animation-timing-function: ease-in; }
+  66% { transform: translateY(-11px) scale(.92); opacity: 0; }
+  80% { transform: translateY(0) scale(1); opacity: 0; animation-timing-function: ease-out; }
+  90%, 100% { transform: translateY(0) scale(1); opacity: 1; }
 }
-@keyframes pvPyGlow {
-  0%, 8% { opacity: .36; }
-  20% { opacity: 1; }
-  28% { opacity: .5; }
-  36% { opacity: 1; }
-  44% { opacity: .55; }
-  54% { opacity: 1; }
-  66%, 100% { opacity: .36; }
+@keyframes pvPyLift2 {
+  0%, 28% { transform: translateY(0) scale(1); opacity: 1; animation-timing-function: cubic-bezier(.3, 0, .25, 1); }
+  37% { transform: translateY(-5px) scale(1.08); opacity: 1; }
+  41%, 48% { transform: translateY(-4px) scale(1.05); }
+  56% { transform: translateY(-6px) scale(1.1); opacity: 1; animation-timing-function: ease-in; }
+  66% { transform: translateY(-11px) scale(.92); opacity: 0; }
+  80% { transform: translateY(0) scale(1); opacity: 0; animation-timing-function: ease-out; }
+  90%, 100% { transform: translateY(0) scale(1); opacity: 1; }
+}
+@keyframes pvPySel1 {
+  0%, 4% { opacity: 0; transform: scale(.9); }
+  11% { opacity: 1; transform: scale(1.14); }
+  16%, 52% { opacity: 1; transform: scale(1); }
+  62%, 100% { opacity: 0; transform: scale(1); }
+}
+@keyframes pvPySel2 {
+  0%, 29% { opacity: 0; transform: scale(.9); }
+  37% { opacity: 1; transform: scale(1.14); }
+  42%, 52% { opacity: 1; transform: scale(1); }
+  62%, 100% { opacity: 0; transform: scale(1); }
+}
+@keyframes pvPyGlow1 {
+  0%, 3% { opacity: 0; }
+  11% { opacity: .9; }
+  20% { opacity: .5; }
+  30% { opacity: .9; }
+  40% { opacity: .55; }
+  50% { opacity: 1; }
+  56% { opacity: 1; }
+  66%, 100% { opacity: 0; }
+}
+@keyframes pvPyGlow2 {
+  0%, 28% { opacity: 0; }
+  37% { opacity: .9; }
+  41% { opacity: .6; }
+  50% { opacity: 1; }
+  56% { opacity: 1; }
+  66%, 100% { opacity: 0; }
 }
 @keyframes pvPyFlash {
-  0%, 20% { opacity: 0; transform: scale(.9); }
-  27% { opacity: .85; transform: scale(1.02); }
-  34% { opacity: .25; transform: scale(1); }
-  42% { opacity: .8; transform: scale(1.02); }
-  54%, 100% { opacity: 0; transform: scale(1.04); }
+  0%, 53% { opacity: 0; transform: scale(.94); }
+  59% { opacity: .9; transform: scale(1.04); }
+  64% { opacity: .35; transform: scale(1); }
+  68%, 100% { opacity: 0; transform: scale(1.02); }
 }
 @keyframes pvPySp {
-  0%, 21% { opacity: 0; transform: scale(.25) rotate(0deg); }
-  29% { opacity: 1; transform: scale(1.2) rotate(28deg); }
-  36% { opacity: .8; transform: scale(.88) rotate(48deg); }
-  46% { opacity: 1; transform: scale(1.12) rotate(70deg); }
-  60%, 100% { opacity: 0; transform: scale(.35) rotate(95deg); }
+  0%, 54% { opacity: 0; transform: scale(.25) rotate(0deg); }
+  61% { opacity: 1; transform: scale(1.2) rotate(28deg); }
+  67% { opacity: .8; transform: scale(.88) rotate(48deg); }
+  75% { opacity: 1; transform: scale(1.12) rotate(70deg); }
+  88%, 100% { opacity: 0; transform: scale(.35) rotate(95deg); }
 }
 @keyframes pvPySum {
-  0%, 8% { transform: scale(1); }
-  22% { transform: scale(1.3); }
-  30% { transform: scale(1); }
-  42% { transform: scale(1.24); }
-  54%, 100% { transform: scale(1); }
+  0%, 44% { transform: scale(1); }
+  50% { transform: scale(1.32); }
+  55% { transform: scale(1); }
+  62% { transform: scale(1.24); }
+  70%, 100% { transform: scale(1); }
 }
 
-/* 05 스도쿠 — 빈 칸에 4가 딱! 채워지며 초록 칸으로 바뀌고 황금·초록 축하 링과 별이 퍼집니다 (2.4s) */
+/* ⑤ 스도쿠 — 한 줄 완성 마지막 칸 (3.0s): 가운데 줄 8칸이 채워진 상태에서 마지막 빈칸(4,5)에 6이 딱! 채워짐
+   → 그 한 줄(9칸 전체)에 초록/금빛 완성 스윕 글로우 + 별 반짝임, 복귀 */
 @keyframes pvSuSel {
   0%, 12% { opacity: 1; }
-  19%, 60% { opacity: 0; }
-  82% { opacity: 0; }
-  96%, 100% { opacity: 1; }
+  19%, 72% { opacity: 0; }
+  84%, 100% { opacity: 1; }
 }
 @keyframes pvSuOk {
-  0%, 14% { opacity: 0; }
-  18%, 62% { opacity: 1; }
-  74%, 100% { opacity: 0; }
+  0%, 16% { opacity: 0; }
+  21%, 72% { opacity: 1; }
+  82%, 100% { opacity: 0; }
 }
 @keyframes pvSuPop {
-  0%, 14% { opacity: 0; transform: scale(.2); animation-timing-function: cubic-bezier(.2, 1.4, .4, 1); }
-  22% { opacity: 1; transform: scale(1.38); animation-timing-function: ease-out; }
-  28% { transform: scale(.94); }
-  33%, 60% { transform: scale(1); opacity: 1; animation-timing-function: ease-in; }
-  72%, 100% { transform: scale(.55); opacity: 0; }
+  0%, 17% { opacity: 0; transform: scale(.2); animation-timing-function: cubic-bezier(.2, 1.4, .4, 1); }
+  24% { opacity: 1; transform: scale(1.38); animation-timing-function: ease-out; }
+  29% { transform: scale(.94); }
+  34%, 70% { transform: scale(1); opacity: 1; animation-timing-function: ease-in; }
+  80%, 100% { transform: scale(.55); opacity: 0; }
 }
-@keyframes pvSuR1 {
-  0%, 18% { opacity: 0; transform: scale(.35); }
-  22% { opacity: 1; animation-timing-function: cubic-bezier(.2, .6, .3, 1); }
-  52%, 100% { opacity: 0; transform: scale(2.7); }
+@keyframes pvSuRowGlow {
+  0%, 20% { opacity: 0; transform: scaleY(.7); }
+  26% { opacity: 1; transform: scaleY(1.08); }
+  32% { opacity: .7; transform: scaleY(1); }
+  42% { opacity: 1; transform: scaleY(1.02); }
+  52% { opacity: .7; transform: scaleY(1); }
+  62% { opacity: 1; transform: scaleY(1); }
+  74%, 100% { opacity: 0; transform: scaleY(1); }
 }
-@keyframes pvSuR2 {
-  0%, 24% { opacity: 0; transform: scale(.35); }
-  28% { opacity: .95; animation-timing-function: cubic-bezier(.2, .6, .3, 1); }
-  58%, 100% { opacity: 0; transform: scale(2.3); }
+@keyframes pvSuSweep {
+  0%, 22% { transform: translateX(0); opacity: 0; }
+  25% { opacity: .95; }
+  46% { transform: translateX(247px); opacity: .95; }
+  50%, 100% { transform: translateX(247px); opacity: 0; }
+}
+@keyframes pvSuCell {
+  0%, 19% { opacity: 0; transform: scale(.7); }
+  25% { opacity: 1; transform: scale(1.12); }
+  30% { transform: scale(1); }
+  44% { opacity: .7; transform: scale(1); }
+  52% { opacity: 1; transform: scale(1); }
+  72%, 100% { opacity: 0; transform: scale(1); }
 }
 @keyframes pvSuSp {
-  0%, 19% { opacity: 0; transform: scale(.2) rotate(0deg); }
-  27% { opacity: 1; transform: scale(1.2) rotate(26deg); }
-  35% { opacity: .78; transform: scale(.86) rotate(48deg); }
-  45% { opacity: 1; transform: scale(1.12) rotate(70deg); }
-  62%, 100% { opacity: 0; transform: scale(.3) rotate(95deg); }
+  0%, 22% { opacity: 0; transform: scale(.2) rotate(0deg); }
+  30% { opacity: 1; transform: scale(1.2) rotate(26deg); }
+  37% { opacity: .78; transform: scale(.86) rotate(48deg); }
+  46% { opacity: 1; transform: scale(1.12) rotate(70deg); }
+  64%, 100% { opacity: 0; transform: scale(.3) rotate(95deg); }
 }
 
 /* ⑥ 지뢰찾기 — 클릭 리플 → 닫힌 9칸이 물결처럼 차례로 싹! 열리고 완료 반짝임 (2.6s) */
@@ -4816,67 +4948,113 @@ html:not([data-game-ready="1"]) .kk-info b { visibility: hidden; }
   74%, 100% { transform: scale(1); }
 }
 
-/* 12 기억력 카드 — 뒷면 두 장이 차례로 뒤집혀(scaleX 0→1) 같은 9♣ 짝이 드러나고 금빛 링·초록 체크·별 반짝임 (2.6s) */
-@keyframes pvMmBack {
-  0%, 10% { transform: scaleX(1); opacity: 1; animation-timing-function: cubic-bezier(.4, 0, .6, 1); }
-  20% { transform: scaleX(0); opacity: 1; }
-  22% { opacity: 0; }
-  74% { opacity: 0; transform: scaleX(0); animation-timing-function: cubic-bezier(.2, .6, .3, 1); }
-  86%, 100% { opacity: 1; transform: scaleX(1); }
+/* 12 기억력 카드 — 두 동작 (3.0s): ① (1,1) 뒷면 카드가 뒤집혀 9♣ ② 바로 옆 (1,2) 카드가 차례로 뒤집혀 같은 9♣ 짝
+   → 금빛 링·초록 체크 배지·별 반짝임 → 두 장이 함께 사라짐(매칭 완료·체크된 빈자리) → 복귀.
+   정적 화면에는 앞면이 서로 다른 4장(Q♠·A♦·7♥·K♣)만 열려 있고, 뒤집을 두 장은 뒷면으로 덮여 있습니다. */
+@keyframes pvMmBack1 {
+  0%, 5% { transform: scaleX(1); opacity: 1; animation-timing-function: cubic-bezier(.4, 0, .6, 1); }
+  11% { transform: scaleX(0); opacity: 1; }
+  13% { opacity: 0; }
+  88% { opacity: 0; transform: scaleX(0); animation-timing-function: cubic-bezier(.2, .6, .3, 1); }
+  96%, 100% { opacity: 1; transform: scaleX(1); }
 }
-@keyframes pvMmFront {
-  0%, 20% { opacity: 0; transform: scaleX(0); animation-timing-function: cubic-bezier(.2, .6, .3, 1); }
-  32%, 74% { opacity: 1; transform: scaleX(1); animation-timing-function: cubic-bezier(.4, 0, .6, 1); }
-  86%, 100% { opacity: 0; transform: scaleX(0); }
+@keyframes pvMmBack2 {
+  0%, 19% { transform: scaleX(1); opacity: 1; animation-timing-function: cubic-bezier(.4, 0, .6, 1); }
+  25% { transform: scaleX(0); opacity: 1; }
+  27% { opacity: 0; }
+  88% { opacity: 0; transform: scaleX(0); animation-timing-function: cubic-bezier(.2, .6, .3, 1); }
+  96%, 100% { opacity: 1; transform: scaleX(1); }
+}
+@keyframes pvMmFront1 {
+  0%, 11% { opacity: 0; transform: scaleX(0); }
+  13% { opacity: 1; transform: scaleX(0); animation-timing-function: cubic-bezier(.2, .6, .3, 1); }
+  20%, 66% { opacity: 1; transform: scaleX(1); animation-timing-function: cubic-bezier(.4, 0, .6, 1); }
+  71% { opacity: 1; transform: scaleX(.2); animation-timing-function: ease-in; }
+  74%, 100% { opacity: 0; transform: scaleX(0); }
+}
+@keyframes pvMmFront2 {
+  0%, 25% { opacity: 0; transform: scaleX(0); }
+  27% { opacity: 1; transform: scaleX(0); animation-timing-function: cubic-bezier(.2, .6, .3, 1); }
+  34%, 66% { opacity: 1; transform: scaleX(1); animation-timing-function: cubic-bezier(.4, 0, .6, 1); }
+  71% { opacity: 1; transform: scaleX(.2); animation-timing-function: ease-in; }
+  74%, 100% { opacity: 0; transform: scaleX(0); }
 }
 @keyframes pvMmRing {
-  0%, 48% { opacity: 0; transform: scale(.86); }
-  54% { opacity: 1; transform: scale(1.12); }
-  60% { opacity: 1; transform: scale(1); }
-  67% { opacity: .6; transform: scale(1.04); }
-  73% { opacity: 1; transform: scale(1); }
-  82%, 100% { opacity: 0; transform: scale(1); }
+  0%, 38% { opacity: 0; transform: scale(.86); }
+  44% { opacity: 1; transform: scale(1.12); }
+  50% { opacity: 1; transform: scale(1); }
+  56% { opacity: .65; transform: scale(1.04); }
+  62% { opacity: 1; transform: scale(1); }
+  72%, 100% { opacity: 0; transform: scale(.92); }
 }
 @keyframes pvMmCheck {
-  0%, 48% { opacity: 0; transform: scale(.2); animation-timing-function: cubic-bezier(.2, 1.5, .4, 1); }
-  54% { opacity: 1; transform: scale(1.2); animation-timing-function: ease-out; }
-  60% { transform: scale(1); }
-  74% { opacity: 1; transform: scale(1); }
-  82%, 100% { opacity: 0; transform: scale(.6); }
+  0%, 38% { opacity: 0; transform: scale(.2); animation-timing-function: cubic-bezier(.2, 1.5, .4, 1); }
+  45% { opacity: 1; transform: scale(1.2); animation-timing-function: ease-out; }
+  50% { transform: scale(1); }
+  66% { opacity: 1; transform: scale(1); }
+  73%, 100% { opacity: 0; transform: scale(.5); }
 }
 @keyframes pvMmSp {
-  0%, 48% { opacity: 0; transform: scale(.25) rotate(0deg); }
-  55% { opacity: 1; transform: scale(1.2) rotate(28deg); }
-  61% { opacity: .78; transform: scale(.88) rotate(48deg); }
-  69% { opacity: 1; transform: scale(1.12) rotate(70deg); }
-  81%, 100% { opacity: 0; transform: scale(.35) rotate(95deg); }
+  0%, 39% { opacity: 0; transform: scale(.25) rotate(0deg); }
+  46% { opacity: 1; transform: scale(1.2) rotate(28deg); }
+  52% { opacity: .78; transform: scale(.88) rotate(48deg); }
+  60% { opacity: 1; transform: scale(1.12) rotate(70deg); }
+  74%, 100% { opacity: 0; transform: scale(.35) rotate(95deg); }
+}
+@keyframes pvMmGone {
+  0%, 70% { opacity: 0; transform: scale(.8); }
+  78% { opacity: 1; transform: scale(1.08); }
+  84%, 88% { opacity: 1; transform: scale(1); }
+  91%, 100% { opacity: 0; transform: scale(1); }
 }
 
+
 @media (hover: hover) and (pointer: fine) {
-  .game-card:hover .gc-mo-kd-x, .game-card:focus-visible .gc-mo-kd-x { animation: pvKdX 2.6s linear infinite; }
-  .game-card:hover .gc-mo-kd-y, .game-card:focus-visible .gc-mo-kd-y { animation: pvKdY 2.6s linear infinite; }
-  .game-card:hover .gc-mo-kd-rot, .game-card:focus-visible .gc-mo-kd-rot { animation: pvKdRot 2.6s linear infinite; }
-  .game-card:hover .gc-mo-kd-hi, .game-card:focus-visible .gc-mo-kd-hi { animation: pvKdHi 2.6s linear infinite; }
-  .game-card:hover .gc-mo-kd-sp, .game-card:focus-visible .gc-mo-kd-sp { animation: pvKdSp 2.6s linear infinite; }
-  .game-card:hover .gc-mo-fc-move, .game-card:focus-visible .gc-mo-fc-move { animation: pvFcMove 2.4s linear infinite; }
-  .game-card:hover .gc-mo-fc-ring, .game-card:focus-visible .gc-mo-fc-ring { animation: pvFcRing 2.4s linear infinite; }
-  .game-card:hover .gc-mo-fc-sp, .game-card:focus-visible .gc-mo-fc-sp { animation: pvFcSp 2.4s linear infinite; }
-  .game-card:hover .gc-mo-sp-x, .game-card:focus-visible .gc-mo-sp-x { animation: pvSpX 2.4s linear infinite; }
-  .game-card:hover .gc-mo-sp-y, .game-card:focus-visible .gc-mo-sp-y { animation: pvSpY 2.4s linear infinite; }
-  .game-card:hover .gc-mo-sp-rot, .game-card:focus-visible .gc-mo-sp-rot { animation: pvSpRot 2.4s linear infinite; }
-  .game-card:hover .gc-mo-sp-hi, .game-card:focus-visible .gc-mo-sp-hi { animation: pvSpHi 2.4s linear infinite; }
-  .game-card:hover .gc-mo-sp-sp, .game-card:focus-visible .gc-mo-sp-sp { animation: pvSpSp 2.4s linear infinite; }
-  .game-card:hover .gc-mo-py-lift, .game-card:focus-visible .gc-mo-py-lift { animation: pvPyLift 2.5s linear infinite; }
-  .game-card:hover .gc-mo-py-glow, .game-card:focus-visible .gc-mo-py-glow { animation: pvPyGlow 2.5s linear infinite; }
-  .game-card:hover .gc-mo-py-flash, .game-card:focus-visible .gc-mo-py-flash { animation: pvPyFlash 2.5s linear infinite; }
-  .game-card:hover .gc-mo-py-sp, .game-card:focus-visible .gc-mo-py-sp { animation: pvPySp 2.5s linear infinite; }
-  .game-card:hover .gc-mo-py-sum, .game-card:focus-visible .gc-mo-py-sum { animation: pvPySum 2.5s linear infinite; }
-  .game-card:hover .gc-mo-su-sel, .game-card:focus-visible .gc-mo-su-sel { animation: pvSuSel 2.4s linear infinite; }
-  .game-card:hover .gc-mo-su-ok, .game-card:focus-visible .gc-mo-su-ok { animation: pvSuOk 2.4s linear infinite; }
-  .game-card:hover .gc-mo-su-pop, .game-card:focus-visible .gc-mo-su-pop { animation: pvSuPop 2.4s linear infinite; }
-  .game-card:hover .gc-mo-su-r1, .game-card:focus-visible .gc-mo-su-r1 { animation: pvSuR1 2.4s linear infinite; }
-  .game-card:hover .gc-mo-su-r2, .game-card:focus-visible .gc-mo-su-r2 { animation: pvSuR2 2.4s linear infinite; }
-  .game-card:hover .gc-mo-su-sp, .game-card:focus-visible .gc-mo-su-sp { animation: pvSuSp 2.4s linear infinite; }
+  /* ① 프리셀 — 두 동작 (3.0s) */
+  .game-card:hover .gc-mo-fc-j, .game-card:focus-visible .gc-mo-fc-j { animation: pvFcJ 3.0s linear infinite; }
+  .game-card:hover .gc-mo-fc-slot, .game-card:focus-visible .gc-mo-fc-slot { animation: pvFcSlot 3.0s linear infinite; }
+  .game-card:hover .gc-mo-fc-ring1, .game-card:focus-visible .gc-mo-fc-ring1 { animation: pvFcRing1 3.0s linear infinite; }
+  .game-card:hover .gc-mo-fc-c3x, .game-card:focus-visible .gc-mo-fc-c3x { animation: pvFcC3X 3.0s linear infinite; }
+  .game-card:hover .gc-mo-fc-c3y, .game-card:focus-visible .gc-mo-fc-c3y { animation: pvFcC3Y 3.0s linear infinite; }
+  .game-card:hover .gc-mo-fc-glow, .game-card:focus-visible .gc-mo-fc-glow { animation: pvFcGlow 3.0s linear infinite; }
+  .game-card:hover .gc-mo-fc-sp, .game-card:focus-visible .gc-mo-fc-sp { animation: pvFcSp 3.0s linear infinite; }
+  /* ② 클론다이크 — 두 동작 (3.2s) */
+  .game-card:hover .gc-mo-kd-a-x, .game-card:focus-visible .gc-mo-kd-a-x { animation: pvKdAX 3.2s linear infinite; }
+  .game-card:hover .gc-mo-kd-a-y, .game-card:focus-visible .gc-mo-kd-a-y { animation: pvKdAY 3.2s linear infinite; }
+  .game-card:hover .gc-mo-kd-b-x, .game-card:focus-visible .gc-mo-kd-b-x { animation: pvKdBX 3.2s linear infinite; }
+  .game-card:hover .gc-mo-kd-b-y, .game-card:focus-visible .gc-mo-kd-b-y { animation: pvKdBY 3.2s linear infinite; }
+  .game-card:hover .gc-mo-kd-hi1, .game-card:focus-visible .gc-mo-kd-hi1 { animation: pvKdHi1 3.2s linear infinite; }
+  .game-card:hover .gc-mo-kd-hi, .game-card:focus-visible .gc-mo-kd-hi { animation: pvKdHi 3.2s linear infinite; }
+  .game-card:hover .gc-mo-kd-glow, .game-card:focus-visible .gc-mo-kd-glow { animation: pvKdGlow 3.2s linear infinite; }
+  .game-card:hover .gc-mo-kd-sp, .game-card:focus-visible .gc-mo-kd-sp { animation: pvKdSp 3.2s linear infinite; }
+  /* ③ 스파이더 — 두 동작 (3.0s) */
+  .game-card:hover .gc-mo-sp-a-x, .game-card:focus-visible .gc-mo-sp-a-x { animation: pvSpAX 3.0s linear infinite; }
+  .game-card:hover .gc-mo-sp-a-y, .game-card:focus-visible .gc-mo-sp-a-y { animation: pvSpAY 3.0s linear infinite; }
+  .game-card:hover .gc-mo-sp-b-x, .game-card:focus-visible .gc-mo-sp-b-x { animation: pvSpBX 3.0s linear infinite; }
+  .game-card:hover .gc-mo-sp-b-y, .game-card:focus-visible .gc-mo-sp-b-y { animation: pvSpBY 3.0s linear infinite; }
+  .game-card:hover .gc-mo-sp-hi1, .game-card:focus-visible .gc-mo-sp-hi1 { animation: pvSpHi1 3.0s linear infinite; }
+  .game-card:hover .gc-mo-sp-hi, .game-card:focus-visible .gc-mo-sp-hi { animation: pvSpHi 3.0s linear infinite; }
+  .game-card:hover .gc-mo-sp-glow, .game-card:focus-visible .gc-mo-sp-glow { animation: pvSpGlow 3.0s linear infinite; }
+  .game-card:hover .gc-mo-sp-sp, .game-card:focus-visible .gc-mo-sp-sp { animation: pvSpSp 3.0s linear infinite; }
+  /* ④ 피라미드 — 순차 선택 후 제거 (3.2s) */
+  .game-card:hover .gc-mo-py-lift1, .game-card:focus-visible .gc-mo-py-lift1 { animation: pvPyLift1 3.2s linear infinite; }
+  .game-card:hover .gc-mo-py-lift2, .game-card:focus-visible .gc-mo-py-lift2 { animation: pvPyLift2 3.2s linear infinite; }
+  .game-card:hover .gc-mo-py-sel1, .game-card:focus-visible .gc-mo-py-sel1 { animation: pvPySel1 3.2s linear infinite; }
+  .game-card:hover .gc-mo-py-sel2, .game-card:focus-visible .gc-mo-py-sel2 { animation: pvPySel2 3.2s linear infinite; }
+  .game-card:hover .gc-mo-py-glow1, .game-card:focus-visible .gc-mo-py-glow1 { animation: pvPyGlow1 3.2s linear infinite; }
+  .game-card:hover .gc-mo-py-glow2, .game-card:focus-visible .gc-mo-py-glow2 { animation: pvPyGlow2 3.2s linear infinite; }
+  .game-card:hover .gc-mo-py-flash, .game-card:focus-visible .gc-mo-py-flash { animation: pvPyFlash 3.2s linear infinite; }
+  .game-card:hover .gc-mo-py-sp, .game-card:focus-visible .gc-mo-py-sp { animation: pvPySp 3.2s linear infinite; }
+  .game-card:hover .gc-mo-py-sum, .game-card:focus-visible .gc-mo-py-sum { animation: pvPySum 3.2s linear infinite; }
+  /* ⑤ 스도쿠 — 한 줄 완성 마지막 칸 (3.0s) */
+  .game-card:hover .gc-mo-su-sel, .game-card:focus-visible .gc-mo-su-sel { animation: pvSuSel 3.0s linear infinite; }
+  .game-card:hover .gc-mo-su-ok, .game-card:focus-visible .gc-mo-su-ok { animation: pvSuOk 3.0s linear infinite; }
+  .game-card:hover .gc-mo-su-pop, .game-card:focus-visible .gc-mo-su-pop { animation: pvSuPop 3.0s linear infinite; }
+  .game-card:hover .gc-mo-su-rowglow, .game-card:focus-visible .gc-mo-su-rowglow { animation: pvSuRowGlow 3.0s linear infinite; }
+  .game-card:hover .gc-mo-su-sweep, .game-card:focus-visible .gc-mo-su-sweep { animation: pvSuSweep 3.0s linear infinite; }
+  .game-card:hover .gc-mo-su-cell, .game-card:focus-visible .gc-mo-su-cell { animation: pvSuCell 3.0s linear infinite; }
+  .game-card:hover .gc-mo-su-sp, .game-card:focus-visible .gc-mo-su-sp { animation: pvSuSp 3.0s linear infinite; }
+  /* ⑥~⑪ 20261231d 그대로 — 지뢰찾기·마작·사천성·오목·크로스 섬·로직 그리드 */
   .game-card:hover .gc-mo-ms-rip, .game-card:focus-visible .gc-mo-ms-rip { animation: pvMsRip 2.6s linear infinite; }
   .game-card:hover .gc-mo-ms-rip2, .game-card:focus-visible .gc-mo-ms-rip2 { animation: pvMsRip 2.6s linear infinite; }
   .game-card:hover .gc-mo-ms-cell, .game-card:focus-visible .gc-mo-ms-cell { animation: pvMsOpen 2.6s linear infinite; }
@@ -4907,13 +5085,17 @@ html:not([data-game-ready="1"]) .kk-info b { visibility: hidden; }
   .game-card:hover .gc-mo-lg-glow, .game-card:focus-visible .gc-mo-lg-glow { animation: pvLgGlow 2.6s linear infinite; }
   .game-card:hover .gc-mo-lg-sp, .game-card:focus-visible .gc-mo-lg-sp { animation: pvLgSp 2.6s linear infinite; }
   .game-card:hover .gc-mo-lg-txt, .game-card:focus-visible .gc-mo-lg-txt { animation: pvLgTxt 2.6s linear infinite; }
-  .game-card:hover .gc-mo-mm-back1, .game-card:focus-visible .gc-mo-mm-back1 { animation: pvMmBack 2.6s linear infinite; }
-  .game-card:hover .gc-mo-mm-back2, .game-card:focus-visible .gc-mo-mm-back2 { animation: pvMmBack 2.6s linear infinite; }
-  .game-card:hover .gc-mo-mm-front1, .game-card:focus-visible .gc-mo-mm-front1 { animation: pvMmFront 2.6s linear infinite; }
-  .game-card:hover .gc-mo-mm-front2, .game-card:focus-visible .gc-mo-mm-front2 { animation: pvMmFront 2.6s linear infinite; }
-  .game-card:hover .gc-mo-mm-ring, .game-card:focus-visible .gc-mo-mm-ring { animation: pvMmRing 2.6s linear infinite; }
-  .game-card:hover .gc-mo-mm-check, .game-card:focus-visible .gc-mo-mm-check { animation: pvMmCheck 2.6s linear infinite; }
-  .game-card:hover .gc-mo-mm-sp, .game-card:focus-visible .gc-mo-mm-sp { animation: pvMmSp 2.6s linear infinite; }
+
+
+  /* ⑫ 기억력 카드 — 두 동작 (3.0s) */
+  .game-card:hover .gc-mo-mm-back1, .game-card:focus-visible .gc-mo-mm-back1 { animation: pvMmBack1 3.0s linear infinite; }
+  .game-card:hover .gc-mo-mm-back2, .game-card:focus-visible .gc-mo-mm-back2 { animation: pvMmBack2 3.0s linear infinite; }
+  .game-card:hover .gc-mo-mm-front1, .game-card:focus-visible .gc-mo-mm-front1 { animation: pvMmFront1 3.0s linear infinite; }
+  .game-card:hover .gc-mo-mm-front2, .game-card:focus-visible .gc-mo-mm-front2 { animation: pvMmFront2 3.0s linear infinite; }
+  .game-card:hover .gc-mo-mm-ring, .game-card:focus-visible .gc-mo-mm-ring { animation: pvMmRing 3.0s linear infinite; }
+  .game-card:hover .gc-mo-mm-check, .game-card:focus-visible .gc-mo-mm-check { animation: pvMmCheck 3.0s linear infinite; }
+  .game-card:hover .gc-mo-mm-sp, .game-card:focus-visible .gc-mo-mm-sp { animation: pvMmSp 3.0s linear infinite; }
+  .game-card:hover .gc-mo-mm-gone, .game-card:focus-visible .gc-mo-mm-gone { animation: pvMmGone 3.0s linear infinite; }
 }
 @media (prefers-reduced-motion: reduce) {
   .game-card .gc-mo { animation: none !important; }
