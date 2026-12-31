@@ -58,7 +58,7 @@
 "test/verify-live-result.json","88325498e1e0a55f4f6e5eb15203a56244f5da23","1271","yes","not_independently_verified"
 "test/verify-result.json","06eda2b3b506a414d972194d4c61d47c92bac38c","224","yes","not_independently_verified"
 "test/verify.py","a7084ba7e7ebb8c037c167f3e095b801d284cbb0","1395019","yes","not_independently_verified"
-"test/verify_live.py","ebd3ef66264a16a08963d3f45adadefb0e9d511d","413367","yes","not_independently_verified"
+"test/verify_live.py","5123daf47abdc289a5fd65e591faecbc7d438c89","413383","yes","not_independently_verified"
 "tools/build_logic_grid_daily.py","0216e953a8a43144f4195477afe091386d102b3c","7231","yes","not_independently_verified"
 "tools/build_noguess_pool.py","7fa45370d99fd7db8754c23c68992057ff5007e4","7128","yes","not_independently_verified"
 "tools/build_pages.py","0b0290963bf28416bdd70e891e649fb410293b06","325898","yes","not_independently_verified"

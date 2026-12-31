@@ -3,7 +3,7 @@
 """Cool My Brain — 라이브 GitHub Pages 검증 스크립트
 
 https://feelandbe-creator.github.io/cool-my-brain/ 에 실제로 배포된 사이트를
-Playwright(Chromium)로 열어 18개 페이지 HTTP 200 · 콘솔 에러 0 · 외부 요청 0과
+Playwright(Chromium)로 열어 19개 페이지 HTTP 200 · 콘솔 에러 0 · 외부 요청 0과
 12종 게임 렌더링·핵심 조작·‘한 게임 더’ 배너·PWA(manifest/sw)를 확인하고 라이브 스크린샷을 저장합니다.
 
 실행 예:
@@ -23,7 +23,7 @@ from playwright.sync_api import sync_playwright
 PROJECT = Path(__file__).resolve().parent.parent
 LIVE = "https://feelandbe-creator.github.io/cool-my-brain/"
 PAGES = ["", "free-cells.html", "klondike.html", "spider.html", "pyramid.html", "sudoku.html", "mine-field.html", "mahjong.html",
-         "shisensho.html", "gomoku.html", "sum-island.html", "logic-grid.html", "memory.html", "daily-puzzle.html", "guides.html", "about.html", "contact.html", "privacy.html"]
+         "shisensho.html", "gomoku.html", "sum-island.html", "logic-grid.html", "memory.html", "daily-puzzle.html", "guides.html", "about.html", "credits.html", "contact.html", "privacy.html"]
 ASSETS = ["manifest.json", "sw.js", "assets/styles.css", "assets/site.js", "assets/games-common.js",
           "js/free-cells.js", "js/klondike.js", "js/spider.js", "js/sudoku.js", "js/mine-field-pool.js", "js/mine-field.js",
           "js/mahjong.js", "js/shisensho.js", "js/gomoku.js", "js/sum-island.js", "js/sum-island-puzzles.js", "js/pyramid.js", "js/logic-grid.js", "js/memory.js", "js/home.js", "js/daily-puzzle.js", "js/guides.js",
