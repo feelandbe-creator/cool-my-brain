@@ -1,12 +1,12 @@
 {
-  "passed": 2148,
+  "passed": 2152,
   "failed": 0,
-  "total": 2148,
+  "total": 2152,
   "consoleErrors": [],
   "failedRequests": [],
   "externalRequests": [],
   "failures": [],
-  "timestamp": "2026-12-31 13:42:00",
-  "version": "20261231c",
-  "bundles": "전수(묶음별 분할 실행 합산)"
+  "timestamp": "2026-12-31 15:01:00",
+  "version": "20261231d",
+  "bundles": "전수(묶음별 분할 실행 합산 · 31묶음 + 무거운 7개 묶음 개별 실행)"
 }
