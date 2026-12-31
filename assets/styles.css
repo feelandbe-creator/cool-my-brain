@@ -4068,10 +4068,8 @@ body.tut-active .game-toolbar:has(.tut-target) { opacity: 1; }
 #toast.show { transform: translate(-50%, 0); }
 html[data-thumbbar="on"] body[data-tab="play"] #toast { bottom: calc(72px + env(safe-area-inset-bottom, 0px)); }
 body.hint-open #toast { bottom: calc(92px + env(safe-area-inset-bottom, 0px)); }
-@media (max-width: 720px) {
-  html[data-thumbbar="on"] body[data-tab="play"].toast-open .thumb-bar { display: none !important; }
-  html[data-thumbbar="on"] body[data-tab="play"].toast-open #toast { bottom: calc(10px + env(safe-area-inset-bottom, 0px)); }
-}
+/* 20261231f · 이어하기·불러오기 토스트(#toast.toast-top)는 게임판·엄지 조작 바와 겹치지 않도록 화면 맨 위 슬림 바로 띄웁니다.
+   → 엄지 조작 바를 내리지 않아도 되므로 .toast-open 으로 thumb-bar 를 숨기던 규칙은 없앴습니다. */
 .badge-toast { top: 8px; z-index: 331; padding: 6px 14px 6px 9px; }
 .badge-toast .bt-ico { width: 32px; height: 32px; border-radius: 10px; }
 .badge-toast .bt-text span { font-size: 13.5px; }
@@ -4441,7 +4439,7 @@ html:not([data-game-ready="1"]) .kk-info b { visibility: hidden; }
 .license-table code { font-size: 12px; }
 
 /* =========================================================================
-   20261231e · 홈 게임 카드 12종 "미니 플레이" 모션 — 두 동작 개편(프리셀·클론다이크·스파이더·피라미드·스도쿠) + 기억력 카드 수정
+   20261231f · 홈 게임 카드 12종 "미니 플레이" 모션 — 두 동작 개편(프리셀·클론다이크·스파이더·피라미드·스도쿠) + 기억력 카드 수정
    · 평소(비호버 · 터치 기기)에는 완전 정적 — 아래 @media (hover: hover) and (pointer: fine) 안에서만
      .game-card:hover / :focus-visible 일 때 2.4~3.2초 루프로 미니 플레이 장면이 재생됩니다.
    · 20261231e 다시 만든 6종(프리셀 3.0s · 클론다이크 3.2s · 스파이더 3.0s · 피라미드 3.2s · 스도쿠 3.0s · 기억력 카드 3.0s)은
@@ -5100,3 +5098,101 @@ html:not([data-game-ready="1"]) .kk-info b { visibility: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .game-card .gc-mo { animation: none !important; }
 }
+
+/* =========================================================================
+   20261231f · 도메인 이전 전 수정 (P0-1 · P0-2 · P0-3 · P1-5 · P1-6)
+   ========================================================================= */
+
+/* P0-2 · 복원·불러오기 토스트는 화면 맨 위 슬림 바 — 게임판·엄지 조작 바와 1px도 겹치지 않습니다.
+   · 아래쪽의 보통 토스트(#toast)는 그대로 두고, opts.lift 토스트에만 .toast-top 을 붙입니다. */
+html body #toast.toast-top,
+html body.hint-open #toast.toast-top,
+html[data-thumbbar="on"] body[data-tab="play"] #toast.toast-top {
+  top: max(8px, env(safe-area-inset-top, 0px));
+  bottom: auto;
+  transform: translate(-50%, -14px);
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  line-height: 1.35;
+  max-width: min(340px, calc(100vw - 20px));
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.24);
+  z-index: 340;
+}
+html body #toast.toast-top.show,
+html body.hint-open #toast.toast-top.show,
+html[data-thumbbar="on"] body[data-tab="play"] #toast.toast-top.show { transform: translate(-50%, 0); }
+:root[data-theme="dark"] #toast.toast-top { background: #e2e8f0; color: #0f172a; }
+@media (orientation: landscape) and (max-height: 540px) {
+  html body #toast.toast-top,
+  html body.hint-open #toast.toast-top,
+  html[data-thumbbar="on"] body[data-tab="play"] #toast.toast-top { top: max(6px, env(safe-area-inset-top, 0px)); bottom: auto; }
+}
+
+/* P0-3 · 고정 헤더 아래에 도구줄(새 판·무르기·힌트 …)을 붙박이로 고정 — 스크롤해도 헤더가 윗부분을 가리지 않습니다.
+   · ::before 가 뒤판(배경·테두리)만 그려서 레이아웃 높이는 그대로입니다(기존 화면 치수·테스트 영향 0).
+   · 튜토리얼(.tut-active) 중에는 튜토리얼 카드가 헤더 아래에 붙으므로 도구줄 고정을 풉니다. */
+body[data-tab="play"] .game-toolbar {
+  position: sticky;
+  top: calc(max(var(--header-h, 64px), var(--header-measured, 0px)) + 4px);
+  z-index: 50;
+}
+body[data-tab="play"] .game-toolbar::before {
+  content: "";
+  position: absolute;
+  left: -10px; right: -10px; top: -6px; bottom: -6px;
+  border-radius: 14px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.10);
+  z-index: -1;
+  pointer-events: none;
+}
+:root[data-theme="dark"] body[data-tab="play"] .game-toolbar::before { background: #0b1220; border-color: #243149; box-shadow: 0 6px 16px rgba(0, 0, 0, 0.36); }
+@media (max-width: 720px) {
+  /* 모바일은 .play-section > .wrap 좌우 여백이 6px → 뒤판도 6px만 넓혀 가로 넘침 0 */
+  body[data-tab="play"] .game-toolbar::before { left: -6px; right: -6px; top: -5px; bottom: -5px; }
+}
+body.tut-active[data-tab="play"] .game-toolbar { position: static; }
+body.tut-active[data-tab="play"] .game-toolbar::before { content: none; }
+/* 도구줄이 헤더 아래 고정되어 있으므로, 앵커·scrollIntoView 로 이동할 때 대상이 도구줄 아래로 내려오도록 scroll-padding 을 넓힙니다. */
+html:has(body[data-tab="play"]) { scroll-padding-top: calc(max(var(--header-h, 64px), var(--header-measured, 0px)) + 46px); }
+@media (min-width: 721px) {
+  html:has(body[data-tab="play"]) { scroll-padding-top: calc(max(var(--header-h, 64px), var(--header-measured, 0px)) + 96px); }
+}
+@media (orientation: landscape) and (max-height: 540px) {
+  body[data-tab="play"] .game-toolbar { position: static; }
+}
+
+/* P1-5 · 오늘의 도전 / 이전 판 복원 배지 + 도전 버튼 활성 상태 구분 */
+.daily-badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  min-height: 24px; padding: 2px 10px; border-radius: 999px;
+  font-size: 11.5px; font-weight: 800; letter-spacing: -0.01em; white-space: nowrap;
+  border: 1px solid transparent; line-height: 1.3;
+}
+.daily-badge[hidden] { display: none; }
+.daily-badge.today { background: var(--brand-soft); color: var(--brand-text); border-color: rgba(21, 128, 61, 0.30); }
+.daily-badge.past { background: var(--gold-soft); color: var(--gold); border-color: rgba(180, 83, 9, 0.38); }
+#btn-daily[data-daily-state="today"] { background: var(--brand-soft); border-color: var(--brand); color: var(--brand-text); font-weight: 800; }
+#btn-daily[data-daily-state="past"] { background: var(--gold-soft); border-color: var(--gold); color: var(--gold); border-style: dashed; font-weight: 800; }
+
+/* P0-1 · 홈 상단 도메인 이전 공지 배너 슬롯(기본 hidden — 도메인 연결 시점에 문구를 채워 노출) */
+.domain-migration-banner { padding: 10px 0 0; }
+.domain-migration-banner[hidden] { display: none; }
+.dmb-card {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px;
+  margin: 0; padding: 9px 14px; border-radius: 14px;
+  background: var(--gold-soft); border: 1px solid rgba(180, 83, 9, 0.35);
+  color: var(--ink-strong); font-size: 13px; font-weight: 700; line-height: 1.5;
+}
+.dmb-tag {
+  flex: none; padding: 2px 9px; border-radius: 999px;
+  background: var(--gold); color: #fff7e6; font-size: 11.5px; font-weight: 800;
+}
+:root[data-theme="dark"] .dmb-tag { color: #3b1f00; }
+.dmb-text { flex: 1 1 200px; min-width: 0; }
+.dmb-text:empty { display: none; }
+
+/* P1-5 · 백업 파일(.json) 안내(정보 카드) — 소개 페이지의 기록 백업 절 */
+.backup-callout { margin: 10px 0 0; }

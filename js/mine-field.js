@@ -888,7 +888,7 @@
     if (btnBeginner) btnBeginner.setAttribute('aria-pressed', state && state.mode === 'beginner' ? 'true' : 'false');
     if (btnInter) btnInter.setAttribute('aria-pressed', state && state.mode === 'intermediate' ? 'true' : 'false');
     if (btnExpert) btnExpert.setAttribute('aria-pressed', state && state.mode === 'expert' ? 'true' : 'false');
-    if (btnDaily) btnDaily.setAttribute('aria-pressed', state && state.daily ? 'true' : 'false');
+    if (MD.syncDailyUi) MD.syncDailyUi(document.getElementById('btn-daily'), { daily: !!state.daily, dailyKey: state.dailyKey || null, restored: !!state._restored });
   }
 
   // ---------- 모바일 보드 가로 스크롤 안내 (20261226d) ----------
@@ -1156,6 +1156,8 @@
   if (!didInit) {
     var savedGame = MD.get(SAVE_KEY, null);
     if (savedGame && restoreFromObject(savedGame)) {
+      state._restored = true; // 20261231f · 자동 저장에서 이어 연 판(이전 판 복원 배지)
+      syncButtons();
       var snote = progressInfo() ? progressInfo().note : '';
       setMsg('이어서 하기 — 자동 저장해 둔 판을 불러왔습니다' + (snote ? ' (' + snote + ')' : '') + '.');
       MD.toast('저장해 둔 판을 이어서 엽니다', { lift: true })

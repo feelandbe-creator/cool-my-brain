@@ -800,6 +800,7 @@
       var st = MD.getStats().gomoku || {};
       elWins.textContent = (st.wins || 0) + '승 ' + (st.losses || 0) + '패';
     }
+    if (MD.syncDailyUi) MD.syncDailyUi(document.getElementById('btn-daily'), { daily: !!state.daily, dailyKey: state.dailyKey || null, restored: !!state._restored });
   }
   function syncButtons() {
     var ids = [['btn-mode-ai', state && state.mode === 'ai'], ['btn-mode-two', state && state.mode === 'two'],
@@ -1220,6 +1221,8 @@
   if (!didInit) {
     var savedGame = MD.get(SAVE_KEY, null);
     if (savedGame && restoreFromObject(savedGame)) {
+      state._restored = true; // 20261231f · 자동 저장에서 이어 연 판(이전 판 복원 배지)
+      stats(); // 배지·도전 버튼 상태를 복원 표시로 다시 맞춤
       var snote = progressInfo() ? progressInfo().note : '';
       setMsg('이어서 두기 — 자동 저장해 둔 대국을 불러왔습니다' + (snote ? ' (' + snote + ')' : '') + '.');
       MD.toast('저장해 둔 대국을 이어서 엽니다', { lift: true })

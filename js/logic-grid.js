@@ -736,7 +736,7 @@
     if (btnEasy) btnEasy.setAttribute('aria-pressed', state.sizeKey === 'easy' && !state.daily ? 'true' : 'false');
     if (btnMedium) btnMedium.setAttribute('aria-pressed', state.sizeKey === 'medium' && !state.daily ? 'true' : 'false');
     if (btnHard) btnHard.setAttribute('aria-pressed', state.sizeKey === 'hard' && !state.daily ? 'true' : 'false');
-    if (btnDaily) btnDaily.setAttribute('aria-pressed', state.daily ? 'true' : 'false');
+    if (MD.syncDailyUi) MD.syncDailyUi(document.getElementById('btn-daily'), { daily: !!state.daily, dailyKey: state.dailyKey || null, restored: !!state._restored });
     updateTools();
   }
   var lastN = 0;
@@ -926,6 +926,8 @@
   if (!didInit) {
     var saved = MD.get(SAVE_KEY, null);
     if (saved && restoreFromSave(saved)) {
+      state._restored = true; // 20261231f · 자동 저장에서 이어 연 판(이전 판 복원 배지)
+      updateStats();
       setMsg('이어서 풀기 — 자동 저장해 둔 퍼즐을 불러왔습니다. (' + modeLabel(state) + ' · ' + MD.fmtTime(getElapsed()) + ')');
       MD.toast('저장해 둔 퍼즐을 이어서 엽니다.', { lift: true })
     } else {

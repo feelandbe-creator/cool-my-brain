@@ -329,6 +329,7 @@
     if (btnEasy) btnEasy.setAttribute('aria-pressed', String(state && state.mode === 'easy'));
     if (btnMed) btnMed.setAttribute('aria-pressed', String(state && state.mode === 'medium'));
     if (btnHard) btnHard.setAttribute('aria-pressed', String(state && state.mode === 'hard'));
+    if (MD.syncDailyUi) MD.syncDailyUi(document.getElementById('btn-daily'), { daily: !!state.daily, dailyKey: state.dailyKey || null, restored: !!state._restored });
   }
 
   function snapshot() {
@@ -848,7 +849,7 @@
     var savedGame = MD.get(SAVE_KEY, null);
     var restoredSaved = false;
     if (savedGame && !savedGame.won) restoredSaved = restoreFromSave(savedGame);
-    if (restoredSaved) MD.toast('저장해 둔 퍼즐을 이어서 엽니다.', { lift: true })
+    if (restoredSaved) { state._restored = true; syncButtons(); MD.toast('저장해 둔 퍼즐을 이어서 엽니다.', { lift: true }) }
     else {
       var initDaily = MD.dailyFromQuery();
       if (initDaily && initDaily !== MD.dateKey()) {

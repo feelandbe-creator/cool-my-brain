@@ -1038,17 +1038,20 @@
     var el = document.getElementById('toast');
     if (!el) return;
     el.textContent = msg;
-    // 20261230f · 작게 줄인 토스트 — 자동 소멸을 짧게(약 1.5~2.4초) 하고, opts.lift 를 준 토스트(이어하기·장면/공유 판 불러오기처럼
-    //   글이 길어 두 줄이 되는 순간)는 모바일에서 엄지 조작 바를 잠시 내려 그 자리에 띄웁니다(body.toast-open) — 게임판과 상태 줄을 가리지 않게 합니다.
-    var dur = Math.max(1500, Math.min(2400, 1000 + String(msg || '').length * 22));
+    // 20261230f · 작게 줄인 토스트 — 자동 소멸을 짧게(약 1.5~2.4초) 합니다.
+    // 20261231f · opts.lift 토스트(이어하기·장면/공유 판 불러오기 등)는 게임판·엄지 조작 바와 1px도 겹치지 않도록
+    //   화면 맨 위 ‘슬림 바’(#toast.toast-top)로 옮기고 더 짧게(약 1.2~1.6초) 보여 줍니다.
     var lift = !!(opts && opts.lift);
+    var dur = lift ? Math.max(1200, Math.min(1600, 850 + String(msg || '').length * 16))
+                   : Math.max(1500, Math.min(2400, 1000 + String(msg || '').length * 22));
     el.classList.remove('show');
     void el.offsetWidth;
+    el.classList.toggle('toast-top', lift);
     el.classList.add('show');
     el.dataset.hideAt = String(Date.now() + dur);
     if (lift && document.body) document.body.classList.add('toast-open');
     clearTimeout(toast._t);
-    toast._t = setTimeout(function () { el.classList.remove('show'); if (document.body) document.body.classList.remove('toast-open'); }, dur);
+    toast._t = setTimeout(function () { el.classList.remove('show', 'toast-top'); if (document.body) document.body.classList.remove('toast-open'); }, dur);
   }
   // 20261226b · 토스트 잔류 방지 감시기 — 타이머가 탭 숨김·중복 호출 등으로 늦어도 제때 사라지게 합니다.
   function sweepToasts() {
@@ -1057,7 +1060,7 @@
       var t = document.getElementById('toast');
       if (t && t.classList.contains('show')) {
         var until = Number(t.dataset.hideAt || 0);
-        if (until && now > until + 600) { t.classList.remove('show'); if (document.body) document.body.classList.remove('toast-open'); }
+        if (until && now > until + 600) { t.classList.remove('show', 'toast-top'); if (document.body) document.body.classList.remove('toast-open'); }
       }
       var b = document.getElementById('badgeToast');
       if (b && b.classList.contains('show')) {
@@ -3495,6 +3498,44 @@
     try { window.dispatchEvent(new CustomEvent('md:gallery-changed', { detail: { key: key, entry: m[key] } })); } catch (e) { /* noop */ }
     return m[key];
   }
+  // 20261231f · 이어하기 판(진행 중 자동 저장 md:<게임>:save)을 백업 파일(.json)에 함께 담습니다. 게임의 저장 형식은 그대로입니다.
+  function collectSaves() {
+    var out = {};
+    GAME_IDS.forEach(function (g) {
+      var raw = readRawSetting(g + ':save');
+      if (!raw) return;
+      try { var v = JSON.parse(raw); if (v && typeof v === 'object' && !Array.isArray(v)) out[g] = v; } catch (e) { /* 깨진 저장값은 건너뜀 */ }
+    });
+    return out;
+  }
+  function sanitizeSaves(src) {
+    var out = {};
+    if (!src || typeof src !== 'object' || Array.isArray(src)) return out;
+    GAME_IDS.forEach(function (g) {
+      var v = src[g];
+      if (!v || typeof v !== 'object' || Array.isArray(v)) return;
+      var txt = '';
+      try { txt = JSON.stringify(v); } catch (e) { return; }
+      if (!txt || txt.length > 200000) return;
+      out[g] = v;
+    });
+    return out;
+  }
+  function applyBackupSaves(saves, mode) {
+    var n = 0;
+    GAME_IDS.forEach(function (g) {
+      var v = saves && saves[g];
+      if (mode === 'merge') {
+        // 합치기: 지금 이 브라우저에 진행 중인 판이 없을 때만 백업의 판을 채웁니다(하던 판을 덮지 않음).
+        if (v && readRawSetting(g + ':save') == null) { writeRawSetting(g + ':save', JSON.stringify(v)); n++; }
+      } else {
+        // 덮어쓰기: 백업에 든 이어하기 판 그대로 맞춥니다.
+        if (v) { writeRawSetting(g + ':save', JSON.stringify(v)); n++; }
+        else writeRawSetting(g + ':save', null);
+      }
+    });
+    return n;
+  }
   function collectBackup() {
     var cfg = {};
     BACKUP_SETTING_KEYS.forEach(function (k) {
@@ -3505,7 +3546,9 @@
     return {
       v: 1, t: dateKey(), s: sanitizeStats(getStats()), c: cfg, k: sanitizeStreak(getStreakData()), b: sanitizeBadges(getBadgeMap()),
       // 20261225h · 플레이 점수·티어 · 해금 테마/카드 뒷면 · 로직 그리드 그림 도감
-      x: getBrain().xp, u: { themes: u.themes.slice(), backs: u.backs.slice() }, g: sanitizeGallery(getGalleryMap())
+      x: getBrain().xp, u: { themes: u.themes.slice(), backs: u.backs.slice() }, g: sanitizeGallery(getGalleryMap()),
+      // 20261231f · 이어하기 판(진행 중 자동 저장) — 백업 파일(.json)에 담깁니다
+      sv: collectSaves()
     };
   }
   function sanitizeBackupSnapshot(raw) {
@@ -3521,11 +3564,14 @@
     }
     return {
       v: 1, t: raw.t, s: stats, c: cfg, k: sanitizeStreak(raw.k), b: sanitizeBadges(raw.b),
-      x: numOr0(raw.x), u: sanitizeUnlocks(raw.u), g: sanitizeGallery(raw.g)
+      x: numOr0(raw.x), u: sanitizeUnlocks(raw.u), g: sanitizeGallery(raw.g), sv: sanitizeSaves(raw.sv)
     };
   }
   function buildBackupCode() {
-    var payload = b64urlEncode(JSON.stringify(collectBackup()));
+    // 20261231f · 백업 코드는 짧게 유지하도록 이어하기 판(sv)은 빼고 기록·설정만 담습니다(이어하기 판은 백업 파일 .json에만).
+    var snap = collectBackup();
+    delete snap.sv;
+    var payload = b64urlEncode(JSON.stringify(snap));
     return 'MD1.' + payload + '.' + backupChecksum(payload);
   }
   function parseBackupCode(code) {
@@ -3573,7 +3619,7 @@
     var bi = brainInfo(numOr0(snap && snap.x));
     var u = sanitizeUnlocks(snap && snap.u);
     var g = sanitizeGallery(snap && snap.g);
-    return '플레이 점수 ' + commaNum(bi.xp) + '점(' + bi.name + ') · 해금 테마 ' + u.themes.length + '/' + TABLE_THEMES.length + ' · 카드 뒷면 ' + u.backs.length + '/' + CARD_BACKS.length + ' · 그림 도감 ' + Object.keys(g).length + '/' + GALLERY_TOTAL;
+    return '플레이 점수 ' + commaNum(bi.xp) + '점(' + bi.name + ') · 해금 테마 ' + u.themes.length + '/' + TABLE_THEMES.length + ' · 카드 뒷면 ' + u.backs.length + '/' + CARD_BACKS.length + ' · 그림 도감 ' + Object.keys(g).length + '/' + GALLERY_TOTAL + ' · 이어하기 판 ' + Object.keys(sanitizeSaves(snap && snap.sv)).length + '개';
   }
   function mergeStats(a, b) {
     var out = sanitizeStats(a) || blankStats();
@@ -3655,7 +3701,7 @@
       '<div class="md-modal-card backup-card">' +
         '<button type="button" class="md-modal-close" id="backupClose" aria-label="닫기">' + icon('close', 14) + '</button>' +
         '<h3 id="backupTitle">' + icon('save', 18) + ' 기록 백업·복원</h3>' +
-        '<p class="md-modal-desc">기록은 지금처럼 이 브라우저에만 저장됩니다. 백업 코드와 백업 파일(.json)은 서버로 전송되지 않으며, 다른 기기·브라우저에 붙여넣어 옮길 수 있어요. 플레이 점수·티어, 해금한 테마, 로직 그리드 그림 도감, 배지·전적이 모두 담깁니다.</p>' +
+        '<p class="md-modal-desc">기록은 지금처럼 이 브라우저에만 저장됩니다. 백업 코드와 백업 파일(.json)은 서버로 전송되지 않으며, 다른 기기·브라우저에 붙여넣어 옮길 수 있어요. 플레이 점수·티어, 해금한 테마, 로직 그리드 그림 도감, 배지·전적이 모두 담기고, 백업 파일(.json)에는 이어서 하던 판(이어하기)도 함께 담깁니다.</p>' +
         '<div class="backup-sec">' +
           '<label class="backup-label" for="backupOut">① 내 기록을 백업 코드로 내보내기</label>' +
           '<textarea id="backupOut" class="backup-text" readonly rows="3" aria-label="내 백업 코드"></textarea>' +
@@ -3775,6 +3821,8 @@
       BACKUP_SETTING_KEYS.forEach(function (k) {
         if (Object.prototype.hasOwnProperty.call(snap.c, k)) writeRawSetting(k, snap.c[k]);
       });
+      // 20261231f · 이어하기 판(자동 저장)도 함께 복원 — 합치기는 빈 자리만, 덮어쓰기는 백업과 똑같이
+      var restoredSaves = applyBackupSaves(snap.sv, mode);
       try {
         applyBigFont();
         document.documentElement.dataset.tableTheme = tableTheme();
@@ -3790,8 +3838,9 @@
       notifyStatsChanged();
       resetPreview();
       out.value = buildBackupCode();
-      toast(mode === 'merge' ? '기록을 합쳐 복원했습니다.' : '기록을 덮어쓰기로 복원했습니다.');
+      toast((mode === 'merge' ? '기록을 합쳐 복원했습니다.' : '기록을 덮어쓰기로 복원했습니다.') + (restoredSaves ? ' 이어하기 판 ' + restoredSaves + '개도 담았습니다.' : ''));
       try { window.dispatchEvent(new CustomEvent('md:stats-restored')); } catch (eEv) { /* noop */ }
+      try { window.dispatchEvent(new CustomEvent('md:saves-restored')); } catch (eSv) { /* noop */ }
     }
     el.querySelector('#backupMerge').addEventListener('click', function () { applyRestore('merge'); });
     el.querySelector('#backupOverwrite').addEventListener('click', function () { applyRestore('overwrite'); });
@@ -3857,6 +3906,63 @@
   }
   function dailyTag(dk) {
     return (dk && dk !== dateKey()) ? (dateLabel(dk) + ' 도전') : '오늘의 도전';
+  }
+  // 20261231f · 오늘의 도전 판과 과거 이어하기 판을 분명히 구분합니다.
+  //  · 오늘 날짜 dailyKey → { kind:'today' } · 과거 날짜 dailyKey → { kind:'past' } (버튼은 비활성 · ‘이전 판 복원’ 배지)
+  //  · 상태 줄(.status-line) 맨 앞에 #dailyBadge 배지를 두고, 도전 버튼(#btn-daily)의 aria-pressed·data-daily-state 를 함께 맞춥니다.
+  function dailyBoardInfo(opts) {
+    if (!opts || !opts.daily) return null;
+    var today = dateKey();
+    var dk = opts.dailyKey || today;
+    if (dk !== today) {
+      return { kind: 'past', key: dk, text: (opts.restored ? '이전 판 복원' : '이전 판') + ' · ' + dateLabel(dk) + ' 도전' };
+    }
+    return { kind: 'today', key: dk, text: '오늘의 도전' + (opts.restored ? ' · 이어하기' : '') };
+  }
+  function ensureDailyBadge() {
+    var line = document.querySelector('.status-line');
+    if (!line) return null;
+    var b = document.getElementById('dailyBadge');
+    if (!b) {
+      b = document.createElement('span');
+      b.id = 'dailyBadge';
+      b.className = 'daily-badge';
+      b.setAttribute('role', 'status');
+      line.insertBefore(b, line.firstChild);
+    }
+    return b;
+  }
+  function syncDailyUi(btnDaily, opts) {
+    var info = dailyBoardInfo(opts);
+    var isToday = !!(info && info.kind === 'today');
+    var isPast = !!(info && info.kind === 'past');
+    if (btnDaily) {
+      var pressed = isToday ? 'true' : 'false';
+      if (btnDaily.getAttribute('aria-pressed') !== pressed) btnDaily.setAttribute('aria-pressed', pressed);
+      var st = isToday ? 'today' : (isPast ? 'past' : 'off');
+      if (btnDaily.dataset.dailyState !== st) btnDaily.dataset.dailyState = st;
+      btnDaily.classList.toggle('on', isToday);
+      if (isPast) {
+        var tip = '지금은 ' + dateLabel(info.key) + ' 도전을 이어서 푸는 중입니다 — 누르면 오늘의 도전을 시작합니다.';
+        if (btnDaily.title !== tip) btnDaily.title = tip;
+      } else if (btnDaily.title) btnDaily.removeAttribute('title');
+    }
+    var badge = ensureDailyBadge();
+    if (badge) {
+      if (!info) {
+        if (!badge.hidden) badge.hidden = true;
+        if (badge.textContent) badge.textContent = '';
+        badge.removeAttribute('data-kind');
+      } else {
+        if (badge.hidden) badge.hidden = false;
+        if (badge.textContent !== info.text) badge.textContent = info.text;
+        if (badge.dataset.kind !== info.kind) badge.dataset.kind = info.kind;
+        if (badge.dataset.dailyKey !== info.key) badge.dataset.dailyKey = info.key;
+        var cls = 'daily-badge ' + info.kind;
+        if (badge.className !== cls) badge.className = cls;
+      }
+    }
+    return info;
   }
   function dailyUrl(game, dk) {
     var info = dailyGameInfo(game);
@@ -5797,6 +5903,7 @@
     setRestartGuard: setRestartGuard,
     copyText: copyText,
     buildBackupCode: buildBackupCode, parseBackupCode: parseBackupCode, mergeStats: mergeStats,
+    dailyBoardInfo: dailyBoardInfo, syncDailyUi: syncDailyUi, collectSaves: collectSaves,
     openBackupModal: openBackupModal, summarizeStats: summarizeStats,
     dailyFromQuery: dailyFromQuery, dailyTag: dailyTag, dailyUrl: dailyUrl,
     dailyShareText: dailyShareText, shareDaily: shareDaily,

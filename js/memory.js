@@ -262,6 +262,7 @@
       var bt = st.bestTime && st.bestTime[state.daily ? 'daily' : state.mode];
       elBest.textContent = bt != null ? MD.fmtTime(bt) : '—';
     }
+    if (MD.syncDailyUi) MD.syncDailyUi(document.getElementById('btn-daily'), { daily: !!state.daily, dailyKey: state.dailyKey || null, restored: !!state._restored });
   }
   function setMsg(t) { if (elMsg) elMsg.textContent = t; }
   function syncButtons() {
@@ -542,6 +543,8 @@
     var restoredSaved = false;
     if (savedGame && !savedGame.won) restoredSaved = restoreFromSave(savedGame);
     if (restoredSaved) {
+      state._restored = true; // 20261231f · 자동 저장에서 이어 연 판(이전 판 복원 배지)
+      stats();
       MD.toast('저장해 둔 판을 이어서 엽니다.', { lift: true })
     } else {
       var initDaily = MD.dailyFromQuery();

@@ -603,7 +603,7 @@
     if (btnEasy) btnEasy.setAttribute('aria-pressed', state && state.mode === 'easy' ? 'true' : 'false');
     if (btnMed) btnMed.setAttribute('aria-pressed', state && state.mode === 'medium' ? 'true' : 'false');
     if (btnHard) btnHard.setAttribute('aria-pressed', state && state.mode === 'hard' ? 'true' : 'false');
-    if (btnDaily) btnDaily.setAttribute('aria-pressed', state && state.mode === 'daily' ? 'true' : 'false');
+    if (MD.syncDailyUi) MD.syncDailyUi(btnDaily, { daily: !!(state && state.mode === 'daily'), dailyKey: state && state.dailyKey || null, restored: !!(state && state._restored) });
     if (btnUndo) btnUndo.disabled = !history.length;
   }
 
@@ -853,7 +853,7 @@
     if (initScene) {
       var okScene = restoreFromSave(initScene.state);
       if (!okScene) startDaily();
-      else MD.toast('저장한 장면을 불러왔습니다 — 이어서 풀어 보세요.', { lift: true })
+      else { state._restored = true; if (typeof syncButtons === 'function') syncButtons(); MD.toast('저장한 장면을 불러왔습니다 — 이어서 풀어 보세요.', { lift: true }) }
       didInit = true;
     }
     var initShare = MD.shareQuery();
@@ -868,6 +868,8 @@
       var restoredSaved = false;
       if (savedGame && !savedGame.won) restoredSaved = restoreFromSave(savedGame);
       if (restoredSaved) {
+        state._restored = true; // 20261231f · 자동 저장에서 이어 연 판(이전 판 복원 배지)
+        if (typeof syncButtons === 'function') syncButtons();
         MD.toast('저장해 둔 퍼즐을 이어서 엽니다.', { lift: true })
       } else {
         var initDaily = MD.dailyFromQuery();

@@ -15,7 +15,7 @@ BRAND = "Cool My Brain"
 SLOGAN = "뇌를 위한 건강한 휴식"
 HOME_H1 = "뇌가 좋아하는 똑똑한 쉼표"
 SITE = "https://feelandbe-creator.github.io/cool-my-brain/"
-VERSION = "20261231e"
+VERSION = "20261231f"
 MAIL = "j2doc@naver.com"
 MAIL_SUBJECT = quote(BRAND + " 문의")
 OG_IMAGE = SITE + "assets/og-cover.png"
@@ -1356,9 +1356,9 @@ _SETTINGS_ROWS["badge"] = f"""        <div class="sp-row sp-badge-row">
           <p class="sp-desc">한 판 클리어·콤보·오늘의 도전을 이어 가면 배지가 모입니다. 획득 현황과 연속 일수를 확인해 보세요.</p>
         </div>"""
 _SETTINGS_ROWS["backup"] = f"""        <div class="sp-row sp-backup-row">
-          <div class="sp-label">{ui('save', 14)} 기록 백업·복원</div>
+          <div class="sp-label">{ui('save', 14)} 기록 백업·복원 (백업 파일 .json · 백업 코드)</div>
           <button type="button" class="btn small" id="btn-backup" aria-haspopup="dialog">{ui('save', 14)} 기록 백업·복원</button>
-          <p class="sp-desc">기록은 이 브라우저에만 저장됩니다. 아래 ‘기록 백업·복원’에서 받은 백업 코드(MD1…)로 다른 기기·브라우저에 옮기거나 합칠 수 있어요.</p>
+          <p class="sp-desc">기록은 이 브라우저에만 저장됩니다. ‘기록 백업·복원’에서 <b>백업 파일(.json)로 저장</b>하거나 백업 코드(MD1…)로 다른 기기·브라우저에 옮기고 합칠 수 있어요. 기록·해금과 함께 이어서 하던 판도 담깁니다. 사이트 소개 페이지의 ‘기록 백업·복원’에서도 열 수 있어요.</p>
         </div>"""
 _SETTINGS_ROWS["bigfont"] = f"""        <div class="sp-row">
           <div class="sp-label">{ui('shield', 14)} 큰 글씨 모드 (시니어·눈 편한 모드)</div>
@@ -3230,6 +3230,12 @@ def build_home():
     }
     main = f"""<main id="main">
     <section class="home-quick" id="quickPlay" aria-label="지금 바로 한 판">
+      <!-- data-domain-migration-banner · 홈 상단 도메인 이전 공지 배너 슬롯 (기본 hidden — 비노출). 도메인 연결을 결정한 시점에 아래 문구를 채우고 hidden 을 풀어 노출합니다. 이전 날짜·주소 문구는 그때만 적습니다. -->
+      <section class="domain-migration-banner" id="domainMigrationBanner" data-domain-migration-banner hidden aria-label="도메인 이전 안내">
+        <div class="wrap">
+          <p class="dmb-card"><b class="dmb-tag">도메인 이전 안내</b><span class="dmb-text" data-dmb-text></span></p>
+        </div>
+      </section>
       <div class="wrap">
         <div class="quick-card" id="quickCard">
           <span class="quick-ico" id="quickIco" aria-hidden="true">{ui('bolt', 24)}</span>
@@ -3303,6 +3309,7 @@ def build_home():
               <span class="ud-arrow" aria-hidden="true">{ui('next', 14)}</span>
             </summary>
             <ul class="update-list">
+              <li><b>2026-12-31</b><span>도메인 이전 전 손질 — 이어서 하던 판까지 함께 담는 <b>백업 파일(.json)</b>을 소개 페이지와 화면·테마 설정에서 쉽게 찾을 수 있게 했어요(기록·해금과 이어서 하던 판까지 백업 파일로 내보내고, 다른 기기·브라우저에서 불러오면 그대로 복원). 저장해 둔 판을 이어 여는 안내와 공유 판 안내는 게임판·엄지 조작 바를 가리지 않는 화면 맨 위 슬림 바로 짧게 바꿨고, 스크롤해도 새 판·무르기·힌트 도구줄이 고정 헤더 아래에 붙어 있도록 했어요. 오늘의 도전과 지난 날짜 판을 이어 푸는 경우를 ‘오늘의 도전’·‘이전 판 복원’ 배지로 나눠 보여 주고, 스파이더 새 판은 카드가 한쪽에 겹치지 않고 최종 자리 윤곽이 보인 채 짧게 자리 잡아요.</span></li>
               <li><b>2026-12-31</b><span>두 동작 모션과 스도쿠 다크 색 구분 — 홈 게임 카드의 프리셀·클론다이크·스파이더·피라미드·스도쿠·기억력 카드 미리보기를 <b>두 동작</b> 장면으로 다시 만들었어요. 프리셀은 J♥를 빈칸으로 치운 뒤 3♣가 그 자리에 착!, 클론다이크는 3♦를 4♠ 위에 올린 뒤 2♠가 그 위에 착!, 스파이더는 3♠에 이어 2♠가 차례로 착! 붙어요. 피라미드는 6♥·7♦를 차례로 선택한 뒤 함께 사라지고, 스도쿠는 8칸이 채워진 가운데 줄의 마지막 빈칸에 6이 딱! 채워지며 한 줄 전체에 초록·금빛 완성 빛이 쓸려요. 기억력 카드는 같은 카드가 두 장씩 열려 보이던 화면 오류를 고쳐, 평소에는 서로 다른 카드만 보이고 마우스를 올리면 두 장이 차례로 뒤집혀 짝을 맞춰 사라져요. 스도쿠 다크 모드에서는 선 굵기는 그대로 두고 색으로 칸 구분을 또렷하게 했고(선택 칸·연관 칸·같은 숫자·3×3 박스), 키패드 ‘지우기’ 버튼이 세로로 찌그러지던 문제도 고쳤어요.</span></li>
               <li><b>2026-12-31</b><span>홈 카드 미니 플레이 모션 — 홈 게임 카드 12종에 마우스를 올리면 각 게임의 성공·완성 장면이 2.4~2.8초 동안 재생돼요. 클론다이크 카드가 호를 그리며 착! 놓이기, 프리셀 카드가 빈칸으로 쭉! 옮겨지기, 피라미드·마작·사천성이 짝을 맞춰 반짝이며 지워지기, 스도쿠 빈칸에 숫자가 딱! 채워지며 축하 링이 퍼지기, 지뢰찾기 빈칸이 물결처럼 싹! 열리기, 오목 5번째 돌이 놓이며 5목 완성·승리 링, 크로스 섬 두 칸 채우기, 기억력 카드 뒤집어 짝 맞추기, 로직 그리드가 하트 그림을 완성하는 장면까지 담았어요. 평소와 휴대폰에서는 가만히 있고, 마우스를 올렸을 때만 움직이며 움직임을 줄이는 설정에서는 멈춰요.</span></li>
               <li><b>2026-12-31</b><span>해금 보상과 홈 카드 손질 — 해금 축하 안내에 <b>바로 적용</b> 버튼을 더해 누르면 그 자리에서 테마·카드 뒷면이 바뀌고(자동으로 바뀌지 않아요), 안내는 넉넉히 보여 드려요. 카드 뒷면 해금 조건은 누적 5승(한지 아이보리)·7일 연속(다크 에메랄드)·누적 15승(밤하늘)·누적 30승(로얄 골드)으로 차근차근 오르도록 조정했어요(이미 연 것은 그대로). 홈 게임 카드에 마우스를 올리면 카드가 살짝 들리거나 돌·패·칸이 잔잔하게 움직이는 작은 미리보기를 더했어요.</span></li>
@@ -3401,6 +3408,10 @@ def build_about():
               <li>브라우저 메뉴의 ‘홈 화면에 추가’를 고르면 앱처럼 열 수 있어요.</li>
             </ol>
 
+            <h2 id="backup">기록 백업·복원 (백업 파일 .json · 백업 코드)</h2>
+            <p>게임 기록은 서버가 아니라 지금 쓰는 브라우저에만 저장돼요. 기기를 바꾸거나 브라우저를 새로 설치할 때는 아래 <b>기록 백업·복원</b>을 열어 <b>백업 파일(.json)로 저장</b>한 뒤, 새 기기·브라우저에서 <b>백업 파일 불러오기</b>로 올리면 됩니다. 기록(승수·연승·최고 기록·오늘의 도전)·플레이 점수와 티어·해금한 테마와 카드 뒷면·로직 그리드 그림 도감·배지·설정과 함께 <b>이어서 하던 판</b>도 그대로 옮겨집니다. 백업 코드(MD1…)로도 옮길 수 있고, 백업 코드와 백업 파일은 서버로 전송되지 않아요. 게임 화면의 ‘화면·테마’ 설정 안에서도 같은 창을 열 수 있어요.</p>
+            <p><button type="button" class="btn primary" id="btn-backup" aria-haspopup="dialog">{ui('save', 15)} 기록 백업·복원 열기</button></p>
+
             <h2 id="license">라이선스 · 출처 고지</h2>
             <p>이 사이트는 외부 게임 라이브러리·글꼴 파일·이미지를 불러오지 않으며, <b>사이트 실행에 필요한 외부 라이브러리는 0종</b>입니다. 사용한 공개 알고리즘과 개발 도구는 아래와 같습니다.</p>
             <div class="license-table-scroll" tabindex="0" role="region" aria-label="라이선스 · 출처 고지 표">
@@ -3423,7 +3434,7 @@ def build_about():
 
             <h2>문의</h2>
             <p>버그 신고, 기능 제안, 기타 문의는 <a href="contact.html">문의 페이지</a> 또는 <a href="mailto:{MAIL}">{MAIL}</a>로 보내 주세요.</p>
-            <p class="prose-meta">최종 업데이트: 2026년 12월 30일</p>
+            <p class="prose-meta">최종 업데이트: 2026년 12월 31일</p>
           </div>
         </div>
       </div>

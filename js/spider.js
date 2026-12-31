@@ -60,7 +60,9 @@
   var SET_SWEEP_STAGGER_MS = 14;      // ② 걷어가기 카드 간 시차
   var setSweepBusy = false;           // 2단계 연출 동안 입력을 잠급니다
   var setSweepTimers = [];
-  var INITIAL_FLY_MS = 980;    // 새 게임 초기 54장: 10열 전체가 같은 순간 출발해 980ms 동안 천천히 자리 잡음
+  // 20261231f · 새 게임 초기 54장: 카드는 처음부터 제 열의 최종 자리(윤곽)에 보이고, 살짝 위로 뜬 모습에서
+  //   짧고 깔끔하게(560ms) 제자리로 내려앉습니다 — 느린 기기에서도 한쪽에 포개진 깨진 화면처럼 보이지 않습니다.
+  var INITIAL_FLY_MS = 560;
   var INITIAL_STAGGER_MS = 0;  // 열마다 시간차 0 — 순차 지연 없음
   var suitPref = [1, 2, 4].indexOf(MD.get('spider:suits', 1)) !== -1 ? MD.get('spider:suits', 1) : 1;
   var SUIT_NAMES = { 1: '한 종류 (쉬움)', 2: '두 종류 (보통)', 4: '네 종류 (어려움)' };
@@ -551,26 +553,26 @@
     dealing = true;
     var dur = INITIAL_FLY_MS, stagger = INITIAL_STAGGER_MS;
     var ease = DEAL_EASE;
+    // 20261231f · 카드를 덱 자리로 몰아넣지 않고 제 열의 최종 자리에서 살짝 위로 띄운 상태(반투명·조금 작게)로 출발시킵니다.
+    //   → 배분 중에도 10열의 최종 윤곽이 그대로 보이고, 짧게 제자리로 내려앉습니다(게임 규칙·저장 형식 무변경).
     for (var k = 0; k < items.length; k++) {
       var node = items[k].el;
-      var dr = node.getBoundingClientRect();
-      var dx = stockRect.left + stockRect.width * 0.08 - dr.left;
-      var dy = stockRect.top - dr.top;
-      var rot = -16 + items[k].c * 2.2;
+      var lift = 14 + (items[k].c % 3) * 3;
+      var rot = (items[k].c - 4.5) * 0.5;
       node._dealZ = node.style.zIndex;
       node.classList.add('deal-fly');
       node.dataset.dealDelay = String(items[k].order * stagger);
       node.dataset.dealDur = String(dur);
       node.style.zIndex = String(200 + items[k].order);
       node.style.transition = 'none';
-      node.style.transform = 'translate3d(' + dx.toFixed(2) + 'px,' + dy.toFixed(2) + 'px,0) rotate(' + rot.toFixed(1) + 'deg) scale(0.72)';
-      node.style.opacity = '0';
+      node.style.transform = 'translate3d(0,' + (-lift).toFixed(1) + 'px,0) rotate(' + rot.toFixed(1) + 'deg) scale(0.94)';
+      node.style.opacity = '0.45';
     }
     void inner.offsetWidth; // 강제 리플로우 — 출발 위치를 먼저 그린 뒤 전환을 겁니다.
     for (var k2 = 0; k2 < items.length; k2++) {
       var node2 = items[k2].el, it = items[k2];
       var delay = it.order * stagger;
-      node2.style.transition = 'transform ' + dur + 'ms ' + ease + ' ' + delay + 'ms, opacity ' + Math.round(dur * 0.5) + 'ms ease ' + delay + 'ms';
+      node2.style.transition = 'transform ' + dur + 'ms ' + ease + ' ' + delay + 'ms, opacity ' + Math.round(dur * 0.6) + 'ms ease ' + delay + 'ms';
       node2.style.transform = 'translate3d(0,0,0) rotate(0deg) scale(1)';
       node2.style.opacity = '1';
     }
@@ -1106,6 +1108,7 @@
       var st = MD.getStats().spider;
       elWins.textContent = (st.wins || 0) + '승 · 연승 ' + (st.streak || 0);
     }
+    if (MD.syncDailyUi) MD.syncDailyUi(document.getElementById('btn-daily'), { daily: !!state.daily, dailyKey: state.dailyKey || null, restored: !!state._restored });
   }
   function setMsg(t) { if (elMsg) elMsg.textContent = t; }
   function setDefaultMsg() {
@@ -1361,6 +1364,8 @@
   if (!didInit) {
     var savedGame = MD.get(SAVE_KEY, null);
     if (savedGame && restoreFromObject(savedGame)) {
+      state._restored = true; // 20261231f · 자동 저장에서 이어 연 판(이전 판 복원 배지)
+      stats();
       var snote = progressInfo() ? progressInfo().note : '';
       setMsg('이어서 하기 — 자동 저장해 둔 판을 불러왔습니다' + (snote ? ' (' + snote + ')' : '') + '.');
       MD.toast('저장해 둔 판을 이어서 엽니다', { lift: true })

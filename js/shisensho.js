@@ -834,6 +834,7 @@
       var st = MD.getStats().shisensho;
       elWins.textContent = (st.wins || 0) + '승 · 연승 ' + (st.streak || 0);
     }
+    if (MD.syncDailyUi) MD.syncDailyUi(document.getElementById('btn-daily'), { daily: !!state.daily, dailyKey: state.dailyKey || null, restored: !!state._restored });
   }
 
   // ---------- 꺾은선 빔 · 힌트 미리보기 경로 (SVG) ----------
@@ -1523,6 +1524,8 @@
   if (!didInit) {
     var savedGame = MD.get(SAVE_KEY, null);
     if (savedGame && restoreFromObject(savedGame)) {
+      state._restored = true; // 20261231f · 자동 저장에서 이어 연 판(이전 판 복원 배지)
+      stats();
       var snote = progressInfo() ? progressInfo().note : '';
       setMsg('이어서 하기 — 자동 저장해 둔 판을 불러왔습니다' + (snote ? ' (' + snote + ')' : '') + '.');
       MD.toast('저장해 둔 판을 이어서 엽니다', { lift: true })

@@ -749,7 +749,7 @@
     if (btnUndo) btnUndo.disabled = !history.length || state.over || state.won;
     if (btnRec2) btnRec2.setAttribute('aria-pressed', recyclePref === 2 ? 'true' : 'false');
     if (btnRec5) btnRec5.setAttribute('aria-pressed', recyclePref === 5 ? 'true' : 'false');
-    if (btnDaily) btnDaily.setAttribute('aria-pressed', state.daily ? 'true' : 'false');
+    if (MD.syncDailyUi) MD.syncDailyUi(document.getElementById('btn-daily'), { daily: !!state.daily, dailyKey: state.dailyKey || null, restored: !!state._restored });
   }
   function render() {
     if (!state) return;
@@ -927,6 +927,8 @@
   if (!didInit) {
     var saved = MD.get(SAVE_KEY, null);
     if (saved && restoreFromSave(saved)) {
+      state._restored = true; // 20261231f · 자동 저장에서 이어 연 판(이전 판 복원 배지)
+      updateStats();
       setMsg('이어서 하기 — 자동 저장해 둔 판을 불러왔습니다. (이동 ' + state.moves + '수 · 남은 카드 ' +
         (state.pyramid.filter(Boolean).length + state.stock.length + state.waste.length) + '장)');
       MD.toast('저장해 둔 판을 이어서 엽니다.', { lift: true })
