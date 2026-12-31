@@ -1,6 +1,6 @@
 # 자산 제작 기록 (asset provenance) — Cool My Brain
 
-기준일: 2026-12-30 · 캐시 버전 `20261230f` · 배포 `https://feelandbe-creator.github.io/cool-my-brain/` · 저장소 `feelandbe-creator/cool-my-brain`
+기준일: 2026-12-30 · 캐시 버전 `20261231a` · 배포 `https://feelandbe-creator.github.io/cool-my-brain/` · 저장소 `feelandbe-creator/cool-my-brain`
 
 이 문서는 사이트에 들어 있는 **이미지·아이콘·카드 그림·패 도안·퍼즐 도안·샘플 파일**이 어떻게 만들어졌는지(자체 SVG / 사진을 다시 그린 자체 SVG / 생성 스크립트 후 검증 / 코드로 직접 작성), 언제 만들어졌는지, 원본이 어디 있는지를 자산마다 기록합니다. 기록이 없는 자산은 `'기록 없음'`으로 적습니다 — **현재 기록 없음: 0건**.
 

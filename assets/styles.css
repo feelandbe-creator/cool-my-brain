@@ -1391,6 +1391,10 @@ a { color: inherit; }
 .prose-card ul, .prose-card ol { margin: 10px 0 0; padding-left: 20px; font-size: 13.8px; color: var(--ink-2); line-height: 1.85; display: flex; flex-direction: column; gap: 5px; }
 .prose-card a { color: var(--brand-text); font-weight: 700; }
 .prose-meta { margin-top: 14px; font-size: 12.5px; color: var(--muted); }
+.credits-external { margin-top: 24px; padding-top: 16px; border-top: 1px dashed var(--line-strong); }
+.credits-external p { margin-top: 6px; }
+.prose-card a.ext-link { display: inline-flex; align-items: center; gap: 6px; }
+.ext-link .ext-ico { flex: none; }
 .contact-box {
   margin-top: 16px; padding: 18px; border-radius: 16px; background: var(--brand-soft);
   display: flex; flex-wrap: wrap; align-items: center; gap: 12px; justify-content: space-between;

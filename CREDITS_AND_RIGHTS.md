@@ -1,6 +1,6 @@
 # Cool My Brain — 출처 · 라이선스 · 권리 정리 (CREDITS_AND_RIGHTS)
 
-기준일: 2026-12-29 · 대상: `projects/classic-games/` (배포: `https://feelandbe-creator.github.io/cool-my-brain/` · 저장소 `https://github.com/feelandbe-creator/cool-my-brain`) · 캐시 버전 `20261230f`
+기준일: 2026-12-29 · 대상: `projects/classic-games/` (배포: `https://feelandbe-creator.github.io/cool-my-brain/` · 저장소 `https://github.com/feelandbe-creator/cool-my-brain`) · 캐시 버전 `20261231a`
 저장소 라이선스: 루트 `LICENSE` 파일 (사이트 콘텐츠 — 무단 복제·재배포 금지 · 게임 규칙·아이디어와 구체적 표현(코드·그래픽·문구)은 구분되며 권리 범위 및 공개 알고리즘은 아래 추가 검토 참고)
 브랜드 · 슬로건: **Cool My Brain** · **뇌를 위한 건강한 휴식** (2026-12-28 이전 이름 `Hey, My Brain!`에서 교체. 주소는 아직 GitHub Pages URL 그대로 사용)
 운영 원칙: **사이트의 코드·그래픽·효과음을 관리**하고, 외부 CDN·폰트·이미지·라이브러리를 불러오지 않습니다. 사이트는 자체 작성한 코드와 그림(SVG·CSS·생성 PNG)을 사용합니다.
@@ -228,3 +228,12 @@
 - **상표 사용 문구**: `about.html`의 `#trademark` 절과 `privacy.html`에 제3자 이름(카카오톡 · Chrome · Safari · Edge · Firefox · Google · GitHub · Cloudflare)은 기능 설명 목적의 최소 표기이고 해당 회사들과 제휴·후원·보증 관계가 없다는 문구를 두었습니다. 게임 이름은 전통 놀이의 일반 명칭으로만 씁니다.
 - **스도쿠 레이아웃 차별화**: 다른 숫자 퍼즐 사이트와 달리 황금색 선택 강조(+ 같은 숫자·같은 줄은 옅은 황금/모래색), 3×3 상자(박스)별 3색으로 묶은 큰 숫자 알약 키패드, 키패드 위 ‘큰 숫자 키패드 · 막히면 힌트 — 한국어로 차근차근 설명해 드려요’ 안내 문구를 두었습니다(색·모양 두 가지 이상 변경).
 - **금지어·옛 이름 재확인**: 외부 퍼즐·게임의 영문 이름 8종(목록은 `test/verify.py`의 금지어 검사에만 있음) 저장소 전체 grep 0건 · 배포 HTML 18개 옛 브랜드명 0건. 내부 기술 키(`md:` 저장 접두사 · `minddeck-static-` 캐시 접두사 · `minddeck:` 시드 해시 · 백업 파일 `app` 값)만 호환을 위해 유지합니다.
+
+## 2026-12-31 v=20261231a — 출처·권리 안내 페이지(credits.html) 신설 · 상세 문서는 외부 문서로 분리
+
+- 사이트 안에 일반 이용자용 **출처·권리 안내 페이지(`credits.html`)** 를 새로 만들었습니다. 쉬운 한국어로 ① 직접 만든 자산(트럼프 카드 앞면·카드 뒷면 귀면와·마작 42종·사천성 36종 패·아이콘·로고·미리보기·게임 코드·문제 생성·효과음 합성·설명 문구) ② 라이브러리·글꼴과 라이선스(실행 외부 라이브러리 0종 · 시스템 글꼴 이름만 지정 · Mulberry32 공개 알고리즘 · Web Audio API · 개발 도구 Playwright/Pillow · GitHub Pages 호스팅) ③ 상표 비제휴 문구 ④ 권리와 이용 ⑤ 문의 방법을 요약했습니다. 파일 경로·캐시 버전·커밋 해시 같은 내부 기술 기록은 페이지 본문에 넣지 않았습니다.
+- `about.html`의 ‘출처·권리 안내’ 링크(본래 GitHub `CREDITS_AND_RIGHTS.md` 직행)를 같은 탭에서 열리는 사이트 안 `credits.html`로 바꿨습니다. about.html 라이선스 표의 ‘고지 위치’ 칸과 자산 기록 안내 문장에 있던 `CREDITS_AND_RIGHTS.md`·`docs/asset-provenance.md` 표기도 `credits.html` 링크로 정리했습니다. 푸터·`privacy.html`·`index.html`·게임 12종 HTML·JS에는 GitHub 저장소 직행 링크가 없음을 전수 확인했습니다(about.html 1곳뿐이었음).
+- 사이드바 ‘안내’ 묶음(모든 페이지)에 ‘출처·권리 안내’ 링크를 추가했습니다(초슬림 2줄 푸터와 사이드바 하단 3개 링크는 그대로).
+- 상세 제작·권리 기록은 `credits.html` 하단의 **‘상세 제작·권리 기록(외부 문서)’** 링크 하나로만 안내하며, 새 탭(`target="_blank" rel="noopener noreferrer"`)으로 GitHub의 `CREDITS_AND_RIGHTS.md`를 엽니다. 링크에는 외부 링크 표시(자체 SVG 아이콘 · `aria-label="새 탭에서 열림"`)를 붙였습니다.
+- `sitemap.xml`(credits.html 추가 · lastmod 2026-12-31), canonical·og 메타, `sw.js` 프리캐시(`credits.html` 추가 · `?v=20261231a` 버전 주소), `test/verify.py`에 새 페이지를 반영했습니다.
+- 캐시 버전을 `v=20261231a`로 올려 19개 HTML·`sw.js`·`sitemap.xml`·`manifest.json`을 재빌드하고, `RIGHTS_INVENTORY.csv`를 전체 추적 파일 기준으로 다시 계산했습니다.

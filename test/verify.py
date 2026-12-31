@@ -782,7 +782,7 @@ def test_tabs(page, cat, game_name):
 
 def test_static_pages(page):
     cat = "안내 페이지"
-    for path, keyword in [("about.html", "사이트 소개"), ("privacy.html", "개인정보처리방침"), ("contact.html", "문의하기")]:
+    for path, keyword in [("about.html", "사이트 소개"), ("privacy.html", "개인정보처리방침"), ("contact.html", "문의하기"), ("credits.html", "출처·권리 안내")]:
         st = goto(page, path, path)
         text = page.locator("main").text_content() or ""
         check(cat, f"{path} HTTP 200 · 본문", st == 200 and keyword in text, f"{len(text)}자")
@@ -1276,7 +1276,7 @@ def test_mobile(browser):
     page.locator("#btn-intermediate").tap(); page.wait_for_timeout(220)
     mi = page.evaluate("() => { const b = document.getElementById('msBoard'); const s = document.getElementById('msScroll'); return {orient: b.dataset.orient, cols: b.dataset.cols, rows: b.dataset.rows, cell: parseFloat(getComputedStyle(b).getPropertyValue('--cell')), sw: s.scrollWidth, cw: s.clientWidth, right: b.getBoundingClientRect().right, count: b.querySelectorAll('.ms-cell').length, docSW: document.documentElement.scrollWidth, ovx: getComputedStyle(s).overflowX}; }")
     # 20261227a · 모바일 터치 개선: 중급은 칸을 30px로 키우고 보드 안에서 가로로 밀어 보게 합니다(페이지 가로 넘침 0).
-    # 20261230f · 모바일 세로 맞춤: 30px 하한 대신 화면 폭에 맞춘 칸 크기로 줄여 가로 스크롤 없이 한 화면에 들어옵니다.
+    # 20261231a · 모바일 세로 맞춤: 30px 하한 대신 화면 폭에 맞춘 칸 크기로 줄여 가로 스크롤 없이 한 화면에 들어옵니다.
     check(cat, "모바일 중급 16×16 정사각 · 화면 폭 맞춤(칸 16~30px · 보드 안 가로 스크롤 0 · 페이지 넘침 0)", mi["orient"] == "normal" and mi["cols"] == "16" and mi["rows"] == "16" and mi["count"] == 256 and 16 <= mi["cell"] <= 30 and mi["sw"] <= mi["cw"] + 1 and mi["ovx"] in ("auto", "scroll") and mi["docSW"] <= 391, str(mi))
 
     # 모바일 고급(30×16) → 16열 × 30행 세로 배치로 자동 회전
@@ -2240,7 +2240,7 @@ def test_mobile_compact(browser):
     check(cat, "지뢰찾기: 초급 보드가 첫 화면 상단에서 시작 · 화면 폭 맞춤", b0["top"] <= 240 and b0["right"] <= 390 and b0["orient"] == "normal" and b0["cols"] == "9" and b0["sw"] <= b0["cw"] + 1 and b0["cell"] >= 34, str(b0))
     page.locator("#btn-expert").tap(); page.wait_for_timeout(250)
     b1 = page.evaluate("() => { const b = document.getElementById('msBoard'); const s = document.getElementById('msScroll'); const r = b.getBoundingClientRect(); return {top: r.top, right: r.right, orient: b.dataset.orient, cols: b.dataset.cols, rows: b.dataset.rows, cell: parseFloat(getComputedStyle(b).getPropertyValue('--cell')), sw: s.scrollWidth, cw: s.clientWidth, docSW: document.documentElement.scrollWidth}; }")
-    check(cat, "지뢰찾기: 고급 선택 → 16×30 세로 회전 · 화면 폭 맞춤 칸 · 가로 스크롤 0(20261230f)", b1["orient"] == "rotated" and b1["cols"] == "16" and b1["rows"] == "30" and b1["top"] <= 240 and 16 <= b1["cell"] <= 30 and b1["sw"] <= b1["cw"] + 1 and b1["docSW"] <= 391, str(b1))
+    check(cat, "지뢰찾기: 고급 선택 → 16×30 세로 회전 · 화면 폭 맞춤 칸 · 가로 스크롤 0(20261231a)", b1["orient"] == "rotated" and b1["cols"] == "16" and b1["rows"] == "30" and b1["top"] <= 240 and 16 <= b1["cell"] <= 30 and b1["sw"] <= b1["cw"] + 1 and b1["docSW"] <= 391, str(b1))
 
     # 5) 스도쿠: 390×844 한 화면에 보드·키패드·메모 토글
     goto(page, "sudoku.html", "mcm-su"); page.evaluate("() => window.scrollTo(0, 0)"); page.wait_for_timeout(180)
@@ -2370,11 +2370,11 @@ def test_html_static():
             missing.append(f.name)
     check(cat, "모든 페이지 문의 메일 표기", not missing, str(missing))
     # 필수 페이지 존재
-    need = ["index.html", "about.html", "privacy.html", "contact.html", "free-cells.html", "klondike.html", "spider.html", "pyramid.html", "sudoku.html", "mine-field.html", "mahjong.html", "shisensho.html", "gomoku.html", "sum-island.html", "logic-grid.html", "memory.html", "daily-puzzle.html", "guides.html", "manifest.json", "sw.js", "sitemap.xml", "robots.txt", "js/mine-field-pool.js", "js/daily-puzzle.js", "js/guides.js", "js/sum-island.js", "assets/og-cover.png", "tools/build_noguess_pool.py", "CREDITS_AND_RIGHTS.md"]
+    need = ["index.html", "about.html", "privacy.html", "contact.html", "free-cells.html", "klondike.html", "spider.html", "pyramid.html", "sudoku.html", "mine-field.html", "mahjong.html", "shisensho.html", "gomoku.html", "sum-island.html", "logic-grid.html", "memory.html", "daily-puzzle.html", "guides.html", "credits.html", "manifest.json", "sw.js", "sitemap.xml", "robots.txt", "js/mine-field-pool.js", "js/daily-puzzle.js", "js/guides.js", "js/sum-island.js", "assets/og-cover.png", "tools/build_noguess_pool.py", "CREDITS_AND_RIGHTS.md"]
     absent = [n for n in need if not (PROJECT / n).exists()]
-    check(cat, "필수 파일 29종 존재(18개 HTML + 신규 3종 스크립트 포함)", not absent and len(need) == 29, str((len(need), absent)))
+    check(cat, "필수 파일 30종 존재(19개 HTML + 신규 3종 스크립트 포함)", not absent and len(need) == 30, str((len(need), absent)))
     html_cnt = len(list(PROJECT.glob("*.html")))
-    check(cat, "HTML 18개(게임 12종 + 홈·소개·문의·개인정보·오늘의 3분 한 수·공략)", html_cnt == 18, str(html_cnt))
+    check(cat, "HTML 19개(게임 12종 + 홈·소개·출처·권리 안내·문의·개인정보·오늘의 3분 한 수·공략)", html_cnt == 19, str(html_cnt))
     # 사천성·오목 반영 일관성: 모든 HTML의 사이드바·푸터·sitemap·manifest·sw
     nav_bad = [f.name for f in PROJECT.glob("*.html") if 'href="shisensho.html"' not in f.read_text(encoding="utf-8") or 'href="gomoku.html"' not in f.read_text(encoding="utf-8") or 'href="sum-island.html"' not in f.read_text(encoding="utf-8") or 'href="pyramid.html"' not in f.read_text(encoding="utf-8") or 'href="logic-grid.html"' not in f.read_text(encoding="utf-8") or 'href="memory.html"' not in f.read_text(encoding="utf-8")]
     check(cat, "모든 페이지에서 사천성·오목·크로스 섬·피라미드·로직 그리드·기억력 카드 페이지 링크 확인", not nav_bad, str(nav_bad))
@@ -2383,13 +2383,14 @@ def test_html_static():
     man = (PROJECT / "manifest.json").read_text(encoding="utf-8")
     check(cat, "sitemap·manifest·sw.js: 크로스 섬·기억력(신규 2종)·신규 페이지(daily-puzzle·guides)·무추측 풀·OG 이미지 반영 · 캐시 버징 20261229d",
           "shisensho.html" in sitemap and "gomoku.html" in sitemap and "sum-island.html" in sitemap and "daily-puzzle.html" in sitemap and "guides.html" in sitemap
-          and "사천성" in man and "오목" in man and "크로스 섬" in man and "기억력" in man and "2026-12-30" in sitemap and "2026-12-27" not in sitemap and "2026-12-24" not in sitemap
+          and "사천성" in man and "오목" in man and "크로스 섬" in man and "기억력" in man and "2026-12-31" in sitemap and "2026-12-27" not in sitemap and "2026-12-24" not in sitemap
+          and "credits.html" in sitemap and "credits.html" in sw
           and "shisensho.html" in sw and "gomoku.html" in sw and "sum-island.html" in sw and "js/shisensho.js" in sw and "js/gomoku.js" in sw and "js/sum-island.js" in sw
           and "pyramid.html" in sitemap and "logic-grid.html" in sitemap and "memory.html" in sitemap
           and "피라미드" in man and "로직 그리드" in man and "12종" in man
           and "pyramid.html" in sw and "logic-grid.html" in sw and "memory.html" in sw and "js/pyramid.js" in sw and "js/logic-grid.js" in sw and "js/memory.js" in sw
           and "daily-puzzle.html" in sw and "guides.html" in sw and "js/daily-puzzle.js" in sw and "js/guides.js" in sw
-          and "js/mine-field-pool.js" in sw and "assets/og-cover.png" in sw and "20261230f" in sw)
+          and "js/mine-field-pool.js" in sw and "assets/og-cover.png" in sw and "20261231a" in sw)
     # 화면 단순화(20261223a): 시스템 테마 버튼 삭제 · 홈 중복 섹션 삭제 · 초슬림 푸터 · 사이드바 하단 정리
     html_files = sorted(PROJECT.glob("*.html"))
     theme_bad = [f.name for f in html_files if f.read_text(encoding="utf-8").count("theme-switch-btn") != 2 or 'data-theme-value="system"' in f.read_text(encoding="utf-8") or "시스템</button>" in f.read_text(encoding="utf-8")]
@@ -2409,15 +2410,15 @@ def test_html_static():
     home_txt = (PROJECT / "index.html").read_text(encoding="utf-8")
     check(cat, "홈 HTML: 데일리·내 기록·최근 플레이·접힌 소개/FAQ·플레이 버튼 삭제",
           all(x not in home_txt for x in ['id="daily"', 'id="records"', "recordsGrid", "recentList", "daily-link", "homeMore", "home-faq", '<span class="go">', "플레이 →"])
-          and home_txt.count('data-card-stat=') == 12 and "v=20261230f" in home_txt)
+          and home_txt.count('data-card-stat=') == 12 and "v=20261231a" in home_txt)
     check(cat, "홈 HTML 개편 요소: 태그라인·큰 버튼·장면 영역·차별점·접힌 업데이트 · 이어하기/내 전적 박스 없음",
           "부담 없는 한 판, 가볍게 머리를 식히며 쉬어 가는 12종 게임." in home_txt and 'id="btn-3min"' in home_txt and 'href="daily-puzzle.html"' in home_txt
           and 'id="sceneArea"' in home_txt and 'id="sceneGrid"' in home_txt and 'class="diff-line"' in home_txt
           and 'id="quickPlay"' in home_txt and 'id="quickGo"' in home_txt and 'id="homeStreak"' in home_txt and 'id="homeBadges"' in home_txt
           and 'id="updatesDetails"' in home_txt and '<details class="updates-details"' in home_txt and 'class="gc-preview-svg"' in home_txt and "큰 글씨" in home_txt and "무료 12종" in home_txt
           and all(x not in home_txt for x in ['id="continueArea"', 'id="continueGrid"', 'id="progressHead"', 'id="statsDetails"', 'id="stats-summary"', 'id="btn-backup"', 'id="btn-daily-cal"', 'data-stat-cell', 'id="stats"', 'class="home-stats"', "이어하기"]))
-    ver_bad = [f.name for f in html_files if "v=20261230f" not in f.read_text(encoding="utf-8") or "v=20261225e" in f.read_text(encoding="utf-8") or "v=20261225d" in f.read_text(encoding="utf-8") or "v=20261225c" in f.read_text(encoding="utf-8") or "v=20261225b" in f.read_text(encoding="utf-8") or "v=20261224i" in f.read_text(encoding="utf-8") or "v=20261224h" in f.read_text(encoding="utf-8") or "v=20261224g" in f.read_text(encoding="utf-8") or "v=20261224f" in f.read_text(encoding="utf-8") or "v=20261224e" in f.read_text(encoding="utf-8") or "v=20261224d" in f.read_text(encoding="utf-8") or "v=20261223i" in f.read_text(encoding="utf-8")]
-    check(cat, "모든 HTML 캐시 버스팅 v=20261230f", not ver_bad, str(ver_bad))
+    ver_bad = [f.name for f in html_files if "v=20261231a" not in f.read_text(encoding="utf-8") or "v=20261225e" in f.read_text(encoding="utf-8") or "v=20261225d" in f.read_text(encoding="utf-8") or "v=20261225c" in f.read_text(encoding="utf-8") or "v=20261225b" in f.read_text(encoding="utf-8") or "v=20261224i" in f.read_text(encoding="utf-8") or "v=20261224h" in f.read_text(encoding="utf-8") or "v=20261224g" in f.read_text(encoding="utf-8") or "v=20261224f" in f.read_text(encoding="utf-8") or "v=20261224e" in f.read_text(encoding="utf-8") or "v=20261224d" in f.read_text(encoding="utf-8") or "v=20261223i" in f.read_text(encoding="utf-8")]
+    check(cat, "모든 HTML 캐시 버스팅 v=20261231a", not ver_bad, str(ver_bad))
     tag_bad = [f.name for f in html_files if "잠깐 쉬어가는 한 판" in f.read_text(encoding="utf-8") or "막히면 이유까지 알려드립니다" in f.read_text(encoding="utf-8")]
     og_src = (PROJECT / "tools" / "make_og.py").read_text(encoding="utf-8")
     check(cat, "태그라인 교체(20261228c): 새 문구 ‘부담 없는 한 판, 가볍게 머리를 식히며 쉬어 가는 12종 게임.’ 홈 반영 · 옛 태그라인 모든 HTML 0건 · make_og.py HEAD2 동일 · ‘지금 바로 한 판’ 문구 유지",
@@ -7406,7 +7407,7 @@ _DC_AUDIT_JS = r"""() => {
   return { theme: document.documentElement.dataset.theme, bodyBg: getComputedStyle(document.body).backgroundColor, low };
 }"""
 
-_DC_PAGES = ["index.html", "about.html", "privacy.html", "contact.html", "daily-puzzle.html", "guides.html",
+_DC_PAGES = ["index.html", "about.html", "privacy.html", "contact.html", "credits.html", "daily-puzzle.html", "guides.html",
              "free-cells.html", "klondike.html", "spider.html", "pyramid.html", "sudoku.html", "mine-field.html", "mahjong.html",
              "shisensho.html", "gomoku.html", "sum-island.html", "logic-grid.html", "memory.html"]
 
@@ -7560,7 +7561,7 @@ def test_20261224h_dark_contrast(browser):
         r = page.evaluate(_DC_AUDIT_JS)
         if r["theme"] != "dark" or r["bodyBg"] != "rgb(11, 18, 32)" or r["low"]:
             low_bad[pg_name] = r["low"][:2] if r["low"] else (r["theme"], r["bodyBg"])
-    check(cat, "다크 모드 18개 페이지 전수: 보이는 글자(단색 배경 기준) 저대비(<3:1) 0건 · 테마 dark · 본문 배경 rgb(11,18,32)",
+    check(cat, "다크 모드 19개 페이지 전수: 보이는 글자(단색 배경 기준) 저대비(<3:1) 0건 · 테마 dark · 본문 배경 rgb(11,18,32)",
           not low_bad, str(low_bad)[:400])
 
     # ---- 상호작용 상태 다크: 깃발 모드 · 배우기 카드 ----
@@ -8671,13 +8672,13 @@ def test_20261225d_landscape_modal(browser):
         c3.close()
 
 
-def test_20261230f_card_back_navy(browser):
-    """20261230f — 카드 뒷면 기본 테마 '클래식 네이비'(쪽빛 네이비 · 정준 님 선택 시안 3번) 적용 회귀 테스트.
+def test_20261231a_card_back_navy(browser):
+    """20261231a — 카드 뒷면 기본 테마 '클래식 네이비'(쪽빛 네이비 · 정준 님 선택 시안 3번) 적용 회귀 테스트.
     ① CSS·JS·빌더: 배경 #1c325e→#0f1d3a · 귀면와 #f7eed6 · 금테 #e0bf6a · 보조 --back-glow/--back-edge · 시인성 배킹(--back-plate 기와 음영 SVG + ::after drop-shadow 후광)
     ② 브라우저 실측: 데스크톱 1440(일반 카드 58~59% · 음영 1.16×0.592×cw · 후광 0.017×cw) · 모바일 390 클론다이크 51px·스파이더 35px(.cw-small 81% · 음영 1.05×0.81×cw · 후광 0.028×cw)
     ③ 테마명 '클래식 네이비'(games-common.js · 설정 스와치 · 18개 HTML) · 스와치 .sw-dot.cb-classic
     ④ 나머지 4개 테마(한지 아이보리·다크 에메랄드·밤하늘·로얄 골드)는 종전 색·금테·귀면와 대비 유지 + 배킹 없음"""
-    cat = "20261230f 카드 뒷면 클래식 네이비"
+    cat = "20261231a 카드 뒷면 클래식 네이비"
     css = (PROJECT / "assets" / "styles.css").read_text(encoding="utf-8")
     gc = (PROJECT / "assets" / "games-common.js").read_text(encoding="utf-8")
     bp = (PROJECT / "tools" / "build_pages.py").read_text(encoding="utf-8")
@@ -8702,10 +8703,10 @@ def test_20261230f_card_back_navy(browser):
           and "width: calc(var(--cw) * 0.81); height: calc(var(--cw) * 0.81 * 1366 / 1564);" in css
           and ".sw-dot.cb-classic { background: radial-gradient(circle at 50% 50%, #f7eed6 0 26%, transparent 28%), linear-gradient(135deg, #1c325e, #0f1d3a); box-shadow: inset 0 0 0 1.5px #e0bf6a; }" in css)
     card_pages = [f for f in sorted(PROJECT.glob("*.html")) if 'data-cardback="classic"' in f.read_text(encoding="utf-8")]
-    check(cat, "테마명 '클래식 네이비': games-common.js CARD_BACK_LABEL classic · build_pages.py 설정 스와치·공략·소개 문구 · 카드 페이지 5개 HTML 전부(data-label 클래식 네이비 · 옛 '클래식 화이트' 0건 · v=20261230f) · VERSION 20261230f",
+    check(cat, "테마명 '클래식 네이비': games-common.js CARD_BACK_LABEL classic · build_pages.py 설정 스와치·공략·소개 문구 · 카드 페이지 5개 HTML 전부(data-label 클래식 네이비 · 옛 '클래식 화이트' 0건 · v=20261231a) · VERSION 20261231a",
           "classic: '클래식 네이비'" in gc and 'data-label="클래식 네이비"' in bp and "클래식 네이비·한지 아이보리" in bp
-          and 'VERSION = "20261230f"' in bp and len(card_pages) == 5
-          and all('data-label="클래식 네이비"' in f.read_text(encoding="utf-8") and "클래식 화이트" not in f.read_text(encoding="utf-8") and "v=20261230f" in f.read_text(encoding="utf-8")
+          and 'VERSION = "20261231a"' in bp and len(card_pages) == 5
+          and all('data-label="클래식 네이비"' in f.read_text(encoding="utf-8") and "클래식 화이트" not in f.read_text(encoding="utf-8") and "v=20261231a" in f.read_text(encoding="utf-8")
                   for f in card_pages))
     pbp = bp[bp.find("def _pv_back_pattern"):bp.find("def _pv_gw")]
     pgw = bp[bp.find("def _pv_gw"):bp.find("def _pv_shell")]
@@ -8797,12 +8798,12 @@ def test_20261230f_card_back_navy(browser):
     mc.close()
 
 
-def test_20261230f_icon_tile(browser):
-    """20261230f — 정준 님 홈 화면 아이콘(아이보리 타일 + 초록 스페이드 + 금빛 스파클) 반영 회귀 테스트.
+def test_20261231a_icon_tile(browser):
+    """20261231a — 정준 님 홈 화면 아이콘(아이보리 타일 + 초록 스페이드 + 금빛 스파클) 반영 회귀 테스트.
     favicon.svg 자체 제작(딥그린 둥근 사각 배경 #276c4d→#0e332a · 아이보리 둥근 사각 타일 · 초록 스페이드 · 금빛 4각 별 스파클),
     16·32·64px 실루엣(타일 가운데를 초록 스페이드가 파고듦), PNG 아이콘·OG 아이콘 영역 색 분포, 문서 기록 확인."""
     from PIL import Image
-    cat = "20261230f 아이보리 타일·초록 스페이드 아이콘"
+    cat = "20261231a 아이보리 타일·초록 스페이드 아이콘"
     fav = (PROJECT / "assets" / "favicon.svg").read_text(encoding="utf-8")
     check(cat, "favicon.svg: 128×128 자체 SVG — 딥그린 둥근 사각(#276c4d→#0e332a, rx=28) + 아이보리 타일(x=25.6·76.8 정사각, 림 #f8f2e4→#cbb898 · 면 #fefcf6→#eee6d2) + 초록 스페이드(M64 44.4 · #4b916d→#16452f · 테두리 #17422f) + 금빛 스파클(M77.6 42.8 · #fae9ae→#c99e52) · 옛 단순 흰 스페이드/뇌/두 카드·외부 링크 0",
           'width="128" height="128"' in fav and 'viewBox="0 0 128 128"' in fav
@@ -8892,22 +8893,22 @@ def test_20261230f_icon_tile(browser):
     cred = (PROJECT / "CREDITS_AND_RIGHTS.md").read_text(encoding="utf-8")
     readme = (PROJECT / "README.md").read_text(encoding="utf-8")
     rev = (PROJECT / "RIGHTS_REVIEW_2026-12-29.md").read_text(encoding="utf-8")
-    check(cat, "문서: CREDITS·README·RIGHTS_REVIEW에 v=20261230d 홈 화면 아이콘(아이보리 타일 + 초록 스페이드 + 금빛 스파클 · #276c4d→#0e332a) 기록과 v=20261230f 카드 뒷면 기본 테마 쪽빛 네이비(클래식 네이비) 기록",
+    check(cat, "문서: CREDITS·README·RIGHTS_REVIEW에 v=20261230d 홈 화면 아이콘(아이보리 타일 + 초록 스페이드 + 금빛 스파클 · #276c4d→#0e332a) 기록과 v=20261231a 카드 뒷면 기본 테마 쪽빛 네이비(클래식 네이비) 기록",
           all(k in cred for k in ["v=20261230d", "아이보리 타일", "초록 스페이드", "금빛", "#276c4d", "#0e332a", "클래식 화이트", "#0e4d3a", "#b8892c"])
           and all(k in readme for k in ["v=20261230d", "아이보리 타일", "초록 스페이드", "클래식 화이트", "#0e4d3a"])
           and all(k in rev for k in ["v=20261230d", "아이보리 타일", "클래식 화이트"])
-          and all(k in cred for k in ["v=20261230f", "쪽빛 네이비", "클래식 네이비", "#1c325e", "#0f1d3a", "#f7eed6", "#e0bf6a", "--back-plate", "drop-shadow"])
-          and all(k in readme for k in ["v=20261230f", "클래식 네이비", "#1c325e", "#f7eed6", "#e0bf6a"])
-          and all(k in rev for k in ["v=20261230f", "쪽빛 네이비", "클래식 네이비", "#1c325e"]))
+          and all(k in cred for k in ["v=20261231a", "쪽빛 네이비", "클래식 네이비", "#1c325e", "#0f1d3a", "#f7eed6", "#e0bf6a", "--back-plate", "drop-shadow"])
+          and all(k in readme for k in ["v=20261231a", "클래식 네이비", "#1c325e", "#f7eed6", "#e0bf6a"])
+          and all(k in rev for k in ["v=20261231a", "쪽빛 네이비", "클래식 네이비", "#1c325e"]))
     ctx.close()
 
 
 def test_20261225e_icons(browser):
-    """20261230f — 아이보리 타일 + 초록 스페이드 + 금빛 스파클 아이콘 적용 확인.
+    """20261231a — 아이보리 타일 + 초록 스페이드 + 금빛 스파클 아이콘 적용 확인.
     PWA 아이콘 3종(512·192·180) 규격·색·원본 LANCZOS 일치, favicon.svg 128×128 자체 벡터,
-    manifest 아이콘 목록, HTML 18개·sw.js 아이콘 링크 ?v=20261230f, CREDITS 기록, 브라우저에서 파비콘 로드·렌더 확인."""
+    manifest 아이콘 목록, HTML 18개·sw.js 아이콘 링크 ?v=20261231a, CREDITS 기록, 브라우저에서 파비콘 로드·렌더 확인."""
     from PIL import Image
-    cat = "20261225e 아이보리 타일 아이콘(20261230f)"
+    cat = "20261225e 아이보리 타일 아이콘(20261231a)"
     src = PROJECT / "tools" / "icon-source-1024.png"
     src_im = Image.open(src).convert("RGB") if src.exists() else None
     icons = [("icon-512.png", 512), ("icon-192.png", 192), ("apple-touch-icon.png", 180)]
@@ -8957,16 +8958,16 @@ def test_20261225e_icons(browser):
     html_bad = []
     for f in sorted(PROJECT.glob("*.html")):
         t = f.read_text(encoding="utf-8")
-        if ('href="assets/favicon.svg?v=20261230f"' not in t or 'href="assets/apple-touch-icon.png?v=20261230f"' not in t
-                or 'href="manifest.json?v=20261230f"' not in t or 'href="assets/favicon.svg?v=20261230a"' in t):
+        if ('href="assets/favicon.svg?v=20261231a"' not in t or 'href="assets/apple-touch-icon.png?v=20261231a"' not in t
+                or 'href="manifest.json?v=20261231a"' not in t or 'href="assets/favicon.svg?v=20261230a"' in t):
             html_bad.append(f.name)
-    check(cat, "HTML 18개: favicon.svg · apple-touch-icon.png · manifest.json 링크 모두 ?v=20261230f (이전 ?v=20261230a 0건)", not html_bad, str(html_bad))
+    check(cat, "HTML 18개: favicon.svg · apple-touch-icon.png · manifest.json 링크 모두 ?v=20261231a (이전 ?v=20261230a 0건)", not html_bad, str(html_bad))
     sw = (PROJECT / "sw.js").read_text(encoding="utf-8")
-    check(cat, "sw.js VERSION '20261230f' · 프리캐시에 favicon.svg · icon-192 · icon-512 · apple-touch-icon 포함",
-          "const VERSION = '20261230f';" in sw and all(x in sw for x in ["assets/favicon.svg", "assets/icon-192.png", "assets/icon-512.png", "assets/apple-touch-icon.png"]))
+    check(cat, "sw.js VERSION '20261231a' · 프리캐시에 favicon.svg · icon-192 · icon-512 · apple-touch-icon 포함",
+          "const VERSION = '20261231a';" in sw and all(x in sw for x in ["assets/favicon.svg", "assets/icon-192.png", "assets/icon-512.png", "assets/apple-touch-icon.png"]))
     cred = (PROJECT / "CREDITS_AND_RIGHTS.md").read_text(encoding="utf-8")
-    check(cat, "CREDITS_AND_RIGHTS.md: v=20261230f 아이보리 타일·초록 스페이드·금빛 스파클 아이콘(#276c4d→#0e332a · #f8f2e4/#fefcf6 · #4b916d→#16452f · #fae9ae→#c99e52) · 원본 icon-source-1024.png · LANCZOS · 128×128 벡터 기록",
-          all(k in cred for k in ["아이보리 타일", "초록 스페이드", "금빛 스파클", "#276c4d", "#0e332a", "#fefcf6", "#4b916d", "icon-source-1024.png", "LANCZOS", "128×128", "v=20261230f"]))
+    check(cat, "CREDITS_AND_RIGHTS.md: v=20261231a 아이보리 타일·초록 스페이드·금빛 스파클 아이콘(#276c4d→#0e332a · #f8f2e4/#fefcf6 · #4b916d→#16452f · #fae9ae→#c99e52) · 원본 icon-source-1024.png · LANCZOS · 128×128 벡터 기록",
+          all(k in cred for k in ["아이보리 타일", "초록 스페이드", "금빛 스파클", "#276c4d", "#0e332a", "#fefcf6", "#4b916d", "icon-source-1024.png", "LANCZOS", "128×128", "v=20261231a"]))
 
     # 브라우저: 홈에서 파비콘이 새 버전으로 로드·렌더되고, 아이콘 4종이 HTTP 200으로 받아진다
     ctx = browser.new_context(viewport={"width": 1280, "height": 800})
@@ -8974,11 +8975,11 @@ def test_20261225e_icons(browser):
     goto(page, "index.html", "icon25e")
     info = page.evaluate("""async () => {
       const link = document.querySelector('link[rel="icon"]'), apple = document.querySelector('link[rel="apple-touch-icon"]'), man = document.querySelector('link[rel="manifest"]');
-      const urls = ['assets/favicon.svg?v=20261230f', 'assets/icon-192.png?v=20261230f', 'assets/icon-512.png?v=20261230f', 'assets/apple-touch-icon.png?v=20261230f'];
+      const urls = ['assets/favicon.svg?v=20261231a', 'assets/icon-192.png?v=20261231a', 'assets/icon-512.png?v=20261231a', 'assets/apple-touch-icon.png?v=20261231a'];
       const res = {};
       for (const u of urls) { const r = await fetch(u, {cache: 'no-store'}); res[u] = { status: r.status, type: (r.headers.get('content-type') || '').split(';')[0], len: (await r.blob()).size }; }
-      const svg = await fetch('assets/favicon.svg?v=20261230f').then(r => r.text());
-      const img = new Image(); img.src = 'assets/favicon.svg?v=20261230f'; await img.decode();
+      const svg = await fetch('assets/favicon.svg?v=20261231a').then(r => r.text());
+      const img = new Image(); img.src = 'assets/favicon.svg?v=20261231a'; await img.decode();
       const c = document.createElement('canvas'); c.width = 64; c.height = 64; const cx = c.getContext('2d'); cx.drawImage(img, 0, 0, 64, 64);
       const d = cx.getImageData(0, 0, 64, 64).data; let cream = 0, green = 0, gold = 0, transparent = 0;
       for (let i = 0; i < d.length; i += 4) { const r = d[i], g = d[i+1], b = d[i+2], a = d[i+3];
@@ -8990,9 +8991,9 @@ def test_20261225e_icons(browser):
     }""")
     ok_res = all(v["status"] == 200 and v["len"] > 250 for v in info["res"].values())
     tc = {u: v["type"] for u, v in info["res"].items()}
-    check(cat, "브라우저 홈: <link rel=icon>·apple-touch-icon·manifest href = ?v=20261230f · 아이콘 4종 fetch 200(image/svg+xml · image/png) · SVG가 128×128로 디코드",
-          info["icon"] == "assets/favicon.svg?v=20261230f" and info["apple"] == "assets/apple-touch-icon.png?v=20261230f" and info["manifest"] == "manifest.json?v=20261230f"
-          and ok_res and tc.get("assets/favicon.svg?v=20261230f") == "image/svg+xml"
+    check(cat, "브라우저 홈: <link rel=icon>·apple-touch-icon·manifest href = ?v=20261231a · 아이콘 4종 fetch 200(image/svg+xml · image/png) · SVG가 128×128로 디코드",
+          info["icon"] == "assets/favicon.svg?v=20261231a" and info["apple"] == "assets/apple-touch-icon.png?v=20261231a" and info["manifest"] == "manifest.json?v=20261231a"
+          and ok_res and tc.get("assets/favicon.svg?v=20261231a") == "image/svg+xml"
           and all(tc.get(u) == "image/png" for u in tc if u.endswith(".png"))
           and info["img"] == {"w": 128, "h": 128} and info["tile"] and not info["old"], str({"icon": info["icon"], "res": info["res"], "img": info["img"]}))
     check(cat, "favicon.svg 64×64 캔버스 렌더: 아이보리 타일 900px 이상 · 금빛 스파클 20px 이상 · 딥그린/초록 1500px 이상 · 둥근 모서리 투명 픽셀 존재(빈 이미지 아님)",
@@ -9001,22 +9002,22 @@ def test_20261225e_icons(browser):
     try:
         page.set_viewport_size({"width": 560, "height": 240})
         page.set_content("<body style='margin:0;background:#8a8f8c;height:240px;box-sizing:border-box;display:flex;gap:16px;align-items:flex-end;padding:16px;font:12px sans-serif;color:#fff'>" + "".join(
-            f"<div style='text-align:center'><img src='{BASE}assets/favicon.svg?v=20261230f' width='{s}' height='{s}' style='display:block'><div>{s}px</div></div>" for s in (16, 32, 64, 128, 180)) + "</body>")
+            f"<div style='text-align:center'><img src='{BASE}assets/favicon.svg?v=20261231a' width='{s}' height='{s}' style='display:block'><div>{s}px</div></div>" for s in (16, 32, 64, 128, 180)) + "</body>")
         page.wait_for_timeout(350)
-        shot(page, "20261230f-favicon-sizes")
+        shot(page, "20261231a-favicon-sizes")
     except Exception:
         pass
     ctx.close()
 
 
 # ---------------------------------------------------------------------------
-# 20261227a · 페이지 안 브랜드 로고(헤더·사이드바) — 20261230f 아이보리 타일 + 초록 스페이드 + 금빛 스파클
+# 20261227a · 페이지 안 브랜드 로고(헤더·사이드바) — 20261231a 아이보리 타일 + 초록 스페이드 + 금빛 스파클
 # ---------------------------------------------------------------------------
 def test_20261225f_logo(browser):
-    """20261230f — 상단 헤더·사이드바 브랜드 로고를 새 홈 화면 아이콘(딥그린 둥근 사각 + 아이보리 타일 + 초록 스페이드 + 금빛 스파클) 인라인 SVG로 교체 확인.
+    """20261231a — 상단 헤더·사이드바 브랜드 로고를 새 홈 화면 아이콘(딥그린 둥근 사각 + 아이보리 타일 + 초록 스페이드 + 금빛 스파클) 인라인 SVG로 교체 확인.
     HTML 18개 전수(로고 자리 2곳 · 그라데이션·필터 id 12개 겹침 0 · 옛 로고 0), styles.css, 빌더, 브라우저
     라이트·다크·모바일에서 크기(40·36)와 캔버스 렌더 색(아이보리·초록·금빛·딥그린)을 확인합니다."""
-    cat = "20261227a 페이지 로고 아이보리 타일(20261230f)"
+    cat = "20261227a 페이지 로고 아이보리 타일(20261231a)"
     html_files = sorted(PROJECT.glob("*.html"))
     shape_bad, id_bad, old_bad, ver_bad = [], [], [], []
     for f in html_files:
@@ -9044,18 +9045,18 @@ def test_20261225f_logo(browser):
         if ('M 64 14' in t or 'M 41 18' in t or 'M 98 46' in t or 'hmb-logo-h-brain' in t or 'hmb-logo-h-card' in t or 'hmb-logo-h-gold' in t
                 or '#0e3a2f' in t or '#071f19' in t or '#fae08c' in t or '#2ec7c4' in t or '#0b4632' in t or '#246b4b' in t):
             old_bad.append(f.name)
-        if 'v=20261225e' in t or 'v=20261230a' in t or 'v=20261230f' not in t:
+        if 'v=20261225e' in t or 'v=20261230a' in t or 'v=20261231a' not in t:
             ver_bad.append(f.name)
     check(cat, "HTML 18개 전수: 로고 자리 2곳(헤더 .logo + 사이드바 .sidebar-brand)에 새 아이콘 인라인 SVG — 128×128 뷰박스 · 딥그린 둥근 사각(rx=28) · 아이보리 타일(x=25.6) · 초록 스페이드(M64 44.4) · 금빛 스파클(M77.6 42.8) · 자리별 그라데이션 채움",
           not shape_bad, str(shape_bad))
     check(cat, "HTML 18개 전수: 그라데이션·필터 id 12개(hmb-logo-{h,s}-{bg,rim,face,spade,spark,shadow})가 문서 안에서 모두 고유(겹침 0) — 헤더·사이드바 같은 도안",
           not id_bad, str(id_bad))
-    check(cat, "HTML 18개 전수: 옛 단순 흰 스페이드/뇌+두 카드 로고·옛 색(#0e3a2f·#071f19·#fae08c·#2ec7c4) 0건 · 캐시 v=20261230f",
+    check(cat, "HTML 18개 전수: 옛 단순 흰 스페이드/뇌+두 카드 로고·옛 색(#0e3a2f·#071f19·#fae08c·#2ec7c4) 0건 · 캐시 v=20261231a",
           not old_bad and not ver_bad, str((old_bad, ver_bad)))
     bp = (PROJECT / "tools" / "build_pages.py").read_text(encoding="utf-8")
-    check(cat, "build_pages.py: logo_mark(sfx) 빌더 · 헤더 logo_mark('h') · 사이드바 logo_mark('s') · VERSION 20261230f · 새 경로(M64 44.4 · M77.6 42.8 · x=\"25.6\") · 옛 경로(M 64 14/M 41 18/M 98 46/fill=\"#ffffff\") 0",
+    check(cat, "build_pages.py: logo_mark(sfx) 빌더 · 헤더 logo_mark('h') · 사이드바 logo_mark('s') · VERSION 20261231a · 새 경로(M64 44.4 · M77.6 42.8 · x=\"25.6\") · 옛 경로(M 64 14/M 41 18/M 98 46/fill=\"#ffffff\") 0",
           "def logo_mark(sfx)" in bp and "logo_mark('h')" in bp and "logo_mark('s')" in bp and "ICONS['logo']" not in bp
-          and '"logo":' not in bp and 'VERSION = "20261230f"' in bp and "M64 44.4" in bp and "M77.6 42.8" in bp
+          and '"logo":' not in bp and 'VERSION = "20261231a"' in bp and "M64 44.4" in bp and "M77.6 42.8" in bp
           and 'x="25.6" y="25.6"' in bp and "M 64 14" not in bp and "M 41 18" not in bp and "M 98 46" not in bp
           and 'fill="#ffffff"' not in bp[bp.find("def logo_mark(sfx)"):bp.find("ICONS = {")])
     css = (PROJECT / "assets" / "styles.css").read_text(encoding="utf-8")
@@ -9102,7 +9103,7 @@ def test_20261225f_logo(browser):
     check(cat, "헤더 로고 64×64 캔버스 렌더: 아이보리 타일 · 초록 스페이드 · 금빛 스파클 · 딥그린 배경 · 둥근 모서리 투명 픽셀 존재(빈 이미지 아님) · 원본 40×40",
           rend["cream"] >= 900 and rend["gold"] >= 20 and rend["green"] >= 1500
           and 0 < rend["transparent"] < 400 and rend["nw"] == 40 and rend["nh"] == 40, str(rend))
-    page.locator(".site-header").screenshot(path=str(PROJECT / "preview-20261230f-logo-header-light.png"))
+    page.locator(".site-header").screenshot(path=str(PROJECT / "preview-20261231a-logo-header-light.png"))
 
     # ---- 데스크톱 다크 모드: 밝은 테두리 링으로 어두운 헤더에서도 로고 사각형이 보인다 ----
     page.evaluate("() => { try { localStorage.setItem('md:theme', 'dark'); } catch (e) {} }")
@@ -9111,7 +9112,7 @@ def test_20261225f_logo(browser):
       return { theme: document.documentElement.dataset.theme, shadow: cs.boxShadow, w: Math.round(h.getBoundingClientRect().width) }; }""")
     check(cat, "데스크톱 다크 모드: 로고 40×40 유지 · 밝은 테두리 링(box-shadow 1px rgba(190,242,210,.24)) 추가로 어두운 헤더에서도 윤곽이 보임",
           dk["theme"] == "dark" and dk["w"] == 40 and "190, 242, 210" in dk["shadow"] and "0px 0px 0px 1px" in dk["shadow"], str(dk))
-    page.locator(".site-header").screenshot(path=str(PROJECT / "preview-20261230f-logo-header-dark.png"))
+    page.locator(".site-header").screenshot(path=str(PROJECT / "preview-20261231a-logo-header-dark.png"))
     page.evaluate("() => { try { localStorage.setItem('md:theme', 'light'); } catch (e) {} }")
 
     # ---- 대표 페이지 전수: 브라우저에서 로고 2곳이 실제로 그려진다 ----
@@ -9137,7 +9138,7 @@ def test_20261225f_logo(browser):
     check(cat, "모바일 390 헤더: 로고 36×36 · 둥근 모서리 11px · svg 36×36 · 테마 스위치와 겹침 없음 · 가로 넘침 0",
           m["w"] == 36 and m["h"] == 36 and m["radius"] == "11px" and m["svgW"] == 36 and m["vb"] == "0 0 128 128"
           and m["logoRight"] <= m["tsLeft"] and m["tsLeft"] >= 0 and m["tsRight"] <= 390 and m["sw"] <= 391, str(m))
-    mp.screenshot(path=str(PROJECT / "preview-20261230f-logo-mobile.png"))
+    mp.screenshot(path=str(PROJECT / "preview-20261231a-logo-mobile.png"))
     mp.locator("#nav-toggle").tap(); mp.wait_for_timeout(420)
     mb = mp.evaluate("""() => { const b = document.querySelector('.sidebar-brand'); const bm = b ? b.querySelector('.logo-mark') : null; const svg = bm ? bm.querySelector('svg.logo-svg') : null;
       const br = b ? b.getBoundingClientRect() : null, cr = document.querySelector('.sidebar-close').getBoundingClientRect(), r = bm ? bm.getBoundingClientRect() : null;
@@ -9145,7 +9146,7 @@ def test_20261225f_logo(browser):
                right: br ? Math.round(br.right) : 0, closeLeft: Math.round(cr.left), vis: getComputedStyle(sb).visibility, sw: document.documentElement.scrollWidth }; }""")
     check(cat, "모바일 드로어 사이드바: 브랜드 로고 36×36 · 새 아이콘 svg.logo-svg 128×128 · 닫기 버튼과 겹침 없음 · 가로 넘침 0",
           mb["w"] == 36 and mb["h"] == 36 and mb["svg"] and mb["vb"] == "0 0 128 128" and mb["right"] <= mb["closeLeft"] and mb["vis"] == "visible" and mb["sw"] <= 391, str(mb))
-    mp.screenshot(path=str(PROJECT / "preview-20261230f-logo-mobile-drawer.png"))
+    mp.screenshot(path=str(PROJECT / "preview-20261231a-logo-mobile-drawer.png"))
     mctx.close()
 
 
@@ -9182,7 +9183,7 @@ def test_20261227a_new_games(browser):
     sw = (PROJECT / "sw.js").read_text(encoding="utf-8")
     css = (PROJECT / "assets" / "styles.css").read_text(encoding="utf-8")
     check(cat, "build_pages.py VERSION 20261229b · 미리보기 빌더(_pv_pyramid·_pv_logic_grid·_pv_sum_island·_pv_memory) · 홈 태그라인 12종",
-          'VERSION = "20261230f"' in bp and "def _pv_pyramid" in bp and "def _pv_logic_grid" in bp and "def _pv_sum_island" in bp and "def _pv_memory" in bp
+          'VERSION = "20261231a"' in bp and "def _pv_pyramid" in bp and "def _pv_logic_grid" in bp and "def _pv_sum_island" in bp and "def _pv_memory" in bp
           and "부담 없는 한 판, 가볍게 머리를 식히며 쉬어 가는 12종 게임." in bp and bp.count('id="btn-rec5"') == 1 and 'id="btn-xmode"' in bp)
     gflat = gcom.replace(" ", "")
     _og = "20" + "48"
@@ -9200,15 +9201,15 @@ def test_20261227a_new_games(browser):
         t = (PROJECT / f"{gfile(gid)}").read_text(encoding="utf-8")
         need = ['class="game-toolbar"', 'id="overlay"', 'id="gameStats"', 'id="btn-learn"', 'id="btn-share"', 'id="btn-save-scene"',
                 'id="btn-new"', 'id="btn-hint"', 'id="btn-daily"', 'id="btn-cal"', 'id="btn-settings"', 'id="btn-tb-more"', 'id="btn-share-num"', 'id="btn-share-kakao"',
-                f'js/{gjs(gid)}.js?v=20261230f', f'data-page="{gid}"', 'class="tb-main"', 'class="tb-extra-panel"',
+                f'js/{gjs(gid)}.js?v=20261231a', f'data-page="{gid}"', 'class="tb-main"', 'class="tb-extra-panel"',
                 'href="pyramid.html"', 'href="logic-grid.html"', 'href="sum-island.html"', 'href="memory.html"', 'id="panel-guide"', 'id="panel-faq"']
         if gid in ("pyramid", "logic-grid", "sum-island"):
             need += ['id="btn-undo"', 'id="btn-sound"']
         if any(x not in t for x in need):
             comp_bad.append((gid, [x for x in need if x not in t]))
-    check(cat, "신규 3종 HTML: 공통 부품(툴바·오버레이·전적·배우기·공유 3종·장면 저장·설정·규칙/FAQ) · 12종 사이드바 링크 · v=20261230f", not comp_bad, str(comp_bad))
-    check(cat, "sw.js v=20261230f 프리캐시에 신규 HTML 3 · JS 3 포함",
-          "const VERSION = '20261230f';" in sw and all(x in sw for x in ("'pyramid.html'", "'logic-grid.html'", "'memory.html'", "js/pyramid.js", "js/logic-grid.js", "js/memory.js")))
+    check(cat, "신규 3종 HTML: 공통 부품(툴바·오버레이·전적·배우기·공유 3종·장면 저장·설정·규칙/FAQ) · 12종 사이드바 링크 · v=20261231a", not comp_bad, str(comp_bad))
+    check(cat, "sw.js v=20261231a 프리캐시에 신규 HTML 3 · JS 3 포함",
+          "const VERSION = '20261231a';" in sw and all(x in sw for x in ("'pyramid.html'", "'logic-grid.html'", "'memory.html'", "js/pyramid.js", "js/logic-grid.js", "js/memory.js")))
     check(cat, "styles.css: 피라미드(.game-board.pyramid·.py-card·pyVanish) · 로직 그리드(.ng-grid-wrap·.ng-cell.filled/.cross·ngHint) · 기억력(.mem-board·.mem-card·memPop) · 크로스 섬(.kk-grid·.kk-cell·.kk-clue) · guides-all",
           ".game-board.pyramid" in css and ".py-card" in css and "pyVanish" in css and ".ng-grid-wrap" in css and ".ng-cell.filled" in css and ".ng-cell.cross" in css
           and "ngHint" in css and ".mem-board" in css and ".mem-card" in css and "memPop" in css and ".kk-grid" in css and ".kk-cell" in css and ".kk-clue" in css and ".guides-all" in css)
@@ -10856,7 +10857,7 @@ def test_20261227a_ms_daily(browser):
           w4["day"].get("mine-field") == "win" and "mine-field" not in w4["today"], str(w4)[:200])
     c4.close()
 
-    # ---------- 5) 모바일: 고급·중급판이 한 화면에 들어와 가로 스크롤 안내가 필요 없음(20261230f) ----------
+    # ---------- 5) 모바일: 고급·중급판이 한 화면에 들어와 가로 스크롤 안내가 필요 없음(20261231a) ----------
     cm = browser.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=2, is_mobile=True, has_touch=True)
     pm = cm.new_page(); attach_listeners(pm, "msd-m"); pm.set_default_timeout(9000)
     goto(pm, "mine-field.html?test=1", "msd-m"); pm.wait_for_timeout(500)
@@ -10872,7 +10873,7 @@ def test_20261227a_ms_daily(browser):
           m1["orient"] == "rotated" and m1["cols"] == "16" and m1["rows"] == "30" and 16 <= m1["cell"] <= 30 and m1["innerSW"] <= m1["innerCW"] + 1
           and m1["hint"]["hidden"] and not m1["hint"]["canRight"] and m1["badgeDisp"] == "none" and m1["sw"] <= 391 and m1["boardRight"] <= 391 and m1["boardBottom"] <= m1["tbTop"],
           str(m1)[:300])
-    shot(pm, "20261230f-mine-field-expert-fits-mobile")
+    shot(pm, "20261231a-mine-field-expert-fits-mobile")
     pm.locator("#btn-intermediate").tap(); pm.wait_for_timeout(420)
     m4 = pm.evaluate("() => { const b = document.getElementById('msBoard'); const s = document.getElementById('msScroll'); return { hint: window.__mdTest.scrollHint(), cols: b.dataset.cols, rows: b.dataset.rows, cell: parseFloat(getComputedStyle(b).getPropertyValue('--cell')), sw: s.scrollWidth, cw: s.clientWidth }; }")
     check(cat, "모바일 중급(16×16)도 화면 폭에 맞춘 칸으로 줄어 가로 스크롤 없음 · 스크롤 안내 숨김",
@@ -11216,8 +11217,8 @@ def test_20261227a_steering_fixes(browser):
     check(cat, "CREDITS_AND_RIGHTS: 기억력 게임 설명이 카드 짝 맞추기 내용(타일·옛 숫자 게임 자료 없음) · 크로스 섬 90판·로직 그리드 90종 반영",
           ("기억력 카드" in credits) and (_og not in credits) and ("타일 슬라이드" not in credits) and ("카드 짝 맞추기" in credits)
           and ("보통 7×7 90판" in credits) and ("보통 10×10 90종" in credits), "")
-    check(cat, "sitemap.xml: 모든 URL lastmod 2026-12-30 로 최신화 · URL 18개 유지",
-          smap.count("<lastmod>2026-12-30</lastmod>") == 18 and smap.count("<lastmod>") == 18 and smap.count("<url>") == 18, str(smap.count("<lastmod>2026-12-30</lastmod>")))
+    check(cat, "sitemap.xml: 모든 URL lastmod 2026-12-31 로 최신화 · URL 19개 유지(credits.html 포함)",
+          smap.count("<lastmod>2026-12-31</lastmod>") == 19 and smap.count("<lastmod>") == 19 and smap.count("<url>") == 19 and "credits.html" in smap, str(smap.count("<lastmod>2026-12-31</lastmod>")))
     check(cat, "LICENSE: 일반 명칭 목록에서 제거된 옛 블록 게임 삭제 · 현재 게임 12종 명칭만 유지",
           ("Block Puzzle" not in lic) and (("블록" + " 퍼즐)") not in lic) and ("크로스 섬" in lic) and ("기억력 카드" in lic), "")
 
@@ -11820,7 +11821,7 @@ def test_20261228c_brand(browser):
     # ---------- ① 정적: 생성 스크립트·문서·메타 ----------
     check(cat, "tools/build_pages.py: BRAND/SLOGAN/HOME_H1/VERSION 상수 · 홈 제목·부제·H1 템플릿 · 옛 표기 0건",
           'BRAND = "Cool My Brain"' in bp and 'SLOGAN = "뇌를 위한 건강한 휴식"' in bp and 'HOME_H1 = "뇌가 좋아하는 똑똑한 쉼표"' in bp
-          and 'VERSION = "20261230f"' in bp and 'f"{BRAND} — {SLOGAN} · 무료 카드·두뇌 게임 12종"' in bp
+          and 'VERSION = "20261231a"' in bp and 'f"{BRAND} — {SLOGAN} · 무료 카드·두뇌 게임 12종"' in bp
           and "{BRAND} <span aria-hidden=\"true\">·</span> <em>{HOME_H1}</em>" in bp and "부담 없는 한 판, 가볍게 머리를 식히며 쉬어 가는 12종 게임." in bp
           and all(o not in bp for o in OLD), "")
     check(cat, "tools/make_og.py: BRAND/SLOGAN/HEAD1/HEAD2 새 브랜드·문구 · assets/og-cover.png 1200×630 PNG · 옛 표기 0건",
@@ -11832,8 +11833,8 @@ def test_20261228c_brand(browser):
     check(cat, "manifest.json: name = Cool My Brain — 뇌를 위한 건강한 휴식 · short_name = Cool My Brain · description 새 슬로건 · 옛 표기 0건",
           '"name": "Cool My Brain — 뇌를 위한 건강한 휴식"' in man and '"short_name": "Cool My Brain"' in man
           and '"description": "뇌를 위한 건강한 휴식. ' in man and all(o not in man for o in OLD), "")
-    check(cat, "sw.js: VERSION '20261230f' · 캐시 접두사(minddeck-static-)·시드 해시(minddeck:)·localStorage md:* 키 그대로 · 공유 문구 새 브랜드",
-          "const VERSION = '20261230f';" in sw and "CACHE_PREFIX = 'minddeck-static-';" in sw and "Hey, My Brain!" not in sw
+    check(cat, "sw.js: VERSION '20261231a' · 캐시 접두사(minddeck-static-)·시드 해시(minddeck:)·localStorage md:* 키 그대로 · 공유 문구 새 브랜드",
+          "const VERSION = '20261231a';" in sw and "CACHE_PREFIX = 'minddeck-static-';" in sw and "Hey, My Brain!" not in sw
           and "var BRAND = 'Cool My Brain';" in site_js and all(k in (site_js + gc_js + (PROJECT / "index.html").read_text(encoding="utf-8")) for k in ("md:theme", "md:stats", "md:bigfont", "md:table-theme", "md:cardback", "md:fourcolor", "md:thumbbar"))
           and "hashStr('minddeck:'" in gc_js and "MD1." in gc_js and "Cool My Brain " in gc_js and "Cool My Brain 오늘의 3분 한 수" in dp_js
           and all(o not in gc_js and o not in dp_js for o in OLD), "")
@@ -11849,8 +11850,8 @@ def test_20261228c_brand(browser):
     check(cat, "HTML 18개 전수: 옛 브랜드 Hey, My Brain! · 옛 슬로건 잠든 뇌를 깨우다 · 옛 태그라인 0건", not old_bad, str(old_bad))
     brand_bad = [n for n, x in texts.items()
                  if f"<strong>{NB}</strong>" not in x or f"<small>{NS}</small>" not in x or f"<b>{NB}</b>" not in x
-                 or f'aria-label="{NB} 홈"' not in x or "v=20261230f" not in x or "v=20261227b" in x]
-    check(cat, "HTML 18개 전수: 헤더·사이드바 브랜드 <strong>Cool My Brain</strong> · 부제 <small>뇌를 위한 건강한 휴식</small> · 푸터 · v=20261230f",
+                 or f'aria-label="{NB} 홈"' not in x or "v=20261231a" not in x or "v=20261227b" in x]
+    check(cat, "HTML 18개 전수: 헤더·사이드바 브랜드 <strong>Cool My Brain</strong> · 부제 <small>뇌를 위한 건강한 휴식</small> · 푸터 · v=20261231a",
           not brand_bad, str(brand_bad))
     head_bad, canon_bad = [], []
     for n, x in texts.items():
@@ -12023,8 +12024,8 @@ def test_20261228c_counter(browser):
     secret_leak = [f for f in ["assets/games-common.js", "js/daily-puzzle.js", "privacy.html"] if "CMB_STATS_KEY" in (PROJECT / f).read_text(encoding="utf-8", errors="ignore")]
     if re.search(r"key=[A-Za-z0-9_\-]{16,}", readme_t) or re.search(r"\$?CMB_STATS_KEY\s*=\s*\S{8,}", readme_t):
         secret_leak.append("README.md")
-    check(cat, "sw.js VERSION '20261230f' · 18개 HTML 캐시 버전 v=20261230f · 공개 파일에 비밀 값(통계 키 값·API 토큰) 0건",
-          "const VERSION = '20261230f';" in sw and all("v=20261230f" in f.read_text(encoding="utf-8") for f in sorted(PROJECT.glob("*.html")))
+    check(cat, "sw.js VERSION '20261231a' · 18개 HTML 캐시 버전 v=20261231a · 공개 파일에 비밀 값(통계 키 값·API 토큰) 0건",
+          "const VERSION = '20261231a';" in sw and all("v=20261231a" in f.read_text(encoding="utf-8") for f in sorted(PROJECT.glob("*.html")))
           and not secret_leak, str(secret_leak))
     # 브라우저: 로컬(127.0.0.1 · http)에서는 trackGameUse 가 즉시 반환해 요청을 보내지 않고 예외도 없음
     ctx = browser.new_context(viewport={"width": 1440, "height": 900})
@@ -12333,7 +12334,7 @@ def test_20261228d_rename(browser):
     html_files = sorted(ROOT.glob("*.html"))
     texts = {f.name: f.read_text(encoding="utf-8") for f in html_files}
     bad_html = [(n, term) for n, t in texts.items() for term in old_terms if term.lower() in t.lower()]
-    check(cat, f"HTML {len(html_files)}개 전수: 옛 이름·옛 파일명 잔여 0건", len(html_files) == 18 and not bad_html, str(bad_html[:6]))
+    check(cat, f"HTML {len(html_files)}개 전수: 옛 이름·옛 파일명 잔여 0건", len(html_files) == 19 and not bad_html, str(bad_html[:6]))
     code_files = ["assets/games-common.js", "assets/styles.css", "js/sum-island.js", "js/sum-island-puzzles.js", "js/logic-grid.js", "js/mine-field.js",
                   "js/free-cells.js", "js/gomoku.js", "js/guides.js", "js/home.js", "manifest.json", "sw.js", "sitemap.xml", "tools/build_pages.py", "tools/make_og.py"]
     bad_code = [(rel, term) for rel in code_files for term in old_terms if term.lower() in (ROOT / rel).read_text(encoding="utf-8").lower()]
@@ -12368,8 +12369,8 @@ def test_20261228d_rename(browser):
           and "logic-grid.html" in idx and "sum-island.html" in idx and "mine-field.html" in idx and "free-cells.html" in idx)
     sw = (ROOT / "sw.js").read_text(encoding="utf-8"); sm = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
     man = (ROOT / "manifest.json").read_text(encoding="utf-8")
-    check(cat, "sw.js·sitemap.xml·manifest.json: 새 주소 프리캐시/등재 · VERSION '20261230f' · 설명 ‘로직 그리드’",
-          "'sum-island.html'" in sw and "'logic-grid.html'" in sw and "'mine-field.html'" in sw and "'free-cells.html'" in sw and "const VERSION = '20261230f';" in sw
+    check(cat, "sw.js·sitemap.xml·manifest.json: 새 주소 프리캐시/등재 · VERSION '20261231a' · 설명 ‘로직 그리드’",
+          "'sum-island.html'" in sw and "'logic-grid.html'" in sw and "'mine-field.html'" in sw and "'free-cells.html'" in sw and "const VERSION = '20261231a';" in sw
           and "sum-island.html</loc>" in sm and "logic-grid.html</loc>" in sm and "mine-field.html</loc>" in sm and "free-cells.html</loc>" in sm and "로직 그리드" in man)
     gcom = (ROOT / "assets/games-common.js").read_text(encoding="utf-8"); kjs = (ROOT / "js/sum-island.js").read_text(encoding="utf-8")
     njs = (ROOT / "js/logic-grid.js").read_text(encoding="utf-8"); mjs = (ROOT / "js/mine-field.js").read_text(encoding="utf-8")
@@ -12445,9 +12446,9 @@ def test_20261228d_steering(browser):
     texts = {f.name: f.read_text(encoding="utf-8") for f in sorted(ROOT.glob("*.html"))}
     about = texts["about.html"]
     bp = (ROOT / "tools/build_pages.py").read_text(encoding="utf-8")
-    check(cat, "about.html·build_pages.py: 권리 안내 링크 ‘출처·권리 안내’(CREDITS_AND_RIGHTS.md) · 권리 고지 범위 문구 · 옛 ‘LICENSE(MIT)’ 0건",
-          "출처·권리 안내" in about and "CREDITS_AND_RIGHTS.md" in about and "권리 고지는 운영자가 실제 보유한 권리에 한해 적용" in about and "LICENSE(MIT)" not in about
-          and "출처·권리 안내" in bp and "CREDITS_AND_RIGHTS.md" in bp and "권리 고지는 운영자가 실제 보유한 권리에 한해 적용" in bp and "LICENSE(MIT)" not in bp)
+    check(cat, "about.html·build_pages.py: 권리 안내 링크 ‘출처·권리 안내’가 사이트 안 credits.html(같은 탭)로 · GitHub 직행 링크·CREDITS_AND_RIGHTS 표기 0건 · 권리 고지 범위 문구 · 옛 ‘LICENSE(MIT)’ 0건",
+          "출처·권리 안내" in about and '<a href="credits.html">출처·권리 안내</a>' in about and "CREDITS_AND_RIGHTS.md" not in about and "github.com/feelandbe-creator/cool-my-brain" not in about and "권리 고지는 운영자가 실제 보유한 권리에 한해 적용" in about and "LICENSE(MIT)" not in about
+          and "출처·권리 안내" in bp and '<a href="credits.html">출처·권리 안내</a>' in bp and "blob/main/CREDITS_AND_RIGHTS.md" not in bp.split("def build_credits")[0] and "권리 고지는 운영자가 실제 보유한 권리에 한해 적용" in bp and "LICENSE(MIT)" not in bp)
     check(cat, "기억력 게임 명칭: ‘기억력 카드 (뒤집어 짝 찾기)’로 통일 — HTML 18개·manifest에 ‘(Memory)’/‘Memory(’ 0건 · memory.html 제목/H1 · 홈 카드",
           all("(Memory)" not in t and "Memory(" not in t for t in texts.values())
           and "(Memory)" not in (ROOT / "manifest.json").read_text(encoding="utf-8")
@@ -12637,12 +12638,12 @@ def test_20261229d_rename_docs(browser):
     cs = (ROOT / "sum-island.html").read_text(encoding="utf-8"); lg = (ROOT / "logic-grid.html").read_text(encoding="utf-8")
     sw = (ROOT / "sw.js").read_text(encoding="utf-8"); bp = (ROOT / "tools/build_pages.py").read_text(encoding="utf-8")
     check(cat, "sum-island.html: js/sum-island-puzzles.js + js/sum-island.js · logic-grid.html: js/logic-grid.js · HTML 18개에 옛 스크립트 경로 0건",
-          'src="js/sum-island-puzzles.js?v=20261230f"' in cs and 'src="js/sum-island.js?v=20261230f"' in cs and 'src="js/logic-grid.js?v=20261230f"' in lg
-          and 'src="js/mine-field-pool.js?v=20261230f"' in (ROOT / "mine-field.html").read_text(encoding="utf-8") and 'src="js/free-cells.js?v=20261230f"' in (ROOT / "free-cells.html").read_text(encoding="utf-8")
+          'src="js/sum-island-puzzles.js?v=20261231a"' in cs and 'src="js/sum-island.js?v=20261231a"' in cs and 'src="js/logic-grid.js?v=20261231a"' in lg
+          and 'src="js/mine-field-pool.js?v=20261231a"' in (ROOT / "mine-field.html").read_text(encoding="utf-8") and 'src="js/free-cells.js?v=20261231a"' in (ROOT / "free-cells.html").read_text(encoding="utf-8")
           and not any(t in f.read_text(encoding="utf-8") for f in ROOT.glob("*.html") for t in ("js/" + "ka" "kuro.js", "js/" + "non" "ogram.js")))
-    check(cat, "sw.js 프리캐시: 새 파일명 포함 · VERSION 20261230f · sitemap·manifest·og-cover를 build_pages.py가 재생성",
+    check(cat, "sw.js 프리캐시: 새 파일명 포함 · VERSION 20261231a · sitemap·manifest·og-cover를 build_pages.py가 재생성",
           "js/sum-island.js" in sw and "js/sum-island-puzzles.js" in sw and "js/logic-grid.js" in sw and "js/mine-field.js" in sw and "js/mine-field-pool.js" in sw and "js/free-cells.js" in sw
-          and "const VERSION = '20261230f';" in sw and 'VERSION = "20261230f"' in bp and "def build_sitemap()" in bp and "def build_sw()" in bp and "def build_manifest()" in bp and "def build_og()" in bp)
+          and "const VERSION = '20261231a';" in sw and 'VERSION = "20261231a"' in bp and "def build_sitemap()" in bp and "def build_sw()" in bp and "def build_manifest()" in bp and "def build_og()" in bp)
     lic = (ROOT / "LICENSE").read_text(encoding="utf-8"); cred = (ROOT / "CREDITS_AND_RIGHTS.md").read_text(encoding="utf-8")
     check(cat, "LICENSE: 새 주소·파일명(크로스 섬 sum-island.html·js/sum-island.js·js/sum-island-puzzles.js, 로직 그리드 logic-grid.html·js/logic-grid.js, 지뢰찾기 mine-field.html, 프리셀 free-cells.html) 기재 · 중립 ID 명시",
           "sum-island.html" in lic and "js/sum-island.js" in lic and "js/sum-island-puzzles.js" in lic and "logic-grid.html" in lic and "js/logic-grid.js" in lic
@@ -12655,9 +12656,9 @@ def test_20261229d_rename_docs(browser):
           and "도안 106종은 `tools/build_logic_grid_daily.py`로 자체 생성·검증" in cred
           and "## 부록: 로고 · 파비콘 · OG 이미지 제작 경위" in cred and "LiberationSerif-Bold.ttf" in cred and "NotoSansCJKkr-Regular.ttf" in cred
           and "tools/make_icons.py" in cred and "tools/make_og.py" in cred and "J·Q·K" in cred and "Web Audio API" in cred)
-    check(cat, "RIGHTS_INVENTORY.csv: 현재 파일 트리 69개 행 · 새 파일명 · 옛 blob 불일치 없음(작업 트리 blob 해시와 일치)",
+    check(cat, "RIGHTS_INVENTORY.csv: 현재 파일 트리 71개 행(credits.html 포함) · 새 파일명 · 옛 blob 불일치 없음(작업 트리 blob 해시와 일치)",
           all(x in (ROOT / "RIGHTS_INVENTORY.csv").read_text(encoding="utf-8") for x in ("\"sum-island.html\"", "\"js/sum-island.js\"", "\"mine-field.html\"", "\"free-cells.html\"", "\"js/logic-grid.js\""))
-          and len((ROOT / "RIGHTS_INVENTORY.csv").read_text(encoding="utf-8").strip().split("\n")) == 70)
+          and len((ROOT / "RIGHTS_INVENTORY.csv").read_text(encoding="utf-8").strip().split("\n")) == 72)
     kjs = (ROOT / "js/sum-island.js").read_text(encoding="utf-8"); pjs = (ROOT / "js/sum-island-puzzles.js").read_text(encoding="utf-8"); njs = (ROOT / "js/logic-grid.js").read_text(encoding="utf-8")
     check(cat, "중립 ID·데이터: localStorage md:sum-island:*·md:logic-grid:* · trackGameUse('sum-island'/'logic-grid') · window.MD_SUM_ISLAND_BANK · data-page",
           "var SAVE_KEY = 'sum-island:save'" in kjs and "window.trackGameUse('sum-island')" in kjs and "window.MD_SUM_ISLAND_BANK" in kjs
@@ -13209,12 +13210,12 @@ def _f_contrast(a, b):
     return (hi + 0.05) / (lo + 0.05)
 
 
-def test_20261230f_p0p2(browser):
-    """20261230f — 2026-12-30 라이브 모바일 폭 점검 지시서 P0~P2 회귀 테스트.
+def test_20261231a_p0p2(browser):
+    """20261231a — 2026-12-30 라이브 모바일 폭 점검 지시서 P0~P2 회귀 테스트.
     P0-1 홈 히어로 대비·자동 다크 방지 / P0-2 테이블 테마 7종(오목 포함) / P0-3 카드 뒷면 기본값·SW 버전 정합
     P1-4 헤더 겹침 0 / P1-5 이어하기 토스트가 보드 안 가림 / P1-6 스도쿠 골격 선렌더
     P1-7 지뢰찾기 고급 모바일 한 화면 / P1-8 판 번호 범위 / P2-9 업데이트 문구 / P2-10 아이콘 톤 / P2-11 난이도·배치·종류 수 라벨."""
-    cat = "20261230f P0~P2 완성도"
+    cat = "20261231a P0~P2 완성도"
     root = PROJECT
     css = (root / "assets" / "styles.css").read_text(encoding="utf-8")
     gcom = (root / "assets" / "games-common.js").read_text(encoding="utf-8")
@@ -13272,8 +13273,8 @@ def test_20261230f_p0p2(browser):
               b3["bg"] == "rgb(15, 29, 58)" and b3["cb"] == "classic" and b3["btn"] == "true", str(b3))
         ctx.close()
     check(cat, "P0-3 SW: 프리캐시가 HTML 이 요청하는 ?v=버전 주소와 같고 · 정적 자산은 주소 그대로(ignoreSearch 없이) 찾아 옛 CSS·JS 가 섞이지 않음",
-          "'assets/styles.css?v=20261230f'" in sw and "'assets/games-common.js?v=20261230f'" in sw and "'js/klondike.js?v=20261230f'" in sw
-          and "'assets/site.js?v=20261230f'" in sw and "'manifest.json?v=20261230f'" in sw)
+          "'assets/styles.css?v=20261231a'" in sw and "'assets/games-common.js?v=20261231a'" in sw and "'js/klondike.js?v=20261231a'" in sw
+          and "'assets/site.js?v=20261231a'" in sw and "'manifest.json?v=20261231a'" in sw)
     check(cat, "P0-3 SW: 정적 자산 조회 caches.match(req) — 네비게이션 오프라인 대체에만 ignoreSearch 유지",
           sw.count("ignoreSearch: true") == 1 and "caches.match(req).then((cached)" in sw)
 
@@ -13432,9 +13433,9 @@ def test_20261230f_p0p2(browser):
 
 
 
-def test_20261230f_rights_extra(browser):
-    """20261230f — 권리 보완(지시서 합류분): 자산 제작 기록 · 라이선스 고지 표 · 상표 문구 · 스도쿠 차별화 · 금지어 grep."""
-    cat = "20261230f 권리 보완"
+def test_20261231a_rights_extra(browser):
+    """20261231a — 권리 보완(지시서 합류분): 자산 제작 기록 · 라이선스 고지 표 · 상표 문구 · 스도쿠 차별화 · 금지어 grep."""
+    cat = "20261231a 권리 보완"
     root = PROJECT
     css = (root / "assets" / "styles.css").read_text(encoding="utf-8")
     ap = root / "docs" / "asset-provenance.md"
@@ -13473,7 +13474,7 @@ def test_20261230f_rights_extra(browser):
           'id="trademark"' in ab and "제휴·후원·보증 관계가 없습니다" in ab and "제휴·후원·보증 관계가 없습니다" in pv and "카카오톡" in ab and "Cloudflare" in ab)
     tp_pages = [f.name for f in sorted(root.glob("*.html")) if any(w in f.read_text(encoding="utf-8") for w in ("카카오톡", "Chrome", "Safari", "Google", "GitHub", "Cloudflare"))]
     check(cat, "③ 타사 이름이 나오는 페이지: 게임 12종(공유 단추 ‘카카오톡 공유’ · 지원 브라우저 목록) + privacy.html + about.html — 모두 최소 표기(설명 목적)",
-          len(tp_pages) == 15 and "about.html" in tp_pages and "privacy.html" in tp_pages and "index.html" in tp_pages, str(tp_pages))
+          len(tp_pages) == 16 and "about.html" in tp_pages and "privacy.html" in tp_pages and "index.html" in tp_pages and "credits.html" in tp_pages, str(tp_pages))
     # ⑪ Coolmath Games 구분: 'Cool' 단독 강조 0건
     home = (root / "index.html").read_text(encoding="utf-8")
     solo = re.findall(r"<(?:em|b|strong|span)[^>]*>\s*Cool\s*</(?:em|b|strong|span)>", home)
@@ -13503,8 +13504,189 @@ def test_20261230f_rights_extra(browser):
     check(cat, "⑫ 금지어 9종(외부 퍼즐·게임의 영문 이름, 8종+변형) 저장소 전체 grep 0건", not hits, str(hits[:5]))
     old_html = [f.name for f in root.glob("*.html") if ("MindDeck" in f.read_text(encoding="utf-8") or "Hey, My Brain" in f.read_text(encoding="utf-8"))]
     check(cat, "⑫ 배포 HTML 18개 옛 브랜드명(MindDeck · Hey, My Brain!) 0건 (내부 기술 키 md: · minddeck-static- · minddeck: · 백업 app id 만 호환 유지)",
-          not old_html and len(list(root.glob("*.html"))) == 18, str(old_html))
+          not old_html and len(list(root.glob("*.html"))) == 19, str(old_html))
 
+
+
+def test_20261231a_credits(browser):
+    """20261231a — 출처·권리 안내 페이지(credits.html) 신설 · 링크 정리 회귀 테스트.
+    ① 정적: credits.html 존재 · canonical·og·title·data-page · 본문에 내부 기술 기록(파일 경로·캐시 버전·해시) 없음
+    ② about.html ‘출처·권리 안내’ → 같은 탭에서 여는 credits.html · GitHub 상세 문서 직행은 credits.html 하단 1곳뿐
+    ③ 사이트 전체 HTML·JS: 저장소·CREDITS_AND_RIGHTS.md 직행 링크는 credits.html 하단 외부 문서 링크 하나만 · 사이드바 ‘출처·권리 안내’ 링크 모든 페이지
+    ④ sitemap.xml·sw.js 프리캐시에 credits.html · ?v=20261231a 버전 주소
+    ⑤ 브라우저(390): about 링크 클릭 → 같은 탭에서 credits.html · 하단 외부 문서 링크 클릭 → 새 탭으로 GitHub 문서 · 원래 탭은 credits.html 유지
+    ⑥ 문구: 직접 만든 자산 · 외부 라이브러리 0종 · Mulberry32 · Web Audio API · 시스템 글꼴 · 상표 비제휴 · 문의 · 새 탭 접근성(aria-label)."""
+    cat = "20261231a 출처·권리 안내 페이지"
+    root = PROJECT
+    import html as _htmllib
+    cred_txt = (root / "credits.html").read_text(encoding="utf-8")
+    about_txt = (root / "about.html").read_text(encoding="utf-8")
+    bp = (root / "tools" / "build_pages.py").read_text(encoding="utf-8")
+    sw = (root / "sw.js").read_text(encoding="utf-8")
+    sm = (root / "sitemap.xml").read_text(encoding="utf-8")
+    html_files = sorted(root.glob("*.html"))
+    texts = {f.name: f.read_text(encoding="utf-8") for f in html_files}
+    EXT_URL = "https://github.com/feelandbe-creator/cool-my-brain/blob/main/CREDITS_AND_RIGHTS.md"
+    REPO_PREFIX = "https://github.com/feelandbe-creator/cool-my-brain"
+
+    # ---------- ① 정적: credits.html ----------
+    visible = re.sub(r"<script.*?</script>", " ", cred_txt, flags=re.S)
+    visible = re.sub(r"<style.*?</style>", " ", visible, flags=re.S)
+    visible = _htmllib.unescape(re.sub(r"<[^>]+>", " ", visible))
+    visible = re.sub(r"\s+", " ", visible).strip()
+    check(cat, "① credits.html 존재 · 19번째 HTML · data-page=\"credits\" · v=20261231a(manifest·apple-touch-icon·favicon·stylesheet·site.js·games-common.js)",
+          len(html_files) == 19 and "credits.html" in texts and 'data-page="credits"' in cred_txt
+          and "v=20261231a" in cred_txt and "v=20261230f" not in cred_txt
+          and f'href="manifest.json?v=20261231a"' in cred_txt and f'href="assets/styles.css?v=20261231a"' in cred_txt
+          and f'src="assets/site.js?v=20261231a"' in cred_txt and f'src="assets/games-common.js?v=20261231a"' in cred_txt
+          and "--font" not in cred_txt and 'name="viewport"' in cred_txt)
+    check(cat, "① credits.html <head>: title ‘출처·권리 안내 — 뇌를 위한 건강한 휴식 | Cool My Brain’ · canonical·og:url = …/cool-my-brain/credits.html · og:title·og:description·og:image·twitter card",
+          "<title>출처·권리 안내 — 뇌를 위한 건강한 휴식 | Cool My Brain</title>" in cred_txt
+          and '<link rel="canonical" href="https://feelandbe-creator.github.io/cool-my-brain/credits.html">' in cred_txt
+          and '<meta property="og:url" content="https://feelandbe-creator.github.io/cool-my-brain/credits.html">' in cred_txt
+          and '<meta property="og:title" content="출처·권리 안내 — 뇌를 위한 건강한 휴식 | Cool My Brain">' in cred_txt
+          and '<meta property="og:description"' in cred_txt and 'property="og:image" content="https://feelandbe-creator.github.io/cool-my-brain/assets/og-cover.png"' in cred_txt
+          and 'name="twitter:card" content="summary_large_image"' in cred_txt and '<meta name="description"' in cred_txt)
+    internal_leaks = [w for w in ("CREDITS_AND_RIGHTS", "assets/", "js/", "docs/", "tools/", "?v=", "20261231a", "blob/main", ".md", "커밋", "해시", "commit")
+                      if w in visible]
+    check(cat, "① credits.html 본문(보이는 글)에 내부 기술 기록 0건 — 파일 경로(assets/·js/·docs/·tools/) · 캐시 버전(?v=·20261231a) · 커밋/해시 · .md 문서 이름 없음",
+          not internal_leaks, str(internal_leaks))
+    check(cat, "① credits.html 본문 구성: 같은 레이아웃(헤더·사이드바·푸터·prose-card·테마 스위치 2개·data-theme 스크립트·skip-link) · h1 ‘출처·권리 안내’ · breadcrumb 홈 › 출처·권리 안내",
+          "<h1>출처·권리 안내</h1>" in cred_txt and '<span class="cur">출처·권리 안내</span>' in cred_txt
+          and 'class="prose-card"' in cred_txt and cred_txt.count("theme-switch-btn") == 2
+          and "site-header" in cred_txt and 'id="site-sidebar"' in cred_txt and cred_txt.count('<footer class="site-footer">') == 1
+          and 'class="skip-link" href="#main"' in cred_txt and "md:theme" in cred_txt
+          and cred_txt.count('<div class="side-group-title violet">안내</div>') == 1)
+    check(cat, "⑥ 문구 1 — 직접 만든 것: 카드 앞면(52장·JQK 인물화) · 카드 뒷면 귀면와 · 마작 42종·사천성 36종 패 · 아이콘·로고 · 게임 코드·자체 생성 문제 · Web Audio 합성 효과음 · 설명 문구",
+          all(k in visible for k in ("트럼프 카드 앞면", "52장", "J·Q·K", "카드 뒷면 ‘귀면와’", "귀면", "마작 패 42종", "사천성 패 36종", "아이콘과 로고", "게임 코드와 문제", "자체 생성기", "효과음과 집중 사운드", "합성", "설명 문구", "전통 놀이"))
+          and "다른 게임의 그림·코드·문제를 가져오지 않았습니다" in visible)
+    check(cat, "⑥ 문구 2 — 라이브러리·글꼴·라이선스: 외부 라이브러리 0종 · CDN 미사용 · Mulberry32(공개 알고리즘·bryc/code PRNGs.md·Public domain 표기) · Web Audio API(브라우저 내장) · 시스템 글꼴(파일 미배포) · Playwright(Apache-2.0)·Pillow(HPND) 개발용 · GitHub Pages 호스팅 · about.html#license 안내",
+          all(k in visible for k in ("외부 라이브러리는", "0종", "CDN", "Mulberry32", "bryc/code", "PRNGs", "Public domain", "Web Audio API", "브라우저에 내장된 표준", "시스템 글꼴", "Pretendard", "글꼴 파일을 배포하거나 내려받지 않으며", "Playwright", "Apache-2.0", "Pillow", "HPND", "GitHub Pages"))
+          and 'href="about.html#license"' in cred_txt and 'id="license"' in cred_txt and 'id="trademark"' in cred_txt)
+    check(cat, "⑥ 문구 3 — 상표 비제휴(카카오톡·Chrome·Safari·Edge·Firefox·Google·GitHub·Cloudflare 최소 표기 · 제휴·후원·보증 관계가 없습니다) · 전통 놀이 일반 명칭 12종 · 문의(contact.html · j2doc@naver.com) · 최종 업데이트 2026년 12월 31일",
+          "제휴·후원·보증 관계가 없습니다" in visible and all(k in visible for k in ("카카오톡", "Chrome", "Safari", "Edge", "Firefox", "Google", "GitHub", "Cloudflare"))
+          and all(k in visible for k in ("프리셀", "클론다이크", "스파이더", "피라미드", "스도쿠", "지뢰찾기", "마작 솔리테어", "사천성", "오목", "크로스 섬", "로직 그리드", "기억력 카드", "일반 명칭"))
+          and 'href="contact.html"' in cred_txt and 'mailto:j2doc@naver.com' in cred_txt and "최종 업데이트: 2026년 12월 31일" in visible
+          and "한의원" not in cred_txt)
+
+    # ---------- ② about 링크 · 외부 문서 링크 1곳 ----------
+    check(cat, "② about.html ‘출처·권리 안내’ 링크 = <a href=\"credits.html\">출처·권리 안내</a>(target 없음 = 같은 탭) · about.html에 CREDITS_AND_RIGHTS.md 표기·저장소 직행 링크 0건",
+          about_txt.count('<a href="credits.html">출처·권리 안내</a>') == 3 and "CREDITS_AND_RIGHTS" not in about_txt and REPO_PREFIX not in about_txt
+          and "권리 고지는 운영자가 실제 보유한 권리에 한해 적용" in about_txt)
+    ext_anchor = re.search(r'<a class="ext-link" href="([^"]+)" target="_blank" rel="([^"]+)">(.*?)</a>', cred_txt, re.S)
+    ext_html = ext_anchor.group(0) if ext_anchor else ""
+    check(cat, "③ credits.html 하단 ‘상세 제작·권리 기록(외부 문서)’ = 새 탭 링크(target=\"_blank\" rel=\"noopener noreferrer\") · href = GitHub 상세 문서 · 외부 링크 SVG + aria-label=\"새 탭에서 열림\" · 사이트 안 페이지에 target=\"_blank\"는 이 1곳뿐",
+          bool(ext_anchor) and ext_anchor.group(1) == EXT_URL and ext_anchor.group(2) == "noopener noreferrer"
+          and "상세 제작·권리 기록(외부 문서)" in ext_html and 'aria-label="새 탭에서 열림"' in ext_html and "<svg" in ext_html
+          and cred_txt.count('target="_blank"') == 1 and cred_txt.count(EXT_URL) == 1)
+    check(cat, "③ 외부 문서 링크는 본문 맨 아래(문의 다음 · 최종 업데이트 앞 credits-external 블록)에 1곳 · 안내 문구 ‘새 탭에서 열리며, 사이트 밖(GitHub)으로 이동합니다’",
+          'class="credits-external"' in cred_txt and cred_txt.index('class="credits-external"') > cred_txt.index("<h2>문의</h2>")
+          and cred_txt.index('class="credits-external"') < cred_txt.index("최종 업데이트: 2026년 12월 31일")
+          and "새 탭에서 열리며, 사이트 밖(GitHub)으로 이동합니다" in cred_txt)
+
+    # ---------- ③ 전수: 다른 페이지·JS에 직행 링크 잔존 0건 ----------
+    cred_residue = {n: t.count("CREDITS_AND_RIGHTS") for n, t in texts.items() if n != "credits.html" and "CREDITS_AND_RIGHTS" in t}
+    repo_hits = [n for n, t in texts.items() if REPO_PREFIX in t]
+    check(cat, "③ HTML 19개 전수: CREDITS_AND_RIGHTS 표기·저장소(cool-my-brain) 직행 링크는 credits.html 1개 파일에만(다른 18개 HTML 0건)",
+          not cred_residue and repo_hits == ["credits.html"] and texts["credits.html"].count(REPO_PREFIX) == 1, str((cred_residue, repo_hits)))
+    code_side = [p.name for p in (list((root / "js").glob("*.js")) + [root / "assets" / "games-common.js", root / "assets" / "site.js", root / "sw.js"]) if "CREDITS_AND_RIGHTS" in p.read_text(encoding="utf-8") or REPO_PREFIX in p.read_text(encoding="utf-8")]
+    check(cat, "③ JS 17종·assets JS 2종·sw.js 전수: CREDITS_AND_RIGHTS·저장소 직행 링크 0건", not code_side, str(code_side))
+    side_bad = [n for n, t in texts.items() if '<a class="side-link" href="credits.html"' not in t]
+    side_cur = [n for n, t in texts.items() if (n == "credits.html") != ('<a class="side-link" href="credits.html" aria-current="page">출처·권리 안내</a>' in t)]
+    check(cat, "③ HTML 19개 사이드바 ‘안내’ 묶음에 ‘출처·권리 안내’ 링크(credits.html) · credits.html에서만 aria-current=\"page\" · 초슬림 푸터 3개 링크는 그대로",
+          not side_bad and not side_cur
+          and all(t.count('<nav class="site-footer-links" aria-label="사이트 안내">') == 1 and "site-footer-links" in t for t in texts.values())
+          and all('href="privacy.html">개인정보처리방침</a>\n      </nav>' in t for t in texts.values()))
+    check(cat, "③ build_pages.py: VERSION 20261231a · PAGE_FILE credits · sidebar 링크 · build_credits() · build_all 등록 · GitHub 상세 링크는 build_credits() 안에만 1곳",
+          'VERSION = "20261231a"' in bp and '"credits": "credits.html"' in bp and "def build_credits():" in bp
+          and '<a class="side-link" href="credits.html"' in bp and '"credits.html": build_credits(),' in bp
+          and bp.count("blob/main/CREDITS_AND_RIGHTS.md") == 1 and "blob/main/CREDITS_AND_RIGHTS.md" in bp.split("def build_credits():")[1].split("def build_contact():")[0])
+
+    # ---------- ④ sitemap · sw.js ----------
+    check(cat, "④ sitemap.xml: credits.html 등재(우선순위 0.5) · URL 19개 · lastmod 2026-12-31 · sw.js 프리캐시에 'credits.html' 추가 · 정적 자산 '?v=20261231a' · VERSION '20261231a'",
+          f"<loc>https://feelandbe-creator.github.io/cool-my-brain/credits.html</loc><lastmod>2026-12-31</lastmod><changefreq>monthly</changefreq><priority>0.5</priority>" in sm
+          and sm.count("<url>") == 19 and sm.count("<lastmod>2026-12-31</lastmod>") == 19
+          and "'credits.html'" in sw and "const VERSION = '20261231a';" in sw and "'assets/styles.css?v=20261231a'" in sw and "'js/klondike.js?v=20261231a'" in sw
+          and sw.count("'credits.html'") == 1 and "ignoreSearch: true" in sw)
+
+    # ---------- ⑤ 브라우저 390: about → 같은 탭 credits · 외부 문서 → 새 탭 ----------
+    ctx = browser.new_context(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True, device_scale_factor=2)
+    pg = ctx.new_page(); attach_listeners(pg, "credits-a"); pg.set_default_timeout(9000)
+    goto(pg, "about.html", "credits-about"); pg.wait_for_timeout(300)
+    al = pg.locator('main .prose-card a[href="credits.html"]').first
+    al_info = pg.evaluate("""() => { const a = document.querySelector('main .prose-card a[href="credits.html"]'); if (!a) return null; const r = a.getBoundingClientRect();
+        return { text: a.textContent.trim(), target: a.getAttribute('target'), rel: a.getAttribute('rel'), top: Math.round(r.top + scrollY), w: Math.round(r.width), h: Math.round(r.height) }; }""")
+    check(cat, "⑤ about.html 본문 ‘출처·권리 안내’ 링크: 글자 그대로 · target 없음(같은 탭) · 390px에서 보이고 누를 수 있는 크기",
+          al_info is not None and al_info["text"] == "출처·권리 안내" and al_info["target"] is None and al_info["w"] >= 40 and al_info["h"] >= 14, str(al_info))
+    al.scroll_into_view_if_needed(); pg.wait_for_timeout(150)
+    pg.screenshot(path=str(PROJECT / "preview-20261231a-about-credits-link-m390.png"))
+    al.click(); pg.wait_for_timeout(600)
+    after = pg.evaluate("""() => ({ url: location.href, pages: 1, h1: (document.querySelector('h1') || {}).textContent || '', title: document.title,
+        cur: (document.querySelector('.side-link[aria-current="page"]') || {}).textContent || '', theme: document.documentElement.dataset.theme, sw: document.documentElement.scrollWidth,
+        footer: (document.querySelector('.site-footer-bottom') || {}).textContent || '' })""")
+    check(cat, "⑤ ‘출처·권리 안내’ 클릭 → 같은 탭(페이지 1개)에서 credits.html 열림 · h1 ‘출처·권리 안내’ · 탭 제목 · 사이드바 현재 페이지 표시 · 가로 넘침 0",
+          after["url"].endswith("/cool-my-brain/credits.html") and len(ctx.pages) == 1
+          and after["h1"].strip() == "출처·권리 안내" and after["title"] == "출처·권리 안내 — 뇌를 위한 건강한 휴식 | Cool My Brain"
+          and after["cur"].strip() == "출처·권리 안내" and after["theme"] in ("light", "dark") and after["sw"] <= 391 and "Cool My Brain" in after["footer"], str(after))
+    pg.screenshot(path=str(PROJECT / "preview-20261231a-credits-m390.png"), full_page=True)
+    extl = pg.locator("a.ext-link")
+    ext_info = pg.evaluate("""() => { const a = document.querySelector('a.ext-link'); if (!a) return null; const r = a.getBoundingClientRect(); const ic = a.querySelector('svg');
+        const cs = getComputedStyle(a); return { text: a.textContent.trim(), target: a.getAttribute('target'), rel: a.getAttribute('rel'), href: a.getAttribute('href'),
+        icon: ic ? ic.getAttribute('aria-label') : null, iconRole: ic ? ic.getAttribute('role') : null, iconW: ic ? Math.round(ic.getBoundingClientRect().width) : 0,
+        color: cs.color, top: Math.round(r.top + scrollY), bottom: Math.round(r.bottom + scrollY), w: Math.round(r.width), h: Math.round(r.height), docH: document.documentElement.scrollHeight,
+        note: (document.querySelector('.credits-external .prose-meta') || {}).textContent || '' }; }""")
+    check(cat, "⑤ credits.html 하단 ‘상세 제작·권리 기록(외부 문서)’ 링크: 보임 · 390px 안 · 외부 링크 아이콘(role=img · aria-label ‘새 탭에서 열림’) 렌더 · rel noopener noreferrer · 안내 문구",
+          ext_info is not None and ext_info["text"].startswith("상세 제작·권리 기록(외부 문서)") and ext_info["target"] == "_blank" and ext_info["rel"] == "noopener noreferrer"
+          and ext_info["href"] == EXT_URL and ext_info["icon"] == "새 탭에서 열림" and ext_info["iconRole"] == "img" and ext_info["iconW"] >= 10
+          and ext_info["w"] >= 100 and ext_info["h"] >= 20 and ext_info["bottom"] <= ext_info["docH"]
+          and "새 탭에서 열리며, 사이트 밖(GitHub)으로 이동합니다" in ext_info["note"], str(ext_info))
+    extl.scroll_into_view_if_needed(); pg.wait_for_timeout(200)
+    pg.screenshot(path=str(PROJECT / "preview-20261231a-credits-external-link-m390.png"))
+    pop = None
+    try:
+        with ctx.expect_page(timeout=8000) as pi:
+            extl.click()
+        pop = pi.value
+        for _ in range(20):
+            if "github.com" in (pop.url or ""):
+                break
+            pop.wait_for_timeout(200)
+    except Exception as e:
+        pop = None
+        pop_err = repr(e)
+    pop_url = pop.url if pop is not None else ""
+    still = pg.evaluate("() => ({ url: location.href, h1: (document.querySelector('h1') || {}).textContent || '' })")
+    check(cat, "⑤ ‘상세 제작·권리 기록(외부 문서)’ 클릭 → 새 탭(팝업)이 열려 GitHub 상세 문서로 이동 · 원래 탭은 credits.html 그대로 · 탭 2개",
+          pop is not None and pop_url.startswith(EXT_URL) and still["url"].endswith("/cool-my-brain/credits.html") and len(ctx.pages) == 2, str((pop_url, still, len(ctx.pages))))
+    if pop is not None:
+        try:
+            pop.close()
+        except Exception:
+            pass
+    after_close = pg.evaluate("() => location.href")
+    check(cat, "⑤ 새 탭을 닫아도 원래 탭(credits.html) 유지 · 콘솔 에러 0", after_close.endswith("/cool-my-brain/credits.html"))
+    ctx.close()
+
+    # ---------- ⑤-2 다크 테마 · 데스크톱 ----------
+    ctx2 = browser.new_context(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True, device_scale_factor=2, color_scheme="dark")
+    p2 = ctx2.new_page(); attach_listeners(p2, "credits-dark"); p2.set_default_timeout(9000)
+    goto(p2, "credits.html", "credits-dark"); p2.wait_for_timeout(300)
+    dk = p2.evaluate("""() => ({ theme: document.documentElement.dataset.theme, bg: getComputedStyle(document.body).backgroundColor, sw: document.documentElement.scrollWidth,
+        link: getComputedStyle(document.querySelector('a.ext-link')).color, card: getComputedStyle(document.querySelector('.prose-card')).backgroundColor })""")
+    check(cat, "⑤ 다크 테마(기기 설정 다크) credits.html: theme dark · 본문 배경 rgb(11,18,32) · 가로 넘침 0 · 외부 문서 링크 색 지정됨",
+          dk["theme"] == "dark" and dk["bg"] == "rgb(11, 18, 32)" and dk["sw"] <= 391 and dk["link"].startswith("rgb("), str(dk))
+    p2.locator("a.ext-link").scroll_into_view_if_needed(); p2.wait_for_timeout(150)
+    p2.screenshot(path=str(PROJECT / "preview-20261231a-credits-m390-dark.png"))
+    ctx2.close()
+    ctx3 = browser.new_context(viewport={"width": 1440, "height": 900})
+    p3 = ctx3.new_page(); attach_listeners(p3, "credits-d"); p3.set_default_timeout(9000)
+    goto(p3, "credits.html", "credits-d"); p3.wait_for_timeout(300)
+    dt = p3.evaluate("""() => ({ sw: document.documentElement.scrollWidth, h1: (document.querySelector('h1') || {}).textContent || '', side: Array.from(Array.from(document.querySelectorAll('.side-nav .side-group')).pop().querySelectorAll('a')).map(x => x.textContent.trim()).join('|'),
+        sideCur: (document.querySelector('.side-link[aria-current="page"]') || {}).textContent || '' })""")
+    check(cat, "⑤ 데스크톱 1440 credits.html: 가로 넘침 0 · h1 ‘출처·권리 안내’ · 사이드바 ‘안내’ 묶음 = 사이트 소개·출처·권리 안내·문의·개인정보처리방침 · 현재 페이지 강조",
+          dt["sw"] <= 1441 and dt["h1"] == "출처·권리 안내" and dt["side"] == "사이트 소개|출처·권리 안내|문의|개인정보처리방침" and dt["sideCur"] == "출처·권리 안내", str(dt))
+    p3.screenshot(path=str(PROJECT / "preview-20261231a-credits-d1440.png"), full_page=True)
+    ctx3.close()
 
 
 def main():
@@ -13559,11 +13741,11 @@ def main():
             if want("test_20261225d_landscape_modal"):
                 test_20261225d_landscape_modal(browser)
 
-            if want("test_20261230f_card_back_navy"):
-                test_20261230f_card_back_navy(browser)
+            if want("test_20261231a_card_back_navy"):
+                test_20261231a_card_back_navy(browser)
 
-            if want("test_20261230f_icon_tile"):
-                test_20261230f_icon_tile(browser)
+            if want("test_20261231a_icon_tile"):
+                test_20261231a_icon_tile(browser)
 
             if want("test_20261225e_icons"):
                 test_20261225e_icons(browser)
@@ -13652,11 +13834,14 @@ def main():
             if want("test_20261230a_muse_fixes"):
                 test_20261230a_muse_fixes(browser)
 
-            if want("test_20261230f_p0p2"):
-                test_20261230f_p0p2(browser)
+            if want("test_20261231a_p0p2"):
+                test_20261231a_p0p2(browser)
 
-            if want("test_20261230f_rights_extra"):
-                test_20261230f_rights_extra(browser)
+            if want("test_20261231a_rights_extra"):
+                test_20261231a_rights_extra(browser)
+
+            if want("test_20261231a_credits"):
+                test_20261231a_credits(browser)
 
             browser.close()
     finally:

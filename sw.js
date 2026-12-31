@@ -1,13 +1,13 @@
 // =========================================================================
 // Cool My Brain — Service Worker (PWA 오프라인 실행)
-// · 설치 시 HTML 18종 · CSS · JS · 아이콘 · OG 이미지를 모두 미리 캐시합니다.
+// · 설치 시 HTML 19종 · CSS · JS · 아이콘 · OG 이미지를 모두 미리 캐시합니다.
 // · HTML 내비게이션: network-first → 오프라인이면 캐시로 엽니다.
 // · CSS·JS·이미지: cache-first + 백그라운드 갱신 (stale-while-revalidate)
 // · 교차 출처 요청은 가로채지 않습니다. (외부 요청 없음)
 // =========================================================================
 'use strict';
 
-const VERSION = '20261230f';
+const VERSION = '20261231a';
 const CACHE_PREFIX = 'minddeck-static-';
 const CACHE_NAME = CACHE_PREFIX + VERSION;
 
@@ -15,6 +15,7 @@ const PRECACHE = [
   './',
   'index.html',
   'about.html',
+  'credits.html',
   'contact.html',
   'privacy.html',
   'free-cells.html',
@@ -31,29 +32,29 @@ const PRECACHE = [
   'memory.html',
   'daily-puzzle.html',
   'guides.html',
-  'manifest.json?v=20261230f',
-  'assets/styles.css?v=20261230f',
-  'assets/site.js?v=20261230f',
-  'assets/games-common.js?v=20261230f',
-  'assets/favicon.svg?v=20261230f',
-  'assets/apple-touch-icon.png?v=20261230f',
-  'js/free-cells.js?v=20261230f',
-  'js/klondike.js?v=20261230f',
-  'js/spider.js?v=20261230f',
-  'js/sudoku.js?v=20261230f',
-  'js/mine-field-pool.js?v=20261230f',
-  'js/mine-field.js?v=20261230f',
-  'js/mahjong.js?v=20261230f',
-  'js/shisensho.js?v=20261230f',
-  'js/gomoku.js?v=20261230f',
-  'js/pyramid.js?v=20261230f',
-  'js/sum-island.js?v=20261230f',
-  'js/sum-island-puzzles.js?v=20261230f',
-  'js/memory.js?v=20261230f',
-  'js/logic-grid.js?v=20261230f',
-  'js/home.js?v=20261230f',
-  'js/daily-puzzle.js?v=20261230f',
-  'js/guides.js?v=20261230f',
+  'manifest.json?v=20261231a',
+  'assets/styles.css?v=20261231a',
+  'assets/site.js?v=20261231a',
+  'assets/games-common.js?v=20261231a',
+  'assets/favicon.svg?v=20261231a',
+  'assets/apple-touch-icon.png?v=20261231a',
+  'js/free-cells.js?v=20261231a',
+  'js/klondike.js?v=20261231a',
+  'js/spider.js?v=20261231a',
+  'js/sudoku.js?v=20261231a',
+  'js/mine-field-pool.js?v=20261231a',
+  'js/mine-field.js?v=20261231a',
+  'js/mahjong.js?v=20261231a',
+  'js/shisensho.js?v=20261231a',
+  'js/gomoku.js?v=20261231a',
+  'js/pyramid.js?v=20261231a',
+  'js/sum-island.js?v=20261231a',
+  'js/sum-island-puzzles.js?v=20261231a',
+  'js/memory.js?v=20261231a',
+  'js/logic-grid.js?v=20261231a',
+  'js/home.js?v=20261231a',
+  'js/daily-puzzle.js?v=20261231a',
+  'js/guides.js?v=20261231a',
   'assets/icon-192.png',
   'assets/icon-512.png',
   'assets/og-cover.png',

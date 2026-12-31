@@ -15,7 +15,7 @@ BRAND = "Cool My Brain"
 SLOGAN = "뇌를 위한 건강한 휴식"
 HOME_H1 = "뇌가 좋아하는 똑똑한 쉼표"
 SITE = "https://feelandbe-creator.github.io/cool-my-brain/"
-VERSION = "20261230f"
+VERSION = "20261231a"
 MAIL = "j2doc@naver.com"
 MAIL_SUBJECT = quote(BRAND + " 문의")
 OG_IMAGE = SITE + "assets/og-cover.png"
@@ -461,7 +461,7 @@ def head(title, desc, page, jsonld=None):
 
 
 PAGE_FILE = {
-    "home": "index.html", "about": "about.html", "privacy": "privacy.html", "contact": "contact.html",
+    "home": "index.html", "about": "about.html", "privacy": "privacy.html", "contact": "contact.html", "credits": "credits.html",
     "free-cells": "free-cells.html", "klondike": "klondike.html", "spider": "spider.html",
     "sudoku": "sudoku.html", "mine-field": "mine-field.html", "mahjong": "mahjong.html",
     "shisensho": "shisensho.html", "gomoku": "gomoku.html", "sum-island": "sum-island.html",
@@ -510,6 +510,7 @@ def header(page):
       <div class="side-group">
         <div class="side-group-title violet">안내</div>
         <a class="side-link" href="about.html"{" aria-current=\"page\"" if page == "about" else ""}>사이트 소개</a>
+        <a class="side-link" href="credits.html"{" aria-current=\"page\"" if page == "credits" else ""}>출처·권리 안내</a>
         <a class="side-link" href="contact.html"{" aria-current=\"page\"" if page == "contact" else ""}>문의</a>
         <a class="side-link" href="privacy.html"{" aria-current=\"page\"" if page == "privacy" else ""}>개인정보처리방침</a>
       </div>
@@ -3111,7 +3112,7 @@ def build_about():
               <li><b>단계별 풀이 힌트 (3단계)</b> — 막히면 ‘힌트’를 눌러 <b>① 살펴볼 자리 → ② 풀이 근거 → ③ 바로 놓기</b> 순서로 차근차근 안내해요. 확정된 칸은 3단계에서 바로 실행되고, 논리로 확정되지 않으면 답을 단정하지 않고 후보만 좁혀 안내합니다. 다음에 같은 상황을 스스로 풀 수 있게 돕는 힌트예요.</li>
               <li><b>로그인·설치 없이 바로</b> — 페이지를 열면 바로 게임이 시작돼요. 계정도, 입력할 정보도 필요 없고, 게임을 가리는 팝업·전면 광고·하트 제한도 없어요. 지금은 광고를 붙이지 않았고, 운영을 위한 배너 광고는 앞으로도 게임판 바깥에만 조용히 붙일 예정이에요(붙이는 시점에 이 안내와 개인정보처리방침을 실제 상태에 맞게 갱신합니다).</li>
               <li><b>한국 로컬 게임</b> — 오목(금수 규칙 옵션)·사천성·마작 솔리테어처럼 우리에게 익숙한 놀이를 우리 말 해요체 안내와 한국식 표기로 다듬어 담았어요.</li>
-              <li><b>브라우저에서 동작하는 게임</b> — 외부 게임 라이브러리와 CDN 없이 실행하며, 글꼴은 기기의 시스템 글꼴을 사용합니다. 카드·패는 SVG로 표시하고 효과음은 Web Audio로 합성합니다. 공개 알고리즘 Mulberry32의 참고 정보와 권리 확인 범위는 <a href="https://github.com/feelandbe-creator/cool-my-brain/blob/main/CREDITS_AND_RIGHTS.md">출처·권리 안내</a>에 기록했습니다. 사이트의 권리 고지는 운영자가 실제 보유한 권리에 한해 적용됩니다.</li>
+              <li><b>브라우저에서 동작하는 게임</b> — 외부 게임 라이브러리와 CDN 없이 실행하며, 글꼴은 기기의 시스템 글꼴을 사용합니다. 카드·패는 SVG로 표시하고 효과음은 Web Audio로 합성합니다. 공개 알고리즘 Mulberry32의 참고 정보와 권리 확인 범위는 <a href="credits.html">출처·권리 안내</a>에 기록했습니다. 사이트의 권리 고지는 운영자가 실제 보유한 권리에 한해 적용됩니다.</li>
               <li><b>설치·회원가입 없음</b> — 페이지를 열면 바로 게임이 시작돼요. 계정도, 입력할 정보도 필요 없어요.</li>
               <li><b>기록은 내 기기 안에</b> — 승리 횟수, 연승, 최고 기록, 최근 기록, 오늘의 도전 완료 여부는 서버가 아니라 내 브라우저에만 저장돼요.</li>
               <li><b>전면 동영상 광고 · 하트/에너지 제한 없음</b> — 게임 사이에 전면 동영상 광고를 끼워 넣거나, 하트·에너지가 떨어지면 멈추는 제한이 없어요. 하고 싶을 때 얼마든지 즐길 수 있어요.</li>
@@ -3163,7 +3164,7 @@ def build_about():
             <table class="license-table">
               <thead><tr><th scope="col">이름</th><th scope="col">버전</th><th scope="col">출처</th><th scope="col">라이선스</th><th scope="col">고지 위치</th></tr></thead>
               <tbody>
-                <tr><td>Mulberry32 (난수 섞기 알고리즘)</td><td>공개 알고리즘(참고 구현: bryc/code PRNGs.md)</td><td><a href="https://github.com/bryc/code/blob/master/jshash/PRNGs.md#mulberry32">bryc/code · PRNGs.md</a></td><td>참고 구현 Public domain 표기 · 사이트는 상수와 연산 구조만 같은 자체 코드</td><td>이 절 · <code>CREDITS_AND_RIGHTS.md</code></td></tr>
+                <tr><td>Mulberry32 (난수 섞기 알고리즘)</td><td>공개 알고리즘(참고 구현: bryc/code PRNGs.md)</td><td><a href="https://github.com/bryc/code/blob/master/jshash/PRNGs.md#mulberry32">bryc/code · PRNGs.md</a></td><td>참고 구현 Public domain 표기 · 사이트는 상수와 연산 구조만 같은 자체 코드</td><td>이 절 · <a href="credits.html">출처·권리 안내</a></td></tr>
                 <tr><td>Web Audio API</td><td>브라우저 내장 표준 API</td><td>W3C Web Audio 표준(브라우저가 제공)</td><td>라이브러리 아님(브라우저 내장 API)</td><td>이 절 · <code>assets/games-common.js</code> 소리 합성</td></tr>
                 <tr><td>글꼴</td><td>파일 배포 없음</td><td>기기 시스템 글꼴 스택(Pretendard · Apple SD Gothic Neo · Noto Sans KR · Malgun Gothic 등 이름만 지정)</td><td>해당 없음 — 사이트는 어떤 글꼴 파일도 배포·내려받지 않음</td><td>이 절 · <code>assets/styles.css</code> <code>--font</code></td></tr>
                 <tr><td>Playwright</td><td>개발·검증용(배포 파일에 없음)</td><td>playwright.dev</td><td>Apache-2.0</td><td>이 절 · <code>README.md</code> 검증 절</td></tr>
@@ -3172,7 +3173,7 @@ def build_about():
               </tbody>
             </table>
             </div>
-            <p>사이트의 코드·그래픽·문구·효과음은 자체 작성이며, 자산마다의 제작 방식·제작일·원본 경로는 <code>docs/asset-provenance.md</code>와 <code>CREDITS_AND_RIGHTS.md</code>에 기록했습니다.</p>
+            <p>사이트의 코드·그래픽·문구·효과음은 자체 작성이며, 자산마다의 제작 방식·제작일·원본 경로는 <a href="credits.html">출처·권리 안내</a>와 그 아래 ‘상세 제작·권리 기록(외부 문서)’에 기록했습니다.</p>
 
             <h2 id="trademark">상표 안내</h2>
             <p>‘Cool My Brain’은 이 사이트의 이름입니다. 페이지 안내에 쓰인 카카오톡 · Chrome · Safari · Edge · Firefox · Google · GitHub · Cloudflare 같은 이름은 기능(공유 방법·지원 브라우저·호스팅)을 설명하기 위한 최소한의 표기이며, 해당 회사들과 이 사이트는 <b>제휴·후원·보증 관계가 없습니다</b>. 게임 이름(프리셀·클론다이크·스파이더·피라미드·스도쿠·지뢰찾기·마작 솔리테어·사천성·오목·크로스 섬·로직 그리드·기억력 카드)은 전통 놀이의 규칙을 가리키는 일반 명칭으로만 씁니다.</p>
@@ -3242,6 +3243,80 @@ def build_privacy():
   </main>"""
     desc = f"{BRAND} 개인정보처리방침 — 회원가입·개인정보 수집 없음, 게임 기록은 브라우저에만 저장. 서버로는 게임 시작 시 게임 식별자 하나(예: sum-island)만 익명 집계하며 IP 주소·쿠키·기기 식별 정보는 저장·기록하지 않습니다. 현재 광고 없음(도입 시 사전 안내)."
     return page_html("privacy", "개인정보처리방침", desc, main)
+
+
+def build_credits():
+    main = f"""<main id="main">
+    <section class="game-head">
+      <div class="wrap">
+        <nav class="breadcrumb" aria-label="위치 경로"><a href="index.html">홈</a><span class="sep">›</span><span class="cur">출처·권리 안내</span></nav>
+        <div class="game-title-row">
+          <span class="game-title-ico">{ui('shield', 28)}</span>
+          <div>
+            <h1>출처·권리 안내</h1>
+            <p class="game-lead">{BRAND}의 그림·카드·패·소리·코드를 어떻게 만들었는지, 어떤 라이브러리와 글꼴을 쓰는지, 문의는 어디로 보내면 되는지 쉬운 말로 정리했습니다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <div class="wrap">
+      <div class="article-section">
+        <div class="prose">
+          <div class="prose-card">
+            <h2>한눈에 보기</h2>
+            <ul>
+              <li><b>그림·카드·패·소리·코드</b> — 모두 이 사이트를 위해 직접 만들었습니다. 다른 게임의 그림·코드·문제를 가져오지 않았습니다.</li>
+              <li><b>라이브러리</b> — 사이트를 실행하는 데 필요한 외부 라이브러리는 0종입니다. 인터넷의 다른 곳에서 스크립트·글꼴·이미지를 불러오지 않습니다.</li>
+              <li><b>글꼴</b> — 기기에 이미 설치된 시스템 글꼴을 이름으로 지정해 씁니다. 글꼴 파일은 배포하지 않습니다.</li>
+              <li><b>제휴 관계</b> — 페이지에 나오는 다른 회사 이름은 기능을 설명하기 위한 표기일 뿐, 그 회사들과 제휴·후원·보증 관계가 없습니다.</li>
+              <li><b>문의</b> — <a href="contact.html">문의 페이지</a> 또는 <a href="mailto:{MAIL}">{MAIL}</a>으로 보내 주세요.</li>
+            </ul>
+
+            <h2>직접 만든 것</h2>
+            <ul>
+              <li><b>트럼프 카드 앞면</b> — ♠♥♦♣ 네 무늬 52장과 J·Q·K 인물 그림까지, 모두 코드로 그린 도형(벡터) 그림입니다. 카드 그림을 담은 이미지 파일은 쓰지 않습니다.</li>
+              <li><b>카드 뒷면 ‘귀면와’</b> — 경주 안압지에서 나온 옛 기와의 귀면 무늬에서 착안해, 운영자가 고른 시안을 도형으로 옮겨 직접 그린 그림입니다. 카드 뒷면 테마 5종은 모두 이 그림을 바탕으로 색과 테두리만 바꿔 씁니다.</li>
+              <li><b>마작 솔리테어 패와 사천성 패</b> — 만수·통수·삭수·바람·삼원·화패·계절까지 마작 패 42종과 사천성 패 36종을, 전통 문양을 단순한 도형으로 새로 그렸습니다.</li>
+              <li><b>아이콘과 로고</b> — 홈 화면 아이콘(딥그린 둥근 사각 위의 아이보리 타일·초록 스페이드·금빛 별), 게임별 아이콘, 홈의 작은 게임판 미리보기 그림, 대표 이미지까지 모두 직접 그렸습니다.</li>
+              <li><b>게임 코드와 문제</b> — 12종 게임의 규칙 판정, 힌트, 오목 AI, 카드 섞기를 직접 짰습니다. 스도쿠 문제, 크로스 섬 퍼즐, 로직 그리드 그림 도안, 지뢰찾기의 ‘추측 없는 판’, 카드 게임 판은 사이트 안의 자체 생성기로 만들고, 답이 하나뿐인지·논리만으로 풀리는지 미리 검증한 것만 냅니다.</li>
+              <li><b>효과음과 집중 사운드</b> — 카드 소리, 바둑돌 소리, 승리음, 빗소리, 화이트노이즈를 브라우저의 Web Audio 기능으로 그때그때 합성합니다. 녹음 파일이나 음원은 쓰지 않습니다.</li>
+              <li><b>설명 문구</b> — 규칙·공략·FAQ·힌트·튜토리얼 글은 모두 이 사이트를 위해 새로 썼습니다. 게임 규칙 자체는 오래전부터 전해 온 전통 놀이의 규칙을 따랐습니다.</li>
+            </ul>
+            <p>게임 이름(프리셀·클론다이크·스파이더·피라미드·스도쿠·지뢰찾기·마작 솔리테어·사천성·오목·크로스 섬·로직 그리드·기억력 카드)은 전통 놀이의 규칙을 가리키는 일반 명칭으로만 씁니다.</p>
+
+            <h2 id="license">라이브러리·글꼴과 라이선스</h2>
+            <p>사이트를 실행하는 데 필요한 외부 라이브러리는 <b>0종</b>이며, 다른 곳의 CDN이나 외부 글꼴·이미지를 불러오지 않습니다.</p>
+            <ul>
+              <li><b>Mulberry32 (난수 섞기 알고리즘)</b> — 카드 섞기와 문제 번호를 정할 때 쓰는 널리 공개된 알고리즘입니다. 공개 참고 구현(bryc/code의 PRNGs 문서, Public domain 표기)과 같은 상수와 연산 구조를 쓰며, 사이트의 코드는 직접 작성했습니다. 이 알고리즘이나 공개 구현에 사이트의 독점 권리를 주장하지 않습니다.</li>
+              <li><b>Web Audio API</b> — 브라우저에 내장된 표준 소리 기능입니다. 라이브러리가 아니라 브라우저가 제공하는 기능이며, 효과음과 집중 사운드를 여기서 합성합니다.</li>
+              <li><b>글꼴</b> — 기기에 설치된 시스템 글꼴(Pretendard, Apple SD Gothic Neo, Noto Sans KR, Malgun Gothic 등)을 이름으로 지정해 씁니다. 글꼴 파일을 배포하거나 내려받지 않으며, 글자의 모양은 기기의 글꼴 라이선스를 따릅니다.</li>
+              <li><b>만드는 데 쓴 도구</b> — 화면 검증에 Playwright(Apache-2.0), 아이콘·대표 이미지 제작에 Pillow(HPND)를 개발용으로만 썼습니다. 두 도구 모두 사이트에는 들어 있지 않습니다.</li>
+              <li><b>호스팅</b> — GitHub Pages의 정적 호스팅 위에서 열립니다(GitHub 서비스 약관).</li>
+            </ul>
+            <p>이름·버전·출처·라이선스를 표로 정리한 전체 목록은 <a href="about.html#license">사이트 소개 · 라이선스 고지</a>에서 볼 수 있습니다.</p>
+
+            <h2 id="trademark">상표와 제휴 관계</h2>
+            <p>‘{BRAND}’과 슬로건 ‘{SLOGAN}’은 이 사이트의 이름입니다. 페이지 안내에 나오는 카카오톡 · Chrome · Safari · Edge · Firefox · Google · GitHub · Cloudflare 같은 이름은 공유 방법·지원 브라우저·호스팅 같은 기능을 설명하기 위한 최소한의 표기이며, 해당 회사들과 이 사이트는 <b>제휴·후원·보증 관계가 없습니다</b>.</p>
+
+            <h2>권리와 이용</h2>
+            <p>사이트의 코드·그림·문구·효과음은 운영자가 직접 만들었으며, 권리 고지는 운영자가 실제로 가진 권리에 한해 적용됩니다. 공개 알고리즘과 제3자 자료, 법이 허용하는 이용에 대해서는 사이트가 독점권을 주장하지 않습니다.</p>
+            <p>링크를 나누거나 브라우저에서 게임을 즐기는 것은 누구나 자유롭습니다. 사이트의 코드·그림·글을 그대로 복사해 다른 곳에 다시 올려 배포하거나 상업적으로 이용하는 것은 허락하지 않습니다.</p>
+
+            <h2>문의</h2>
+            <p>출처·라이선스·권리에 관한 문의나 고지 누락 신고는 <a href="contact.html">문의 페이지</a> 또는 <a href="mailto:{MAIL}">{MAIL}</a>으로 보내 주세요. 권리 침해를 알리실 때는 대상 페이지 주소와 문제되는 부분, 권리 근거를 함께 적어 주시면 확인 후 안내드립니다.</p>
+
+            <div class="credits-external">
+              <p><a class="ext-link" href="https://github.com/feelandbe-creator/cool-my-brain/blob/main/CREDITS_AND_RIGHTS.md" target="_blank" rel="noopener noreferrer">상세 제작·권리 기록(외부 문서)<svg class="ui-svg ext-ico" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="새 탭에서 열림"><path d="M13.4 5.4h5.2v5.2"/><path d="m18.6 5.4-7.4 7.4"/><path d="M10.6 6.6H6.8a1.6 1.6 0 0 0-1.6 1.6v9a1.6 1.6 0 0 0 1.6 1.6h9a1.6 1.6 0 0 0 1.6-1.6v-3.8"/></svg></a></p>
+              <p class="prose-meta">자산별 제작 경위와 확인 기록을 더 자세히 남긴 원문 문서입니다. 새 탭에서 열리며, 사이트 밖(GitHub)으로 이동합니다.</p>
+            </div>
+            <p class="prose-meta">최종 업데이트: 2026년 12월 31일</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>"""
+    desc = f"{BRAND} 출처·권리 안내 — 직접 만든 카드·패·아이콘·코드·효과음, 사용한 공개 알고리즘(Mulberry32)과 브라우저 기능(Web Audio API), 시스템 글꼴, 외부 라이브러리 0종, 상표 비제휴 안내, 문의 방법을 쉬운 말로 정리했습니다."
+    return page_html("credits", "출처·권리 안내", desc, main)
 
 
 def build_contact():
@@ -3559,9 +3634,9 @@ def build_sitemap():
         ("sudoku.html", "daily", "0.9"), ("mine-field.html", "weekly", "0.9"), ("mahjong.html", "daily", "0.9"),
         ("shisensho.html", "daily", "0.9"), ("gomoku.html", "daily", "0.9"), ("sum-island.html", "weekly", "0.9"),
         ("pyramid.html", "weekly", "0.9"), ("logic-grid.html", "daily", "0.9"), ("memory.html", "weekly", "0.9"),
-        ("about.html", "monthly", "0.5"), ("contact.html", "monthly", "0.5"), ("privacy.html", "monthly", "0.4"),
+        ("about.html", "monthly", "0.5"), ("credits.html", "monthly", "0.5"), ("contact.html", "monthly", "0.5"), ("privacy.html", "monthly", "0.4"),
     ]
-    lastmod = "2026-12-30"
+    lastmod = "2026-12-31"
     rows = "\n".join(
         f'  <url><loc>{SITE}{f}</loc><lastmod>{lastmod}</lastmod><changefreq>{cf}</changefreq><priority>{pr}</priority></url>'
         for f, cf, pr in order)
@@ -3574,7 +3649,7 @@ def build_sw():
     #  예전에는 버전 없는 'assets/styles.css' 로 캐시하고 ignoreSearch 로 찾았더니, 버전을 올린 뒤 첫 방문에서
     #  새 HTML·JS 와 예전 CSS 가 짝지어져(예: 카드 뒷면 테마 어긋남·옛 보드) 한 번은 옛 화면이 나왔습니다.
     precache = [
-        "./", "index.html", "about.html", "contact.html", "privacy.html",
+        "./", "index.html", "about.html", "credits.html", "contact.html", "privacy.html",
         "free-cells.html", "klondike.html", "spider.html", "sudoku.html", "mine-field.html",
         "mahjong.html", "shisensho.html", "gomoku.html", "pyramid.html", "sum-island.html",
         "logic-grid.html", "memory.html", "daily-puzzle.html", "guides.html",
@@ -3594,7 +3669,7 @@ def build_sw():
     files = ",\n".join(f"  '{f}'" for f in precache)
     return f"""// =========================================================================
 // Cool My Brain — Service Worker (PWA 오프라인 실행)
-// · 설치 시 HTML 18종 · CSS · JS · 아이콘 · OG 이미지를 모두 미리 캐시합니다.
+// · 설치 시 HTML 19종 · CSS · JS · 아이콘 · OG 이미지를 모두 미리 캐시합니다.
 // · HTML 내비게이션: network-first → 오프라인이면 캐시로 엽니다.
 // · CSS·JS·이미지: cache-first + 백그라운드 갱신 (stale-while-revalidate)
 // · 교차 출처 요청은 가로채지 않습니다. (외부 요청 없음)
@@ -3715,6 +3790,7 @@ def build_all():
         "about.html": build_about(),
         "privacy.html": build_privacy(),
         "contact.html": build_contact(),
+        "credits.html": build_credits(),
         "daily-puzzle.html": build_daily_puzzle(),
         "guides.html": build_guides(),
     }
