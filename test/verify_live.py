@@ -524,10 +524,10 @@ def check_20261231b_cardback(browser):
     gl = gp.evaluate("""() => Array.from(document.querySelectorAll('.slot-free .playing-card')).map(el => { const cs = getComputedStyle(el);
         const ico = el.querySelector('.c-corner.c-tl i svg'), mid = el.querySelector('.c-mid > svg'), rk = el.querySelector('.c-corner.c-tl b');
         const fills = mid ? Array.from(mid.querySelectorAll('path, polygon, circle, ellipse, rect, use')).map(s => getComputedStyle(s).fill) : [];
-        return { label: el.getAttribute('aria-label'), color: cs.color, op: cs.opacity, filter: cs.filter, icoOp: ico ? getComputedStyle(ico).opacity : null,
+        return { label: el.dataset.card || '', color: cs.color, op: cs.opacity, filter: cs.filter, icoOp: ico ? getComputedStyle(ico).opacity : null,
                  icoFill: ico ? getComputedStyle(ico).fill : null, midOp: mid ? getComputedStyle(mid).opacity : null, hasFill: fills.indexOf(cs.color) !== -1, rank: rk ? getComputedStyle(rk).color : null }; })""")
     check(cat, "라이브 프리셀 다크 빈칸(6♣·6♦·4♣ · 판 #73961): 무늬 SVG opacity 1 · fill = 카드 색(♣ rgb(20, 28, 44) · ♦ rgb(194, 32, 59)) · 랭크 글자색 동일 · filter none — 회색·연분홍 무늬 0건",
-          len(gl) == 3 and [(c["label"], c["color"], c["icoOp"], c["midOp"]) for c in gl] == [("6C", "rgb(20, 28, 44)", "1", "1"), ("6D", "rgb(194, 32, 59)", "1", "1"), ("4C", "rgb(20, 28, 44)", "1", "1")]
+          len(gl) == 3 and [(c["label"], c["color"], c["icoOp"], c["midOp"]) for c in gl] == [("6-3", "rgb(20, 28, 44)", "1", "1"), ("6-2", "rgb(194, 32, 59)", "1", "1"), ("4-3", "rgb(20, 28, 44)", "1", "1")]
           and all(c["op"] == "1" and c["filter"] == "none" and c["icoFill"] == c["color"] and c["hasFill"] and c["rank"] == c["color"] for c in gl), str(gl))
     gp.screenshot(path=str(PROJECT / "preview-20261231b-live-fc-dark-73961.png"))
     gctx.close()
