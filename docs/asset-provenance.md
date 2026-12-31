@@ -1,6 +1,6 @@
 # 자산 제작 기록 (asset provenance) — Cool My Brain
 
-기준일: 2026-12-31 · 캐시 버전 `20261231b` · 배포 `https://feelandbe-creator.github.io/cool-my-brain/` · 저장소 `feelandbe-creator/cool-my-brain`
+기준일: 2026-12-31 · 캐시 버전 `20261231c` · 배포 `https://feelandbe-creator.github.io/cool-my-brain/` · 저장소 `feelandbe-creator/cool-my-brain`
 
 이 문서는 사이트에 들어 있는 **이미지·아이콘·카드 그림·패 도안·퍼즐 도안·샘플 파일**이 어떻게 만들어졌는지(자체 SVG / 사진을 다시 그린 자체 SVG / 생성 스크립트 후 검증 / 코드로 직접 작성), 언제 만들어졌는지, 원본이 어디 있는지를 자산마다 기록합니다. 기록이 없는 자산은 `'기록 없음'`으로 적습니다 — **현재 기록 없음: 0건**.
 
@@ -95,3 +95,4 @@
 
 - 원본 파일 전체 표(경로·해시·촬영·생성 주체·날짜와 근거·사용 서비스 약관·타인 자료 여부·허락 범위·현재 배포 파생물·확인자·상태)는 작업 공간의 비공개 증빙 파일에 보관하며 저장소에 넣지 않습니다.
 - 카드 뒷면은 2026-12-31 `v=20261231b`에 100% 자체 코드 기하학 SVG '팔각 별·나침반'(`assets/card-back-octagram.svg`, 도형 31개)으로 교체했고, 위 시안 이미지를 벡터화한 `assets/card-back-gwimyeonwa.svg`는 저장소·사이트에서 제거했습니다. 이 기록은 자산 교체 사실이며, 권리 문제가 모두 해소되었거나 법적으로 안전하다는 판단이 아닙니다.
+- 2026-12-31 `v=20261231c`: 새 자산 없음 — 카드 뒷면 해금 조건 상수(`BACK_UNLOCK`) 변경, 해금 토스트 [바로 적용] 버튼(`assets/games-common.js`·`assets/styles.css`), 홈 미리보기 미세 애니메이션(`tools/build_pages.py`의 `_pv_*` 빌더와 `assets/styles.css`의 자체 CSS 키프레임 — 외부 이미지·스크립트·SMIL 0, 기존 자체 SVG 도형만 사용). 카드 뒷면 `assets/card-back-octagram*.svg`(SHA-256 `9f259c23…`) 도안과 2026-12-31 `v=20261231b`에 제거한 `assets/card-back-gwimyeonwa.svg` 기록은 그대로입니다.

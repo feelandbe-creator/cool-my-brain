@@ -15,7 +15,7 @@ BRAND = "Cool My Brain"
 SLOGAN = "뇌를 위한 건강한 휴식"
 HOME_H1 = "뇌가 좋아하는 똑똑한 쉼표"
 SITE = "https://feelandbe-creator.github.io/cool-my-brain/"
-VERSION = "20261231b"
+VERSION = "20261231c"
 MAIL = "j2doc@naver.com"
 MAIL_SUBJECT = quote(BRAND + " 문의")
 OG_IMAGE = SITE + "assets/og-cover.png"
@@ -2378,7 +2378,12 @@ def _pv_free_cells():
     for c, col in enumerate(cols):
         x = x0 + c * (cw + gap)
         for k, (rk, st) in enumerate(col):
-            p.append(_pv_card(x, ytab + k * off, cw, ch, rk, st))
+            card = _pv_card(x, ytab + k * off, cw, ch, rk, st)
+            if c == 4 and k == len(col) - 1:
+                # 20261231c · 대표 카드 한 장 — PC 마우스를 올리면 살짝 떠오릅니다.
+                p.append('<g class="gc-mo gc-mo-float">' + card + '</g>')
+            else:
+                p.append(card)
     return "".join(p)
 
 
@@ -2418,8 +2423,14 @@ def _pv_klondike():
         for _ in range(nd):
             p.append(_pv_back(x, y, cw, ch, pid))
             y += 6.5
-        for (rk, st) in ups:
-            p.append(_pv_card(x, y, cw, ch, rk, st))
+        for i, (rk, st) in enumerate(ups):
+            if c == len(tab) - 1 and i == len(ups) - 1:
+                # 20261231c · 맨 위 카드 한 장 — PC 마우스를 올리면 살짝 들렸다 내려앉습니다(승인 샘플 ① · 1.8초 루프).
+                p.append('<ellipse class="gc-mo gc-mo-kl-sh" cx="%.2f" cy="%.2f" rx="%.2f" ry="3.4" fill="#03100a" opacity="0.9"/>'
+                         % (x + cw / 2, y + ch + 1.4, cw * 0.5))
+                p.append('<g class="gc-mo gc-mo-kl-lift"><g class="gc-mo gc-mo-kl-tilt">' + _pv_card(x, y, cw, ch, rk, st, lift=False) + '</g></g>')
+            else:
+                p.append(_pv_card(x, y, cw, ch, rk, st))
             y += 12.5
     return "".join(p)
 
@@ -2444,8 +2455,13 @@ def _pv_spider():
         for _ in range(downs[c]):
             p.append(_pv_back(x, y, cw, ch, pid))
             y += 6.2
-        for (rk, st) in ups[c]:
-            p.append(_pv_card(x, y, cw, ch, rk, st))
+        for i, (rk, st) in enumerate(ups[c]):
+            card = _pv_card(x, y, cw, ch, rk, st)
+            if c == 6 and i == len(ups[c]) - 1:
+                # 20261231c · 대표 카드 한 장 — PC 마우스를 올리면 살짝 떠오릅니다.
+                p.append('<g class="gc-mo gc-mo-float">' + card + '</g>')
+            else:
+                p.append(card)
             y += 10.5
     return "".join(p)
 
@@ -2469,9 +2485,6 @@ def _pv_sudoku():
     sel_r, sel_c = 2, 3
     p.append('<rect x="%.2f" y="%.2f" width="%.2f" height="%.2f" fill="#dbeafe"/>' % (bx, by + sel_r * s, 9 * s, s))
     p.append('<rect x="%.2f" y="%.2f" width="%.2f" height="%.2f" fill="#dbeafe"/>' % (bx + sel_c * s, by, s, 9 * s))
-    p.append('<rect x="%.2f" y="%.2f" width="%.2f" height="%.2f" fill="#93c5fd"/>' % (bx + sel_c * s, by + sel_r * s, s, s))
-    p.append('<rect x="%.2f" y="%.2f" width="%.2f" height="%.2f" fill="none" stroke="#1d4ed8" stroke-width="1.7"/>'
-             % (bx + sel_c * s, by + sel_r * s, s, s))
     # 격자선
     for i in range(1, 9):
         w = 1.5 if i % 3 == 0 else 0.5
@@ -2479,6 +2492,10 @@ def _pv_sudoku():
         p.append('<path d="M%.2f %.2fV%.2fM%.2f %.2fH%.2f" stroke="#42786e" stroke-width="%.2f" opacity="%.2f"/>'
                  % (bx + s * i, by, by + s * 9, bx, by + s * i, bx + s * 9, w, op))
     p.append('<rect x="%.2f" y="%.2f" width="%.2f" height="%.2f" fill="none" stroke="#2d5f56" stroke-width="1.7"/>' % (bx, by, s * 9, s * 9))
+    # 20261231c · 선택 칸 — PC 마우스를 올리면 잔잔하게 깜박입니다.
+    p.append('<g class="gc-mo gc-mo-focus"><rect x="%.2f" y="%.2f" width="%.2f" height="%.2f" fill="#93c5fd"/>'
+             '<rect x="%.2f" y="%.2f" width="%.2f" height="%.2f" fill="none" stroke="#1d4ed8" stroke-width="1.7"/></g>'
+             % (bx + sel_c * s, by + sel_r * s, s, s, bx + sel_c * s, by + sel_r * s, s, s))
     rows = [
         ["u4", "u2", "", "9", "", "", "3", "7", ""],
         ["", "1", "", "", "", "", "5", "", "8"],
@@ -2551,9 +2568,12 @@ def _pv_mine_field():
                     p.append('<rect x="%.2f" y="%.2f" width="%.2f" height="%.2f" rx="4.5" fill="#fde7ee" stroke="#be185d" stroke-width="0.8"/>' % (x, y, cs, cs))
                     mx, my = x + cs / 2, y + cs / 2
                     # 레이더 핑(동심원 + 중심점) — 뾰족한 지뢰 모양이 아닌 자체 위험 신호 심볼
+                    # 20261231c · PC 마우스를 올리면 잔잔하게 맥박칩니다.
+                    p.append('<g class="gc-mo gc-mo-pulse">')
                     p.append('<circle cx="%.2f" cy="%.2f" r="6.2" fill="none" stroke="#be185d" stroke-width="1.3" opacity="0.5"/>' % (mx, my))
                     p.append('<circle cx="%.2f" cy="%.2f" r="3.8" fill="none" stroke="#be185d" stroke-width="1.5"/>' % (mx, my))
                     p.append('<circle cx="%.2f" cy="%.2f" r="1.5" fill="#be185d"/>' % (mx, my))
+                    p.append('</g>')
                 else:
                     p.append('<rect x="%.2f" y="%.2f" width="%.2f" height="%.2f" rx="4" fill="#ffffff" stroke="#e2ece6" stroke-width="0.7"/>' % (x, y, cs, cs))
                     k = count(r, c)
@@ -2675,7 +2695,8 @@ def _pv_mahjong():
             kind, val = nxt()
             p.append(_pv_mj_tile(rx0 + k * 27.5, ry, tw, th, kind, val))
     # 꼭대기층
-    p.append(_pv_mj_tile(PV_W / 2 - tw / 2 - 3, 52, tw, th, "honor", "中"))
+    # 20261231c · 맨 위 ‘中’ 패 한 장 — PC 마우스를 올리면 살짝 떠오릅니다.
+    p.append('<g class="gc-mo gc-mo-float">' + _pv_mj_tile(PV_W / 2 - tw / 2 - 3, 52, tw, th, "honor", "中") + '</g>')
     p.append(_pv_mj_tile(PV_W / 2 - tw / 2 - 3 + 27.5, 52, tw, th, "honor", "發"))
     return "".join(p)
 
@@ -2733,9 +2754,9 @@ def _pv_shisensho():
             if (r, c) == (3, 5):
                 hi = "match"
             p.append(_pv_ss_tile(x, y, tw, th, kind, val, hi))
-    # 초록 꺾은선 + 빛무리 (2번 꺾임)
+    # 초록 꺾은선 + 빛무리 (2번 꺾임) — 20261231c · PC 마우스를 올리면 빛무리가 잔잔히 밝아집니다.
     path = "M%.1f %.1fH%.1fV%.1fH%.1f" % (ax - 1, acy, midx, bcy, bcx - tw / 2 - 1.5)
-    p.append('<path d="%s" fill="none" stroke="#fde047" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" opacity="0.35"/>' % path)
+    p.append('<path class="gc-mo gc-mo-glow" d="%s" fill="none" stroke="#fde047" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" opacity="0.35"/>' % path)
     p.append('<path d="%s" fill="none" stroke="#16a34a" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>' % path)
     p.append('<circle cx="%.1f" cy="%.1f" r="3.4" fill="#16a34a" stroke="#fde047" stroke-width="1.2"/>' % (ax - 1, acy))
     p.append('<circle cx="%.1f" cy="%.1f" r="3.4" fill="#16a34a" stroke="#fde047" stroke-width="1.2"/>' % (bcx - tw / 2 - 1.5, bcy))
@@ -2778,13 +2799,21 @@ def _pv_gomoku():
     last = (7, 8)
     r = cell * 0.43
     for (sr, sc) in black + white:
+        if (sr, sc) == last:
+            continue
         cx, cy = gx0 + sc * cell, gy0 + sr * cell
         p.append('<circle cx="%.2f" cy="%.2f" r="%.2f" fill="#000" opacity="0.28"/>' % (cx + 0.5, cy + 0.9, r))
         fill = "url(#pvgo-b)" if (sr, sc) in black else "url(#pvgo-w)"
         p.append('<circle cx="%.2f" cy="%.2f" r="%.2f" fill="%s" stroke="%s" stroke-width="%.2f"/>'
                  % (cx, cy, r, fill, "#0b1017" if (sr, sc) in black else "#8f99a8", 0.5))
     lx, ly = gx0 + last[1] * cell, gy0 + last[0] * cell
-    p.append('<circle cx="%.2f" cy="%.2f" r="%.2f" fill="none" stroke="#ef4444" stroke-width="1.9"/>' % (lx, ly, r * 0.52))
+    # 20261231c · 마지막 흑돌 한 알 — PC 마우스를 올리면 부드럽게 놓이며 선택 링이 잔잔히 퍼집니다(승인 샘플 ② · 2.0초 루프).
+    p.append('<ellipse class="gc-mo gc-mo-om-sh" cx="%.2f" cy="%.2f" rx="%.2f" ry="%.2f" fill="#2c1903" opacity="0.5"/>' % (lx, ly + 1.9, r * 1.06, r * 0.86))
+    p.append('<g class="gc-mo gc-mo-om-fade"><g class="gc-mo gc-mo-om-drop">'
+             '<circle cx="%.2f" cy="%.2f" r="%.2f" fill="url(#pvgo-b)" stroke="#0b1017" stroke-width="0.5"/>'
+             '</g></g>' % (lx, ly, r))
+    p.append('<circle class="gc-mo gc-mo-om-r1" cx="%.2f" cy="%.2f" r="%.2f" fill="none" stroke="#ef4444" stroke-width="1.7"/>' % (lx, ly, r * 0.62))
+    p.append('<circle class="gc-mo gc-mo-om-r2" cx="%.2f" cy="%.2f" r="%.2f" fill="none" stroke="#ef4444" stroke-width="1.1"/>' % (lx, ly, r * 0.68))
     p.append('<circle cx="%.2f" cy="%.2f" r="1.5" fill="#ef4444"/>' % (lx, ly))
     return "".join(p)
 
@@ -2829,9 +2858,14 @@ def _pv_sum_island():
                 if a: p.append('<text x="%.2f" y="%.2f" font-size="8.4" font-weight="800" fill="#fdf6e3" text-anchor="end">%s</text>' % (x + cell - 4, y + cell - 3, a))
             else:
                 sel = (r, c) == (2, 2)
+                if sel:
+                    # 20261231c · 선택 칸 — PC 마우스를 올리면 잔잔하게 맥박칩니다.
+                    p.append('<g class="gc-mo gc-mo-pulse">')
                 p.append('<rect x="%.2f" y="%.2f" width="%.2f" height="%.2f" rx="3.5" fill="%s" stroke="%s" stroke-width="%s"/>' % (x + 1, y + 1, cell - 2, cell - 2, "#fef3c7" if sel else "#ffffff", "#f59e0b" if sel else "#cfe2dc", 1.8 if sel else 0.8))
                 if (r, c) in sol:
                     p.append('<text x="%.2f" y="%.2f" font-size="13" font-weight="800" fill="%s" text-anchor="middle">%s</text>' % (x + cell / 2, y + cell / 2 + 4.6, "#b45309" if sel else "#14532d", sol[(r, c)]))
+                if sel:
+                    p.append('</g>')
     p.append('<text x="160" y="181" font-size="8.4" font-weight="800" fill="#0f5132" text-anchor="middle">합계에 맞게 1~9를 채우는 숫자 퍼즐</text>')
     return "".join(p)
 
@@ -2864,10 +2898,12 @@ def _pv_pyramid():
                 p.append('<rect x="%.2f" y="%.2f" width="%.2f" height="%.2f" rx="2.5" fill="#0e4532" stroke="#2c7a5b" stroke-width="0.7" stroke-dasharray="2 1.6" opacity="0.9"/>' % (x, y, cw, ch))
                 continue
             if (r, c) in hi:
-                p.append('<rect x="%.2f" y="%.2f" width="%.2f" height="%.2f" rx="4" fill="#fde047" opacity="0.36"/>' % (x - 2.4, y - 2.4, cw + 4.8, ch + 4.8))
+                # 20261231c · 합 13 짝 카드 두 장 — PC 마우스를 올리면 살짝 떠오릅니다.
+                p.append('<g class="gc-mo gc-mo-float"><rect x="%.2f" y="%.2f" width="%.2f" height="%.2f" rx="4" fill="#fde047" opacity="0.36"/>' % (x - 2.4, y - 2.4, cw + 4.8, ch + 4.8))
+                p.append(_pv_card(x, y, cw, ch, rk, st))
+                p.append('<rect x="%.2f" y="%.2f" width="%.2f" height="%.2f" rx="3.2" fill="none" stroke="#fde047" stroke-width="1.7"/></g>' % (x - 1.0, y - 1.0, cw + 2.0, ch + 2.0))
+                continue
             p.append(_pv_card(x, y, cw, ch, rk, st))
-            if (r, c) in hi:
-                p.append('<rect x="%.2f" y="%.2f" width="%.2f" height="%.2f" rx="3.2" fill="none" stroke="#fde047" stroke-width="1.7"/>' % (x - 1.0, y - 1.0, cw + 2.0, ch + 2.0))
     by = 150.0
     p.append(_pv_back(112, by, cw, ch, pid))
     p.append('<rect x="108.4" y="146.6" width="28.2" height="35.8" rx="3" fill="none" stroke="#ffffff" stroke-opacity="0.28" stroke-width="0.8"/>')
@@ -2923,8 +2959,13 @@ def _pv_logic_grid():
             x = gx + c * cs
             y = gy + r * cs
             if (r, c) in shown_fill:
+                # 20261231c · 채운 칸 하나(2,4) — PC 마우스를 올리면 잔잔하게 맥박칩니다.
+                if (r, c) == (2, 4):
+                    p.append('<g class="gc-mo gc-mo-pulse">')
                 p.append('<rect x="%.2f" y="%.2f" width="%.2f" height="%.2f" rx="1.6" fill="#1f8a5a"/>' % (x + 0.5, y + 0.5, cs - 1.0, cs - 1.0))
                 p.append('<rect x="%.2f" y="%.2f" width="%.2f" height="%.2f" rx="1.4" fill="#2fa36d" opacity="0.55"/>' % (x + 1.6, y + 1.6, cs - 3.2, cs * 0.34))
+                if (r, c) == (2, 4):
+                    p.append('</g>')
             else:
                 p.append('<rect x="%.2f" y="%.2f" width="%.2f" height="%.2f" rx="1.6" fill="#ffffff" stroke="#cfc7b2" stroke-width="0.55"/>' % (x + 0.5, y + 0.5, cs - 1.0, cs - 1.0))
             if (r, c) in xs:
@@ -2953,9 +2994,14 @@ def _pv_memory():
             x = x0 + c * (cw + gap); y = y0 + r * (ch + gap)
             if (r, c) in faces:
                 rk, st = faces[(r, c)]
+                if (r, c) == (1, 3):
+                    # 20261231c · 맞힌 짝 카드 한 장(A♦) — PC 마우스를 올리면 잔잔하게 맥박칩니다.
+                    p.append('<g class="gc-mo gc-mo-pulse">')
                 p.append(_pv_card(x, y, cw, ch, rk, st))
                 if (r, c) in matched:
                     p.append('<rect x="%.2f" y="%.2f" width="%.2f" height="%.2f" rx="4" fill="none" stroke="#fde047" stroke-width="2.2"/>' % (x - 2, y - 2, cw + 4, ch + 4))
+                if (r, c) == (1, 3):
+                    p.append('</g>')
             else:
                 p.append(_pv_back(x, y, cw, ch, pid, lift=False))
     p.append('<text x="160" y="181" font-size="8.4" font-weight="800" fill="#fde68a" text-anchor="middle">두 장씩 뒤집어 같은 짝을 찾아요!</text>')
@@ -3083,6 +3129,7 @@ def build_home():
               <span class="ud-arrow" aria-hidden="true">{ui('next', 14)}</span>
             </summary>
             <ul class="update-list">
+              <li><b>2026-12-31</b><span>해금 보상과 홈 카드 손질 — 해금 축하 안내에 <b>바로 적용</b> 버튼을 더해 누르면 그 자리에서 테마·카드 뒷면이 바뀌고(자동으로 바뀌지 않아요), 안내는 넉넉히 보여 드려요. 카드 뒷면 해금 조건은 누적 5승(한지 아이보리)·7일 연속(다크 에메랄드)·누적 15승(밤하늘)·누적 30승(로얄 골드)으로 차근차근 오르도록 조정했어요(이미 연 것은 그대로). 홈 게임 카드에 마우스를 올리면 카드가 살짝 들리거나 돌·패·칸이 잔잔하게 움직이는 작은 미리보기를 더했어요.</span></li>
               <li><b>2026-12-30</b><span>첫인상·모바일 완성도 손질 — 카드 뒷면 기본값을 쪽빛 네이비 ‘클래식 네이비’로 통일하고, 오목도 테이블 테마 7종(솔숲·바다·눈 덮인 산·한옥 마당·밤하늘·미니멀 화이트·단풍)을 모두 따르게 했어요. 저장해 둔 판을 이어 여는 안내 토스트는 화면 아래에 작게 잠깐 떴다 사라지고(모바일에서는 엄지 조작 바를 잠시 내려 게임판을 가리지 않아요), 스도쿠는 빈 9×9 격자와 숫자 패드를 먼저 보여 준 뒤 퍼즐을 채워요. 모바일 지뢰찾기 고급(16열 × 30행 회전)은 칸을 화면에 맞춰 줄여 한 화면에 통째로 들어오고, 저장해 둔 옛 판 번호도 1~99,999 안으로 맞춰 보여요.</span></li>
               <li><b>2026-12-29</b><span>표시·이름 다듬기 — 오목 마지막 착수는 브랜드 청록색 고리, 5목 완성은 청록색 선과 쉼표 마커로, 사천성 연결 빔도 브랜드 청록색으로 바꿨어요. 테이블 테마 이름을 솔숲·한옥 마당·바다·단풍·밤하늘·눈 덮인 산·미니멀 화이트로 통일하고, 판 번호는 1~99,999의 자체 시드로 정리했어요.</span></li>
               <li><b>2026-12-29</b><span>표시명 통일 — 12종 게임 이름을 한국어 이름과 짧은 부제로 통일했어요(예: 프리셀 <em>(빈칸 카드 옮기기)</em>, 스도쿠 <em>(숫자 채우기)</em>, 기억력 카드 <em>(뒤집어 짝 찾기)</em>). 영어 이름 병기는 쓰지 않고, 홈 목록·게임 제목·설명·공략까지 같은 이름으로 맞췄어요.</span></li>

@@ -1265,12 +1265,14 @@
     white: { kind: 'games', n: 5, label: '5종 게임 클리어' },
     gold: { kind: 'tier', n: 2, label: '골드 티어' }
   };
+  // 20261231c · 카드 뒷면 해금 조건 상향 — 한지 5승 · 다크 에메랄드 7일 연속 · 밤하늘 15승 · 로얄 골드 30승.
+  //   이미 해금 저장소에 들어 있거나 선택 중인 cardback 은 getUnlocked() 의 기존 사용자 보호 로직이 그대로 지킵니다.
   var BACK_UNLOCK = {
     classic: null,
-    hanji: { kind: 'wins', n: 3, label: '누적 3승' },
-    emerald: { kind: 'streak', n: 3, label: '3일 연속' },
-    nightsky: { kind: 'wins', n: 7, label: '누적 7승' },
-    gold: { kind: 'wins', n: 10, label: '누적 10승' }
+    hanji: { kind: 'wins', n: 5, label: '누적 5승' },
+    emerald: { kind: 'streak', n: 7, label: '7일 연속' },
+    nightsky: { kind: 'wins', n: 15, label: '누적 15승' },
+    gold: { kind: 'wins', n: 30, label: '누적 30승' }
   };
   var UNLOCK_KEY = 'unlocks';
   function cardBack() {
@@ -4574,10 +4576,20 @@
     drainBadgeToasts();
   }
   // 20261225h · 해금 안내("새 테마 해금! … 바로 적용해 보세요!")도 같은 토스트 줄에 차례로 보여 줍니다.
+  // 20261231c · 해금 축하 토스트에 [바로 적용] 버튼 — 눌러야만 그 테마·카드 뒷면으로 바뀝니다(자동 변경 없음).
   function queueUnlockToast(c) {
-    badgeToastQueue.push({ _unlock: true, id: c.id, name: c.name, icon: c.icon || 'palette', label: c.kind === 'backs' ? '새 카드 뒷면 해금!' : '새 테마 해금!' });
+    badgeToastQueue.push({ _unlock: true, kind: c.kind === 'backs' ? 'backs' : 'themes', id: c.id, name: c.name, icon: c.icon || 'palette', label: c.kind === 'backs' ? '새 카드 뒷면 해금!' : '새 테마 해금!' });
     if (badgeToastBusy) return;
     drainBadgeToasts();
+  }
+  // 해금 토스트의 [바로 적용] 처리 — 해당 테마/카드 뒷면을 즉시 적용하고 설정 스와치 상태를 동기화합니다.
+  function applyUnlocked(kind, id) {
+    var def = kind === 'backs' ? BACK_UNLOCK[id] : THEME_UNLOCK[id];
+    if (!def) return false;
+    if (kind === 'backs') setCardBack(id); else setTableTheme(id);
+    try { syncSettingsUI(); } catch (eS) { /* noop */ }
+    try { window.dispatchEvent(new CustomEvent('md:unlock-applied', { detail: { kind: kind, id: id } })); } catch (eD) { /* noop */ }
+    return true;
   }
   function drainBadgeToasts() {
     badgeToastBusy = true;
@@ -4596,20 +4608,33 @@
       if (d._unlock) {
         el.classList.add('unlock');
         el.innerHTML = '<span class="bt-ico" aria-hidden="true">' + icon(d.icon || 'palette', 22) + '</span>' +
-          '<span class="bt-text"><b>' + escHtml(d.label || '새 테마 해금!') + '</b><span>' + escHtml(d.name) + ' — 바로 적용해 보세요!</span></span>';
+          '<span class="bt-text"><b>' + escHtml(d.label || '새 테마 해금!') + '</b><span>' + escHtml(d.name) + ' — 바로 적용해 보세요!</span></span>' +
+          '<button type="button" class="bt-apply" data-unlock-kind="' + d.kind + '" data-unlock-id="' + escHtml(d.id) + '" aria-label="' + escHtml(d.name + ' 바로 적용') + '">바로 적용</button>';
         el.dataset.badge = 'unlock:' + d.id;
         el.dataset.unlock = d.id;
+        el.dataset.unlockKind = d.kind;
+        var applyBtn = el.querySelector('.bt-apply');
+        if (applyBtn) applyBtn.addEventListener('click', function (ev) {
+          ev.preventDefault(); ev.stopPropagation();
+          if (applyBtn.disabled) return;
+          applyUnlocked(d.kind, d.id);
+          applyBtn.disabled = true;
+          applyBtn.classList.add('done');
+          applyBtn.textContent = '적용했어요';
+          try { toast('적용했어요! ' + (d.kind === 'backs' ? '카드 뒷면: ' : '테마: ') + d.name); } catch (eT) { /* noop */ }
+        });
       } else {
         el.classList.remove('unlock');
         el.innerHTML = '<span class="bt-ico" aria-hidden="true">' + icon(d.icon || 'trophy', 22) + '</span>' +
           '<span class="bt-text"><b>배지 획득!</b><span>' + escHtml(d.name) + '</span></span>';
         el.dataset.badge = d.id;
         delete el.dataset.unlock;
+        delete el.dataset.unlockKind;
       }
       el.classList.remove('show');
       void el.offsetWidth;
       el.classList.add('show');
-      var dur = d._unlock ? 2800 : 2400;
+      var dur = d._unlock ? 4500 : 2400;
       el.dataset.hideAt = String(Date.now() + dur);
       clearTimeout(el._t);
       el._afterHide = next;
@@ -5781,7 +5806,7 @@
     // 20261225h · 도파민 보상 4종 + 백업 파일(.json) 통합
     brainInfo: brainInfo, getBrain: getBrain, addBrainXp: addBrainXp, BRAIN_TIERS: BRAIN_TIERS,
     getUnlocked: getUnlocked, checkUnlocks: checkUnlocks, unlockProgress: unlockProgress, unlockTextFor: unlockTextFor, unlockedFor: unlockedFor,
-    THEME_UNLOCK: THEME_UNLOCK, BACK_UNLOCK: BACK_UNLOCK, TABLE_THEME_LABEL: TABLE_THEME_LABEL,
+    THEME_UNLOCK: THEME_UNLOCK, BACK_UNLOCK: BACK_UNLOCK, TABLE_THEME_LABEL: TABLE_THEME_LABEL, applyUnlocked: applyUnlocked,
     CARD_BACKS: CARD_BACKS, CARD_BACK_LABEL: CARD_BACK_LABEL, cardBack: cardBack, setCardBack: setCardBack, applyCardBack: applyCardBack,
     setCardWidth: setCardWidth, SMALL_CARD_CW: SMALL_CARD_CW,
     overtakeInfo: overtakeInfo, overtakeFx: overtakeFx,
