@@ -87,7 +87,8 @@ projects/classic-games/
 │   ├── site.js           테마 라이트·다크 2단 전환(저장 전 기기 설정) · 사이드바 드로어 · 접힌 규칙·FAQ · 토스트 · SW 등록
 │   ├── games-common.js   카드 모델/SVG · 시드 난수 · localStorage 기록 · 오버레이 · 드래그 고스트
 │   ├── favicon.svg · icon-192.png · icon-512.png · apple-touch-icon.png
-│   ├── card-back-gwimyeonwa.svg  카드 뒷면 귀면와 모티프 (2026-12-30 v=20261230c · 정준 님 확정 시안을 순수 SVG path로 벡터화 · CSS 마스크용)
+│   ├── card-back-octagram.svg  카드 뒷면 기본 '팔각 별·나침반' (2026-12-31 v=20261231b · 정준 님 승인 2안 완결형 자체 SVG · 도형 31개 · viewBox 0 0 100 140)
+│   ├── card-back-octagram-hanji.svg · -emerald.svg · -nightsky.svg · -gold.svg  같은 도형의 카드 뒷면 테마 팔레트 변형 4종 (2026-12-31 v=20261231b)
 ├── js/
 │   ├── free-cells.js · klondike.js · spider.js · sudoku.js · mine-field.js · mahjong.js · shisensho.js · gomoku.js · sum-island.js · sum-island-puzzles.js · logic-grid.js · pyramid.js · memory.js
 │   ├── daily-puzzle.js · guides.js  오늘의 3분 한 수 · 인터랙티브 공략
@@ -136,6 +137,7 @@ python3 projects/classic-games/test/verify.py
 - **2026-12-29 v=20261229d 최종 결과: 1,953 / 1,953 통과** (`test/verify-result.json` · 20개 묶음 합산 · 콘솔 에러 0 · 실패 요청 0 · 외부 요청 0 · 옛 이름 grep 0건)
 - **2026-12-30 v=20261230f 최종 결과: 2,096 / 2,096 통과** (`test/verify-result.json` · 30개 묶음 합산 · 콘솔 에러 0 · 실패 요청 0 · 외부 요청 0 · 금지어 grep 0건)
 - **2026-12-31 v=20261231a 최종 결과: 2,107 / 2,107 통과** (`test/verify-result.json` · 30개 묶음 합산 · 콘솔 에러 0 · 실패 요청 0 · 외부 요청 0 · 금지어 grep 0건)
+- **2026-12-31 v=20261231b 최종 결과: 2,117 / 2,117 통과** (`test/verify-result.json` · 31개 묶음 합산 · 콘솔 에러 0 · 실패 요청 0 · 외부 요청 0 · 금지어 grep 0건)
 - 2026-12-28 게임 주소·명칭 교체 및 추가 점검 반영(`v=20261228d`): 상표권 회피를 위해 두 게임의 주소·이름을 1차 정리(이후 2026-12-29 `v=20261229d`에서 크로스 섬 `sum-island.html`·로직 그리드 `logic-grid.html`·지뢰찾기 `mine-field.html`·프리셀 `free-cells.html`과 중립 ID로 다시 통일). 기억력 카드 짝 맞추기(Memory)는 한글 이름만 사용. 추가 점검 반영: `about.html` 라이선스 표기 `LICENSE(All rights reserved)`, 기억력 이어하기 `combo` 복원·자동 도우미 행 숨김(`sp-autoonly`), 백업 파일명 `cool-my-brain-backup-YYYYMMDD.json`(옛 파일명·형식 불러오기 호환), 테이블 테마 7종 통일(`manifest.json`·`privacy.html`), 오늘의 3분 한 수 제목·설명에 사천성 포함, `CREDITS_AND_RIGHTS.md` 단정 표현 완화, `privacy.html` IP 문장 보완. `test/verify.py`에 `test_20261228d_rename`(15항목)·`test_20261228d_steering`(11항목) 추가, 관련 묶음 660/660 통과(콘솔 에러 0 · 실패 요청 0 · 외부 요청 0).
 - 2026-12-29 오목 AI 착수 1.5초 지연(`v=20261229a`): `js/gomoku.js` `scheduleAi()`의 AI 응수 지연을 40ms → 1500ms(`AI_MOVE_DELAY_MS`)로 변경 — 내가 두면 1.5초 동안 ‘AI가 생각 중입니다…’ 표시·중복 착수 차단(`state.thinking`), 새 판·무르기·장면 복원·모드 전환 시 `clearTimeout(aiTimer)`로 대기 취소. `aiMs`는 실제 연산 시간만 측정하도록 타이머 콜백 시작 시점부터 계산. `test_20261229a_gomoku_delay` 추가(착수 0.7초 뒤 AI 돌 미착수(late) → 1.5초 뒤 착수·thinking 해제, thinking 중 클릭 무시, 1.5초 전 무르기·새 판으로 타이머 취소)
 - 2026-12-29 오목 AI 착수 2초 지연(`v=20261229b`): `js/gomoku.js` `AI_MOVE_DELAY_MS` 1500 → 2000ms(2초)로 조정 — 내가 두면 1.0초 시점에는 AI 돌이 아직 없고 2초 뒤 백색돌이 놓입니다. 캐시 버전 `v=20261229b` 일괄 갱신(18 HTML·`sw.js`·`tools/build_pages.py`·`test/verify.py`·`test/verify_live.py`). `test_20261229b_gomoku_delay`(착수 1.0초 시점 미착수·thinking → thinking 중 클릭 거부 → 2초 뒤 착수·연산 300ms 이내 → 대기 중 무르기·새 판·setBoard 복원 시 타이머 취소 → 백 후공 AI 선착수 2초)로 갱신, 기존 오목 테스트 대기 1900ms → 2500ms 조정
@@ -158,6 +160,8 @@ python3 projects/classic-games/test/verify.py
 - 2026-12-30 `v=20261230f` — **권리 보완**: `docs/asset-provenance.md`(자산 18묶음 제작 방식·제작일·원본 경로, 기록 없음 0 · 로직 그리드 손 입력 29 / 생성 77 / 교체 0) · `about.html` 라이선스 표(6행)와 상표 안내 · `privacy.html` 제3자 비제휴 문구 · 스도쿠 레이아웃 차별화(황금 선택 강조, 3색 큰 숫자 키패드, 한국어 힌트 안내 문구) · Coolmath Games 표현 구분 점검 · 금지어/옛 이름 grep 0건 확인.
 
 - 2026-12-31 `v=20261231a` — **출처·권리 안내 페이지 신설 · 링크 정리**: 일반 이용자용 `credits.html`(쉬운 한국어 요약 — 직접 만든 카드·패·아이콘·코드·효과음 · 실행 외부 라이브러리 0종 · 시스템 글꼴 · Mulberry32 · Web Audio API · 상표 비제휴 · 문의)을 추가하고, `about.html`의 ‘출처·권리 안내’ 링크를 같은 탭에서 열리는 `credits.html`로 변경. GitHub 상세 문서(CREDITS_AND_RIGHTS.md)는 `credits.html` 하단 ‘상세 제작·권리 기록(외부 문서)’ 새 탭 링크 하나만 남김. 사이드바 ‘안내’ 묶음에 ‘출처·권리 안내’ 추가, `sitemap.xml`·canonical·og·`sw.js` 프리캐시·`test/verify.py` 반영.
+
+- 2026-12-31 `v=20261231b` — **카드 뒷면을 100% 자체 코드 기하학 SVG '팔각 별·나침반'으로 교체**: 운영자(정준 님)가 승인한 2안(`option-2-octagram.svg`, 3,669 bytes, SHA-256 `9f259c23e7b2cf6212176276c70009fb9a82c9843df2ca2f31908950ca659e8a`)을 `assets/card-back-octagram.svg`로 배치하고, `.playing-card.back`·`.card-flip-cover`가 이 완결형 SVG(바탕 `#1c325e→#0f1d3a` · 금색 이중 테두리 `#e0bf6a` · 문양 `#f7eed6` · 도형 31개) 한 장을 배경(`--back-art`, 100%×100%)으로 쓰도록 바꿨습니다. 이전 시안 사진을 벡터화한 `assets/card-back-gwimyeonwa.svg`는 `git rm`으로 제거하고 `--gw-mask` · `--gw-frame` · `--back-plate` · `--back-halo-k` · `--back-glow` · `::before`/`::after` 마스크와 `@supports not` 가드 · `.cw-small` 모티프 확대 규칙을 정리했습니다. 나머지 테마 4종(한지 아이보리·다크 에메랄드·밤하늘·로얄 골드)은 같은 도형의 팔레트 변형 SVG(`assets/card-back-octagram-<테마>.svg`)로 유지합니다. 홈 게임판 미리보기 카드 뒷면(`_pv_back` · `_pv_octagram` · `_pv_back_pattern`)도 승인 SVG의 축소판으로 갱신(피라미드 미리보기 `pvpy-bk` 패턴 정의 보완). 캐시 버전 `v=20261231b`로 19개 HTML·`sw.js`·`sitemap.xml`·`manifest.json` 재빌드, `sw.js` 프리캐시에서 옛 SVG 제거·새 SVG 5종 추가, `CREDITS_AND_RIGHTS.md`·`credits.html`·`docs/asset-provenance.md`·`docs/rights-followup-2026-12-31.md`·`RIGHTS_REVIEW_2026-12-29.md` 갱신. **같은 배포에서 카드 무늬 색 수정**: 프리셀 빈칸 슬롯 카드의 무늬만 회색·연분홍으로 바래던 문제 — `.slot svg`가 `.slot.slot-free` 안의 카드 무늬 SVG에도 상속(opacity 0.72)되던 것을 `.slot > svg`로 한정 — 를 고치고 5개 카드 게임 × 라이트/다크 × 52장 전수를 점검.
 
 ## 배포
 

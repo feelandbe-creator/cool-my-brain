@@ -1,6 +1,6 @@
 # 자산 제작 기록 (asset provenance) — Cool My Brain
 
-기준일: 2026-12-30 · 캐시 버전 `20261231a` · 배포 `https://feelandbe-creator.github.io/cool-my-brain/` · 저장소 `feelandbe-creator/cool-my-brain`
+기준일: 2026-12-31 · 캐시 버전 `20261231b` · 배포 `https://feelandbe-creator.github.io/cool-my-brain/` · 저장소 `feelandbe-creator/cool-my-brain`
 
 이 문서는 사이트에 들어 있는 **이미지·아이콘·카드 그림·패 도안·퍼즐 도안·샘플 파일**이 어떻게 만들어졌는지(자체 SVG / 사진을 다시 그린 자체 SVG / 생성 스크립트 후 검증 / 코드로 직접 작성), 언제 만들어졌는지, 원본이 어디 있는지를 자산마다 기록합니다. 기록이 없는 자산은 `'기록 없음'`으로 적습니다 — **현재 기록 없음: 0건**.
 
@@ -35,8 +35,8 @@
 | 자산 | 위치 | 제작 방식 | 제작일 | 원본 파일 경로 |
 |---|---|---|---|---|
 | 카드 앞면 52장 무늬·핍·에이스·인물(J/Q/K) | `assets/games-common.js` (`SUIT_PATHS`, `pipArtSVG`, `courtArtSVG`, `suitSVG`) | **코드로 직접 작성한 자체 SVG** — 무늬 4종 path, 2~10 핍 배열, A 큰 무늬, J/Q/K 코트 카드를 SVG로 그림. 외부 이미지·라이브러리 없음 | 2026-12-24 ~ 12-25 | `assets/games-common.js` |
-| 카드 뒷면 귀면와 도안 | `assets/card-back-gwimyeonwa.svg` (약 100KB) | **사진을 다시 그린 자체 SVG(벡터화)** — 운영자(정준 님)가 확정한 귀면와 계열 네모 기와 시안 사진을 순수 SVG `<path>`로 옮겨 그림. CSS 마스크(`--gw-mask`)로 사용 | 2026-12-30 (`v=20261230c`) | `assets/card-back-gwimyeonwa.svg` ← 운영자 확정 시안 사진(`attachments/2026-12-30/photo-*.jpg`, 저장소 밖) |
-| 카드 뒷면 테마 5종 (기본 클래식 네이비 · 한지 아이보리 · 다크 에메랄드 · 밤하늘 · 로얄 골드) | `assets/styles.css` (`.playing-card.back`, `.card-flip-cover`) | **자체 CSS + 위 SVG 마스크** — 배경 그라데이션·금색 이중 테두리·시인성 배킹(`--back-plate`)을 CSS로 조합. 기본 테마 `classic`은 쪽빛 네이비(`#1c325e→#0f1d3a`) | 2026-12-30 (`v=20261230c`~`e`) | `assets/styles.css` · `assets/card-back-gwimyeonwa.svg` |
+| 카드 뒷면 '팔각 별·나침반' 도안(기본 클래식 네이비) | `assets/card-back-octagram.svg` (3,669 bytes, SHA-256 `9f259c23e7b2cf6212176276c70009fb9a82c9843df2ca2f31908950ca659e8a`) | **코드로 직접 작성한 자체 기하학 SVG** — 운영자(정준 님)가 승인한 2안 `option-2-octagram.svg`를 그대로 배치. 바탕 그라데이션·금색 이중 테두리·팔각 별·나침반 문양·네 모서리 다이아몬드를 한 파일에 담은 완결형 SVG(viewBox 0 0 100 140), 도형 31개(rect 6 · circle 3 · line 16 · polygon 6). 외부 이미지·AI 생성 이미지·이전 시안 좌표 0 | 2026-12-31 (`v=20261231b`) | `assets/card-back-octagram.svg` ← 작업 폴더 `work/card-back-original/option-2-octagram.svg`(저장소 밖 시안 폴더, 바이트 동일 · SHA-256 일치) · 생성 스크립트 `work/card-back-original/make_cards.py` |
+| 카드 뒷면 테마 5종 (기본 클래식 네이비 · 한지 아이보리 · 다크 에메랄드 · 밤하늘 · 로얄 골드) | `assets/styles.css` (`.playing-card.back`, `.card-flip-cover` · `--back-art`) · 변형 SVG 4종 `assets/card-back-octagram-hanji.svg`(4,323 B) · `-emerald.svg`(3,699 B) · `-nightsky.svg`(3,935 B) · `-gold.svg`(3,687 B) | **자체 CSS + 위 완결형 SVG의 팔레트 변형** — 기본 `classic`은 승인 SVG(`assets/card-back-octagram.svg`) 그대로, 나머지 4종은 같은 도형(좌표·도형 수 동일)의 색·테두리·문양 대비만 바꾼 변형 SVG를 배경 한 장으로 사용. 한지 아이보리=종이 결 가로줄 · 밤하늘=별가루 점 3개를 변형 SVG 안에 포함 | 2026-12-31 (`v=20261231b`) | `assets/styles.css` · `assets/card-back-octagram.svg` (변형은 `work/card-back-original` 계열 도형을 그대로 사용) |
 
 ## 3. 마작 패 · 사천성 패 도안
 
@@ -89,9 +89,9 @@
 
 | 자산 | 저장소 밖 원본 | 원본에서 확인한 사실 | 원본 권리 확인 상태 |
 |---|---|---|---|
-| 카드 뒷면 귀면와 도안 `assets/card-back-gwimyeonwa.svg` | 시안 이미지 JPEG 1328×1872, 1,028,290 bytes, SHA-256 `5b7905168e15ed55…`(같은 내용의 파일 두 경로 확인), EXIF 없음 | 2026-12-30 사용자 첨부. 벡터화 스크립트 출력 해시가 배포 SVG와 일치(윤곽 92개·점 3,991개, 102,772 bytes, SHA-256 `ac0d75a3c30ccde2…`) | **미확인** — 시안의 제작 주체와 이용 허락 범위 기록 없음 |
+| ~~카드 뒷면 귀면와 도안 `assets/card-back-gwimyeonwa.svg`~~ (2026-12-31 `v=20261231b` 제거) | 시안 이미지 JPEG 1328×1872, 1,028,290 bytes, SHA-256 `5b7905168e15ed55…`(같은 내용의 파일 두 경로 확인), EXIF 없음 | 2026-12-30 사용자 첨부. 벡터화 스크립트 출력 해시가 배포 SVG와 일치(윤곽 92개·점 3,991개, 102,772 bytes, SHA-256 `ac0d75a3c30ccde2…`). **2026-12-31 `v=20261231b`에 `assets/card-back-gwimyeonwa.svg`를 저장소·활성 CSS에서 제거**하고, 카드 뒷면은 100% 자체 코드 기하학 SVG `assets/card-back-octagram.svg`(도형 31개, SHA-256 `9f259c23…`)로 교체 | 미확인(제거 전 기록) — 시안의 제작 주체와 이용 허락 범위 기록 없음. 현재 저장소·사이트에 이 시안·벡터화 파일은 포함되지 않음 |
 | 아이콘 `assets/favicon.svg` 및 파생 PNG·`tools/icon-source-1024.png` | 아이폰 홈 화면 스크린샷 JPEG 946×2048, 371,529 bytes, SHA-256 `654204aaa3f07da4…`, EXIF는 가로·세로 픽셀 크기만 | 2026-12-30 사용자 지시와 함께 첨부. 화면 속 아이콘은 2026-12-25 자체 제작 아이콘(v=20261225e)과 같은 구성. 스크린샷 자체와 화면의 다른 앱 아이콘은 저장소 자산에 쓰지 않음 | 아이콘 도안은 자체 제작 아이콘과 같은 구성으로 확인(스크린샷은 참고용, 저장소 미포함) |
 | 코드·퍼즐·게임 도안 | 비공개 백업의 이전 저장소 이력 110 커밋(2026-12-21~12-29) | 첫 게임 커밋 2026-12-21, 자체 SVG 아이콘 2026-12-24, 아이보리 타일·스페이드 아이콘 2026-12-25 등 제작 이력 존재 | 현 공개 저장소 첫 커밋(ca1afbf, 2026-12-29)만으로는 과거 창작 시점을 증명하지 않음. 과거 이력은 비공개 백업에 있음 |
 
 - 원본 파일 전체 표(경로·해시·촬영·생성 주체·날짜와 근거·사용 서비스 약관·타인 자료 여부·허락 범위·현재 배포 파생물·확인자·상태)는 작업 공간의 비공개 증빙 파일에 보관하며 저장소에 넣지 않습니다.
-- 남은 확인 요청: 카드 뒷면 시안 이미지의 제작 주체·이용 허락. 확인되지 않으면 그 시안을 벡터화한 자산의 사용을 다시 평가해야 합니다.
+- 카드 뒷면은 2026-12-31 `v=20261231b`에 100% 자체 코드 기하학 SVG '팔각 별·나침반'(`assets/card-back-octagram.svg`, 도형 31개)으로 교체했고, 위 시안 이미지를 벡터화한 `assets/card-back-gwimyeonwa.svg`는 저장소·사이트에서 제거했습니다. 이 기록은 자산 교체 사실이며, 권리 문제가 모두 해소되었거나 법적으로 안전하다는 판단이 아닙니다.

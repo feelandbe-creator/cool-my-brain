@@ -15,7 +15,7 @@ BRAND = "Cool My Brain"
 SLOGAN = "뇌를 위한 건강한 휴식"
 HOME_H1 = "뇌가 좋아하는 똑똑한 쉼표"
 SITE = "https://feelandbe-creator.github.io/cool-my-brain/"
-VERSION = "20261231a"
+VERSION = "20261231b"
 MAIL = "j2doc@naver.com"
 MAIL_SUBJECT = quote(BRAND + " 문의")
 OG_IMAGE = SITE + "assets/og-cover.png"
@@ -2239,26 +2239,45 @@ PV_RED = {"H", "D"}
 
 
 def _pv_back_pattern(pid):
-    # 20261230e · 카드 뒷면 — 쪽빛 네이비 기본 배경(자체 도안 · CSS `.playing-card.back`과 같은 결). 크림빛 귀면와·금색 이중 테두리는 _pv_back 이 그립니다.
+    # 20261231b · 카드 뒷면 — 승인된 2안 완결형 SVG '팔각 별·나침반'(assets/card-back-octagram.svg)의 쪽빛 네이비 바탕(#1c325e→#0f1d3a)을 미리보기용 결로 옮깁니다.
     return ('<pattern id="%s-bk" width="6" height="6" patternUnits="userSpaceOnUse">'
             '<rect width="6" height="6" fill="#1c325e"/>'
             '<path d="M0 5.4H6" stroke="#15284e" stroke-width="0.7" opacity="0.8"/>'
             '</pattern>') % pid
 
 
-def _pv_gw(cx, cy, mw):
-    """미니 귀면와(아치형 네모 기와 + 눈썹·눈·코·송곳니) — 카드 뒷면 미리보기용 축소 도안 (자체 작성 SVG)."""
-    sc = mw / 100.0
-    return ('<g transform="translate(%.2f %.2f) scale(%.4f)" fill="none" stroke="#f7eed6" stroke-linecap="round" stroke-linejoin="round">'
-            '<path d="M-50,-13 C-50,-27 -46,-35 -38,-39 C-26,-44 -12,-44 0,-44.5 C12,-44 26,-44 38,-39 C46,-35 50,-27 50,-13 L50,30 C50,39 44,43.5 35,43.5 L-35,43.5 C-44,43.5 -50,39 -50,30 Z" stroke-width="3.6"/>'
-            '<path d="M-25,-11 C-20,-19 -10,-20 -4,-13 M25,-11 C20,-19 10,-20 4,-13" stroke-width="3"/>'
-            '<circle cx="-14" cy="0" r="6.6" stroke-width="3"/><circle cx="-14" cy="0" r="1.9" fill="#f7eed6" stroke="none"/>'
-            '<circle cx="14" cy="0" r="6.6" stroke-width="3"/><circle cx="14" cy="0" r="1.9" fill="#f7eed6" stroke="none"/>'
-            '<path d="M0,-24 L0,-6 M-9,3 C-11,7 -8,10 -4,8 M9,3 C11,7 8,10 4,8" stroke-width="2.6"/>'
-            '<path d="M-18,13 C-11,9 -5,8 0,8 C5,8 11,9 18,13" stroke-width="3"/>'
-            '<path d="M-19,12 C-21,18 -20,24 -16,29 C-13,24 -11,18 -11,12 Z M19,12 C21,18 20,24 16,29 C13,24 11,18 11,12 Z" fill="#f7eed6" stroke="none"/>'
-            '<path d="M-13,27 C-8,33 8,33 13,27" stroke-width="2.8"/>'
-            '</g>') % (cx, cy, sc)
+# 20261231b · 미니 '팔각 별·나침반'(2안) 도형 — 승인된 option-2-octagram.svg(viewBox 0 0 100 140)의 도형 좌표를 그대로 옮겼습니다.
+_PV_OCT_TICKS = [  # 나침반 눈금 16방향 (x1, y1, x2, y2, 굵기)
+    (50, 31.6, 50, 27, 1.9), (64.7, 34.52, 65.69, 32.12, 1.4), (77.15, 42.85, 78.99, 41.01, 1.4),
+    (85.48, 55.3, 87.88, 54.31, 1.4), (88.4, 70, 93, 70, 1.9), (85.48, 84.7, 87.88, 85.69, 1.4),
+    (77.15, 97.15, 78.99, 98.99, 1.4), (64.7, 105.48, 65.69, 107.88, 1.4), (50, 108.4, 50, 113, 1.9),
+    (35.3, 105.48, 34.31, 107.88, 1.4), (22.85, 97.15, 21.01, 98.99, 1.4), (14.52, 84.7, 12.12, 85.69, 1.4),
+    (11.6, 70, 7, 70, 1.9), (14.52, 55.3, 12.12, 54.31, 1.4), (22.85, 42.85, 21.01, 41.01, 1.4),
+    (35.3, 34.52, 34.31, 32.12, 1.4),
+]
+_PV_OCT_STAR = ("50,44.6 54.09,60.11 67.96,52.04 59.89,65.91 75.4,70 59.89,74.09 67.96,87.96 54.09,79.89 "
+                "50,95.4 45.91,79.89 32.04,87.96 40.11,74.09 24.6,70 40.11,65.91 32.04,52.04 45.91,60.11")
+
+
+def _pv_octagram(cx, cy, cw):
+    """미니 '팔각 별·나침반'(2안) — 승인된 SVG 의 도형(눈금·동심원·8각 별·겹친 사각형·메달리온·모서리 다이아몬드)을 카드 폭 cw 에 맞춰 그립니다."""
+    k = cw / 100.0
+    o = ['<g transform="translate(%.2f %.2f) scale(%.4f)">' % (cx - 50 * k, cy - 70 * k, k)]
+    o.append('<g stroke="#e0bf6a" stroke-linecap="round">' + "".join(
+        '<line x1="%s" y1="%s" x2="%s" y2="%s" stroke-width="%s"/>' % t for t in _PV_OCT_TICKS) + '</g>')
+    o.append('<circle cx="50" cy="70" r="36.5" fill="none" stroke="#e0bf6a" stroke-width="2.4"/>')
+    o.append('<circle cx="50" cy="70" r="32.6" fill="none" stroke="#f7eed6" stroke-width="1.5" opacity="0.85"/>')
+    o.append('<polygon points="%s" fill="#f7eed6" fill-opacity="0.09" stroke="#f7eed6" stroke-width="2.5" stroke-linejoin="miter" stroke-miterlimit="7"/>' % _PV_OCT_STAR)
+    o.append('<rect x="38.8" y="58.8" width="22.4" height="22.4" fill="none" stroke="#e0bf6a" stroke-width="2.2"/>')
+    o.append('<rect x="38.8" y="58.8" width="22.4" height="22.4" fill="none" stroke="#e0bf6a" stroke-width="2.2" transform="rotate(45 50 70)"/>')
+    o.append('<circle cx="50" cy="70" r="7.2" fill="#142a52" stroke="#e0bf6a" stroke-width="2.0"/>')
+    o.append('<polygon points="50,65 53.7,70 50,75 46.3,70" fill="#e0bf6a"/>')
+    o.append('<g fill="#e0bf6a"><polygon points="16.8,11.3 20.7,17 16.8,22.7 12.9,17"/>'
+             '<polygon points="83.2,11.3 87.1,17 83.2,22.7 79.3,17"/>'
+             '<polygon points="16.8,117.3 20.7,123 16.8,128.7 12.9,123"/>'
+             '<polygon points="83.2,117.3 87.1,123 83.2,128.7 79.3,123"/></g>')
+    o.append('</g>')
+    return "".join(o)
 
 
 def _pv_shell(pid, extra_defs=""):
@@ -2303,8 +2322,9 @@ def _pv_card(x, y, w, h, rank, suit, lift=True):
 
 
 def _pv_back(x, y, w, h, pid, lift=True):
-    """뒷면 카드: 쪽빛 네이비 + 금색 이중 테두리 + 가운데 크림빛 미니 귀면와 (자체 도안 · 정준 님 선택 시안 3번 벡터화)."""
+    """뒷면 카드: 승인된 2안 완결형 SVG '팔각 별·나침반'(assets/card-back-octagram.svg)을 카드 크기로 축소한 미리보기."""
     r = round(w * 0.115, 2)
+    k = w / 100.0
     cx, cy = x + w / 2, y + h / 2
     o = []
     if lift:
@@ -2312,12 +2332,12 @@ def _pv_back(x, y, w, h, pid, lift=True):
                  % (x + 0.8, y + 1.2, w, h, r))
     o.append('<rect x="%.2f" y="%.2f" width="%.2f" height="%.2f" rx="%.2f" fill="url(#%s-bk)" stroke="#0a1226" stroke-width="%.2f"/>'
              % (x, y, w, h, r, pid, max(0.5, w * 0.028)))
-    ins1, ins2 = max(1.0, w * 0.060), max(1.9, w * 0.115)
+    # 금색 이중 테두리 — option-2-octagram.svg 의 바깥(3.0·rx 6.4·1.9) / 안쪽(5.8·rx 4.2·1.15) 프레임 좌표를 그대로 축소
     o.append('<rect x="%.2f" y="%.2f" width="%.2f" height="%.2f" rx="%.2f" fill="none" stroke="#e0bf6a" stroke-width="%.2f"/>'
-             % (x + ins1, y + ins1, w - 2 * ins1, h - 2 * ins1, max(1.0, r * 0.72), max(0.5, w * 0.030)))
+             % (x + 3.0 * k, y + 3.0 * k, 94.0 * k, 134.0 * k, 6.4 * k, max(0.5, 1.9 * k)))
     o.append('<rect x="%.2f" y="%.2f" width="%.2f" height="%.2f" rx="%.2f" fill="none" stroke="#e0bf6a" stroke-width="%.2f"/>'
-             % (x + ins2, y + ins2, w - 2 * ins2, h - 2 * ins2, max(0.8, r * 0.52), max(0.35, w * 0.018)))
-    o.append(_pv_gw(cx, cy, w * 0.58))
+             % (x + 5.8 * k, y + 5.8 * k, 88.4 * k, 128.4 * k, 4.2 * k, max(0.35, 1.15 * k)))
+    o.append(_pv_octagram(cx, cy, w))
     return "".join(o)
 
 
@@ -2818,7 +2838,7 @@ def _pv_sum_island():
 
 def _pv_pyramid():
     pid = "pvpy"
-    p = [_pv_shell(pid)]
+    p = [_pv_shell(pid, _pv_back_pattern(pid))]
     cw, ch = 21.5, 29.0
     xs, ys = cw * 0.74, 14.8
     rows = [
@@ -3275,7 +3295,7 @@ def build_credits():
             <h2>직접 만든 것</h2>
             <ul>
               <li><b>트럼프 카드 앞면</b> — ♠♥♦♣ 네 무늬 52장과 J·Q·K 인물 그림까지, 모두 코드로 그린 도형(벡터) 그림입니다. 카드 그림을 담은 이미지 파일은 쓰지 않습니다.</li>
-              <li><b>카드 뒷면 ‘귀면와’</b> — 경주 안압지에서 나온 옛 기와의 귀면 무늬에서 착안해, 운영자가 고른 시안을 도형으로 옮겨 직접 그린 그림입니다. 카드 뒷면 테마 5종은 모두 이 그림을 바탕으로 색과 테두리만 바꿔 씁니다.</li>
+              <li><b>카드 뒷면 ‘팔각 별·나침반’</b> — 여덟 갈래 별과 나침반 눈금, 동심원 두 겹과 겹친 사각형을 도형으로 조합해 직접 그린 그림입니다. 카드 뒷면 테마 5종은 모두 이 도형을 바탕으로 색과 테두리만 바꿔 씁니다.</li>
               <li><b>마작 솔리테어 패와 사천성 패</b> — 만수·통수·삭수·바람·삼원·화패·계절까지 마작 패 42종과 사천성 패 36종을, 전통 문양을 단순한 도형으로 새로 그렸습니다.</li>
               <li><b>아이콘과 로고</b> — 홈 화면 아이콘(딥그린 둥근 사각 위의 아이보리 타일·초록 스페이드·금빛 별), 게임별 아이콘, 홈의 작은 게임판 미리보기 그림, 대표 이미지까지 모두 직접 그렸습니다.</li>
               <li><b>게임 코드와 문제</b> — 12종 게임의 규칙 판정, 힌트, 오목 AI, 카드 섞기를 직접 짰습니다. 스도쿠 문제, 크로스 섬 퍼즐, 로직 그리드 그림 도안, 지뢰찾기의 ‘추측 없는 판’, 카드 게임 판은 사이트 안의 자체 생성기로 만들고, 답이 하나뿐인지·논리만으로 풀리는지 미리 검증한 것만 냅니다.</li>
@@ -3664,7 +3684,10 @@ def build_sw():
     ]
     precache += [f"{f}?v={VERSION}" for f in versioned]
     # manifest.json 아이콘·CSS 배경 마스크·OG 이미지처럼 버전 없이 요청되는 자산
-    precache += ["assets/icon-192.png", "assets/icon-512.png", "assets/og-cover.png", "assets/card-back-gwimyeonwa.svg",
+    precache += ["assets/icon-192.png", "assets/icon-512.png", "assets/og-cover.png",
+                 "assets/card-back-octagram.svg", "assets/card-back-octagram-hanji.svg",
+                 "assets/card-back-octagram-emerald.svg", "assets/card-back-octagram-nightsky.svg",
+                 "assets/card-back-octagram-gold.svg",
                  "assets/favicon.svg"]
     files = ",\n".join(f"  '{f}'" for f in precache)
     return f"""// =========================================================================

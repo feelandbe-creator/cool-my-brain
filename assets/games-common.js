@@ -1283,7 +1283,7 @@
     document.documentElement.dataset.cardback = v;
   }
   function applyCardBack() { document.documentElement.dataset.cardback = cardBack(); }
-  // 20261230d · 카드 폭(--cw)이 작은 카드(72px 이하)에서는 카드 뒷면 귀면와 모티프를 카드 폭의 81%로 키웁니다(CSS `.cw-small`).
+  // 20261231b · 카드 뒷면이 완결형 SVG 한 장(카드 전체를 100%×100%로 채우는 배경)으로 바뀌어 작은 카드 확대 규칙은 없어졌습니다. `.cw-small` 표시는 호환용으로만 남겨 둡니다.
   var SMALL_CARD_CW = 72;
   function setCardWidth(el, cw) {
     if (!el) return;
