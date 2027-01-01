@@ -1,6 +1,6 @@
 # GamesOnDevice — 출처 · 라이선스 · 권리 정리 (CREDITS_AND_RIGHTS)
 
-기준일: 2027-01-01 · 대상: `projects/classic-games/` (배포: `https://feelandbe-creator.github.io/cool-my-brain/` · 저장소 `https://github.com/feelandbe-creator/cool-my-brain`) · 캐시 버전 `20270101a`
+기준일: 2027-01-01 · 대상: `projects/classic-games/` (배포: `https://feelandbe-creator.github.io/cool-my-brain/` · 저장소 `https://github.com/feelandbe-creator/cool-my-brain`) · 캐시 버전 `20270101b`
 저장소 라이선스: 루트 `LICENSE` 파일 (사이트 콘텐츠 — 무단 복제·재배포 금지 · 게임 규칙·아이디어와 구체적 표현(코드·그래픽·문구)은 구분되며 권리 범위 및 공개 알고리즘은 아래 추가 검토 참고)
 브랜드 · 슬로건: **GamesOnDevice** · **설치와 가입 없이, 뇌를 위한 건강한 휴식** (2027-01-01 이전 이름 `Cool My Brain`(2026-12-28~) · `Hey, My Brain!`(2026-12-24~28) · `잠든 뇌를 깨우다.`(2026-12-24~28)에서 교체. 주소는 아직 GitHub Pages URL 그대로 사용)
 운영 원칙: **사이트의 코드·그래픽·효과음을 관리**하고, 외부 CDN·폰트·이미지·라이브러리를 불러오지 않습니다. 사이트는 자체 작성한 코드와 그림(SVG·CSS·생성 PNG)을 사용합니다.

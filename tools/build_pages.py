@@ -16,7 +16,7 @@ LABEL = "ON-DEVICE GAMES"
 SLOGAN = "설치와 가입 없이, 뇌를 위한 건강한 휴식"
 HOME_H1 = "뇌가 좋아하는 똑똑한 쉼표"
 SITE = "https://feelandbe-creator.github.io/cool-my-brain/"
-VERSION = "20270101a"
+VERSION = "20270101b"
 MAIL = "j2doc@naver.com"
 MAIL_SUBJECT = quote(BRAND + " 문의")
 OG_IMAGE = SITE + "assets/og-cover.png"
@@ -3332,7 +3332,7 @@ def build_home():
       </div>
     </section>
   </main>"""
-    return page_html("home", f"{BRAND} — {SLOGAN} · 무료 카드·두뇌 게임 12종", DESC_SITE, main, ld)
+    return page_html("home", f"{BRAND} — 설치 없는 무료 게임 12종", DESC_SITE, main, ld)
 
 
 
