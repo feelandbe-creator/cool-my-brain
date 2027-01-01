@@ -1,5 +1,5 @@
 // =========================================================================
-// Cool My Brain — 게임 공통 유틸리티 (자체 구현 · 외부 라이브러리 없음)
+// GamesOnDevice — 게임 공통 유틸리티 (자체 구현 · 외부 라이브러리 없음)
 //  · 트럼프 카드 모델 · SVG 수트 심볼 · 자체 미니멀 코트 엠블럼
 //  · 시드 난수/셔플 · localStorage 기록(승수·연승·최고 기록·최근 기록·데일리 완료)
 //  · 토스트 · 결과 오버레이 · 시간 표기 · 점수 계산
@@ -1039,7 +1039,7 @@
     if (!el) return;
     el.textContent = msg;
     // 20261230f · 작게 줄인 토스트 — 자동 소멸을 짧게(약 1.5~2.4초) 합니다.
-    // 20261231f · opts.lift 토스트(이어하기·장면/공유 판 불러오기 등)는 게임판·엄지 조작 바와 1px도 겹치지 않도록
+    // 20270101a · opts.lift 토스트(이어하기·장면/공유 판 불러오기 등)는 게임판·엄지 조작 바와 1px도 겹치지 않도록
     //   화면 맨 위 ‘슬림 바’(#toast.toast-top)로 옮기고 더 짧게(약 1.2~1.6초) 보여 줍니다.
     var lift = !!(opts && opts.lift);
     var dur = lift ? Math.max(1200, Math.min(1600, 850 + String(msg || '').length * 16))
@@ -2984,7 +2984,7 @@
   }
 
   // =========================================================================
-  // Cool My Brain 1단계 — 4색 카드 · 모바일 엄지 조작 바 · 오터치 방지(RESTART 확인)
+  // GamesOnDevice 1단계 — 4색 카드 · 모바일 엄지 조작 바 · 오터치 방지(RESTART 확인)
   //   · 로그인 없는 기록 백업 코드 · 오늘의 도전 결과 공유 · 지난 도전 달력
   //   모두 브라우저 안에서만 동작합니다(서버 전송 0건).
   // =========================================================================
@@ -3498,7 +3498,7 @@
     try { window.dispatchEvent(new CustomEvent('md:gallery-changed', { detail: { key: key, entry: m[key] } })); } catch (e) { /* noop */ }
     return m[key];
   }
-  // 20261231f · 이어하기 판(진행 중 자동 저장 md:<게임>:save)을 백업 파일(.json)에 함께 담습니다. 게임의 저장 형식은 그대로입니다.
+  // 20270101a · 이어하기 판(진행 중 자동 저장 md:<게임>:save)을 백업 파일(.json)에 함께 담습니다. 게임의 저장 형식은 그대로입니다.
   function collectSaves() {
     var out = {};
     GAME_IDS.forEach(function (g) {
@@ -3547,7 +3547,7 @@
       v: 1, t: dateKey(), s: sanitizeStats(getStats()), c: cfg, k: sanitizeStreak(getStreakData()), b: sanitizeBadges(getBadgeMap()),
       // 20261225h · 플레이 점수·티어 · 해금 테마/카드 뒷면 · 로직 그리드 그림 도감
       x: getBrain().xp, u: { themes: u.themes.slice(), backs: u.backs.slice() }, g: sanitizeGallery(getGalleryMap()),
-      // 20261231f · 이어하기 판(진행 중 자동 저장) — 백업 파일(.json)에 담깁니다
+      // 20270101a · 이어하기 판(진행 중 자동 저장) — 백업 파일(.json)에 담깁니다
       sv: collectSaves()
     };
   }
@@ -3568,7 +3568,7 @@
     };
   }
   function buildBackupCode() {
-    // 20261231f · 백업 코드는 짧게 유지하도록 이어하기 판(sv)은 빼고 기록·설정만 담습니다(이어하기 판은 백업 파일 .json에만).
+    // 20270101a · 백업 코드는 짧게 유지하도록 이어하기 판(sv)은 빼고 기록·설정만 담습니다(이어하기 판은 백업 파일 .json에만).
     var snap = collectBackup();
     delete snap.sv;
     var payload = b64urlEncode(JSON.stringify(snap));
@@ -3821,7 +3821,7 @@
       BACKUP_SETTING_KEYS.forEach(function (k) {
         if (Object.prototype.hasOwnProperty.call(snap.c, k)) writeRawSetting(k, snap.c[k]);
       });
-      // 20261231f · 이어하기 판(자동 저장)도 함께 복원 — 합치기는 빈 자리만, 덮어쓰기는 백업과 똑같이
+      // 20270101a · 이어하기 판(자동 저장)도 함께 복원 — 합치기는 빈 자리만, 덮어쓰기는 백업과 똑같이
       var restoredSaves = applyBackupSaves(snap.sv, mode);
       try {
         applyBigFont();
@@ -3907,7 +3907,7 @@
   function dailyTag(dk) {
     return (dk && dk !== dateKey()) ? (dateLabel(dk) + ' 도전') : '오늘의 도전';
   }
-  // 20261231f · 오늘의 도전 판과 과거 이어하기 판을 분명히 구분합니다.
+  // 20270101a · 오늘의 도전 판과 과거 이어하기 판을 분명히 구분합니다.
   //  · 오늘 날짜 dailyKey → { kind:'today' } · 과거 날짜 dailyKey → { kind:'past' } (버튼은 비활성 · ‘이전 판 복원’ 배지)
   //  · 상태 줄(.status-line) 맨 앞에 #dailyBadge 배지를 두고, 도전 버튼(#btn-daily)의 aria-pressed·data-daily-state 를 함께 맞춥니다.
   function dailyBoardInfo(opts) {
@@ -3972,12 +3972,12 @@
     base = base.replace(/[^/]*$/, '');
     return base + file + '?daily=' + encodeURIComponent(dk || dateKey());
   }
-  // 예: Cool My Brain 오늘의 도전 #341885 · 프리셀 클리어!\n⏱ 02:14 · 이동 84\nhttps://…/free-cells.html?daily=2026-12-23
+  // 예: GamesOnDevice 오늘의 도전 #341885 · 프리셀 클리어!\n⏱ 02:14 · 이동 84\nhttps://…/free-cells.html?daily=2026-12-23
   function dailyShareText(o) {
     o = o || {};
     var dk = o.dateKey || dateKey();
     var name = o.gameName || (GAME_NAMES[o.game] || '');
-    var head = 'Cool My Brain ' + dailyTag(dk) + (o.seed ? ' #' + o.seed : '') + ' · ' + name + ' 클리어!';
+    var head = 'GamesOnDevice ' + dailyTag(dk) + (o.seed ? ' #' + o.seed : '') + ' · ' + name + ' 클리어!';
     var parts = [];
     if (o.time != null) parts.push('⏱ ' + fmtTime(o.time));
     if (o.moves != null) parts.push((o.movesLabel || '이동') + ' ' + o.moves);
@@ -3991,7 +3991,7 @@
     }
     if (isMobileLike() && typeof navigator.share === 'function') {
       try {
-        navigator.share({ title: 'Cool My Brain 오늘의 도전 결과', text: text }).catch(function (err) {
+        navigator.share({ title: 'GamesOnDevice 오늘의 도전 결과', text: text }).catch(function (err) {
           if (err && err.name === 'AbortError') return;
           copyText(text).then(done);
         });
@@ -4233,7 +4233,7 @@
   function shareTextFor(o) {
     o = o || {};
     var name = o.gameName || GAME_NAMES[o.game] || '';
-    var head = 'Cool My Brain ' + name + (o.seed != null && o.seed !== '' ? ' #' + o.seed : '') + (o.modeLabel ? ' · ' + o.modeLabel : '') + ' — 같은 판에 도전해 보세요!';
+    var head = 'GamesOnDevice ' + name + (o.seed != null && o.seed !== '' ? ' #' + o.seed : '') + (o.modeLabel ? ' · ' + o.modeLabel : '') + ' — 같은 판에 도전해 보세요!';
     var url = o.url || buildGameUrl(o.game, o);
     return head + '\n' + url;
   }
@@ -4254,7 +4254,7 @@
     // 오늘의 도전은 판 번호 자리에 이미 '오늘의 도전'/'N월 N일 도전'이 들어가므로 모드 이름을 겹쳐 쓰지 않습니다.
     var ml = (o.modeLabel && o.modeLabel !== numTxt && !(o.daily && /도전$/.test(o.modeLabel))) ? ' · ' + o.modeLabel : '';
     var url = o.url || buildGameUrl(o.game, o);
-    return 'Cool My Brain ' + name + (numTxt ? ' ' + numTxt : '') + ml + ' — 같은 판에 도전해 보세요!\n' + url;
+    return 'GamesOnDevice ' + name + (numTxt ? ' ' + numTxt : '') + ml + ' — 같은 판에 도전해 보세요!\n' + url;
   }
   function webShareAvailable() {
     try { return typeof navigator !== 'undefined' && typeof navigator.share === 'function'; } catch (e) { return false; }
@@ -4263,7 +4263,7 @@
     return new Promise(function (resolve) {
       if (webShareAvailable()) {
         try {
-          var p = navigator.share({ title: (o && o.title) || 'Cool My Brain', text: text });
+          var p = navigator.share({ title: (o && o.title) || 'GamesOnDevice', text: text });
           if (p && p.then) {
             p.then(function () { resolve('shared'); }).catch(function (err) {
               if (err && err.name === 'AbortError') { resolve('cancelled'); return; }
@@ -4279,7 +4279,7 @@
   function shareToKakao(o, opts) {
     o = o || {};
     var text = opts && opts.text ? opts.text : seedShareText(o);
-    return shareWithApp(text, { title: 'Cool My Brain' }).then(function (how) {
+    return shareWithApp(text, { title: 'GamesOnDevice' }).then(function (how) {
       if (how === 'shared') toast('공유 창에서 카카오톡을 골라 보내 보세요.');
       else if (how === 'copied') toast('클립보드에 복사했어요 — 카카오톡 대화방에 붙여넣어 보내세요.');
       else if (how === 'failed') toast('공유하지 못했어요.\n' + text);

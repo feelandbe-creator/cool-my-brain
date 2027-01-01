@@ -1,5 +1,5 @@
 // =========================================================================
-// Cool My Brain — 사천성
+// GamesOnDevice — 사천성
 //  · 전통 마작패 144장(36종 무리 × 4장)을 18×8(가로) 또는 9×16(세로 · 모바일) 격자에 배치
 //  · 같은 패 두 장을 2번 이하로 꺾이는 경로(직선 / 1번 꺾임 / 2번 꺾임)로 이으면 제거
 //    (외곽 1칸 여백 포함 — 보드 테두리 밖으로도 연결 가능)
@@ -1524,7 +1524,7 @@
   if (!didInit) {
     var savedGame = MD.get(SAVE_KEY, null);
     if (savedGame && restoreFromObject(savedGame)) {
-      state._restored = true; // 20261231f · 자동 저장에서 이어 연 판(이전 판 복원 배지)
+      state._restored = true; // 20270101a · 자동 저장에서 이어 연 판(이전 판 복원 배지)
       stats();
       var snote = progressInfo() ? progressInfo().note : '';
       setMsg('이어서 하기 — 자동 저장해 둔 판을 불러왔습니다' + (snote ? ' (' + snote + ')' : '') + '.');

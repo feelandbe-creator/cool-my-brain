@@ -1,6 +1,6 @@
-# 자산 제작 기록 (asset provenance) — Cool My Brain
+# 자산 제작 기록 (asset provenance) — GamesOnDevice
 
-기준일: 2026-12-31 · 캐시 버전 `20261231c` · 배포 `https://feelandbe-creator.github.io/cool-my-brain/` · 저장소 `feelandbe-creator/cool-my-brain`
+기준일: 2027-01-01 · 캐시 버전 `20270101a` · 배포 `https://feelandbe-creator.github.io/cool-my-brain/` · 저장소 `feelandbe-creator/cool-my-brain`
 
 이 문서는 사이트에 들어 있는 **이미지·아이콘·카드 그림·패 도안·퍼즐 도안·샘플 파일**이 어떻게 만들어졌는지(자체 SVG / 사진을 다시 그린 자체 SVG / 생성 스크립트 후 검증 / 코드로 직접 작성), 언제 만들어졌는지, 원본이 어디 있는지를 자산마다 기록합니다. 기록이 없는 자산은 `'기록 없음'`으로 적습니다 — **현재 기록 없음: 0건**.
 
@@ -99,3 +99,6 @@
 - 2026-12-31 `v=20261231d`: 새 자산 없음 — 홈 게임 카드 12종 "미니 플레이" 모션(`tools/build_pages.py`의 `_pv_*` 빌더가 그리는 자체 SVG 도형 — 4각 별 path `_PV_STAR`, 링·선·카드 — 와 `assets/styles.css`의 자체 CSS 키프레임 `pv*`만 사용). 외부 이미지(GIF 포함)·스프라이트·외부 스크립트·SMIL 0, 기존 자체 카드·패·아이콘 도안 그대로입니다.
 - 2026-12-31 `v=20261231e`: 새 자산 없음 — 홈 게임 카드 두 동작 모션 개편(프리셀·클론다이크·스파이더·피라미드·스도쿠·기억력 카드)과 스도쿠 다크 색 구분은 `tools/build_pages.py`의 `_pv_*` 빌더가 그리는 자체 SVG 도형(4각 별 `_PV_STAR`·링·글로우·스윕 그라데이션·clipPath)과 `assets/styles.css`의 자체 CSS 키프레임 `pv*`, `js/sudoku.js`의 클래스 추가만 사용했습니다. 외부 이미지(GIF 포함)·스프라이트·외부 스크립트·SMIL 0, 기존 자체 카드·패·아이콘 도안 그대로입니다.
 - 2026-12-31 `v=20261231f`: 새 자산 없음 — 도메인 이전 전 수정(1·2·3·5·6). 백업 파일(.json)에 이어하기 판 포함(새 파일 없음 · 기존 localStorage `md:<게임>:save` 값 그대로), 복원 토스트 상단 슬림 바(CSS `#toast.toast-top`), 도구줄 고정(CSS sticky + `::before`), 이전 판 복원 배지(자체 CSS 배지), 스파이더 초기 배분은 기존 자체 카드·CSS 전환만 사용. 외부 이미지·스크립트·폰트·라이브러리 0. 아이콘(4번)은 변경하지 않음.
+
+- 2027-01-01 `v=20270101a`: 브랜드 전환(`Cool My Brain` → `GamesOnDevice`, 슬로건 `설치와 가입 없이, 뇌를 위한 건강한 휴식`)과 함께 **로고 1안(딥그린 클래식 계승 — 금빛 4각 별 스파클 제거)** 자산을 다시 만들었습니다. `assets/favicon.svg`(128×128 SVG: 딥그린 둥근 사각 배경 `#236f4f→#16543c→#0b2e24` · 아이보리 둥근 사각 타일 `#fbf6e9/#f0e7d2/#cdb894`·`#fffdf7/#f9f2e3/#eee2c8` · 초록 스페이드 `#3f9068→#2a7753→#1e5c41→#133f2c` · 왼쪽 어깨 광택 `#a9d6bd`) · `tools/icon-source-1024.png` · `assets/icon-512.png` · `assets/icon-192.png` · `assets/apple-touch-icon.png` · `assets/og-cover.png`(문구 2줄 갱신)를 새로 생성했습니다. 2026-12-30 `v=20261230d` 도안의 금빛 스파클(`#fae9ae→#c99e52`, 경로 `M77.6 42.8 …`)과 `spark` 그라데이션은 제거했습니다. 외부 이미지·AI 이미지·타 브랜드 트레이싱은 새로 들이지 않았습니다(로고 1안은 2027-01-01 `deliverables/god-brand-proposals/logo-1.svg` 시안을 기반으로 손으로 쓴 SVG 경로만 사용).
+

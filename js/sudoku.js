@@ -1,5 +1,5 @@
 // =========================================================================
-// Cool My Brain — 스도쿠
+// GamesOnDevice — 스도쿠
 // 쉬움 / 보통 / 어려움 + 오늘의 퍼즐(결정론적 시드 · 유일해 보장)
 // 메모(연필) 모드 · 숫자 하이라이트 · 실수 체크 · Undo · 타이머 · 키보드 입력
 // =========================================================================
@@ -868,7 +868,7 @@
       var restoredSaved = false;
       if (savedGame && !savedGame.won) restoredSaved = restoreFromSave(savedGame);
       if (restoredSaved) {
-        state._restored = true; // 20261231f · 자동 저장에서 이어 연 판(이전 판 복원 배지)
+        state._restored = true; // 20270101a · 자동 저장에서 이어 연 판(이전 판 복원 배지)
         if (typeof syncButtons === 'function') syncButtons();
         MD.toast('저장해 둔 퍼즐을 이어서 엽니다.', { lift: true })
       } else {

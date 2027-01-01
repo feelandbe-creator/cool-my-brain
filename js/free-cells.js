@@ -1,5 +1,5 @@
 // =========================================================================
-// Cool My Brain — 프리셀
+// GamesOnDevice — 프리셀
 // 4개 프리셀 · 4개 파운데이션 · 8개 캐스케이드 / 클릭 · 더블클릭 · 드래그
 // 무제한 Undo · 힌트 · 마무리 자동 정리 · 판 번호(시드) · 오늘의 도전 · 승수/연승 저장
 // =========================================================================
@@ -1240,7 +1240,7 @@
   if (!didInit) {
     var savedGame = MD.get(SAVE_KEY, null);
     if (savedGame && restoreFromObject(savedGame)) {
-      state._restored = true; // 20261231f · 자동 저장에서 이어 연 판(이전 판 복원 배지)
+      state._restored = true; // 20270101a · 자동 저장에서 이어 연 판(이전 판 복원 배지)
       stats();
       var snote = progressInfo() ? progressInfo().note : '';
       setMsg('이어서 하기 — 자동 저장해 둔 판을 불러왔습니다' + (snote ? ' (' + snote + ')' : '') + '.');

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Cool My Brain — 기억력 카드 (memory.js)
+   GamesOnDevice — 기억력 카드 (memory.js)
    2026-12-26 (v=20261226b) · 자체 제작 트럼프 카드 SVG + 해금형 카드 뒷면 5종 사용
    · 4×3(12장·6쌍) 쉬움 / 4×4(16장·8쌍) 보통 / 6×4(24장·12쌍) 어려움
    · 뒤집기 3D(rotateY) · 맞추면 반짝임+콤보 · 틀리면 잠깐 보여준 뒤 다시 뒤집기(입력 잠금)
@@ -543,7 +543,7 @@
     var restoredSaved = false;
     if (savedGame && !savedGame.won) restoredSaved = restoreFromSave(savedGame);
     if (restoredSaved) {
-      state._restored = true; // 20261231f · 자동 저장에서 이어 연 판(이전 판 복원 배지)
+      state._restored = true; // 20270101a · 자동 저장에서 이어 연 판(이전 판 복원 배지)
       stats();
       MD.toast('저장해 둔 판을 이어서 엽니다.', { lift: true })
     } else {

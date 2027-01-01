@@ -1,5 +1,5 @@
 // =========================================================================
-// Cool My Brain — 로직 그리드
+// GamesOnDevice — 로직 그리드
 //  · 행·열의 숫자 단서대로 칸을 칠해 숨은 픽셀 그림을 완성하는 논리 퍼즐.
 //  · 입문 5×5(8종) · 보통 10×10(13종) · 어려움 15×15(8종) — 모두 직접 그린 도안이며
 //    컴퓨터로 ‘유일 해답 + 줄 논리만으로 완성 가능’을 확인한 그림만 냅니다.
@@ -926,7 +926,7 @@
   if (!didInit) {
     var saved = MD.get(SAVE_KEY, null);
     if (saved && restoreFromSave(saved)) {
-      state._restored = true; // 20261231f · 자동 저장에서 이어 연 판(이전 판 복원 배지)
+      state._restored = true; // 20270101a · 자동 저장에서 이어 연 판(이전 판 복원 배지)
       updateStats();
       setMsg('이어서 풀기 — 자동 저장해 둔 퍼즐을 불러왔습니다. (' + modeLabel(state) + ' · ' + MD.fmtTime(getElapsed()) + ')');
       MD.toast('저장해 둔 퍼즐을 이어서 엽니다.', { lift: true })

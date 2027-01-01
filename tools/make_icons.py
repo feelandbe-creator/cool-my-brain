@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Cool My Brain PWA 아이콘 PNG 생성 (PIL)
+"""GamesOnDevice PWA 아이콘 PNG 생성 (PIL)
 
 2026-12-30 v=20261230b 단순 스페이드 도안 적용:
 - 원본 도안 `assets/favicon.svg`(자체 SVG, 128×128 · 딥그린 둥근 사각 배경 #0e3a2f→#071f19 +

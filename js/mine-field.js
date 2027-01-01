@@ -1,5 +1,5 @@
 // =========================================================================
-// Cool My Brain — 지뢰찾기
+// GamesOnDevice — 지뢰찾기
 // 초급(9×9·10) · 중급(16×16·40) · 고급(30×16·99)
 // 첫 클릭 안전 보장 · 우클릭 깃발 · 모바일 깃발 모드 · 타이머 · 남은 지뢰
 // =========================================================================
@@ -1156,7 +1156,7 @@
   if (!didInit) {
     var savedGame = MD.get(SAVE_KEY, null);
     if (savedGame && restoreFromObject(savedGame)) {
-      state._restored = true; // 20261231f · 자동 저장에서 이어 연 판(이전 판 복원 배지)
+      state._restored = true; // 20270101a · 자동 저장에서 이어 연 판(이전 판 복원 배지)
       syncButtons();
       var snote = progressInfo() ? progressInfo().note : '';
       setMsg('이어서 하기 — 자동 저장해 둔 판을 불러왔습니다' + (snote ? ' (' + snote + ')' : '') + '.');

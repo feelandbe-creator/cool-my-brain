@@ -1,5 +1,5 @@
 // =========================================================================
-// Cool My Brain — Service Worker (PWA 오프라인 실행)
+// GamesOnDevice — Service Worker (PWA 오프라인 실행)
 // · 설치 시 HTML 19종 · CSS · JS · 아이콘 · OG 이미지를 모두 미리 캐시합니다.
 // · HTML 내비게이션: network-first → 오프라인이면 캐시로 엽니다.
 // · CSS·JS·이미지: cache-first + 백그라운드 갱신 (stale-while-revalidate)
@@ -7,7 +7,7 @@
 // =========================================================================
 'use strict';
 
-const VERSION = '20261231f';
+const VERSION = '20270101a';
 const CACHE_PREFIX = 'minddeck-static-';
 const CACHE_NAME = CACHE_PREFIX + VERSION;
 
@@ -32,29 +32,29 @@ const PRECACHE = [
   'memory.html',
   'daily-puzzle.html',
   'guides.html',
-  'manifest.json?v=20261231f',
-  'assets/styles.css?v=20261231f',
-  'assets/site.js?v=20261231f',
-  'assets/games-common.js?v=20261231f',
-  'assets/favicon.svg?v=20261231f',
-  'assets/apple-touch-icon.png?v=20261231f',
-  'js/free-cells.js?v=20261231f',
-  'js/klondike.js?v=20261231f',
-  'js/spider.js?v=20261231f',
-  'js/sudoku.js?v=20261231f',
-  'js/mine-field-pool.js?v=20261231f',
-  'js/mine-field.js?v=20261231f',
-  'js/mahjong.js?v=20261231f',
-  'js/shisensho.js?v=20261231f',
-  'js/gomoku.js?v=20261231f',
-  'js/pyramid.js?v=20261231f',
-  'js/sum-island.js?v=20261231f',
-  'js/sum-island-puzzles.js?v=20261231f',
-  'js/memory.js?v=20261231f',
-  'js/logic-grid.js?v=20261231f',
-  'js/home.js?v=20261231f',
-  'js/daily-puzzle.js?v=20261231f',
-  'js/guides.js?v=20261231f',
+  'manifest.json?v=20270101a',
+  'assets/styles.css?v=20270101a',
+  'assets/site.js?v=20270101a',
+  'assets/games-common.js?v=20270101a',
+  'assets/favicon.svg?v=20270101a',
+  'assets/apple-touch-icon.png?v=20270101a',
+  'js/free-cells.js?v=20270101a',
+  'js/klondike.js?v=20270101a',
+  'js/spider.js?v=20270101a',
+  'js/sudoku.js?v=20270101a',
+  'js/mine-field-pool.js?v=20270101a',
+  'js/mine-field.js?v=20270101a',
+  'js/mahjong.js?v=20270101a',
+  'js/shisensho.js?v=20270101a',
+  'js/gomoku.js?v=20270101a',
+  'js/pyramid.js?v=20270101a',
+  'js/sum-island.js?v=20270101a',
+  'js/sum-island-puzzles.js?v=20270101a',
+  'js/memory.js?v=20270101a',
+  'js/logic-grid.js?v=20270101a',
+  'js/home.js?v=20270101a',
+  'js/daily-puzzle.js?v=20270101a',
+  'js/guides.js?v=20270101a',
   'assets/icon-192.png',
   'assets/icon-512.png',
   'assets/og-cover.png',

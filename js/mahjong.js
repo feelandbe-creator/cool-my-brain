@@ -1,5 +1,5 @@
 // =========================================================================
-// Cool My Brain — 마작 솔리테어
+// GamesOnDevice — 마작 솔리테어
 //  · 전통 마작패 144장 (만수·통수·삭수 27종 ×4 + 바람 4종 ×4 + 삼원 3종 ×4 + 화패 4 + 계절 4)
 //  · 클래식 레이아웃 3종: 거북이 · 성 · 피라미드
 //  · 역산(제거 순서를 그대로 실행해 비우는) 방식으로 100% 풀리는 패 배치만 생성
@@ -1281,7 +1281,7 @@
   if (!didInit) {
     var savedGame = MD.get(SAVE_KEY, null);
     if (savedGame && restoreFromObject(savedGame)) {
-      state._restored = true; // 20261231f · 자동 저장에서 이어 연 판(이전 판 복원 배지)
+      state._restored = true; // 20270101a · 자동 저장에서 이어 연 판(이전 판 복원 배지)
       stats();
       var snote = progressInfo() ? progressInfo().note : '';
       setMsg('이어서 하기 — 자동 저장해 둔 판을 불러왔습니다' + (snote ? ' (' + snote + ')' : '') + '.');

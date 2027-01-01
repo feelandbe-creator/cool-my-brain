@@ -1,4 +1,4 @@
-name: Deploy Cool My Brain to GitHub Pages
+name: Deploy GamesOnDevice to GitHub Pages
 
 # 20261228c · GitHub Pages 를 '저장소 루트 그대로 배포(legacy)'에서
 #   GitHub Actions 아티팩트 배포로 바꿉니다.

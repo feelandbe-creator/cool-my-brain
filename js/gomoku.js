@@ -1,5 +1,5 @@
 // =========================================================================
-// Cool My Brain — 오목
+// GamesOnDevice — 오목
 //  · 표준 15×15 바둑판(화점 5개) · AI 대전(초급·중급·고급) · 2인 로컬 대전
 //  · 흑/백 선택(기본: 플레이어 흑 선공) · 금수 규칙 옵션(흑 3-3 · 4-4 · 장목 금지)
 //  · 100% 자체 구현 AI 엔진: 패턴 가중치 평가(5목·열린 4·막힌 4·열린 3·막힌 3·열린 2)
@@ -1221,7 +1221,7 @@
   if (!didInit) {
     var savedGame = MD.get(SAVE_KEY, null);
     if (savedGame && restoreFromObject(savedGame)) {
-      state._restored = true; // 20261231f · 자동 저장에서 이어 연 판(이전 판 복원 배지)
+      state._restored = true; // 20270101a · 자동 저장에서 이어 연 판(이전 판 복원 배지)
       stats(); // 배지·도전 버튼 상태를 복원 표시로 다시 맞춤
       var snote = progressInfo() ? progressInfo().note : '';
       setMsg('이어서 두기 — 자동 저장해 둔 대국을 불러왔습니다' + (snote ? ' (' + snote + ')' : '') + '.');

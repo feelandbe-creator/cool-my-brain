@@ -269,8 +269,8 @@ def test_index_desktop(page):
           and page.locator(".home-hero h1.home-title").count() == 1 and page.locator("#games .game-card").count() == 12
           and page.locator("#sceneArea #sceneGrid").count() == 1)
     tag = (page.locator(".home-tagline").text_content() or "").strip()
-    check(cat, "첫 문장(태그라인): ‘부담 없는 한 판, 가볍게 머리를 식히며 쉬어 가는 12종 게임.’",
-          tag == "부담 없는 한 판, 가볍게 머리를 식히며 쉬어 가는 12종 게임.", tag)
+    check(cat, "첫 문장(태그라인): ‘설치와 가입 없이, 뇌를 위한 건강한 휴식. 이 기기에서 바로 시작하는 무료 클래식 게임 12종. 기록은 내 브라우저에만 저장돼요.’",
+          tag == "설치와 가입 없이, 뇌를 위한 건강한 휴식. 이 기기에서 바로 시작하는 무료 클래식 게임 12종. 기록은 내 브라우저에만 저장돼요.", tag)
     cta = page.evaluate("""() => { const a = document.getElementById('btn-3min'); const b = document.getElementById('btn-today-daily');
         return { href: a ? a.getAttribute('href') : '', text: a ? a.textContent.trim() : '', sub: b ? b.textContent.trim() : '',
                  subVis: b ? !!(b.offsetWidth) : false, h: a ? Math.round(a.getBoundingClientRect().height) : 0,
@@ -283,7 +283,7 @@ def test_index_desktop(page):
         return { open: !m.hidden, n: chips.length, today: chips.length > 0 && chips.every(a => (a.getAttribute('href') || '').includes('daily=' + today)), sample: chips.slice(0, 2).map(a => a.getAttribute('href')) }; }""")
     check(cat, "‘오늘의 도전’ 클릭 → 12종 게임 오늘 날짜 링크 메뉴 펼침(지뢰찾기 추가 · 20261227a)", menu["open"] and menu["n"] == 12 and menu["today"], str(menu))
     page.locator("#btn-today-daily").click(); page.wait_for_timeout(100)
-    check(cat, "타이틀 표시: Cool My Brain · 뇌가 좋아하는 똑똑한 쉼표", page.locator(".home-hero h1").is_visible() and "Cool My Brain" in (page.locator(".home-hero h1").text_content() or "") and "뇌가 좋아하는 똑똑한 쉼표" in (page.locator(".home-hero h1").text_content() or ""),
+    check(cat, "타이틀 표시: GamesOnDevice · 뇌가 좋아하는 똑똑한 쉼표", page.locator(".home-hero h1").is_visible() and "GamesOnDevice" in (page.locator(".home-hero h1").text_content() or "") and "뇌가 좋아하는 똑똑한 쉼표" in (page.locator(".home-hero h1").text_content() or ""),
           (page.locator(".home-hero h1").text_content() or ""))
     first = page.evaluate("""() => ({ cont: !!document.getElementById('continueArea') || !!document.getElementById('continueGrid'), sceneHidden: document.getElementById('sceneArea').hidden,
         first: document.getElementById('firstVisit').hidden, vis: !document.getElementById('firstVisit').hidden && document.getElementById('firstVisit').getBoundingClientRect().height > 10,
@@ -363,7 +363,7 @@ def test_index_desktop(page):
                 hasUl: f.querySelectorAll('ul').length}; }""")
     check(cat, "푸터 초슬림 2줄: 사이트 소개 · 문의 · 개인정보처리방침 링크 한 줄 + 저작권 한 줄",
           ft["links"] == ["사이트 소개", "문의", "개인정보처리방침"] and ft["sameRow"]
-          and "© " in ft["txt"] and "Cool My Brain" in ft["txt"] and "문의 j2doc@naver.com" in ft["txt"]
+          and "© " in ft["txt"] and "GamesOnDevice" in ft["txt"] and "문의 j2doc@naver.com" in ft["txt"]
           and ft["h"] <= 90 and not ft["hasAbout"] and ft["hasH4"] == 0 and ft["hasUl"] == 0,
           str({k: ft[k] for k in ("h", "links", "sameRow")}))
     check(cat, "푸터에서 브랜드 설명문·게임 링크 열·'100% 자체 제작' 문구 삭제",
@@ -1159,8 +1159,8 @@ def test_mobile(browser):
                 cards: cards.length, cardsBottom: Math.round(Math.max(...cards.map(r => r.bottom))), cardStatClipped: Array.from(document.querySelectorAll('[data-card-stat]')).some(e => e.scrollWidth > e.clientWidth + 1),
                 footH: Math.round(foot.getBoundingClientRect().height), footSameRow: Math.max(...fl.map(r => r.top)) - Math.min(...fl.map(r => r.top)) <= 2,
                 footLinks: Array.from(foot.querySelectorAll('.site-footer-links a')).map(a => a.textContent.trim()), noDaily: document.querySelectorAll('#daily, #records, #recentList, #homeMore, .daily-link').length === 0}; }""")
-    check(cat, "모바일 헤더: Cool My Brain 한 줄 유지(줄바꿈 없음) · 라이트/다크 2단 스위치 화면 안",
-          mh["logoText"] == "Cool My Brain" and mh["logoLines"] == 1 and mh["logoH"] <= 24 and mh["logoRight"] <= mh["tsLeft"]
+    check(cat, "모바일 헤더: GamesOnDevice 한 줄 유지(줄바꿈 없음) · 라이트/다크 2단 스위치 화면 안",
+          mh["logoText"] == "GamesOnDevice" and mh["logoLines"] == 1 and mh["logoH"] <= 24 and mh["logoRight"] <= mh["tsLeft"]
           and mh["tsLeft"] >= 0 and mh["tsRight"] <= 390 and mh["themeBtns"] == 2 and mh["sysBtn"] == 0, str({k: mh[k] for k in ("logoLines", "logoH", "logoRight", "tsLeft", "tsRight", "themeBtns")}))
     check(cat, "모바일 홈: 게임 카드 12개(기록만, 잘림 없음) + 데일리/내 기록/최근 플레이/FAQ 없음",
           mh["cards"] == 12 and not mh["cardStatClipped"] and mh["noDaily"], str({k: mh[k] for k in ("cards", "cardStatClipped", "noDaily")}))
@@ -1171,7 +1171,7 @@ def test_mobile(browser):
                  svgs: svg.length, minSvg: svg.length ? Math.min(...svg) : 0, diff: (document.querySelector('.diff-line')?.textContent || '').trim(),
                  stats: document.querySelectorAll('#stats, #statsDetails, .stat-card, #stats-summary, #continueArea').length, sw: document.documentElement.scrollWidth }; }""")
     check(cat, "모바일 홈 개편: 태그라인 · 전체 폭 큰 버튼 · 게임판 미리보기 12개 · 차별점 · 이어하기/내 전적 박스 없음 · 가로 넘침 0",
-          mhero["tag"] == "부담 없는 한 판, 가볍게 머리를 식히며 쉬어 가는 12종 게임." and mhero["aTop"] >= 0 and mhero["aW"] >= 300 and mhero["bW"] >= 300
+          mhero["tag"] == "설치와 가입 없이, 뇌를 위한 건강한 휴식. 이 기기에서 바로 시작하는 무료 클래식 게임 12종. 기록은 내 브라우저에만 저장돼요." and mhero["aTop"] >= 0 and mhero["aW"] >= 300 and mhero["bW"] >= 300
           and mhero["svgs"] == 12 and mhero["minSvg"] >= 60 and "무료 12종" in mhero["diff"] and mhero["stats"] == 0 and mhero["sw"] <= 391, str(mhero))
     mhero = page.evaluate("""() => { const a = document.getElementById('btn-3min'); const b = document.getElementById('btn-today-daily'); const r = a ? a.getBoundingClientRect() : null;
         const svg = Array.from(document.querySelectorAll('.gc-preview-svg')).map(e => Math.round(e.getBoundingClientRect().width));
@@ -1180,7 +1180,7 @@ def test_mobile(browser):
                  svgs: svg.length, minSvg: svg.length ? Math.min(...svg) : 0, diff: (document.querySelector('.diff-line')?.textContent || '').trim(),
                  stats: document.querySelectorAll('#stats, #statsDetails, .stat-card, #stats-summary, #continueArea').length, sw: document.documentElement.scrollWidth }; }""")
     check(cat, "모바일 홈 개편: 태그라인 · 전체 폭 큰 버튼 · 게임판 미리보기 12개 · 차별점 · 이어하기/내 전적 박스 없음 · 가로 넘침 0",
-          mhero["tag"] == "부담 없는 한 판, 가볍게 머리를 식히며 쉬어 가는 12종 게임." and mhero["aTop"] >= 0 and mhero["aW"] >= 300 and mhero["bW"] >= 300
+          mhero["tag"] == "설치와 가입 없이, 뇌를 위한 건강한 휴식. 이 기기에서 바로 시작하는 무료 클래식 게임 12종. 기록은 내 브라우저에만 저장돼요." and mhero["aTop"] >= 0 and mhero["aW"] >= 300 and mhero["bW"] >= 300
           and mhero["svgs"] == 12 and mhero["minSvg"] >= 60 and "무료 12종" in mhero["diff"] and mhero["stats"] == 0 and mhero["sw"] <= 391, str(mhero))
     check(cat, "모바일 푸터 초슬림 2줄: 안내 링크 한 줄 + 저작권 한 줄",
           mh["footH"] <= 80 and mh["footSameRow"] and mh["footLinks"] == ["사이트 소개", "문의", "개인정보처리방침"]
@@ -1276,7 +1276,7 @@ def test_mobile(browser):
     page.locator("#btn-intermediate").tap(); page.wait_for_timeout(220)
     mi = page.evaluate("() => { const b = document.getElementById('msBoard'); const s = document.getElementById('msScroll'); return {orient: b.dataset.orient, cols: b.dataset.cols, rows: b.dataset.rows, cell: parseFloat(getComputedStyle(b).getPropertyValue('--cell')), sw: s.scrollWidth, cw: s.clientWidth, right: b.getBoundingClientRect().right, count: b.querySelectorAll('.ms-cell').length, docSW: document.documentElement.scrollWidth, ovx: getComputedStyle(s).overflowX}; }")
     # 20261227a · 모바일 터치 개선: 중급은 칸을 30px로 키우고 보드 안에서 가로로 밀어 보게 합니다(페이지 가로 넘침 0).
-    # 20261231f · 모바일 세로 맞춤: 30px 하한 대신 화면 폭에 맞춘 칸 크기로 줄여 가로 스크롤 없이 한 화면에 들어옵니다.
+    # 20270101a · 모바일 세로 맞춤: 30px 하한 대신 화면 폭에 맞춘 칸 크기로 줄여 가로 스크롤 없이 한 화면에 들어옵니다.
     check(cat, "모바일 중급 16×16 정사각 · 화면 폭 맞춤(칸 16~30px · 보드 안 가로 스크롤 0 · 페이지 넘침 0)", mi["orient"] == "normal" and mi["cols"] == "16" and mi["rows"] == "16" and mi["count"] == 256 and 16 <= mi["cell"] <= 30 and mi["sw"] <= mi["cw"] + 1 and mi["ovx"] in ("auto", "scroll") and mi["docSW"] <= 391, str(mi))
 
     # 모바일 고급(30×16) → 16열 × 30행 세로 배치로 자동 회전
@@ -1319,7 +1319,7 @@ def test_mobile(browser):
     goto(page, "index.html", "m-index2")
     box = page.locator("#theme-switch").bounding_box()
     lg = page.evaluate("() => { const l = document.querySelector('.logo-text strong'); const r = l.getBoundingClientRect(); return {lines: l.getClientRects().length, h: Math.round(r.height), text: l.textContent}; }")
-    check(cat, "모바일 헤더 테마 단추 배치 · 로고 한 줄", box and box["x"] >= 0 and box["x"] + box["width"] <= 390 and lg["lines"] == 1 and lg["text"] == "Cool My Brain" and lg["h"] <= 24, str(box) + " " + str(lg))
+    check(cat, "모바일 헤더 테마 단추 배치 · 로고 한 줄", box and box["x"] >= 0 and box["x"] + box["width"] <= 390 and lg["lines"] == 1 and lg["text"] == "GamesOnDevice" and lg["h"] <= 24, str(box) + " " + str(lg))
     ctx.close()
 
 
@@ -2240,7 +2240,7 @@ def test_mobile_compact(browser):
     check(cat, "지뢰찾기: 초급 보드가 첫 화면 상단에서 시작 · 화면 폭 맞춤", b0["top"] <= 240 and b0["right"] <= 390 and b0["orient"] == "normal" and b0["cols"] == "9" and b0["sw"] <= b0["cw"] + 1 and b0["cell"] >= 34, str(b0))
     page.locator("#btn-expert").tap(); page.wait_for_timeout(250)
     b1 = page.evaluate("() => { const b = document.getElementById('msBoard'); const s = document.getElementById('msScroll'); const r = b.getBoundingClientRect(); return {top: r.top, right: r.right, orient: b.dataset.orient, cols: b.dataset.cols, rows: b.dataset.rows, cell: parseFloat(getComputedStyle(b).getPropertyValue('--cell')), sw: s.scrollWidth, cw: s.clientWidth, docSW: document.documentElement.scrollWidth}; }")
-    check(cat, "지뢰찾기: 고급 선택 → 16×30 세로 회전 · 화면 폭 맞춤 칸 · 가로 스크롤 0(20261231f)", b1["orient"] == "rotated" and b1["cols"] == "16" and b1["rows"] == "30" and b1["top"] <= 240 and 16 <= b1["cell"] <= 30 and b1["sw"] <= b1["cw"] + 1 and b1["docSW"] <= 391, str(b1))
+    check(cat, "지뢰찾기: 고급 선택 → 16×30 세로 회전 · 화면 폭 맞춤 칸 · 가로 스크롤 0(20270101a)", b1["orient"] == "rotated" and b1["cols"] == "16" and b1["rows"] == "30" and b1["top"] <= 240 and 16 <= b1["cell"] <= 30 and b1["sw"] <= b1["cw"] + 1 and b1["docSW"] <= 391, str(b1))
 
     # 5) 스도쿠: 390×844 한 화면에 보드·키패드·메모 토글
     goto(page, "sudoku.html", "mcm-su"); page.evaluate("() => window.scrollTo(0, 0)"); page.wait_for_timeout(180)
@@ -2383,14 +2383,14 @@ def test_html_static():
     man = (PROJECT / "manifest.json").read_text(encoding="utf-8")
     check(cat, "sitemap·manifest·sw.js: 크로스 섬·기억력(신규 2종)·신규 페이지(daily-puzzle·guides)·무추측 풀·OG 이미지 반영 · 캐시 버징 20261229d",
           "shisensho.html" in sitemap and "gomoku.html" in sitemap and "sum-island.html" in sitemap and "daily-puzzle.html" in sitemap and "guides.html" in sitemap
-          and "사천성" in man and "오목" in man and "크로스 섬" in man and "기억력" in man and "2026-12-31" in sitemap and "2026-12-27" not in sitemap and "2026-12-24" not in sitemap
+          and "사천성" in man and "오목" in man and "크로스 섬" in man and "기억력" in man and "2027-01-01" in sitemap and "2026-12-27" not in sitemap and "2026-12-24" not in sitemap
           and "credits.html" in sitemap and "credits.html" in sw
           and "shisensho.html" in sw and "gomoku.html" in sw and "sum-island.html" in sw and "js/shisensho.js" in sw and "js/gomoku.js" in sw and "js/sum-island.js" in sw
           and "pyramid.html" in sitemap and "logic-grid.html" in sitemap and "memory.html" in sitemap
           and "피라미드" in man and "로직 그리드" in man and "12종" in man
           and "pyramid.html" in sw and "logic-grid.html" in sw and "memory.html" in sw and "js/pyramid.js" in sw and "js/logic-grid.js" in sw and "js/memory.js" in sw
           and "daily-puzzle.html" in sw and "guides.html" in sw and "js/daily-puzzle.js" in sw and "js/guides.js" in sw
-          and "js/mine-field-pool.js" in sw and "assets/og-cover.png" in sw and "20261231f" in sw)
+          and "js/mine-field-pool.js" in sw and "assets/og-cover.png" in sw and "20270101a" in sw)
     # 화면 단순화(20261223a): 시스템 테마 버튼 삭제 · 홈 중복 섹션 삭제 · 초슬림 푸터 · 사이드바 하단 정리
     html_files = sorted(PROJECT.glob("*.html"))
     theme_bad = [f.name for f in html_files if f.read_text(encoding="utf-8").count("theme-switch-btn") != 2 or 'data-theme-value="system"' in f.read_text(encoding="utf-8") or "시스템</button>" in f.read_text(encoding="utf-8")]
@@ -2410,28 +2410,29 @@ def test_html_static():
     home_txt = (PROJECT / "index.html").read_text(encoding="utf-8")
     check(cat, "홈 HTML: 데일리·내 기록·최근 플레이·접힌 소개/FAQ·플레이 버튼 삭제",
           all(x not in home_txt for x in ['id="daily"', 'id="records"', "recordsGrid", "recentList", "daily-link", "homeMore", "home-faq", '<span class="go">', "플레이 →"])
-          and home_txt.count('data-card-stat=') == 12 and "v=20261231f" in home_txt)
+          and home_txt.count('data-card-stat=') == 12 and "v=20270101a" in home_txt)
     check(cat, "홈 HTML 개편 요소: 태그라인·큰 버튼·장면 영역·차별점·접힌 업데이트 · 이어하기/내 전적 박스 없음",
-          "부담 없는 한 판, 가볍게 머리를 식히며 쉬어 가는 12종 게임." in home_txt and 'id="btn-3min"' in home_txt and 'href="daily-puzzle.html"' in home_txt
+          "설치와 가입 없이, 뇌를 위한 건강한 휴식. 이 기기에서 바로 시작하는 무료 클래식 게임 12종. 기록은 내 브라우저에만 저장돼요." in home_txt and 'id="btn-3min"' in home_txt and 'href="daily-puzzle.html"' in home_txt
           and 'id="sceneArea"' in home_txt and 'id="sceneGrid"' in home_txt and 'class="diff-line"' in home_txt
           and 'id="quickPlay"' in home_txt and 'id="quickGo"' in home_txt and 'id="homeStreak"' in home_txt and 'id="homeBadges"' in home_txt
           and 'id="updatesDetails"' in home_txt and '<details class="updates-details"' in home_txt and 'class="gc-preview-svg"' in home_txt and "큰 글씨" in home_txt and "무료 12종" in home_txt
           and all(x not in home_txt for x in ['id="continueArea"', 'id="continueGrid"', 'id="progressHead"', 'id="statsDetails"', 'id="stats-summary"', 'id="btn-backup"', 'id="btn-daily-cal"', 'data-stat-cell', 'id="stats"', 'class="home-stats"', "이어하기"]))
-    ver_bad = [f.name for f in html_files if "v=20261231f" not in f.read_text(encoding="utf-8") or "v=20261225e" in f.read_text(encoding="utf-8") or "v=20261225d" in f.read_text(encoding="utf-8") or "v=20261225c" in f.read_text(encoding="utf-8") or "v=20261225b" in f.read_text(encoding="utf-8") or "v=20261224i" in f.read_text(encoding="utf-8") or "v=20261224h" in f.read_text(encoding="utf-8") or "v=20261224g" in f.read_text(encoding="utf-8") or "v=20261224f" in f.read_text(encoding="utf-8") or "v=20261224e" in f.read_text(encoding="utf-8") or "v=20261224d" in f.read_text(encoding="utf-8") or "v=20261223i" in f.read_text(encoding="utf-8")]
-    check(cat, "모든 HTML 캐시 버스팅 v=20261231f", not ver_bad, str(ver_bad))
+    ver_bad = [f.name for f in html_files if "v=20270101a" not in f.read_text(encoding="utf-8") or "v=20261225e" in f.read_text(encoding="utf-8") or "v=20261225d" in f.read_text(encoding="utf-8") or "v=20261225c" in f.read_text(encoding="utf-8") or "v=20261225b" in f.read_text(encoding="utf-8") or "v=20261224i" in f.read_text(encoding="utf-8") or "v=20261224h" in f.read_text(encoding="utf-8") or "v=20261224g" in f.read_text(encoding="utf-8") or "v=20261224f" in f.read_text(encoding="utf-8") or "v=20261224e" in f.read_text(encoding="utf-8") or "v=20261224d" in f.read_text(encoding="utf-8") or "v=20261223i" in f.read_text(encoding="utf-8")]
+    check(cat, "모든 HTML 캐시 버스팅 v=20270101a", not ver_bad, str(ver_bad))
     tag_bad = [f.name for f in html_files if "잠깐 쉬어가는 한 판" in f.read_text(encoding="utf-8") or "막히면 이유까지 알려드립니다" in f.read_text(encoding="utf-8")]
     og_src = (PROJECT / "tools" / "make_og.py").read_text(encoding="utf-8")
-    check(cat, "태그라인 교체(20261228c): 새 문구 ‘부담 없는 한 판, 가볍게 머리를 식히며 쉬어 가는 12종 게임.’ 홈 반영 · 옛 태그라인 모든 HTML 0건 · make_og.py HEAD2 동일 · ‘지금 바로 한 판’ 문구 유지",
-          not tag_bad and "부담 없는 한 판, 가볍게 머리를 식히며 쉬어 가는 12종 게임." in home_txt and "HEAD2 = \"부담 없는 한 판, 가볍게 머리를 식히며 쉬어 가는 12종 게임.\"" in og_src
+    check(cat, "태그라인 교체(20261228c): 새 문구 ‘설치와 가입 없이, 뇌를 위한 건강한 휴식. 이 기기에서 바로 시작하는 무료 클래식 게임 12종. 기록은 내 브라우저에만 저장돼요.’ 홈 반영 · 옛 태그라인 모든 HTML 0건 · make_og.py HEAD2 동일 · ‘지금 바로 한 판’ 문구 유지",
+          not tag_bad and "설치와 가입 없이, 뇌를 위한 건강한 휴식. 이 기기에서 바로 시작하는 무료 클래식 게임 12종. 기록은 내 브라우저에만 저장돼요." in home_txt
+          and "HEAD2_A = \"설치와 가입 없이, 뇌를 위한 건강한 휴식.\"" in og_src and "HEAD2_B = \"이 기기에서 바로 시작하는 무료 클래식 게임 12종. 기록은 내 브라우저에만 저장돼요.\"" in og_src
           and "지금 바로 한 판" in home_txt, str(tag_bad))
-    brand_bad = [f.name for f in html_files if "<strong>Cool My Brain</strong>" not in f.read_text(encoding="utf-8") or "<small>뇌를 위한 건강한 휴식</small>" not in f.read_text(encoding="utf-8") or "<b>Cool My Brain</b>" not in f.read_text(encoding="utf-8") or "MindDeck" in f.read_text(encoding="utf-8") or "Hey, My Brain!" in f.read_text(encoding="utf-8") or "잠든 뇌를 깨우다" in f.read_text(encoding="utf-8") or 'property="og:site_name" content="Cool My Brain"' not in f.read_text(encoding="utf-8") or 'name="apple-mobile-web-app-title" content="Cool My Brain"' not in f.read_text(encoding="utf-8")]
-    check(cat, "모든 HTML: 브랜드 Cool My Brain · 부제·사이드바 ‘뇌를 위한 건강한 휴식’ · 푸터 · og:site_name · 옛 MindDeck·Hey, My Brain! 표기 0건", not brand_bad, str(brand_bad))
-    check(cat, "manifest.json: name에 슬로건 · short_name Cool My Brain · sw.js 캐시 접두사(minddeck-static-) 보존 · localStorage md: 키 보존",
-          "뇌를 위한 건강한 휴식" in man and '"short_name": "Cool My Brain"' in man and "Cool My Brain" in man and "Hey, My Brain!" not in man and "minddeck-static-" in sw and "md:theme" in (PROJECT / "assets" / "site.js").read_text(encoding="utf-8"))
+    brand_bad = [f.name for f in html_files if "<strong>GamesOnDevice</strong>" not in f.read_text(encoding="utf-8") or "<small>ON-DEVICE GAMES</small>" not in f.read_text(encoding="utf-8") or '<span class="header-slogan">' not in f.read_text(encoding="utf-8") or "<b>GamesOnDevice</b>" not in f.read_text(encoding="utf-8") or "MindDeck" in f.read_text(encoding="utf-8") or "Hey, My Brain!" in f.read_text(encoding="utf-8") or "잠든 뇌를 깨우다" in f.read_text(encoding="utf-8") or 'property="og:site_name" content="GamesOnDevice"' not in f.read_text(encoding="utf-8") or 'name="apple-mobile-web-app-title" content="GamesOnDevice"' not in f.read_text(encoding="utf-8")]
+    check(cat, "모든 HTML: 브랜드 GamesOnDevice · 작은 라벨 ON-DEVICE GAMES · 헤더 슬로건 span · 푸터 · og:site_name · 옛 MindDeck·Hey, My Brain! 표기 0건", not brand_bad, str(brand_bad))
+    check(cat, "manifest.json: name에 슬로건 · short_name GamesOnDevice · sw.js 캐시 접두사(minddeck-static-) 보존 · localStorage md: 키 보존",
+          "설치와 가입 없이, 뇌를 위한 건강한 휴식" in man and '"short_name": "GamesOnDevice"' in man and "GamesOnDevice" in man and "Hey, My Brain!" not in man and "minddeck-static-" in sw and "md:theme" in (PROJECT / "assets" / "site.js").read_text(encoding="utf-8"))
     gc_js = (PROJECT / "assets" / "games-common.js").read_text(encoding="utf-8")
     dp_js = (PROJECT / "js" / "daily-puzzle.js").read_text(encoding="utf-8")
-    check(cat, "공유 문구에 Cool My Brain 반영 · 백업 코드(MD1.)·md: 저장 키 그대로 · OG 이미지 생성 스크립트(tools/make_og.py) 존재",
-          "Cool My Brain " in gc_js and "Cool My Brain 오늘의 3분 한 수" in dp_js and "Hey, My Brain!" not in gc_js and "Hey, My Brain!" not in dp_js and "MindDeck" not in gc_js and "MD1." in gc_js and "md:" in gc_js
+    check(cat, "공유 문구에 GamesOnDevice 반영 · 백업 코드(MD1.)·md: 저장 키 그대로 · OG 이미지 생성 스크립트(tools/make_og.py) 존재",
+          "GamesOnDevice " in gc_js and "GamesOnDevice 오늘의 3분 한 수" in dp_js and "Hey, My Brain!" not in gc_js and "Hey, My Brain!" not in dp_js and "MindDeck" not in gc_js and "MD1." in gc_js and "md:" in gc_js
           and (PROJECT / "tools" / "make_og.py").exists())
     canon_bad, og_bad = [], []
     for f in html_files:
@@ -3042,8 +3043,8 @@ def test_diff_features(browser):
     home_txt = page.locator("main").inner_text()
     check(cat, "홈: 개편 히어로·게임 카드 12종·이어하기/내 전적 박스 없음 · 옛 소개/FAQ·데일리/내 기록 섹션은 홈에서 제거",
           page.locator("#homeMore, #about, #home-faq, #daily, #records, #continueArea, #continueGrid, #stats, #statsDetails").count() == 0
-          and page.locator(".game-card").count() == 12 and "Cool My Brain" in home_txt and "뇌가 좋아하는 똑똑한 쉼표" in home_txt
-          and "부담 없는 한 판" in home_txt and "이어하기" not in home_txt and "내 전적" not in home_txt and page.locator(".gc-preview-svg").count() == 12)
+          and page.locator(".game-card").count() == 12 and "GamesOnDevice" in home_txt and "뇌가 좋아하는 똑똑한 쉼표" in home_txt
+          and "설치와 가입 없이, 뇌를 위한 건강한 휴식" in home_txt and "이어하기" not in home_txt and "내 전적" not in home_txt and page.locator(".gc-preview-svg").count() == 12)
     goto(page, "about.html", "diff-about"); page.wait_for_timeout(200)
     about_txt = page.locator("main").inner_text()
     check(cat, "소개(20261227a 현행화): 방해 없음 원칙 · 큰 글씨 · 해법 검증된 판 · 테마 7종 · 카드 뒷면 5종 · 단계별 풀이 힌트 (3단계) · 한국 로컬 게임 · 라이트/다크 2단 테마",
@@ -3834,13 +3835,13 @@ def test_stage1_record_tools(browser):
     page.locator("#overlay button", has_text="결과 공유").click(); page.wait_for_timeout(220)
     sh = page.evaluate("() => ({ copied: window.__mdCopied.slice(-1)[0] || '', toast: document.getElementById('toast').textContent, today: MD.dateKey() })")
     lines = sh["copied"].split("\n")
-    ok1 = len(lines) == 3 and lines[0] == f"Cool My Brain 오늘의 도전 #{wm['seed']} · 프리셀 클리어!" and lines[1].startswith("⏱ ") and "이동 " in lines[1] and lines[2].endswith(f"/free-cells.html?daily={sh['today']}")
+    ok1 = len(lines) == 3 and lines[0] == f"GamesOnDevice 오늘의 도전 #{wm['seed']} · 프리셀 클리어!" and lines[1].startswith("⏱ ") and "이동 " in lines[1] and lines[2].endswith(f"/free-cells.html?daily={sh['today']}")
     check(cat, "‘결과 공유’ → 이모지 텍스트 요약(제목 · ⏱ 시간 · 이동 수 · 같은 판 URL)을 클립보드에 복사 + 안내",
           ok1 and "복사" in sh["toast"], repr(sh["copied"][:120]))
     ex = page.evaluate("() => MD.dailyShareText({ game: 'free-cells', gameName: '프리셀', seed: 341885, time: 134, moves: 84, movesLabel: '이동', dateKey: MD.dateKey() })")
     exl = ex.split("\n")
-    check(cat, "공유 문구 형식 예시: 'Cool My Brain 오늘의 도전 #341885 · 프리셀 클리어! / ⏱ 02:14 · 이동 84 / …/free-cells.html?daily=YYYY-MM-DD'",
-          exl[0] == "Cool My Brain 오늘의 도전 #341885 · 프리셀 클리어!" and exl[1] == "⏱ 02:14 · 이동 84" and exl[2].endswith("/free-cells.html?daily=" + page.evaluate("() => MD.dateKey()")), repr(ex))
+    check(cat, "공유 문구 형식 예시: 'GamesOnDevice 오늘의 도전 #341885 · 프리셀 클리어! / ⏱ 02:14 · 이동 84 / …/free-cells.html?daily=YYYY-MM-DD'",
+          exl[0] == "GamesOnDevice 오늘의 도전 #341885 · 프리셀 클리어!" and exl[1] == "⏱ 02:14 · 이동 84" and exl[2].endswith("/free-cells.html?daily=" + page.evaluate("() => MD.dateKey()")), repr(ex))
     # 일반(비데일리) 승리에는 공유 버튼 없음
     page.locator("#overlay button", has_text="새 판").click(); page.wait_for_timeout(260)
     page.evaluate("() => window.__mdTest.win()"); page.wait_for_timeout(2350)
@@ -3862,13 +3863,19 @@ def test_stage1_record_tools(browser):
                nowMonth: now.getFullYear() + '년 ' + (now.getMonth() + 1) + '월', chips: chips, todayDone: todayCell ? todayCell.classList.contains('done') : null,
                yDone: yCell ? yCell.classList.contains('done') : null, yLabel: yCell ? yCell.getAttribute('aria-label') : '', todayCheck: todayCell ? !!todayCell.querySelector('.cal-check') : false,
                nextDisabled: document.getElementById('calNext').disabled, cells: document.querySelectorAll('#calGrid .cal-cell:not(.cal-pad)').length, sum: document.getElementById('calSum').textContent }; }""")
-    check(cat, "게임 화면 ‘지난 도전’ → 달력 모달(화면 안) · 이번 달 표시 · 게임 칩 12개(지뢰찾기 추가) · 오늘/어제 클리어한 날짜에 ✓ 표시",
+    day1 = page.evaluate("() => new Date().getDate() === 1")  # 매월 1일에는 어제가 이전 달에 있어 이번 달 달력 칸에 없음
+    check(cat, "게임 화면 ‘지난 도전’ → 달력 모달(화면 안) · 이번 달 표시 · 게임 칩 12개(지뢰찾기 추가) · 오늘(및 같은 달이면 어제) 클리어한 날짜에 ✓ 표시",
           cal["shown"] and cal["inside"] and cal["month"] == cal["nowMonth"] and cal["chips"] == ["프리셀*", "클론다이크", "스파이더", "스도쿠", "지뢰찾기", "마작 솔리테어", "사천성", "오목", "크로스 섬", "피라미드", "로직 그리드", "기억력 카드"]
-          and cal["todayDone"] and cal["yDone"] and cal["todayCheck"] and "클리어" in cal["yLabel"] and cal["nextDisabled"] and "연속" in cal["sum"], str(cal))
+          and cal["todayDone"] and cal["todayCheck"] and (cal["yDone"] if not day1 else True) and (("클리어" in cal["yLabel"]) if not day1 else True) and cal["nextDisabled"] and "연속" in cal["sum"], str(cal) + f" day1={day1}")
+    if day1:
+        page.locator("#calPrev").click(); page.wait_for_timeout(160)
+        pvy = page.evaluate("""() => { const yk = MD.prevDateKey(); const c = document.querySelector('.cal-cell[data-cal-date="' + yk + '"]'); return { done: c ? c.classList.contains('done') : null, label: c ? c.getAttribute('aria-label') : '', month: document.getElementById('calMonthLabel').textContent }; }""")
+        check(cat, "달력(매월 1일 보정): 이전 달로 이동하면 어제 날짜에 ✓ 표시", pvy["done"] and "클리어" in pvy["label"], str(pvy))
+        page.locator("#calNext").click(); page.wait_for_timeout(160)
     shot(page, "stage1-calendar-modal")
     # 게임 칩 전환: 스도쿠(오늘만 클리어) · 클론다이크(클리어 없음)
     page.locator('#calGames .cal-game-chip[data-cal-game="sudoku"]').click(); page.wait_for_timeout(160)
-    csu = page.evaluate("""() => { const tk = MD.dateKey(), yk = MD.prevDateKey(); return { today: document.querySelector('.cal-cell[data-cal-date="' + tk + '"]').classList.contains('done'), yest: document.querySelector('.cal-cell[data-cal-date="' + yk + '"]').classList.contains('done'), pressed: document.querySelector('#calGames .cal-game-chip[data-cal-game="sudoku"]').getAttribute('aria-pressed') }; }""")
+    csu = page.evaluate("""() => { const tk = MD.dateKey(), yk = MD.prevDateKey(); const yc = document.querySelector('.cal-cell[data-cal-date="' + yk + '"]'); return { today: document.querySelector('.cal-cell[data-cal-date="' + tk + '"]').classList.contains('done'), yest: yc ? yc.classList.contains('done') : false, pressed: document.querySelector('#calGames .cal-game-chip[data-cal-game="sudoku"]').getAttribute('aria-pressed') }; }""")
     page.locator('#calGames .cal-game-chip[data-cal-game="klondike"]').click(); page.wait_for_timeout(160)
     ckl = page.evaluate("""() => ({ done: document.querySelectorAll('#calGrid .cal-cell.done').length, sum: document.getElementById('calSum').textContent })""")
     check(cat, "게임 칩 전환 → 게임별 클리어 표시(스도쿠: 오늘만 ✓ · 클론다이크: ✓ 없음) · 요약 문구 갱신",
@@ -3883,6 +3890,8 @@ def test_stage1_record_tools(browser):
     # 어제 날짜 클릭 → 그날 시드의 오늘의 도전 판 열림(?daily=YYYY-MM-DD)
     page.locator('#calGames .cal-game-chip[data-cal-game="free-cells"]').click(); page.wait_for_timeout(140)
     yk = page.evaluate("() => MD.prevDateKey()")
+    if day1:
+        page.locator("#calPrev").click(); page.wait_for_timeout(160)
     page.locator(f'.cal-cell[data-cal-date="{yk}"]').click(); page.wait_for_timeout(800)
     url_ok = f"free-cells.html?daily={yk}" in page.url
     pd = page.evaluate("""(dk) => { return { tag: document.getElementById('stat-game').textContent, seedInput: document.getElementById('seed-input').value,
@@ -3903,15 +3912,15 @@ def test_stage1_record_tools(browser):
     sh2 = page.evaluate("() => window.__mdCopied.slice(-1)[0] || ''")
     check(cat, "지난 날짜 도전 승리 모달: '… 도전 #번호' 표시 · 클리어가 그 날짜(md:stats.daily[날짜])에 저장 · 공유 문구도 그 날짜 도전 + ?daily=날짜",
           wm3["saved"] == "win" and wm3["lbl"] + " 도전" in wm3["text"] and "결과 공유" in wm3["btns"]
-          and sh2.startswith("Cool My Brain " + wm3["lbl"] + " 도전 #") and ("?daily=" + yk) in sh2, repr(sh2[:80]))
+          and sh2.startswith("GamesOnDevice " + wm3["lbl"] + " 도전 #") and ("?daily=" + yk) in sh2, repr(sh2[:80]))
     # 게임 페이지의 '지난 도전' 버튼: 현재 게임 칩이 선택된 상태로 열림
     page.locator("#btn-cal").click(); page.wait_for_timeout(200)
-    gc = page.evaluate("""() => { const m = document.getElementById('dailyCalModal'); const tk = MD.dateKey(), yk = MD.prevDateKey();
+    gc = page.evaluate("""() => { const m = document.getElementById('dailyCalModal'); const tk = MD.dateKey(), yk = MD.prevDateKey(); const yc = document.querySelector('.cal-cell[data-cal-date="' + yk + '"]');
       return { shown: !m.hidden, pressed: Array.from(document.querySelectorAll('#calGames .cal-game-chip[aria-pressed="true"]')).map(b => b.getAttribute('data-cal-game')),
-               todayDone: document.querySelector('.cal-cell[data-cal-date="' + tk + '"]').classList.contains('done'), yestDone: document.querySelector('.cal-cell[data-cal-date="' + yk + '"]').classList.contains('done') }; }""")
+               todayDone: document.querySelector('.cal-cell[data-cal-date="' + tk + '"]').classList.contains('done'), yestDone: yc ? yc.classList.contains('done') : null }; }""")
     page.locator("#calClose").click(); page.wait_for_timeout(120)
-    check(cat, "게임 페이지 '지난 도전' → 현재 게임(프리셀) 칩 선택 상태 · 그 게임의 클리어 날짜 ✓ 표시",
-          gc["shown"] and gc["pressed"] == ["free-cells"] and gc["todayDone"] and gc["yestDone"], str(gc))
+    check(cat, "게임 페이지 '지난 도전' → 현재 게임(프리셀) 칩 선택 상태 · 그 게임의 클리어 날짜(오늘, 같은 달이면 어제) ✓ 표시",
+          gc["shown"] and gc["pressed"] == ["free-cells"] and gc["todayDone"] and (gc["yestDone"] if not day1 else True), str(gc))
     # 20261225c · 오늘의 도전을 이미 깼으면 일반 진입은 새 무작위 판 → 잘못된 ?daily= 가 '오늘의 도전'으로 떨어지는지 보려고 오늘 완료 기록만 비움
     page.evaluate("() => { const s = MD.getStats(); if (s.daily && s.daily[MD.dateKey()]) delete s.daily[MD.dateKey()]['free-cells']; MD.set('stats', s); try { localStorage.removeItem('md:free-cells:cleared'); localStorage.removeItem('md:free-cells:save'); } catch (e) {} }")
     # 미래·없는 날짜 ?daily= 는 무시하고 오늘의 도전으로 시작
@@ -5899,9 +5908,9 @@ def test_20261224b_icons_motion(browser):
         if x["i"] == max(y["i"] for y in ini["items"] if y["c"] == x["c"]):
             top_face[x["c"]] = x["face"]
     order_ok = z_ok and col_ok and all(top_face.get(c) for c in range(10)) and sum(1 for x in ini["items"] if x["face"]) == 10
-    # 20261231f · 배분 중에도 최종 자리 윤곽 유지: 카드가 덱 한쪽에 포개지지 않고(가로 이동 0) 제 열 안에서 살짝 위·반투명 상태로 출발
+    # 20270101a · 배분 중에도 최종 자리 윤곽 유지: 카드가 덱 한쪽에 포개지지 않고(가로 이동 0) 제 열 안에서 살짝 위·반투명 상태로 출발
     pos_ok = all(abs(x["tx"]) <= 1 and -26 <= x["ty"] <= 0 and float(x["op"]) >= 0.3 for x in ini["items"])
-    check(cat, "스파이더 초기 배분(20261231f): 54장 모두 제 열의 최종 자리(가로 이동 0 · 위로 ≤26px · 반투명 0.45)에서 560ms 짧게 내려앉음 — 배분 중에도 10열 윤곽이 그대로 보임", pos_ok, str([(x["c"], x["tx"], x["ty"], x["op"]) for x in ini["items"][:6]]))
+    check(cat, "스파이더 초기 배분(20270101a): 54장 모두 제 열의 최종 자리(가로 이동 0 · 위로 ≤26px · 반투명 0.45)에서 560ms 짧게 내려앉음 — 배분 중에도 10열 윤곽이 그대로 보임", pos_ok, str([(x["c"], x["tx"], x["ty"], x["op"]) for x in ini["items"][:6]]))
     check(cat, "스파이더 초기 배분: 10열 모두 카드 · 열 안 z-index(i*10+c) 순서로 겹침 · 앞면 10장이 각 열 맨 위",
           order_ok, str([(x["c"], x["i"], x["z"], x["face"]) for x in ini["items"][:12]]))
     # 초기 배분 중 가드: 덱을 눌러도 추가 배분되지 않음
@@ -7626,13 +7635,14 @@ def test_20261224i_brand(browser):
     page = ctx.new_page(); attach_listeners(page, "brand-20261224i"); page.set_default_timeout(9000)
     goto(page, "index.html", "i-home-d")
     d = page.evaluate("""() => {
-      const lg = document.querySelector('.site-header .logo'); const st = document.querySelector('.logo-text strong'); const sm = document.querySelector('.logo-text small');
+      const lg = document.querySelector('.site-header .logo'); const st = document.querySelector('.logo-text strong'); const sm = document.querySelector('.logo-text small'); const hsEl = document.querySelector('.header-slogan');
       const nav = document.querySelector('.site-nav'); const ts = document.getElementById('theme-switch'); const h1 = document.querySelector('.home-hero h1');
       const ft = document.querySelector('.site-footer'); const r = e => e ? e.getBoundingClientRect() : null;
-      const lgr = r(lg), navr = r(nav), tsr = r(ts), sr = r(sm); const cs = sm ? getComputedStyle(sm) : null;
-      return { title: document.title, brand: st ? st.textContent.trim() : '', slogan: sm ? sm.textContent.trim() : '',
-        sloganVis: !!(sm && cs.display !== 'none' && sr.width > 0), sloganClip: sm ? (sm.scrollWidth > sm.clientWidth + 1) : true,
-        logoRight: Math.round(lgr.right), navLeft: navr ? Math.round(navr.left) : -1, tsRight: Math.round(tsr.right),
+      const lgr = r(lg), navr = r(nav), tsr = r(ts), sr = r(hsEl), lblr = r(sm); const cs = hsEl ? getComputedStyle(hsEl) : null; const csl = sm ? getComputedStyle(sm) : null;
+      return { title: document.title, brand: st ? st.textContent.trim() : '', label: sm ? sm.textContent.trim() : '', labelVis: !!(sm && csl.display !== 'none' && lblr.width > 0),
+        slogan: hsEl ? hsEl.textContent.replace(/\\s+/g, ' ').trim() : '',
+        sloganVis: !!(hsEl && cs.display !== 'none' && sr.width > 0), sloganClip: hsEl ? (hsEl.scrollWidth > hsEl.clientWidth + 1) : true,
+        logoRight: Math.round(lgr.right), sloganLeft: sr ? Math.round(sr.left) : -1, sloganRight: sr ? Math.round(sr.right) : -1, navLeft: navr ? Math.round(navr.left) : -1, tsRight: Math.round(tsr.right),
         h1: h1 ? h1.textContent.replace(/\\s+/g, ' ').trim() : '', ft: ft ? ft.textContent.replace(/\\s+/g, ' ').trim() : '',
         siteName: (document.querySelector('meta[property="og:site_name"]') || {}).content || '',
         appleTitle: (document.querySelector('meta[name="apple-mobile-web-app-title"]') || {}).content || '',
@@ -7640,27 +7650,27 @@ def test_20261224i_brand(browser):
         desc: (document.querySelector('meta[name="description"]') || {}).content || '',
         mdBrand: window.MD_BRAND || '', swW: document.documentElement.scrollWidth };
     }""")
-    check(cat, "데스크톱 1440 홈: <title> = Cool My Brain — 뇌를 위한 건강한 휴식 · 무료 카드·두뇌 게임 12종 · og:site_name·apple-title = Cool My Brain · 설명·og:image:alt에 슬로건",
-          d["title"] == "Cool My Brain — 뇌를 위한 건강한 휴식 · 무료 카드·두뇌 게임 12종" and d["siteName"] == "Cool My Brain" and d["appleTitle"] == "Cool My Brain"
-          and d["ogAlt"] == "Cool My Brain — 뇌를 위한 건강한 휴식" and "뇌를 위한 건강한 휴식" in d["desc"], str({k: d[k] for k in ("title", "siteName", "ogAlt")}))
-    check(cat, "데스크톱 헤더: Cool My Brain + 부제 뇌를 위한 건강한 휴식 두 줄 표시 · 잘림 없음 · 메뉴·테마 스위치와 겹침 없음",
-          d["brand"] == "Cool My Brain" and d["slogan"] == "뇌를 위한 건강한 휴식" and d["sloganVis"] and not d["sloganClip"]
-          and d["logoRight"] <= d["navLeft"] and d["tsRight"] <= 1440 and d["swW"] <= 1441, str({k: d[k] for k in ("brand", "slogan", "sloganVis", "sloganClip", "logoRight", "navLeft", "tsRight")}))
-    check(cat, "데스크톱 홈 히어로: 제목 ‘Cool My Brain · 뇌가 좋아하는 똑똑한 쉼표’ · 푸터 © 2026 Cool My Brain",
-          "Cool My Brain" in d["h1"] and "뇌가 좋아하는 똑똑한 쉼표" in d["h1"] and "© 2026 Cool My Brain" in d["ft"], d["h1"])
-    check(cat, "site.js 공통 브랜드 상수 window.MD_BRAND = Cool My Brain", d["mdBrand"] == "Cool My Brain", d["mdBrand"])
+    check(cat, "데스크톱 1440 홈: <title> = GamesOnDevice — 설치와 가입 없이, 뇌를 위한 건강한 휴식 · 무료 카드·두뇌 게임 12종 · og:site_name·apple-title = GamesOnDevice · 설명·og:image:alt에 슬로건",
+          d["title"] == "GamesOnDevice — 설치와 가입 없이, 뇌를 위한 건강한 휴식 · 무료 카드·두뇌 게임 12종" and d["siteName"] == "GamesOnDevice" and d["appleTitle"] == "GamesOnDevice"
+          and d["ogAlt"] == "GamesOnDevice — 설치와 가입 없이, 뇌를 위한 건강한 휴식" and "설치와 가입 없이, 뇌를 위한 건강한 휴식" in d["desc"], str({k: d[k] for k in ("title", "siteName", "ogAlt")}))
+    check(cat, "데스크톱 헤더: GamesOnDevice + 작은 라벨 ON-DEVICE GAMES + 슬로건 설치와 가입 없이, 뇌를 위한 건강한 휴식 표시 · 잘림 없음 · 메뉴·테마 스위치와 겹침 없음",
+          d["brand"] == "GamesOnDevice" and d["label"] == "ON-DEVICE GAMES" and d["labelVis"] and d["slogan"] == "설치와 가입 없이, 뇌를 위한 건강한 휴식" and d["sloganVis"] and not d["sloganClip"]
+          and d["logoRight"] <= d["sloganLeft"] and d["sloganRight"] <= d["navLeft"] and d["tsRight"] <= 1440 and d["swW"] <= 1441, str({k: d[k] for k in ("brand", "label", "slogan", "sloganVis", "sloganClip", "logoRight", "sloganLeft", "sloganRight", "navLeft", "tsRight")}))
+    check(cat, "데스크톱 홈 히어로: 제목 ‘GamesOnDevice · 뇌가 좋아하는 똑똑한 쉼표’ · 푸터 © 2027 GamesOnDevice",
+          "GamesOnDevice" in d["h1"] and "뇌가 좋아하는 똑똑한 쉼표" in d["h1"] and "© 2027 GamesOnDevice" in d["ft"], d["h1"])
+    check(cat, "site.js 공통 브랜드 상수 window.MD_BRAND = GamesOnDevice", d["mdBrand"] == "GamesOnDevice", d["mdBrand"])
     bad = []
     for path in ("free-cells.html", "sudoku.html", "daily-puzzle.html", "guides.html", "about.html", "contact.html", "privacy.html", "sum-island.html"):
         goto(page, path, "i-" + path)
-        x = page.evaluate("""() => ({ brand: (document.querySelector('.logo-text strong') || {}).textContent || '', slogan: (document.querySelector('.logo-text small') || {}).textContent || '',
+        x = page.evaluate("""() => ({ brand: (document.querySelector('.logo-text strong') || {}).textContent || '', label: (document.querySelector('.logo-text small') || {}).textContent || '', slogan: ((document.querySelector('.header-slogan') || {}).textContent || '').replace(/\\s+/g, ' ').trim(),
             title: document.title, ft: (document.querySelector('.site-footer-bottom') || {}).textContent || '', sw: document.documentElement.scrollWidth,
-            logoRight: Math.round(document.querySelector('.logo').getBoundingClientRect().right), navLeft: Math.round(document.querySelector('.site-nav').getBoundingClientRect().left) })""")
-        if not (x["brand"] == "Cool My Brain" and x["slogan"] == "뇌를 위한 건강한 휴식" and "Cool My Brain" in x["title"] and "Cool My Brain" in x["ft"] and x["sw"] <= 1441 and x["logoRight"] <= x["navLeft"]):
+            logoRight: Math.round(document.querySelector('.logo').getBoundingClientRect().right), sloganRight: Math.round(document.querySelector('.header-slogan').getBoundingClientRect().right), navLeft: Math.round(document.querySelector('.site-nav').getBoundingClientRect().left) })""")
+        if not (x["brand"] == "GamesOnDevice" and x["label"] == "ON-DEVICE GAMES" and x["slogan"] == "설치와 가입 없이, 뇌를 위한 건강한 휴식" and "GamesOnDevice" in x["title"] and "GamesOnDevice" in x["ft"] and x["sw"] <= 1441 and x["logoRight"] <= x["sloganRight"] <= x["navLeft"]):
             bad.append((path, x))
     check(cat, "데스크톱 8개 대표 페이지: 헤더·부제·타이틀·푸터 일관 적용 · 가로 넘침/겹침 없음", not bad, str(bad)[:300])
     goto(page, "about.html", "i-about")
     ab = page.locator("main").inner_text()
-    check(cat, "소개 페이지: 슬로건 ‘뇌를 위한 건강한 휴식’과 이름 유래 문단 표시", "뇌를 위한 건강한 휴식" in ab and "Cool My Brain" in ab and "슬로건" in ab and "뇌가 좋아하는 똑똑한 쉼표" in ab)
+    check(cat, "소개 페이지: 슬로건 ‘설치와 가입 없이, 뇌를 위한 건강한 휴식’과 이름 유래 문단 표시", "설치와 가입 없이, 뇌를 위한 건강한 휴식" in ab and "GamesOnDevice" in ab and "슬로건" in ab and "뇌가 좋아하는 똑똑한 쉼표" in ab)
     ctx.close()
 
     # ---- 모바일 390 ----
@@ -7674,18 +7684,18 @@ def test_20261224i_brand(browser):
       return { brand: st.textContent.trim(), lines: st.getClientRects().length, h: Math.round(lr.height), logoRight: Math.round(lg.right), tsLeft: Math.round(ts.left), tsRight: Math.round(ts.right),
                h1: h1.textContent.replace(/\\s+/g, ' ').trim(), h1Clip: h1.scrollWidth > h1.clientWidth + 1, h1Right: Math.round(hr.right), h1H: Math.round(hr.height), h1Font: parseFloat(hs.fontSize),
                swW: document.documentElement.scrollWidth }; }""")
-    check(cat, "모바일 390 헤더: Cool My Brain 한 줄(잘림 없음) · 테마 스위치 화면 안 · 겹침 없음 · 가로 넘침 0",
-          m["brand"] == "Cool My Brain" and m["lines"] == 1 and m["h"] <= 24 and m["logoRight"] <= m["tsLeft"] and m["tsLeft"] >= 0 and m["tsRight"] <= 390 and m["swW"] <= 391, str(m))
-    check(cat, "모바일 390 홈 히어로: ‘Cool My Brain · 뇌가 좋아하는 똑똑한 쉼표’ 두 줄 이내 · 잘림·넘침 0",
-          "Cool My Brain" in m["h1"] and "뇌가 좋아하는 똑똑한 쉼표" in m["h1"] and not m["h1Clip"] and m["h1Right"] <= 390 and m["h1H"] <= m["h1Font"] * 1.3 * 2 + 6, str(m))
+    check(cat, "모바일 390 헤더: GamesOnDevice 한 줄(잘림 없음) · 테마 스위치 화면 안 · 겹침 없음 · 가로 넘침 0",
+          m["brand"] == "GamesOnDevice" and m["lines"] == 1 and m["h"] <= 24 and m["logoRight"] <= m["tsLeft"] and m["tsLeft"] >= 0 and m["tsRight"] <= 390 and m["swW"] <= 391, str(m))
+    check(cat, "모바일 390 홈 히어로: ‘GamesOnDevice · 뇌가 좋아하는 똑똑한 쉼표’ 두 줄 이내 · 잘림·넘침 0",
+          "GamesOnDevice" in m["h1"] and "뇌가 좋아하는 똑똑한 쉼표" in m["h1"] and not m["h1Clip"] and m["h1Right"] <= 390 and m["h1H"] <= m["h1Font"] * 1.3 * 2 + 6, str(m))
     mp.screenshot(path=str(PROJECT / "preview-20261224i-brand-mobile.png"))
     mp.locator("#nav-toggle").tap(); mp.wait_for_timeout(380)
     dr = mp.evaluate("""() => { const b = document.querySelector('.sidebar-brand'); const st = b.querySelector('strong'); const sm = b.querySelector('small');
       const br = b.getBoundingClientRect(), cr = document.querySelector('.sidebar-close').getBoundingClientRect(), sb = document.getElementById('site-sidebar').getBoundingClientRect();
       return { brand: st.textContent.trim(), slogan: sm.textContent.trim(), sloganVis: getComputedStyle(sm).display !== 'none' && sm.getBoundingClientRect().width > 0,
                clip: b.scrollWidth > b.clientWidth + 1 || (sm && sm.scrollWidth > sm.clientWidth + 1), right: Math.round(br.right), closeLeft: Math.round(cr.left), sideRight: Math.round(sb.right), sw: document.documentElement.scrollWidth }; }""")
-    check(cat, "모바일 드로어 사이드바: Cool My Brain + 뇌를 위한 건강한 휴식 두 줄 표시 · 닫기 버튼과 겹침·잘림 없음",
-          dr["brand"] == "Cool My Brain" and dr["slogan"] == "뇌를 위한 건강한 휴식" and dr["sloganVis"] and not dr["clip"] and dr["right"] <= dr["closeLeft"] and dr["sideRight"] <= 390 and dr["sw"] <= 391, str(dr))
+    check(cat, "모바일 드로어 사이드바: GamesOnDevice + 작은 라벨 ON-DEVICE GAMES 두 줄 표시 · 닫기 버튼과 겹침·잘림 없음",
+          dr["brand"] == "GamesOnDevice" and dr["slogan"] == "ON-DEVICE GAMES" and dr["sloganVis"] and not dr["clip"] and dr["right"] <= dr["closeLeft"] and dr["sideRight"] <= 390 and dr["sw"] <= 391, str(dr))
     mp.screenshot(path=str(PROJECT / "preview-20261224i-brand-drawer.png"))
     mp.locator("#sidebar-close").tap(); mp.wait_for_timeout(300)
     mctx.close()
@@ -7918,7 +7928,7 @@ def test_20261225b_toolbar_preview(browser):
     ng = by_idx["logic-grid"]; g48 = by_idx["memory"]
     check(cat, "프리셀 미리보기: 빈칸 4(+표시) · 홈칸 4(무늬 워터마크+A) · 카드 8열에 랭크(K·Q·J·10·A…)와 빨강/검정 무늬(♠♥♦♣)",
           fc.count("h9") >= 4 and fc.count('opacity="0.40">A</text>') == 4 and all(s in fc for s in ("♠", "♥", "♦", "♣")) and all(t in fc for t in (">K<", ">Q<", ">J<", ">10<", ">A<")), f"len={len(fc)}")
-    check(cat, "클론다이크 미리보기: 뒷면 쪽빛 네이비 바탕(#1c325e)+금색 이중 테두리(#e0bf6a)+미니 '팔각 별·나침반'(#f7eed6 · 8각 별 points 50,44.6 54.09,60.11 · 동심원 r 36.5 · 겹친 사각형 rotate(45 50 70) · 모서리 다이아몬드) 도안(스톡·층·카드 가장자리 #0a1226) · 남은 장수 배지 24 · 7열 계단식(빈칸 점선) · 랭크·무늬(20261231f 두 동작 장면: 4♠ 위 3♦·2♠)",
+    check(cat, "클론다이크 미리보기: 뒷면 쪽빛 네이비 바탕(#1c325e)+금색 이중 테두리(#e0bf6a)+미니 '팔각 별·나침반'(#f7eed6 · 8각 별 points 50,44.6 54.09,60.11 · 동심원 r 36.5 · 겹친 사각형 rotate(45 50 70) · 모서리 다이아몬드) 도안(스톡·층·카드 가장자리 #0a1226) · 남은 장수 배지 24 · 7열 계단식(빈칸 점선) · 랭크·무늬(20270101a 두 동작 장면: 4♠ 위 3♦·2♠)",
           "url(#pvkl-bk)" in kl and 'fill="#1c325e"' in kl and kl.count("#e0bf6a") >= 2 and "#f7eed6" in kl and "#0a1226" in kl and ">24</text>" in kl and all(t in kl for t in (">10<", ">7<", ">5<", ">4<", ">3<", ">2<")) and kl.count("stroke-dasharray") >= 1 and "♠" in kl and "♥" in kl
           and "50,44.6 54.09,60.11" in kl and 'r="36.5"' in kl and "rotate(45 50 70)" in kl and "16.8,11.3 20.7,17 16.8,22.7 12.9,17" in kl and "M-50,-13 C-50,-27" not in kl)
     check(cat, "스파이더 미리보기: 뒷면 쪽빛 네이비 바탕(#1c325e)+금색 이중 테두리(#e0bf6a)+미니 '팔각 별·나침반'(#f7eed6 · 8각 별 points 50,44.6 54.09,60.11) 층 + 10열 앞면 카드(Q·10·9·8·J·5·A…) · 스톡 더미",
@@ -8679,13 +8689,13 @@ def test_20261225d_landscape_modal(browser):
 
 
 def test_20261231f_card_back_octagram(browser):
-    """20261231f — 카드 뒷면 기본 테마 '클래식 네이비'를 승인된 100% 자체 코드 기하학 SVG '팔각 별·나침반'(2안)으로 교체한 회귀 테스트.
+    """20270101a — 카드 뒷면 기본 테마 '클래식 네이비'를 승인된 100% 자체 코드 기하학 SVG '팔각 별·나침반'(2안)으로 교체한 회귀 테스트.
     ① 자산: assets/card-back-octagram.svg = 승인 option-2-octagram.svg(3,669 bytes · SHA-256 9f259c23…) · assets/card-back-gwimyeonwa.svg 제거 · 테마 변형 SVG 4종(같은 도형·팔레트 교체)
     ② CSS: :root --back-art url("card-back-octagram.svg") · .playing-card.back/.card-flip-cover 가 background-image: var(--back-art) 100% 100% 한 장 · ::before/::after 마스크·--gw-mask·--gw-frame·--back-plate·--back-halo-k·--back-glow·@supports not·.cw-small 확대 규칙 없음
     ③ 테마 5종: classic = 승인 SVG 그대로, 나머지 4종(한지 아이보리·다크 에메랄드·밤하늘·로얄 골드) = 팔레트 변형 SVG(card-back-octagram-<테마>.svg) + 테마 색(--back-1/2/gold/ink/edge)
     ④ 빌더·홈 미리보기: _pv_octagram(승인 SVG 좌표) · _pv_back · _pv_back_pattern · 피라미드 pvpy-bk 패턴 정의 · _pv_gw(귀면와) 없음 · 옛 귀면와 path 0건
     ⑤ 브라우저 실측: 데스크톱 1440 클론다이크 · 테마 4종 전환 · 모바일 390 클론다이크·스파이더 — 배경 URL·100% 100%·쪽빛 네이비 바탕 rgb(15, 29, 58)·의사요소 없음·SVG 리소스 로드"""
-    cat = "20261231f 카드 뒷면 팔각 별·나침반"
+    cat = "20270101a 카드 뒷면 팔각 별·나침반"
     import hashlib
     assets = PROJECT / "assets"
     svg_p = assets / "card-back-octagram.svg"
@@ -8738,9 +8748,9 @@ def test_20261231f_card_back_octagram(browser):
           and ':root[data-cardback="nightsky"] { --back-art: url("card-back-octagram-nightsky.svg"); --back-1: #1c2d78; --back-2: #070b24; --back-gold: #fbbf24; --back-ink: #f3ebd0; --back-edge: rgba(255, 255, 255, 0.20); }' in css
           and ':root[data-cardback="gold"] { --back-art: url("card-back-octagram-gold.svg"); --back-1: #7d5c17; --back-2: #2c1e06; --back-gold: #ffe08a; --back-ink: #f3ebd0; --back-edge: rgba(255, 255, 255, 0.22); }' in css
           and ".sw-dot.cb-classic { background: radial-gradient(circle at 50% 50%, #f7eed6 0 26%, transparent 28%), linear-gradient(135deg, #1c325e, #0f1d3a); box-shadow: inset 0 0 0 1.5px #e0bf6a; }" in css)
-    check(cat, "② sw.js 프리캐시: 새 카드 뒷면 SVG 5종 포함 · 옛 card-back-gwimyeonwa 없음 · VERSION '20261231f'",
+    check(cat, "② sw.js 프리캐시: 새 카드 뒷면 SVG 5종 포함 · 옛 card-back-gwimyeonwa 없음 · VERSION '20270101a'",
           all(f"'assets/card-back-octagram{s}.svg'" in sw for s in ("", "-hanji", "-emerald", "-nightsky", "-gold"))
-          and "gwimyeonwa" not in sw and "const VERSION = '20261231f';" in sw)
+          and "gwimyeonwa" not in sw and "const VERSION = '20270101a';" in sw)
     pv = bp[bp.find("def _pv_back_pattern"):bp.find("def _pv_suit_slot")]
     check(cat, "④ build_pages.py 홈 미리보기: _pv_octagram(승인 SVG 좌표 — 8각 별 50,44.6 54.09,60.11 · 동심원 r 36.5/32.6 · 눈금 16 · 겹친 사각형 rotate(45 50 70) · 모서리 다이아몬드) · _pv_back 금색 이중 테두리(#e0bf6a)·가장자리 #0a1226 · _pv_back_pattern 쪽빛 네이비 #1c325e · _pv_gw(귀면와) 없음",
           "def _pv_octagram(cx, cy, cw):" in pv and "50,44.6 54.09,60.11" in pv and 'r="36.5"' in pv and 'r="32.6"' in pv and "rotate(45 50 70)" in pv and "16.8,11.3 20.7,17 16.8,22.7 12.9,17" in pv
@@ -8810,20 +8820,19 @@ def test_20261231f_card_back_octagram(browser):
 
 
 def test_20261231f_icon_tile(browser):
-    """20261231f — 정준 님 홈 화면 아이콘(아이보리 타일 + 초록 스페이드 + 금빛 스파클) 반영 회귀 테스트.
-    favicon.svg 자체 제작(딥그린 둥근 사각 배경 #276c4d→#0e332a · 아이보리 둥근 사각 타일 · 초록 스페이드 · 금빛 4각 별 스파클),
-    16·32·64px 실루엣(타일 가운데를 초록 스페이드가 파고듦), PNG 아이콘·OG 아이콘 영역 색 분포, 문서 기록 확인."""
+    """20270101a — 로고 1안(딥그린 클래식 계승 · 금빛 4각 별 스파클 제거) 아이콘 반영 회귀 테스트.
+    favicon.svg 자체 제작(딥그린 둥근 사각 배경 #236f4f→#16543c→#0b2e24 · 아이보리 둥근 사각 타일 · 초록 스페이드 — 노란 별/반짝임 없음),
+    16·32·64px 실루엣(타일 가운데를 초록 스페이드가 파고듦 · 금빛 픽셀 0), PNG 아이콘·OG 아이콘 영역 색 분포(금빛 0), 문서 기록 확인."""
     from PIL import Image
-    cat = "20261231f 아이보리 타일·초록 스페이드 아이콘"
+    cat = "20270101a 로고 1안(금빛 별 제거) 아이콘"
     fav = (PROJECT / "assets" / "favicon.svg").read_text(encoding="utf-8")
-    check(cat, "favicon.svg: 128×128 자체 SVG — 딥그린 둥근 사각(#276c4d→#0e332a, rx=28) + 아이보리 타일(x=25.6·76.8 정사각, 림 #f8f2e4→#cbb898 · 면 #fefcf6→#eee6d2) + 초록 스페이드(M64 44.4 · #4b916d→#16452f · 테두리 #17422f) + 금빛 스파클(M77.6 42.8 · #fae9ae→#c99e52) · 옛 단순 흰 스페이드/뇌/두 카드·외부 링크 0",
+    check(cat, "favicon.svg: 128×128 자체 SVG — 딥그린 둥근 사각(#236f4f→#16543c→#0b2e24, rx=28) + 아이보리 타일(x=24·80 정사각, 림 #fbf6e9→#f0e7d2→#cdb894 · 면 #fffdf7→#f9f2e3→#eee2c8) + 초록 스페이드(M64 42.4 · #3f9068→#133f2c · 테두리 #123a2a) + 어깨 광택 #a9d6bd · 금빛 별·스파클/노란 그라데이션 0 · 외부 링크 0",
           'width="128" height="128"' in fav and 'viewBox="0 0 128 128"' in fav
-          and 'rx="28"' in fav and '#276c4d' in fav and '#0e332a' in fav
-          and 'x="25.6" y="25.6" width="76.8" height="76.8" rx="12.2"' in fav and '#f8f2e4' in fav and '#cbb898' in fav
-          and '#fefcf6' in fav and '#eee6d2' in fav
-          and 'M64 44.4' in fav and 'fill="url(#cmb-spade)"' in fav and '#17422f' in fav
-          and 'M77.6 42.8' in fav and 'fill="url(#cmb-spark)"' in fav and '#c99e52' in fav
-          and not any(x in fav for x in ["M 64 14", 'fill="#ffffff"', "M 41 18", "M 98 46", "brain", "href", "<image", "<script"]),
+          and 'rx="28"' in fav and '#236f4f' in fav and '#16543c' in fav and '#0b2e24' in fav
+          and 'x="24" y="24" width="80" height="80" rx="14.5"' in fav and '#fbf6e9' in fav and '#f0e7d2' in fav and '#cdb894' in fav
+          and '#fffdf7' in fav and '#f9f2e3' in fav and '#eee2c8' in fav
+          and 'M64 42.4' in fav and 'fill="url(#god-spade)"' in fav and '#123a2a' in fav and '#a9d6bd' in fav
+          and not any(x in fav for x in ["spark", "M77.6", "M84.6", "#fae9ae", "#eccb7c", "#c99e52", "#fdf1bd", "#fae08c", "M 64 14", 'fill="#ffffff"', "M 41 18", "M 98 46", "brain", "href", "<image", "<script"]),
           fav[:80])
     ctx = browser.new_context(viewport={"width": 800, "height": 500})
     page = ctx.new_page(); attach_listeners(page, "tile30d")
@@ -8838,36 +8847,37 @@ def test_20261231f_icon_tile(browser):
           for (let x = 0; x < s; x++) { const i = (y * s + x) * 4; const r = d[i], g = d[i+1], b = d[i+2], a = d[i+3];
             if (a < 20) { transparent++; continue; }
             if (r > 200 && g > 190 && b > 150) { cream++; n++; }
-            else if (r - b > 40 && r > 150 && g > 110) gold++;
+            else if (r - b > 75 && r > 170 && g > 140 && r >= g && g >= b) gold++;
             else dark++;
           }
           creamRows.push(n);
         }
         const px = (fx, fy) => { const i = (Math.round(s * fy / 128) * s + Math.round(s * fx / 128)) * 4; return [d[i], d[i+1], d[i+2], d[i+3]]; };
-        out[s] = { creamRows, cream, gold, dark, transparent, spade: px(64, 64), tile: px(64, 38), spark: px(77.6, 47.6), bg: px(8, 64) };
+        out[s] = { creamRows, cream, gold, dark, transparent, spade: px(64, 64), tile: px(64, 38), star: px(77.6, 47.6), bg: px(8, 64) };
       }
       return out;
     }""", fav)
     p16 = prof["16"]; p32 = prof["32"]; p64 = prof["64"]
     r16 = p16["creamRows"]
-    check(cat, "16px 실루엣: 위 3행 배경만 → 4~12행 아이보리 타일(최대 10px) · 가운데 7~9행은 초록 스페이드가 파고들어 타일 픽셀 7px 이하로 줄어듦 · 타일 픽셀 60개 이상 · 금빛 스파클 1px 이상",
+    check(cat, "16px 실루엣: 위 3행 배경만 → 4~13행 아이보리 타일(최대 10px) · 가운데 7~9행은 초록 스페이드가 파고들어 타일 픽셀 7px 이하 · 타일 픽셀 60개 이상 · 금빛 0px",
           r16[0] == 0 and r16[1] == 0 and r16[2] == 0 and r16[3] >= 5 and max(r16) == 10
-          and all(r16[y] <= 7 for y in (7, 8, 9)) and r16[11] >= 8 and r16[12] == 0
-          and p16["cream"] >= 60 and p16["gold"] >= 1 and p16["dark"] >= 120 and p16["transparent"] <= 12
-          and p16["spade"][1] > p16["spade"][0] and p16["tile"][0] > 190 and p16["bg"][1] > p16["bg"][0],
+          and all(r16[y] <= 7 for y in (7, 8, 9)) and r16[11] >= 8 and r16[12] >= 5 and r16[13] == 0
+          and p16["cream"] >= 60 and p16["gold"] == 0 and p16["dark"] >= 120 and p16["transparent"] <= 12
+          and p16["spade"][1] > p16["spade"][0] and p16["tile"][0] > 150 and p16["bg"][1] > p16["bg"][0],
           str({k: p16[k] for k in ("creamRows", "cream", "gold", "dark", "transparent")}))
     r32 = p32["creamRows"]
-    check(cat, "32px: 7~24행 타일(최대 18px) · 가운데 12~21행 최소 10px 이하로 스페이드 보임 · 타일 픽셀 220개 이상 · 금빛 1px 이상 · 둥근 모서리 투명 픽셀 존재",
-          max(r32) == 18 and r32[7] >= 16 and r32[24] >= 14 and min(r32[12:22]) <= 10
-          and p32["cream"] >= 220 and p32["gold"] >= 1 and p32["transparent"] > 0
-          and p32["spark"][0] > 200 and p32["spark"][0] - p32["spark"][2] > 30
+    check(cat, "32px: 7~26행 타일(최대 20px) · 가운데 12~21행 최소 10px 이하로 스페이드 보임 · 타일 픽셀 220개 이상 · 금빛 0px · 둥근 모서리 투명 픽셀 존재 · 별 자리(77.6,47.6)는 아이보리",
+          max(r32) == 20 and r32[6] >= 14 and r32[25] >= 14 and min(r32[12:22]) <= 10
+          and p32["cream"] >= 220 and p32["gold"] == 0 and p32["transparent"] > 0
+          and p32["star"][0] > 200 and p32["star"][2] > 150
           and p32["spade"][1] > p32["spade"][0] and p32["spade"][0] < 90,
-          str({k: p32[k] for k in ("creamRows", "cream", "gold", "transparent", "spade", "spark")}))
-    check(cat, "64px: 아이보리 타일 900px 이상 · 금빛 스파클 20px 이상 · 둥근 모서리 투명 픽셀 80px 이상 · 가운데는 초록 스페이드(g>r, r<90) · 타일 위쪽은 아이보리(r>200)",
-          p64["cream"] >= 900 and p64["gold"] >= 20 and p64["transparent"] >= 80
+          str({k: p32[k] for k in ("creamRows", "cream", "gold", "transparent", "spade", "star")}))
+    check(cat, "64px: 아이보리 타일 900px 이상 · 금빛 0px · 둥근 모서리 투명 픽셀 80px 이상 · 가운데는 초록 스페이드(g>r, r<90) · 타일 위쪽은 아이보리(r>200) · 별 자리도 아이보리",
+          p64["cream"] >= 900 and p64["gold"] == 0 and p64["transparent"] >= 80
           and p64["spade"][1] > p64["spade"][0] and p64["spade"][0] < 90
-          and p64["tile"][0] > 200 and p64["tile"][2] > 150 and p64["bg"][1] > p64["bg"][0],
-          str({k: p64[k] for k in ("cream", "gold", "transparent", "spade", "tile", "bg")}))
+          and p64["tile"][0] > 200 and p64["tile"][2] > 150 and p64["bg"][1] > p64["bg"][0]
+          and p64["star"][0] > 200 and p64["star"][2] > 150,
+          str({k: p64[k] for k in ("cream", "gold", "transparent", "spade", "tile", "star", "bg")}))
 
     im = Image.open(PROJECT / "assets" / "icon-512.png").convert("RGB")
     w = h = 512; px = im.load()
@@ -8876,18 +8886,18 @@ def test_20261231f_icon_tile(browser):
         for x in range(0, w, 2):
             r, g, b = px[x, y]
             if r > 200 and g > 190 and b > 150: ncream += 1
-            elif r - b > 40 and r > 150 and g > 110: ngold += 1
+            elif r - b > 75 and r > 170 and g > 140 and r >= g and g >= b: ngold += 1
     tot = (w // 2) * (h // 2)
-    cpct = ncream / tot * 100; gpct = ngold / tot * 100
-    check(cat, "icon-512.png: 아이보리 타일 24~32% · 금빛 스파클 1~2.2% · 나머지 딥그린 배경·초록 스페이드 — 모서리·아래 배경 딥그린(그라데이션 #276c4d→#0e332a) · 가운데 초록 스페이드 · 타일 위쪽 아이보리 · 스파클 금빛",
-          24 <= cpct <= 32 and 1 <= gpct <= 2.2
+    cpct = ncream / tot * 100
+    check(cat, "icon-512.png: 아이보리 타일 24~32% · 금빛(노란 별) 픽셀 0 · 나머지 딥그린 배경·초록 스페이드 — 모서리·아래 배경 딥그린(#236f4f→#0b2e24) · 가운데 초록 스페이드 · 타일 위쪽 아이보리 · 별 자리(310,192)는 아이보리",
+          24 <= cpct <= 32 and ngold == 0
           and px[2, 2][1] > px[2, 2][0] and px[2, 2][0] < 70 and px[2, 2][1] > 90
           and px[511, 511][1] > px[511, 511][0] and px[511, 511][0] < 40
           and px[256, 470][1] > px[256, 470][0] and px[256, 470][1] < 100
           and px[256, 120][0] > 220 and px[256, 120][1] > 210 and px[256, 120][2] > 190
           and px[256, 256][1] > px[256, 256][0] and px[256, 256][0] < 90 and px[256, 256][1] < 140
-          and px[310, 192][0] > 200 and px[310, 192][0] - px[310, 192][2] > 40,
-          str({"cream%": round(cpct, 1), "gold%": round(gpct, 2), "corner": px[2, 2], "center": px[256, 256]}))
+          and px[310, 192][0] > 200 and px[310, 192][2] > 150 and px[310, 192][0] - px[310, 192][2] < 45,
+          str({"cream%": round(cpct, 1), "gold": ngold, "corner": px[2, 2], "center": px[256, 256], "star": px[310, 192]}))
     og = Image.open(PROJECT / "assets" / "og-cover.png").convert("RGB")
     ogb = []
     for name, box in [("좌상단", (58, 60, 150, 152)), ("우하단", (962, 404, 1138, 580))]:
@@ -8896,18 +8906,18 @@ def test_20261231f_icon_tile(browser):
             for x in range(box[0], box[2]):
                 r, g, b = og.getpixel((x, y))
                 if r > 200 and g > 190 and b > 150: cw += 1
-                elif r - b > 40 and r > 150 and g > 110: cgold += 1
+                elif r - b > 75 and r > 170 and g > 140 and r >= g and g >= b: cgold += 1
                 elif g > r: cg += 1
         ogb.append((name, round(cw / (cw + cg + cgold) * 100, 1), cgold))
-    check(cat, "og-cover.png 1200×630: 좌상단·우하단 아이콘 영역 모두 아이보리 타일 15~35% · 금빛 스파클 픽셀 10개 이상 · 딥그린 배경",
-          og.size == (1200, 630) and all(15 <= p <= 35 and gd >= 10 for _, p, gd in ogb), str(ogb))
+    check(cat, "og-cover.png 1200×630: 좌상단·우하단 아이콘 영역 모두 아이보리 타일 15~35% · 금빛(노란 별) 픽셀 0 · 딥그린 배경",
+          og.size == (1200, 630) and all(15 <= p <= 35 and gd == 0 for _, p, gd in ogb), str(ogb))
     cred = (PROJECT / "CREDITS_AND_RIGHTS.md").read_text(encoding="utf-8")
     readme = (PROJECT / "README.md").read_text(encoding="utf-8")
     rev = (PROJECT / "RIGHTS_REVIEW_2026-12-29.md").read_text(encoding="utf-8")
-    check(cat, "문서: CREDITS·README·RIGHTS_REVIEW에 v=20261230d 홈 화면 아이콘(아이보리 타일 + 초록 스페이드 + 금빛 스파클 · #276c4d→#0e332a) 기록과 v=20261231f 카드 뒷면 기본 테마 쪽빛 네이비(클래식 네이비) 기록",
-          all(k in cred for k in ["v=20261230d", "아이보리 타일", "초록 스페이드", "금빛", "#276c4d", "#0e332a", "클래식 화이트", "#0e4d3a", "#b8892c"])
-          and all(k in readme for k in ["v=20261230d", "아이보리 타일", "초록 스페이드", "클래식 화이트", "#0e4d3a"])
-          and all(k in rev for k in ["v=20261230d", "아이보리 타일", "클래식 화이트"])
+    check(cat, "문서: CREDITS·README에 v=20270101a 로고 1안(딥그린 클래식 · 금빛 4각 별 스파클 제거 · #236f4f/#0b2e24) 기록 · 이전 v=20261230d 기록 보존 · v=20270101a 카드 뒷면 기본 테마 쪽빛 네이비(클래식 네이비) 기록",
+          all(k in cred for k in ["v=20270101a", "로고 1안", "스파클", "#236f4f", "#0b2e24", "#3f9068", "#fffdf7"])
+          and all(k in cred for k in ["v=20261230d", "아이보리 타일", "초록 스페이드", "클래식 화이트"])
+          and all(k in readme for k in ["v=20270101a", "로고 1안", "스파클", "딥그린"])
           and all(k in cred for k in ["v=20261231f", "쪽빛 네이비", "클래식 네이비", "#1c325e", "#0f1d3a", "#f7eed6", "#e0bf6a", "--back-plate", "drop-shadow"])
           and all(k in readme for k in ["v=20261231f", "클래식 네이비", "#1c325e", "#f7eed6", "#e0bf6a"])
           and all(k in rev for k in ["v=20261231f", "쪽빛 네이비", "클래식 네이비", "#1c325e"]))
@@ -8915,11 +8925,11 @@ def test_20261231f_icon_tile(browser):
 
 
 def test_20261225e_icons(browser):
-    """20261231f — 아이보리 타일 + 초록 스페이드 + 금빛 스파클 아이콘 적용 확인.
+    """20270101a — 로고 1안(딥그린 클래식 계승 · 금빛 4각 별 스파클 제거) 아이콘 적용 확인.
     PWA 아이콘 3종(512·192·180) 규격·색·원본 LANCZOS 일치, favicon.svg 128×128 자체 벡터,
-    manifest 아이콘 목록, HTML 18개·sw.js 아이콘 링크 ?v=20261231f, CREDITS 기록, 브라우저에서 파비콘 로드·렌더 확인."""
+    manifest 아이콘 목록, HTML 19개·sw.js 아이콘 링크 ?v=20270101a, CREDITS 기록, 브라우저에서 파비콘 로드·렌더 확인(금빛 픽셀 0)."""
     from PIL import Image
-    cat = "20261225e 아이보리 타일 아이콘(20261231f)"
+    cat = "20261225e 아이보리 타일 아이콘(20270101a)"
     src = PROJECT / "tools" / "icon-source-1024.png"
     src_im = Image.open(src).convert("RGB") if src.exists() else None
     icons = [("icon-512.png", 512), ("icon-192.png", 192), ("apple-touch-icon.png", 180)]
@@ -8935,26 +8945,26 @@ def test_20261225e_icons(browser):
           str((None if src_im is None else src_im.size, dim_bad, same_bad)))
     im512 = Image.open(PROJECT / "assets" / "icon-512.png").convert("RGB")
     px = {k: im512.getpixel(xy) for k, xy in {"corner": (2, 2), "bg": (256, 470), "tileTop": (256, 120), "tileL": (120, 256),
-                                              "center": (256, 256), "spark": (310, 192), "rim": (256, 405)}.items()}
-    check(cat, "아이콘 색: 딥그린 둥근 사각 배경(#276c4d→#0e332a) · 아이보리 둥근 타일(#fefcf6→#eee6d2 · 아래 림 #cbb898) · 초록 스페이드(가운데 #226548 계열) · 금빛 스파클 — 네 색 모두 존재",
+                                              "center": (256, 256), "star": (310, 192), "rim": (256, 405)}.items()}
+    check(cat, "아이콘 색: 딥그린 둥근 사각 배경(#236f4f→#16543c→#0b2e24) · 아이보리 둥근 타일(#fffdf7→#eee2c8 · 아래 림 #cdb894) · 초록 스페이드(가운데 #236548 계열) — 세 색 존재 · 별 자리(310,192)는 금빛이 아닌 아이보리",
           px["corner"][1] > px["corner"][0] and px["corner"][0] < 70 and px["corner"][1] > 95
           and px["bg"][1] > px["bg"][0] and px["bg"][0] < 40
           and px["tileTop"][0] > 220 and px["tileTop"][1] > 210 and px["tileTop"][2] > 190
           and px["tileL"][0] > 220 and px["tileL"][2] > 190
           and px["rim"][0] > 180 and px["rim"][2] < 190
           and px["center"][1] > px["center"][0] + 30 and px["center"][0] < 70 and px["center"][1] < 140
-          and px["spark"][0] > 200 and px["spark"][0] - px["spark"][2] > 40, str(px))
+          and px["star"][0] > 220 and px["star"][1] > 210 and px["star"][2] > 190 and px["star"][0] - px["star"][2] < 45, str(px))
     full = Image.open(PROJECT / "assets" / "icon-512.png")
     check(cat, "아이콘 불투명 전체 채움(투명 없음 · RGB) · 모서리까지 딥그린(둥근 사각 바깥 모서리 노치 없음) · 옛 뇌+두 카드/단순 흰 스페이드 도안 0건",
           full.mode == "RGB" and im512.getpixel((0, 0))[1] > im512.getpixel((0, 0))[0]
           and im512.getpixel((511, 511))[1] > im512.getpixel((511, 511))[0]
           and im512.getpixel((511, 511))[0] < 40, str(full.mode))
     fav = (PROJECT / "assets" / "favicon.svg").read_text(encoding="utf-8")
-    check(cat, "favicon.svg: 128×128 벡터 — 딥그린 둥근 사각(#276c4d→#0e332a, rx=28) · 아이보리 타일 · 초록 스페이드(M64 44.4) · 금빛 스파클(M77.6 42.8) · 옛 뇌/두 카드/단순 흰 스페이드 경로 0 · 외부 링크 0",
+    check(cat, "favicon.svg: 128×128 벡터 — 딥그린 둥근 사각(#236f4f→#0b2e24, rx=28) · 아이보리 타일(x=24·80) · 초록 스페이드(M64 42.4) · 금빛 스파클/노란 요소 0 · 옛 뇌/두 카드/단순 흰 스페이드 경로 0 · 외부 링크 0",
           'width="128" height="128"' in fav and 'viewBox="0 0 128 128"' in fav
-          and all(c in fav for c in ["#276c4d", "#0e332a", "#f8f2e4", "#fefcf6", "#4b916d", "#16452f", "#fae9ae", 'rx="28"'])
-          and 'M64 44.4' in fav and 'M77.6 42.8' in fav
-          and not any(c in fav for c in ["M 64 14", 'fill="#ffffff"', "M 41 18", "M 98 46", "#fae08c", "#2ec7c4", "brain", "href"]),
+          and all(c in fav for c in ["#236f4f", "#16543c", "#0b2e24", "#fbf6e9", "#f0e7d2", "#cdb894", "#fffdf7", "#f9f2e3", "#eee2c8", "#3f9068", "#133f2c", "#a9d6bd", 'rx="28"'])
+          and 'M64 42.4' in fav
+          and not any(c in fav for c in ["spark", "M77.6", "M84.6", "#fae9ae", "#eccb7c", "#c99e52", "#fdf1bd", "M 64 14", 'fill="#ffffff"', "M 41 18", "M 98 46", "#fae08c", "#2ec7c4", "brain", "href"]),
           fav[:100])
     man = json.loads((PROJECT / "manifest.json").read_text(encoding="utf-8"))
     got = [(i.get("src"), i.get("sizes"), i.get("type"), i.get("purpose")) for i in man.get("icons", [])]
@@ -8964,21 +8974,21 @@ def test_20261225e_icons(browser):
            ("assets/icon-512.png", "512x512", "image/png", "any"),
            ("assets/icon-512.png", "512x512", "image/png", "maskable")]
     exist_bad = [s for s, *_ in got if not (PROJECT / s).exists()]
-    check(cat, "manifest.json 아이콘 목록 5항목(favicon.svg any · icon-192/512 any·maskable) · 파일 존재 · short_name Cool My Brain",
-          got == exp and not exist_bad and man.get("short_name") == "Cool My Brain" and "뇌를 위한 건강한 휴식" in man.get("name", ""), str((got, exist_bad)))
+    check(cat, "manifest.json 아이콘 목록 5항목(favicon.svg any · icon-192/512 any·maskable) · 파일 존재 · short_name GamesOnDevice",
+          got == exp and not exist_bad and man.get("short_name") == "GamesOnDevice" and "설치와 가입 없이, 뇌를 위한 건강한 휴식" in man.get("name", ""), str((got, exist_bad)))
     html_bad = []
     for f in sorted(PROJECT.glob("*.html")):
         t = f.read_text(encoding="utf-8")
-        if ('href="assets/favicon.svg?v=20261231f"' not in t or 'href="assets/apple-touch-icon.png?v=20261231f"' not in t
-                or 'href="manifest.json?v=20261231f"' not in t or 'href="assets/favicon.svg?v=20261230a"' in t):
+        if ('href="assets/favicon.svg?v=20270101a"' not in t or 'href="assets/apple-touch-icon.png?v=20270101a"' not in t
+                or 'href="manifest.json?v=20270101a"' not in t or 'href="assets/favicon.svg?v=20261230a"' in t):
             html_bad.append(f.name)
-    check(cat, "HTML 18개: favicon.svg · apple-touch-icon.png · manifest.json 링크 모두 ?v=20261231f (이전 ?v=20261230a 0건)", not html_bad, str(html_bad))
+    check(cat, "HTML 19개: favicon.svg · apple-touch-icon.png · manifest.json 링크 모두 ?v=20270101a (이전 ?v=20261230a 0건)", not html_bad, str(html_bad))
     sw = (PROJECT / "sw.js").read_text(encoding="utf-8")
-    check(cat, "sw.js VERSION '20261231f' · 프리캐시에 favicon.svg · icon-192 · icon-512 · apple-touch-icon 포함",
-          "const VERSION = '20261231f';" in sw and all(x in sw for x in ["assets/favicon.svg", "assets/icon-192.png", "assets/icon-512.png", "assets/apple-touch-icon.png"]))
+    check(cat, "sw.js VERSION '20270101a' · 프리캐시에 favicon.svg · icon-192 · icon-512 · apple-touch-icon 포함",
+          "const VERSION = '20270101a';" in sw and all(x in sw for x in ["assets/favicon.svg", "assets/icon-192.png", "assets/icon-512.png", "assets/apple-touch-icon.png"]))
     cred = (PROJECT / "CREDITS_AND_RIGHTS.md").read_text(encoding="utf-8")
-    check(cat, "CREDITS_AND_RIGHTS.md: v=20261231f 아이보리 타일·초록 스페이드·금빛 스파클 아이콘(#276c4d→#0e332a · #f8f2e4/#fefcf6 · #4b916d→#16452f · #fae9ae→#c99e52) · 원본 icon-source-1024.png · LANCZOS · 128×128 벡터 기록",
-          all(k in cred for k in ["아이보리 타일", "초록 스페이드", "금빛 스파클", "#276c4d", "#0e332a", "#fefcf6", "#4b916d", "icon-source-1024.png", "LANCZOS", "128×128", "v=20261231f"]))
+    check(cat, "CREDITS_AND_RIGHTS.md: v=20270101a 로고 1안 아이콘(#236f4f→#0b2e24 · #fffdf7/#eee2c8 · #3f9068→#133f2c · 금빛 4각 별 스파클 제거) · 원본 icon-source-1024.png · LANCZOS · 128×128 벡터 기록",
+          all(k in cred for k in ["아이보리", "초록 스페이드", "스파클 제거", "#236f4f", "#0b2e24", "#fffdf7", "#3f9068", "icon-source-1024.png", "LANCZOS", "128×128", "v=20270101a"]))
 
     # 브라우저: 홈에서 파비콘이 새 버전으로 로드·렌더되고, 아이콘 4종이 HTTP 200으로 받아진다
     ctx = browser.new_context(viewport={"width": 1280, "height": 800})
@@ -8986,49 +8996,50 @@ def test_20261225e_icons(browser):
     goto(page, "index.html", "icon25e")
     info = page.evaluate("""async () => {
       const link = document.querySelector('link[rel="icon"]'), apple = document.querySelector('link[rel="apple-touch-icon"]'), man = document.querySelector('link[rel="manifest"]');
-      const urls = ['assets/favicon.svg?v=20261231f', 'assets/icon-192.png?v=20261231f', 'assets/icon-512.png?v=20261231f', 'assets/apple-touch-icon.png?v=20261231f'];
+      const urls = ['assets/favicon.svg?v=20270101a', 'assets/icon-192.png?v=20270101a', 'assets/icon-512.png?v=20270101a', 'assets/apple-touch-icon.png?v=20270101a'];
       const res = {};
       for (const u of urls) { const r = await fetch(u, {cache: 'no-store'}); res[u] = { status: r.status, type: (r.headers.get('content-type') || '').split(';')[0], len: (await r.blob()).size }; }
-      const svg = await fetch('assets/favicon.svg?v=20261231f').then(r => r.text());
-      const img = new Image(); img.src = 'assets/favicon.svg?v=20261231f'; await img.decode();
+      const svg = await fetch('assets/favicon.svg?v=20270101a').then(r => r.text());
+      const img = new Image(); img.src = 'assets/favicon.svg?v=20270101a'; await img.decode();
       const c = document.createElement('canvas'); c.width = 64; c.height = 64; const cx = c.getContext('2d'); cx.drawImage(img, 0, 0, 64, 64);
       const d = cx.getImageData(0, 0, 64, 64).data; let cream = 0, green = 0, gold = 0, transparent = 0;
       for (let i = 0; i < d.length; i += 4) { const r = d[i], g = d[i+1], b = d[i+2], a = d[i+3];
-        if (a < 10) transparent++; else if (r > 200 && g > 190 && b > 150) cream++; else if (r - b > 40 && r > 150 && g > 110) gold++; else if (g >= r) green++; }
+        if (a < 10) transparent++; else if (r > 200 && g > 190 && b > 150) cream++; else if (r - b > 75 && r > 170 && g > 140 && r >= g && g >= b) gold++; else if (g >= r) green++; }
       return { icon: link ? link.getAttribute('href') : '', apple: apple ? apple.getAttribute('href') : '', manifest: man ? man.getAttribute('href') : '',
-               res, img: { w: img.naturalWidth, h: img.naturalHeight }, tile: svg.indexOf('M64 44.4') >= 0 && svg.indexOf('#fefcf6') >= 0,
+               res, img: { w: img.naturalWidth, h: img.naturalHeight }, tile: svg.indexOf('M64 42.4') >= 0 && svg.indexOf('#fffdf7') >= 0,
                old: svg.indexOf('M 64 14') >= 0 || svg.indexOf('#c81e3a') >= 0 || svg.indexOf('M 98 46') >= 0 || svg.indexOf('#fae08c') >= 0,
+               spark: svg.indexOf('spark') >= 0 || svg.indexOf('M77.6') >= 0 || svg.indexOf('M84.6') >= 0,
                px: { cream, green, gold, transparent } };
     }""")
     ok_res = all(v["status"] == 200 and v["len"] > 250 for v in info["res"].values())
     tc = {u: v["type"] for u, v in info["res"].items()}
-    check(cat, "브라우저 홈: <link rel=icon>·apple-touch-icon·manifest href = ?v=20261231f · 아이콘 4종 fetch 200(image/svg+xml · image/png) · SVG가 128×128로 디코드",
-          info["icon"] == "assets/favicon.svg?v=20261231f" and info["apple"] == "assets/apple-touch-icon.png?v=20261231f" and info["manifest"] == "manifest.json?v=20261231f"
-          and ok_res and tc.get("assets/favicon.svg?v=20261231f") == "image/svg+xml"
+    check(cat, "브라우저 홈: <link rel=icon>·apple-touch-icon·manifest href = ?v=20270101a · 아이콘 4종 fetch 200(image/svg+xml · image/png) · SVG가 128×128로 디코드",
+          info["icon"] == "assets/favicon.svg?v=20270101a" and info["apple"] == "assets/apple-touch-icon.png?v=20270101a" and info["manifest"] == "manifest.json?v=20270101a"
+          and ok_res and tc.get("assets/favicon.svg?v=20270101a") == "image/svg+xml"
           and all(tc.get(u) == "image/png" for u in tc if u.endswith(".png"))
-          and info["img"] == {"w": 128, "h": 128} and info["tile"] and not info["old"], str({"icon": info["icon"], "res": info["res"], "img": info["img"]}))
-    check(cat, "favicon.svg 64×64 캔버스 렌더: 아이보리 타일 900px 이상 · 금빛 스파클 20px 이상 · 딥그린/초록 1500px 이상 · 둥근 모서리 투명 픽셀 존재(빈 이미지 아님)",
-          info["px"]["cream"] >= 900 and info["px"]["gold"] >= 20 and info["px"]["green"] >= 1500
+          and info["img"] == {"w": 128, "h": 128} and info["tile"] and not info["old"] and not info["spark"], str({"icon": info["icon"], "res": info["res"], "img": info["img"]}))
+    check(cat, "favicon.svg 64×64 캔버스 렌더: 아이보리 타일 900px 이상 · 금빛(노란 별) 0px · 딥그린/초록 1500px 이상 · 둥근 모서리 투명 픽셀 존재(빈 이미지 아님)",
+          info["px"]["cream"] >= 900 and info["px"]["gold"] == 0 and info["px"]["green"] >= 1500
           and 0 < info["px"]["transparent"] < 400, str(info["px"]))
     try:
         page.set_viewport_size({"width": 560, "height": 240})
         page.set_content("<body style='margin:0;background:#8a8f8c;height:240px;box-sizing:border-box;display:flex;gap:16px;align-items:flex-end;padding:16px;font:12px sans-serif;color:#fff'>" + "".join(
-            f"<div style='text-align:center'><img src='{BASE}assets/favicon.svg?v=20261231f' width='{s}' height='{s}' style='display:block'><div>{s}px</div></div>" for s in (16, 32, 64, 128, 180)) + "</body>")
+            f"<div style='text-align:center'><img src='{BASE}assets/favicon.svg?v=20270101a' width='{s}' height='{s}' style='display:block'><div>{s}px</div></div>" for s in (16, 32, 64, 128, 180)) + "</body>")
         page.wait_for_timeout(350)
-        shot(page, "20261231f-favicon-sizes")
+        shot(page, "20270101a-favicon-sizes")
     except Exception:
         pass
     ctx.close()
 
 
 # ---------------------------------------------------------------------------
-# 20261227a · 페이지 안 브랜드 로고(헤더·사이드바) — 20261231f 아이보리 타일 + 초록 스페이드 + 금빛 스파클
+# 20261227a · 페이지 안 브랜드 로고(헤더·사이드바) — 20270101a 아이보리 타일 + 초록 스페이드 + 금빛 스파클
 # ---------------------------------------------------------------------------
 def test_20261225f_logo(browser):
-    """20261231f — 상단 헤더·사이드바 브랜드 로고를 새 홈 화면 아이콘(딥그린 둥근 사각 + 아이보리 타일 + 초록 스페이드 + 금빛 스파클) 인라인 SVG로 교체 확인.
-    HTML 18개 전수(로고 자리 2곳 · 그라데이션·필터 id 12개 겹침 0 · 옛 로고 0), styles.css, 빌더, 브라우저
-    라이트·다크·모바일에서 크기(40·36)와 캔버스 렌더 색(아이보리·초록·금빛·딥그린)을 확인합니다."""
-    cat = "20261227a 페이지 로고 아이보리 타일(20261231f)"
+    """20261227a — 상단 헤더·사이드바 브랜드 로고를 로고 1안(딥그린 둥근 사각 + 아이보리 타일 + 초록 스페이드 — 금빛 4각 별 스파클 제거) 인라인 SVG로 교체 확인.
+    HTML 19개 전수(로고 자리 2곳 · 그라데이션·필터 id 10개 겹침 0 · 금빛 별/옛 로고 0), styles.css, 빌더, 브라우저
+    라이트·다크·모바일에서 크기(40·36)와 캔버스 렌더 색(아이보리·초록·딥그린 · 금빛 0)을 확인합니다."""
+    cat = "20261227a 페이지 로고 아이콘(20270101a)"
     html_files = sorted(PROJECT.glob("*.html"))
     shape_bad, id_bad, old_bad, ver_bad = [], [], [], []
     for f in html_files:
@@ -9039,42 +9050,50 @@ def test_20261225f_logo(browser):
                      and t.count('fill="url(#hmb-logo-h-bg)"') == 1 and t.count('fill="url(#hmb-logo-s-bg)"') == 1)
         for bi, b in enumerate(blocks[:2]):
             sfx = 'h' if bi == 0 else 's'
-            if (b.count('class="logo-svg"') != 1 or b.count('M64 44.4') != 1 or b.count('M77.6 42.8') != 1
-                    or b.count('x="25.6" y="25.6" width="76.8" height="76.8" rx="12.2"') != 1
+            if (b.count('class="logo-svg"') != 1 or b.count('M64 42.4') != 1
+                    or b.count('x="24" y="24" width="80" height="80" rx="14.5"') != 1
                     or b.count('width="128" height="128"') != 1
                     or ('fill="url(#hmb-logo-%s-bg)"' % sfx) not in b
+                    or ('fill="url(#hmb-logo-%s-rim)"' % sfx) not in b
+                    or ('fill="url(#hmb-logo-%s-face)"' % sfx) not in b
                     or ('fill="url(#hmb-logo-%s-spade)"' % sfx) not in b
-                    or ('fill="url(#hmb-logo-%s-spark)"' % sfx) not in b
-                    or ('filter="url(#hmb-logo-%s-shadow)"' % sfx) not in b):
+                    or ('filter="url(#hmb-logo-%s-shadow)"' % sfx) not in b
+                    or 'spark' in b or 'M77.6' in b or 'M84.6' in b):
                 ok_blocks = False
         if not ok_blocks:
             shape_bad.append(f.name)
         ids = re.findall(r'id="(hmb-logo-[a-z]+-[a-z-]+)"', t)
-        want = {f"hmb-logo-{s}-{k}" for s in ("h", "s") for k in ("bg", "rim", "face", "spade", "spark", "shadow")}
-        if len(ids) != 12 or len(set(ids)) != 12 or set(ids) != want:
+        want = {f"hmb-logo-{s}-{k}" for s in ("h", "s") for k in ("bg", "rim", "face", "spade", "shadow")}
+        if len(ids) != 10 or len(set(ids)) != 10 or set(ids) != want:
             id_bad.append((f.name, len(ids)))
         if ('M 64 14' in t or 'M 41 18' in t or 'M 98 46' in t or 'hmb-logo-h-brain' in t or 'hmb-logo-h-card' in t or 'hmb-logo-h-gold' in t
-                or '#0e3a2f' in t or '#071f19' in t or '#fae08c' in t or '#2ec7c4' in t or '#0b4632' in t or '#246b4b' in t):
+                or 'spark' in t or 'M77.6 42.8' in t or 'M84.6 38' in t or '#fae9ae' in t or '#fae08c' in t or '#c99e52' in t or '#2ec7c4' in t or '#0b4632' in t or '#246b4b' in t):
             old_bad.append(f.name)
-        if 'v=20261225e' in t or 'v=20261230a' in t or 'v=20261231f' not in t:
+        if 'v=20261225e' in t or 'v=20261230a' in t or 'v=20270101a' not in t:
             ver_bad.append(f.name)
-    check(cat, "HTML 18개 전수: 로고 자리 2곳(헤더 .logo + 사이드바 .sidebar-brand)에 새 아이콘 인라인 SVG — 128×128 뷰박스 · 딥그린 둥근 사각(rx=28) · 아이보리 타일(x=25.6) · 초록 스페이드(M64 44.4) · 금빛 스파클(M77.6 42.8) · 자리별 그라데이션 채움",
+    check(cat, "HTML 19개 전수: 로고 자리 2곳(헤더 .logo + 사이드바 .sidebar-brand)에 로고 1안 인라인 SVG — 128×128 뷰박스 · 딥그린 둥근 사각(rx=28) · 아이보리 타일(x=24·80) · 초록 스페이드(M64 42.4) · 금빛 별/스파클 없음 · 자리별 그라데이션 채움",
           not shape_bad, str(shape_bad))
-    check(cat, "HTML 18개 전수: 그라데이션·필터 id 12개(hmb-logo-{h,s}-{bg,rim,face,spade,spark,shadow})가 문서 안에서 모두 고유(겹침 0) — 헤더·사이드바 같은 도안",
+    check(cat, "HTML 19개 전수: 그라데이션·필터 id 10개(hmb-logo-{h,s}-{bg,rim,face,spade,shadow})가 문서 안에서 모두 고유(겹침 0) — 헤더·사이드바 같은 도안 · spark id 0",
           not id_bad, str(id_bad))
-    check(cat, "HTML 18개 전수: 옛 단순 흰 스페이드/뇌+두 카드 로고·옛 색(#0e3a2f·#071f19·#fae08c·#2ec7c4) 0건 · 캐시 v=20261231f",
+    check(cat, "HTML 19개 전수: 옛 단순 흰 스페이드/뇌+두 카드/금빛 스파클 로고·옛 색(#fae9ae·#fae08c·#2ec7c4·#0b4632) 0건 · 캐시 v=20270101a",
           not old_bad and not ver_bad, str((old_bad, ver_bad)))
     bp = (PROJECT / "tools" / "build_pages.py").read_text(encoding="utf-8")
-    check(cat, "build_pages.py: logo_mark(sfx) 빌더 · 헤더 logo_mark('h') · 사이드바 logo_mark('s') · VERSION 20261231f · 새 경로(M64 44.4 · M77.6 42.8 · x=\"25.6\") · 옛 경로(M 64 14/M 41 18/M 98 46/fill=\"#ffffff\") 0",
+    lm = bp[bp.find("def logo_mark(sfx)"):bp.find("ICONS = {")]
+    check(cat, "build_pages.py: logo_mark(sfx) 빌더 · 헤더 logo_mark('h') · 사이드바 logo_mark('s') · VERSION 20270101a · 새 경로(M64 42.4 · x=\"24\" y=\"24\" width=\"80\" height=\"80\" rx=\"14.5\") · 금빛 별/스파클 0",
           "def logo_mark(sfx)" in bp and "logo_mark('h')" in bp and "logo_mark('s')" in bp and "ICONS['logo']" not in bp
-          and '"logo":' not in bp and 'VERSION = "20261231f"' in bp and "M64 44.4" in bp and "M77.6 42.8" in bp
-          and 'x="25.6" y="25.6"' in bp and "M 64 14" not in bp and "M 41 18" not in bp and "M 98 46" not in bp
-          and 'fill="#ffffff"' not in bp[bp.find("def logo_mark(sfx)"):bp.find("ICONS = {")])
+          and '"logo":' not in bp and 'VERSION = "20270101a"' in bp and "M64 42.4" in bp
+          and 'x="24" y="24" width="80" height="80" rx="14.5"' in bp
+          and "spark" not in lm and "M77.6" not in lm and "M84.6" not in lm and "#fae9ae" not in lm and "#c99e52" not in lm
+          and "M 64 14" not in bp and "M 41 18" not in bp and "M 98 46" not in bp
+          and 'fill="#ffffff"' not in lm)
     css = (PROJECT / "assets" / "styles.css").read_text(encoding="utf-8")
-    check(cat, "styles.css: .logo-mark 는 옛 초록 배경 제거 · overflow hidden + 그림자 · .logo-mark .logo-svg 100% 채움 · 다크 모드 밝은 테두리 링 · 모바일 36×36 유지",
+    check(cat, "styles.css: .logo-mark 는 옛 초록 배경 제거 · overflow hidden + 그림자 · .logo-mark .logo-svg 100% 채움 · 다크 모드 밝은 테두리 링 · 모바일 36×36 유지 · .header-slogan(13px 한 줄·왼쪽 세로 구분선) · 다크 .header-slogan · ≤959px 라벨·슬로건 숨김",
           "linear-gradient(145deg, #1f8a52" not in css and ".logo-mark .logo-svg { display: block; width: 100%; height: 100%; }" in css
           and ':root[data-theme="dark"] .logo-mark { box-shadow: 0 0 0 1px rgba(190, 242, 210, 0.24), 0 6px 16px rgba(0, 0, 0, 0.45); }' in css
-          and ".logo-mark { width: 36px; height: 36px; border-radius: 11px; }" in css)
+          and ".logo-mark { width: 36px; height: 36px; border-radius: 11px; }" in css
+          and ".header-slogan {" in css and "font-size: 13px; font-weight: 600;" in css and "border-left: 1px solid #d7e0ec;" in css
+          and ':root[data-theme="dark"] .header-slogan { color: #94a3b8; border-left-color: #334155; }' in css
+          and ".logo-text small { display: none; }\n  .header-slogan { display: none; }" in css)
 
     # ---- 데스크톱 1440 (라이트) ----
     ctx = browser.new_context(viewport={"width": 1440, "height": 900})
@@ -9085,20 +9104,21 @@ def test_20261225f_logo(browser):
       const hs = h ? h.querySelector('svg.logo-svg') : null, ss = s ? s.querySelector('svg.logo-svg') : null;
       const rect = e => e ? e.getBoundingClientRect() : null; const cs = h ? getComputedStyle(h) : null;
       const hr = rect(h), hsr = rect(hs), ssr = rect(ss);
-      const lg = rect(document.querySelector('.site-header .logo')), nav = rect(document.querySelector('.site-nav'));
+      const lg = rect(document.querySelector('.site-header .logo')), slg = rect(document.querySelector('.header-slogan')), nav = rect(document.querySelector('.site-nav'));
       return { hw: Math.round(hr.width), hh: Math.round(hr.height), radius: cs.borderRadius, overflow: cs.overflow, shadow: cs.boxShadow, bgImage: cs.backgroundImage,
                svg: hs ? { vb: hs.getAttribute('viewBox'), w: Math.round(hsr.width), h: Math.round(hsr.height), cls: hs.getAttribute('class'), hidden: hs.getAttribute('aria-hidden') } : null,
                side: ss ? { vb: ss.getAttribute('viewBox'), w: Math.round(ssr.width), h: Math.round(ssr.height), sid: ss.innerHTML.indexOf('hmb-logo-s-bg') >= 0, sid2: ss.innerHTML.indexOf('hmb-logo-s-spade') >= 0 } : null,
                fills: hs ? Array.from(hs.querySelectorAll('[fill^="url("]')).map(e => e.getAttribute('fill')) : [],
                spadePath: hs ? hs.querySelectorAll('[fill="url(#hmb-logo-h-spade)"]').length : 0,
-               logoRight: Math.round(lg.right), navLeft: Math.round(nav.left), sw: document.documentElement.scrollWidth };
+               starPaths: hs ? Array.from(hs.querySelectorAll('path')).filter(e => (e.getAttribute('fill') || '').indexOf('spark') >= 0 || (e.getAttribute('d') || '').indexOf('M77.6') >= 0 || (e.getAttribute('d') || '').indexOf('M84.6') >= 0).length : -1,
+               logoRight: Math.round(lg.right), sloganLeft: Math.round(slg.left), sloganRight: Math.round(slg.right), navLeft: Math.round(nav.left), sw: document.documentElement.scrollWidth };
     }""")
-    check(cat, "데스크톱 1440 헤더: 40×40 · 둥근 모서리 12px · overflow hidden · 옛 그라데이션 배경 없음(background-image none) · svg.logo-svg 40×40 · viewBox 0 0 128 128 · 장식(aria-hidden) · 메뉴와 겹침 없음",
+    check(cat, "데스크톱 1440 헤더: 40×40 · 둥근 모서리 12px · overflow hidden · 옛 그라데이션 배경 없음(background-image none) · svg.logo-svg 40×40 · viewBox 0 0 128 128 · 장식(aria-hidden) · 메뉴·슬로건과 겹침 없음",
           d["hw"] == 40 and d["hh"] == 40 and d["radius"] == "12px" and d["overflow"] == "hidden" and d["bgImage"] == "none"
           and d["svg"] and d["svg"]["vb"] == "0 0 128 128" and d["svg"]["w"] == 40 and d["svg"]["h"] == 40 and d["svg"]["cls"] == "logo-svg" and d["svg"]["hidden"] == "true"
-          and d["fills"] == ["url(#hmb-logo-h-bg)", "url(#hmb-logo-h-rim)", "url(#hmb-logo-h-face)", "url(#hmb-logo-h-spade)", "url(#hmb-logo-h-spark)"]
-          and d["spadePath"] == 1
-          and d["logoRight"] <= d["navLeft"] and d["sw"] <= 1441, str(d))
+          and d["fills"] == ["url(#hmb-logo-h-bg)", "url(#hmb-logo-h-rim)", "url(#hmb-logo-h-face)", "url(#hmb-logo-h-spade)"]
+          and d["spadePath"] == 1 and d["starPaths"] == 0
+          and d["logoRight"] <= d["sloganLeft"] and d["sloganRight"] <= d["navLeft"] and d["sw"] <= 1441, str(d))
     check(cat, "데스크톱 사이드바 브랜드(DOM): 새 아이콘 svg.logo-svg · viewBox 0 0 128 128 · 헤더와 다른 id(hmb-logo-s-bg · hmb-logo-s-spade) 사용 · 모바일 드로어에서 표시(데스크톱은 .sidebar-head 숨김)",
           d["side"] and d["side"]["vb"] == "0 0 128 128" and d["side"]["sid"] and d["side"]["sid2"])
     rend = page.evaluate("""async () => {
@@ -9108,11 +9128,11 @@ def test_20261225f_logo(browser):
       const c = document.createElement('canvas'); c.width = 64; c.height = 64; const cx = c.getContext('2d'); cx.drawImage(img, 0, 0, 64, 64);
       const d = cx.getImageData(0, 0, 64, 64).data; let cream = 0, green = 0, gold = 0, transparent = 0;
       for (let i = 0; i < d.length; i += 4) { const r = d[i], g = d[i+1], b = d[i+2], a = d[i+3];
-        if (a < 10) transparent++; else if (r > 200 && g > 190 && b > 150) cream++; else if (r - b > 40 && r > 150 && g > 110) gold++; else if (g >= r) green++; }
+        if (a < 10) transparent++; else if (r > 200 && g > 190 && b > 150) cream++; else if (r - b > 75 && r > 170 && g > 140 && r >= g && g >= b) gold++; else if (g >= r) green++; }
       return { cream, green, gold, transparent, nw: img.naturalWidth, nh: img.naturalHeight };
     }""")
-    check(cat, "헤더 로고 64×64 캔버스 렌더: 아이보리 타일 · 초록 스페이드 · 금빛 스파클 · 딥그린 배경 · 둥근 모서리 투명 픽셀 존재(빈 이미지 아님) · 원본 40×40",
-          rend["cream"] >= 900 and rend["gold"] >= 20 and rend["green"] >= 1500
+    check(cat, "헤더 로고 64×64 캔버스 렌더: 아이보리 타일 · 초록 스페이드 · 딥그린 배경 · 금빛(노란 별) 0px · 둥근 모서리 투명 픽셀 존재(빈 이미지 아님) · 원본 40×40",
+          rend["cream"] >= 900 and rend["gold"] == 0 and rend["green"] >= 1500
           and 0 < rend["transparent"] < 400 and rend["nw"] == 40 and rend["nh"] == 40, str(rend))
     page.locator(".site-header").screenshot(path=str(PROJECT / "preview-20261231f-logo-header-light.png"))
 
@@ -9144,10 +9164,13 @@ def test_20261225f_logo(browser):
     goto(mp, "index.html", "logo25f-m")
     m = mp.evaluate("""() => { const h = document.querySelector('.site-header .logo-mark'); const hr = h.getBoundingClientRect(); const hs = h.querySelector('svg.logo-svg');
       const cs = getComputedStyle(h); const lg = document.querySelector('.site-header .logo').getBoundingClientRect(), ts = document.getElementById('theme-switch').getBoundingClientRect();
+      const sl = document.querySelector('.header-slogan'), lb = document.querySelector('.logo-text small');
       return { w: Math.round(hr.width), h: Math.round(hr.height), radius: cs.borderRadius, svgW: Math.round(hs.getBoundingClientRect().width), vb: hs.getAttribute('viewBox'),
+               sloganVis: getComputedStyle(sl).display !== 'none', labelVis: getComputedStyle(lb).display !== 'none',
                logoRight: Math.round(lg.right), tsLeft: Math.round(ts.left), tsRight: Math.round(ts.right), sw: document.documentElement.scrollWidth }; }""")
-    check(cat, "모바일 390 헤더: 로고 36×36 · 둥근 모서리 11px · svg 36×36 · 테마 스위치와 겹침 없음 · 가로 넘침 0",
+    check(cat, "모바일 390 헤더: 로고 36×36 · 둥근 모서리 11px · svg 36×36 · 작은 라벨·슬로건 숨김 · 테마 스위치와 겹침 없음 · 가로 넘침 0",
           m["w"] == 36 and m["h"] == 36 and m["radius"] == "11px" and m["svgW"] == 36 and m["vb"] == "0 0 128 128"
+          and not m["sloganVis"] and not m["labelVis"]
           and m["logoRight"] <= m["tsLeft"] and m["tsLeft"] >= 0 and m["tsRight"] <= 390 and m["sw"] <= 391, str(m))
     mp.screenshot(path=str(PROJECT / "preview-20261231f-logo-mobile.png"))
     mp.locator("#nav-toggle").tap(); mp.wait_for_timeout(420)
@@ -9158,6 +9181,87 @@ def test_20261225f_logo(browser):
     check(cat, "모바일 드로어 사이드바: 브랜드 로고 36×36 · 새 아이콘 svg.logo-svg 128×128 · 닫기 버튼과 겹침 없음 · 가로 넘침 0",
           mb["w"] == 36 and mb["h"] == 36 and mb["svg"] and mb["vb"] == "0 0 128 128" and mb["right"] <= mb["closeLeft"] and mb["vis"] == "visible" and mb["sw"] <= 391, str(mb))
     mp.screenshot(path=str(PROJECT / "preview-20261231f-logo-mobile-drawer.png"))
+    mctx.close()
+
+
+# ---------------------------------------------------------------------------
+# 20270101a · GamesOnDevice 브랜드 전환 — 헤더/슬로건/표시 문구 회귀 테스트
+# ---------------------------------------------------------------------------
+def test_20270101a_gamesondevice(browser):
+    """20270101a — GamesOnDevice 브랜드·헤더 슬로건 적용 확인.
+    정적: 19개 HTML 옛 표시 브랜드·금지 표현 0 · 홈 H1/태그라인/title · manifest · sw · 공유 문구.
+    브라우저: PC 1440 라이트·다크 홈 헤더(로고+단어표기+작은 라벨+슬로건+메뉴+테마 스위치, 겹침 0),
+    PC 1440 게임 페이지(클론다이크) 헤더, 모바일 390 홈·게임 페이지 헤더(라벨·슬로건 숨김, 로고+단어표기+테마 스위치+메뉴 버튼만)."""
+    cat = "20270101a GamesOnDevice 브랜드·헤더"
+    NB, NL, NS, NH1 = "GamesOnDevice", "ON-DEVICE GAMES", "설치와 가입 없이, 뇌를 위한 건강한 휴식", "뇌가 좋아하는 똑똑한 쉼표"
+    NTAG = "설치와 가입 없이, 뇌를 위한 건강한 휴식. 이 기기에서 바로 시작하는 무료 클래식 게임 12종. 기록은 내 브라우저에만 저장돼요."
+    NTITLE = "GamesOnDevice — 설치와 가입 없이, 뇌를 위한 건강한 휴식 · 무료 카드·두뇌 게임 12종"
+    html_files = sorted(PROJECT.glob("*.html"))
+    texts = {f.name: f.read_text(encoding="utf-8") for f in html_files}
+    check(cat, "HTML 19개 전수: 옛 표시 브랜드 'Cool My Brain' 0건 · 금지 표현(MindDeck·Hey, My Brain!·Coolmath) 0건 · 모든 페이지에 GamesOnDevice·ON-DEVICE GAMES·헤더 슬로건",
+          len(html_files) == 19 and all("Cool My Brain" not in t and "MindDeck" not in t and "Hey, My Brain" not in t and "coolmath" not in t.lower() for t in texts.values())
+          and all(f"<strong>{NB}</strong>" in t and f"<small>{NL}</small>" in t and '<span class="header-slogan">' in t for t in texts.values()))
+    man = json.loads((PROJECT / "manifest.json").read_text(encoding="utf-8"))
+    check(cat, "홈: H1·태그라인·title·og:title 정확 문구 · manifest name/short_name · sw VERSION 20270101a · 공유 문구 GamesOnDevice",
+          f'<h1 class="home-title">{NB} <span aria-hidden="true">·</span> <em>{NH1}</em></h1>' in texts["index.html"]
+          and f'<p class="home-tagline">{NTAG}</p>' in texts["index.html"]
+          and f"<title>{NTITLE}</title>" in texts["index.html"] and f'<meta property="og:title" content="{NTITLE}">' in texts["index.html"]
+          and man.get("short_name") == NB and man.get("name") == f"{NB} — {NS}"
+          and "const VERSION = '20270101a';" in (PROJECT / "sw.js").read_text(encoding="utf-8")
+          and f"{NB} " in (PROJECT / "assets" / "games-common.js").read_text(encoding="utf-8"))
+
+    def measure(pg):
+        return pg.evaluate(r"""() => {
+          const q = s => document.querySelector(s); const r = e => e ? e.getBoundingClientRect() : null;
+          const st = q('.logo-text strong'), sm = q('.logo-text small'), sl = q('.header-slogan');
+          const box = e => { if (!e) return null; const b = (typeof e.getBoundingClientRect === 'function') ? e.getBoundingClientRect() : e; return { l: Math.round(b.left), r: Math.round(b.right), t: Math.round(b.top), b: Math.round(b.bottom), w: Math.round(b.width), h: Math.round(b.height) }; };
+          const slg = r(sl), nav = r(q('.site-nav')), ts = r(q('#theme-switch')), ntg = r(q('#nav-toggle')), lg = r(q('.site-header .logo'));
+          return { title: document.title, theme: document.documentElement.dataset.theme,
+            brand: st ? st.textContent.trim() : '', label: sm ? sm.textContent.trim() : '',
+            slogan: sl ? sl.textContent.replace(/\s+/g, ' ').trim() : '',
+            labelVis: !!(sm && getComputedStyle(sm).display !== 'none' && sm.getBoundingClientRect().width > 0),
+            sloganVis: !!(sl && getComputedStyle(sl).display !== 'none' && slg.width > 0),
+            sloganClip: sl ? sl.scrollWidth > sl.clientWidth + 1 : true,
+            sloganBorder: sl ? getComputedStyle(sl).borderLeftStyle + ' ' + getComputedStyle(sl).borderLeftWidth : '',
+            logo: box(lg), slg: box(sl), nav: box(nav), ts: box(ts), ntg: box(ntg), brandBox: box(st), mark: box(q('.site-header .logo-mark')),
+            sw: document.documentElement.scrollWidth,
+            hasOld: document.documentElement.outerHTML.indexOf('Cool My Brain') !== -1 || document.body.innerText.indexOf('Cool My Brain') !== -1 };
+        }""")
+
+    for theme in ("light", "dark"):
+        ctx = browser.new_context(viewport={"width": 1440, "height": 900})
+        pg = ctx.new_page(); attach_listeners(pg, "brand-20270101a-" + theme); pg.set_default_timeout(9000)
+        goto(pg, "index.html", "nb-" + theme)
+        pg.evaluate("(t) => { try { localStorage.clear(); localStorage.setItem('md:theme', t); } catch (e) {} }", theme)
+        goto(pg, "index.html", "nb2-" + theme); pg.wait_for_timeout(260)
+        d = measure(pg)
+        check(cat, f"PC 1440 {theme}: 로고 + GamesOnDevice + 작은 라벨 ON-DEVICE GAMES + 슬로건(13px 한 줄 · 왼쪽 세로 구분선 · 잘림 0) + 메뉴 + 테마 스위치 한 줄 · 겹침 0 · 가로 넘침 0",
+              d["theme"] == theme and d["brand"] == NB and d["brandBox"]["w"] >= 120 and d["label"] == NL and d["labelVis"]
+              and d["slogan"] == NS and d["sloganVis"] and not d["sloganClip"] and d["sloganBorder"] == "solid 1px"
+              and d["logo"]["r"] <= d["slg"]["l"] and d["slg"]["r"] <= d["nav"]["l"] and d["nav"]["r"] <= d["ts"]["l"] and d["ts"]["r"] <= 1440
+              and d["sw"] <= 1441 and not d["hasOld"], str(d)[:460])
+        if theme == "light":
+            goto(pg, "klondike.html", "nb-klondike"); pg.wait_for_timeout(260)
+            g = measure(pg)
+            check(cat, "PC 1440 게임 페이지(클론다이크) 헤더: GamesOnDevice + ON-DEVICE GAMES + 슬로건 + 메뉴 한 줄 · 겹침 0 · 탭 제목 ‘클론다이크 … | GamesOnDevice’",
+                  g["brand"] == NB and g["label"] == NL and g["labelVis"] and g["slogan"] == NS and g["sloganVis"] and not g["sloganClip"]
+                  and g["logo"]["r"] <= g["slg"]["l"] and g["slg"]["r"] <= g["nav"]["l"] and g["nav"]["r"] <= g["ts"]["l"] and g["sw"] <= 1441
+                  and g["title"].endswith(f" | {NB}") and "클론다이크" in g["title"] and not g["hasOld"], str(g)[:460])
+        ctx.close()
+
+    mctx = browser.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=2, is_mobile=True, has_touch=True)
+    mp = mctx.new_page(); attach_listeners(mp, "brand-20270101a-m"); mp.set_default_timeout(9000)
+    goto(mp, "index.html", "nb-m"); mp.wait_for_timeout(260)
+    m = measure(mp)
+    check(cat, "모바일 390 홈 헤더: 로고(36px) + GamesOnDevice + 테마 스위치 + 메뉴 버튼만 — 작은 라벨·슬로건 숨김 · 메뉴 버튼 왼쪽 끝·겹침 0 · 가로 넘침 0",
+          m["brand"] == NB and not m["labelVis"] and not m["sloganVis"] and m["mark"]["w"] == 36 and m["mark"]["h"] == 36
+          and m["ntg"] and m["ntg"]["l"] >= 0 and m["ntg"]["r"] <= m["logo"]["l"] and m["logo"]["r"] <= m["ts"]["l"] and m["ts"]["l"] >= 0 and m["ts"]["r"] <= 390
+          and m["sw"] <= 391 and not m["hasOld"], str(m)[:460])
+    goto(mp, "klondike.html", "nb-m-kl"); mp.wait_for_timeout(260)
+    mg = measure(mp)
+    check(cat, "모바일 390 게임 페이지(클론다이크) 헤더: 로고 + GamesOnDevice 한 줄 · 라벨·슬로건 숨김 · 메뉴 버튼·테마 스위치 화면 안 · 겹침 0 · 가로 넘침 0",
+          mg["brand"] == NB and not mg["labelVis"] and not mg["sloganVis"] and mg["ntg"]["l"] >= 0 and mg["ntg"]["r"] <= mg["logo"]["l"]
+          and mg["logo"]["r"] <= mg["ts"]["l"] and mg["ts"]["r"] <= 390 and mg["sw"] <= 391, str(mg)[:460])
     mctx.close()
 
 
@@ -9194,8 +9298,8 @@ def test_20261227a_new_games(browser):
     sw = (PROJECT / "sw.js").read_text(encoding="utf-8")
     css = (PROJECT / "assets" / "styles.css").read_text(encoding="utf-8")
     check(cat, "build_pages.py VERSION 20261229b · 미리보기 빌더(_pv_pyramid·_pv_logic_grid·_pv_sum_island·_pv_memory) · 홈 태그라인 12종",
-          'VERSION = "20261231f"' in bp and "def _pv_pyramid" in bp and "def _pv_logic_grid" in bp and "def _pv_sum_island" in bp and "def _pv_memory" in bp
-          and "부담 없는 한 판, 가볍게 머리를 식히며 쉬어 가는 12종 게임." in bp and bp.count('id="btn-rec5"') == 1 and 'id="btn-xmode"' in bp)
+          'VERSION = "20270101a"' in bp and "def _pv_pyramid" in bp and "def _pv_logic_grid" in bp and "def _pv_sum_island" in bp and "def _pv_memory" in bp
+          and "설치와 가입 없이, 뇌를 위한 건강한 휴식. 이 기기에서 바로 시작하는 무료 클래식 게임 12종. 기록은 내 브라우저에만 저장돼요." in bp and bp.count('id="btn-rec5"') == 1 and 'id="btn-xmode"' in bp)
     gflat = gcom.replace(" ", "")
     _og = "20" + "48"
     check(cat, f"games-common.js: GAME_IDS 12종 순서 · GAME_MODES에 sum-island(입문/보통/어려움/오늘의 도전)·memory(쉬움/보통/어려움/오늘의 도전) · 모바일 상태 배치 반영 · 옛 block-puzzle/game-{_og} 0건",
@@ -9212,15 +9316,15 @@ def test_20261227a_new_games(browser):
         t = (PROJECT / f"{gfile(gid)}").read_text(encoding="utf-8")
         need = ['class="game-toolbar"', 'id="overlay"', 'id="gameStats"', 'id="btn-learn"', 'id="btn-share"', 'id="btn-save-scene"',
                 'id="btn-new"', 'id="btn-hint"', 'id="btn-daily"', 'id="btn-cal"', 'id="btn-settings"', 'id="btn-tb-more"', 'id="btn-share-num"', 'id="btn-share-kakao"',
-                f'js/{gjs(gid)}.js?v=20261231f', f'data-page="{gid}"', 'class="tb-main"', 'class="tb-extra-panel"',
+                f'js/{gjs(gid)}.js?v=20270101a', f'data-page="{gid}"', 'class="tb-main"', 'class="tb-extra-panel"',
                 'href="pyramid.html"', 'href="logic-grid.html"', 'href="sum-island.html"', 'href="memory.html"', 'id="panel-guide"', 'id="panel-faq"']
         if gid in ("pyramid", "logic-grid", "sum-island"):
             need += ['id="btn-undo"', 'id="btn-sound"']
         if any(x not in t for x in need):
             comp_bad.append((gid, [x for x in need if x not in t]))
-    check(cat, "신규 3종 HTML: 공통 부품(툴바·오버레이·전적·배우기·공유 3종·장면 저장·설정·규칙/FAQ) · 12종 사이드바 링크 · v=20261231f", not comp_bad, str(comp_bad))
-    check(cat, "sw.js v=20261231f 프리캐시에 신규 HTML 3 · JS 3 포함",
-          "const VERSION = '20261231f';" in sw and all(x in sw for x in ("'pyramid.html'", "'logic-grid.html'", "'memory.html'", "js/pyramid.js", "js/logic-grid.js", "js/memory.js")))
+    check(cat, "신규 3종 HTML: 공통 부품(툴바·오버레이·전적·배우기·공유 3종·장면 저장·설정·규칙/FAQ) · 12종 사이드바 링크 · v=20270101a", not comp_bad, str(comp_bad))
+    check(cat, "sw.js v=20270101a 프리캐시에 신규 HTML 3 · JS 3 포함",
+          "const VERSION = '20270101a';" in sw and all(x in sw for x in ("'pyramid.html'", "'logic-grid.html'", "'memory.html'", "js/pyramid.js", "js/logic-grid.js", "js/memory.js")))
     check(cat, "styles.css: 피라미드(.game-board.pyramid·.py-card·pyVanish) · 로직 그리드(.ng-grid-wrap·.ng-cell.filled/.cross·ngHint) · 기억력(.mem-board·.mem-card·memPop) · 크로스 섬(.kk-grid·.kk-cell·.kk-clue) · guides-all",
           ".game-board.pyramid" in css and ".py-card" in css and "pyVanish" in css and ".ng-grid-wrap" in css and ".ng-cell.filled" in css and ".ng-cell.cross" in css
           and "ngHint" in css and ".mem-board" in css and ".mem-card" in css and "memPop" in css and ".kk-grid" in css and ".kk-cell" in css and ".kk-clue" in css and ".guides-all" in css)
@@ -9892,7 +9996,7 @@ def test_20261227a_rewards(browser):
           whiteTxt: t('.theme-swatch[data-table-theme="white"] .sw-lock'), hanjiTxt: t('.back-swatch[data-cardback="hanji"] .sw-lock'),
           embTxt: t('.back-swatch[data-cardback="emerald"] .sw-lock'), nightTxt: t('.back-swatch[data-cardback="nightsky"] .sw-lock'),
           goldBackTxt: t('.back-swatch[data-cardback="gold"] .sw-lock') }; }""")
-    check(cat2, "설정 ‘화면·테마’에 보드 테마 7종 + 카드 뒷면 5종 · 기본(솔숲·클래식 네이비)만 무료, 잠긴 항목 10개에 해금 조건·현재 진행도 표시(카드 뒷면 20261231f 조건 상향: 5승·7일·15승·30승)",
+    check(cat2, "설정 ‘화면·테마’에 보드 테마 7종 + 카드 뒷면 5종 · 기본(솔숲·클래식 네이비)만 무료, 잠긴 항목 10개에 해금 조건·현재 진행도 표시(카드 뒷면 20270101a 조건 상향: 5승·7일·15승·30승)",
           sw["board"] == 7 and sw["backs"] == 5 and sw["lockedBoard"] == 6 and sw["lockedBacks"] == 4 and sw["free"] == 2
           and "누적 3승 · 현재 0/3" in sw["navyTxt"] and "누적 7승 · 현재 0/7" in sw["skyTxt"] and "3일 연속 · 현재 0/3" in sw["emTxt"]
           and "그림" not in sw["goldTxt"] and "골드 티어 · 현재 브론즈" in sw["goldTxt"] and "5종 게임 클리어 · 현재 0/5" in sw["whiteTxt"]
@@ -10439,7 +10543,7 @@ def test_20261227a_polish(browser):
           d1["open"] and d1["shown"] and d1["title"] == "오늘의 3분 한 수 완료!" and d1["badge"] == "스도쿠 · 결정적 한 칸" and sum_ok and "시도 1회" in d1["meta"] and "오늘의 문제" in d1["meta"], str(d1)[:400])
     check(cat, "모달 버튼 3종 화면 안: [결과 공유] [결과 복사] [오목 문제 풀기] · 공유 문구에 날짜·요약·문제 링크(date·gen=1) 포함",
           all(b["in"] for b in d1["btns"]) and d1["btns"][2]["t"] == "오목 문제 풀기" and "결과 공유" in d1["btns"][0]["t"] and "결과 복사" in d1["btns"][1]["t"]
-          and "Cool My Brain 오늘의 3분 한 수" in d1["share"] and d1["sum"] in d1["share"] and "daily-puzzle.html?" in d1["share"] and "gen=1" in d1["share"], str(d1["btns"]))
+          and "GamesOnDevice 오늘의 3분 한 수" in d1["share"] and d1["sum"] in d1["share"] and "daily-puzzle.html?" in d1["share"] and "gen=1" in d1["share"], str(d1["btns"]))
     p2.screenshot(path=str(PROJECT / "preview-20261227a-daily-done-modal.png"))
     p2.locator("#dpDoneCopy").click(); p2.wait_for_timeout(320)
     clipD = p2.evaluate("() => navigator.clipboard.readText()")
@@ -10783,8 +10887,8 @@ def test_20261227a_sum_island_name(browser):
     gd = (ROOT / "guides.html").read_text(encoding="utf-8"); kkjs = (ROOT / "js/sum-island.js").read_text(encoding="utf-8")
     mk = (ROOT / "tools/make_og.py").read_text(encoding="utf-8"); man = (ROOT / "manifest.json").read_text(encoding="utf-8")
     bpages = (ROOT / "tools" / "build_pages.py").read_text(encoding="utf-8")
-    check(cat, "새 이름 반영: 페이지 제목 ‘크로스 섬 (합 맞추기) — 뇌를 위한 건강한 휴식’ · H1 <h1>크로스 섬 (합 맞추기)</h1>(영문 병기 없음) · aria-label ‘크로스 섬 퍼즐’ · 사이드바/홈 카드/가이드/소개/매니페스트",
-          "<title>크로스 섬 (합 맞추기) — 뇌를 위한 건강한 휴식 | Cool My Brain</title>" in kk and "<h1>크로스 섬<span class=\"gb-sub\"> (합 맞추기)</span></h1>" in kk and "gb-en" not in kk.split("game-bar")[1][:600]
+    check(cat, "새 이름 반영: 페이지 제목 ‘크로스 섬 (합 맞추기) — 설치와 가입 없이, 뇌를 위한 건강한 휴식’ · H1 <h1>크로스 섬 (합 맞추기)</h1>(영문 병기 없음) · aria-label ‘크로스 섬 퍼즐’ · 사이드바/홈 카드/가이드/소개/매니페스트",
+          "<title>크로스 섬 (합 맞추기) — 설치와 가입 없이, 뇌를 위한 건강한 휴식 | GamesOnDevice</title>" in kk and "<h1>크로스 섬<span class=\"gb-sub\"> (합 맞추기)</span></h1>" in kk and "gb-en" not in kk.split("game-bar")[1][:600]
           and 'aria-label="크로스 섬 퍼즐"' in kk and "<h3>크로스 섬</h3>" in idx and ">크로스 섬</a>" in gd and "<h3>크로스 섬 (합 맞추기)</h3>" in ab and "크로스 섬" in man
           and "\"title\": \"크로스 섬\"" in bpages and "\"크로스 섬\"" in mk, "")
     check(cat, "게임 안 문구·배지·공유: 게임 이름 '크로스 섬' · 배지 '크로스 섬 달인'(id sum-island-clear) · 튜토리얼/승리/저장 안내 문장(조사 포함) · OG 칩 '크로스 섬'",
@@ -10886,7 +10990,7 @@ def test_20261227a_ms_daily(browser):
           w4["day"].get("mine-field") == "win" and "mine-field" not in w4["today"], str(w4)[:200])
     c4.close()
 
-    # ---------- 5) 모바일: 고급·중급판이 한 화면에 들어와 가로 스크롤 안내가 필요 없음(20261231f) ----------
+    # ---------- 5) 모바일: 고급·중급판이 한 화면에 들어와 가로 스크롤 안내가 필요 없음(20270101a) ----------
     cm = browser.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=2, is_mobile=True, has_touch=True)
     pm = cm.new_page(); attach_listeners(pm, "msd-m"); pm.set_default_timeout(9000)
     goto(pm, "mine-field.html?test=1", "msd-m"); pm.wait_for_timeout(500)
@@ -10902,7 +11006,7 @@ def test_20261227a_ms_daily(browser):
           m1["orient"] == "rotated" and m1["cols"] == "16" and m1["rows"] == "30" and 16 <= m1["cell"] <= 30 and m1["innerSW"] <= m1["innerCW"] + 1
           and m1["hint"]["hidden"] and not m1["hint"]["canRight"] and m1["badgeDisp"] == "none" and m1["sw"] <= 391 and m1["boardRight"] <= 391 and m1["boardBottom"] <= m1["tbTop"],
           str(m1)[:300])
-    shot(pm, "20261231f-mine-field-expert-fits-mobile")
+    shot(pm, "20270101a-mine-field-expert-fits-mobile")
     pm.locator("#btn-intermediate").tap(); pm.wait_for_timeout(420)
     m4 = pm.evaluate("() => { const b = document.getElementById('msBoard'); const s = document.getElementById('msScroll'); return { hint: window.__mdTest.scrollHint(), cols: b.dataset.cols, rows: b.dataset.rows, cell: parseFloat(getComputedStyle(b).getPropertyValue('--cell')), sw: s.scrollWidth, cw: s.clientWidth }; }")
     check(cat, "모바일 중급(16×16)도 화면 폭에 맞춘 칸으로 줄어 가로 스크롤 없음 · 스크롤 안내 숨김",
@@ -11246,8 +11350,8 @@ def test_20261227a_steering_fixes(browser):
     check(cat, "CREDITS_AND_RIGHTS: 기억력 게임 설명이 카드 짝 맞추기 내용(타일·옛 숫자 게임 자료 없음) · 크로스 섬 90판·로직 그리드 90종 반영",
           ("기억력 카드" in credits) and (_og not in credits) and ("타일 슬라이드" not in credits) and ("카드 짝 맞추기" in credits)
           and ("보통 7×7 90판" in credits) and ("보통 10×10 90종" in credits), "")
-    check(cat, "sitemap.xml: 모든 URL lastmod 2026-12-31 로 최신화 · URL 19개 유지(credits.html 포함)",
-          smap.count("<lastmod>2026-12-31</lastmod>") == 19 and smap.count("<lastmod>") == 19 and smap.count("<url>") == 19 and "credits.html" in smap, str(smap.count("<lastmod>2026-12-31</lastmod>")))
+    check(cat, "sitemap.xml: 모든 URL lastmod 2027-01-01 로 최신화 · URL 19개 유지(credits.html 포함)",
+          smap.count("<lastmod>2027-01-01</lastmod>") == 19 and smap.count("<lastmod>") == 19 and smap.count("<url>") == 19 and "credits.html" in smap, str(smap.count("<lastmod>2027-01-01</lastmod>")))
     check(cat, "LICENSE: 일반 명칭 목록에서 제거된 옛 블록 게임 삭제 · 현재 게임 12종 명칭만 유지",
           ("Block Puzzle" not in lic) and (("블록" + " 퍼즐)") not in lic) and ("크로스 섬" in lic) and ("기억력 카드" in lic), "")
 
@@ -11823,18 +11927,18 @@ def test_20261227b_home_btn(browser):
 
 
 # ---------------------------------------------------------------------------
-# 20261228c · 브랜드·문구 전체 교체 — Cool My Brain · 뇌를 위한 건강한 휴식
-#  로고·상단명: Cool My Brain / 뇌를 위한 건강한 휴식
-#  홈 H1: Cool My Brain · 뇌가 좋아하는 똑똑한 쉼표
-#  홈 부제(home-tagline): 부담 없는 한 판, 가볍게 머리를 식히며 쉬어 가는 12종 게임.
-#  브라우저 탭: Cool My Brain — 뇌를 위한 건강한 휴식 · 무료 카드·두뇌 게임 12종
+# 20261228c · 브랜드·문구 전체 교체 — GamesOnDevice · 설치와 가입 없이, 뇌를 위한 건강한 휴식
+#  로고·상단명: GamesOnDevice / 설치와 가입 없이, 뇌를 위한 건강한 휴식
+#  홈 H1: GamesOnDevice · 뇌가 좋아하는 똑똑한 쉼표
+#  홈 부제(home-tagline): 설치와 가입 없이, 뇌를 위한 건강한 휴식. 이 기기에서 바로 시작하는 무료 클래식 게임 12종. 기록은 내 브라우저에만 저장돼요.
+#  브라우저 탭: GamesOnDevice — 설치와 가입 없이, 뇌를 위한 건강한 휴식 · 무료 카드·두뇌 게임 12종
 #  도메인(URL)은 아직 GitHub Pages URL 그대로 · localStorage md:* 키 그대로
 # ---------------------------------------------------------------------------
 def test_20261228c_brand(browser):
-    cat = "20261228c Cool My Brain 브랜드"
-    NB, NS, NH1 = "Cool My Brain", "뇌를 위한 건강한 휴식", "뇌가 좋아하는 똑똑한 쉼표"
-    NTAG = "부담 없는 한 판, 가볍게 머리를 식히며 쉬어 가는 12종 게임."
-    NTITLE = "Cool My Brain — 뇌를 위한 건강한 휴식 · 무료 카드·두뇌 게임 12종"
+    cat = "20261228c GamesOnDevice 브랜드"
+    NB, NL, NS, NH1 = "GamesOnDevice", "ON-DEVICE GAMES", "설치와 가입 없이, 뇌를 위한 건강한 휴식", "뇌가 좋아하는 똑똑한 쉼표"
+    NTAG = "설치와 가입 없이, 뇌를 위한 건강한 휴식. 이 기기에서 바로 시작하는 무료 클래식 게임 12종. 기록은 내 브라우저에만 저장돼요."
+    NTITLE = "GamesOnDevice — 설치와 가입 없이, 뇌를 위한 건강한 휴식 · 무료 카드·두뇌 게임 12종"
     SITE = "https://feelandbe-creator.github.io/cool-my-brain/"
     OLD = ["Hey, My Brain!", "잠든 뇌를 깨우다", "잠든 뇌", "잠든 머리", "가볍게 즐기는 두뇌 게임 12종"]
     html_files = sorted(PROJECT.glob("*.html"))
@@ -11849,38 +11953,40 @@ def test_20261228c_brand(browser):
 
     # ---------- ① 정적: 생성 스크립트·문서·메타 ----------
     check(cat, "tools/build_pages.py: BRAND/SLOGAN/HOME_H1/VERSION 상수 · 홈 제목·부제·H1 템플릿 · 옛 표기 0건",
-          'BRAND = "Cool My Brain"' in bp and 'SLOGAN = "뇌를 위한 건강한 휴식"' in bp and 'HOME_H1 = "뇌가 좋아하는 똑똑한 쉼표"' in bp
-          and 'VERSION = "20261231f"' in bp and 'f"{BRAND} — {SLOGAN} · 무료 카드·두뇌 게임 12종"' in bp
-          and "{BRAND} <span aria-hidden=\"true\">·</span> <em>{HOME_H1}</em>" in bp and "부담 없는 한 판, 가볍게 머리를 식히며 쉬어 가는 12종 게임." in bp
+          'BRAND = "GamesOnDevice"' in bp and 'SLOGAN = "설치와 가입 없이, 뇌를 위한 건강한 휴식"' in bp and 'HOME_H1 = "뇌가 좋아하는 똑똑한 쉼표"' in bp
+          and 'VERSION = "20270101a"' in bp and 'f"{BRAND} — {SLOGAN} · 무료 카드·두뇌 게임 12종"' in bp
+          and "{BRAND} <span aria-hidden=\"true\">·</span> <em>{HOME_H1}</em>" in bp and "설치와 가입 없이, 뇌를 위한 건강한 휴식. 이 기기에서 바로 시작하는 무료 클래식 게임 12종. 기록은 내 브라우저에만 저장돼요." in bp
           and all(o not in bp for o in OLD), "")
     check(cat, "tools/make_og.py: BRAND/SLOGAN/HEAD1/HEAD2 새 브랜드·문구 · assets/og-cover.png 1200×630 PNG · 옛 표기 0건",
-          'BRAND = "Cool My Brain"' in og_src and 'SLOGAN = "뇌를 위한 건강한 휴식"' in og_src
-          and 'HEAD1_A, HEAD1_B = "뇌가 좋아하는 ", "똑똑한 쉼표"' in og_src and f'HEAD2 = "{NTAG}"' in og_src
+          'BRAND = "GamesOnDevice"' in og_src and 'SLOGAN = "설치와 가입 없이, 뇌를 위한 건강한 휴식"' in og_src
+          and 'HEAD1_A, HEAD1_B = "뇌가 좋아하는 ", "똑똑한 쉼표"' in og_src and 'HEAD2_A = "설치와 가입 없이, 뇌를 위한 건강한 휴식."' in og_src
+          and 'HEAD2_B = "이 기기에서 바로 시작하는 무료 클래식 게임 12종. 기록은 내 브라우저에만 저장돼요."' in og_src
           and all(o not in og_src for o in OLD) and (PROJECT / "assets" / "og-cover.png").read_bytes()[1:4] == b"PNG"
           and int.from_bytes((PROJECT / "assets" / "og-cover.png").read_bytes()[16:20], "big") == 1200
           and int.from_bytes((PROJECT / "assets" / "og-cover.png").read_bytes()[20:24], "big") == 630, "")
-    check(cat, "manifest.json: name = Cool My Brain — 뇌를 위한 건강한 휴식 · short_name = Cool My Brain · description 새 슬로건 · 옛 표기 0건",
-          '"name": "Cool My Brain — 뇌를 위한 건강한 휴식"' in man and '"short_name": "Cool My Brain"' in man
-          and '"description": "뇌를 위한 건강한 휴식. ' in man and all(o not in man for o in OLD), "")
-    check(cat, "sw.js: VERSION '20261231f' · 캐시 접두사(minddeck-static-)·시드 해시(minddeck:)·localStorage md:* 키 그대로 · 공유 문구 새 브랜드",
-          "const VERSION = '20261231f';" in sw and "CACHE_PREFIX = 'minddeck-static-';" in sw and "Hey, My Brain!" not in sw
-          and "var BRAND = 'Cool My Brain';" in site_js and all(k in (site_js + gc_js + (PROJECT / "index.html").read_text(encoding="utf-8")) for k in ("md:theme", "md:stats", "md:bigfont", "md:table-theme", "md:cardback", "md:fourcolor", "md:thumbbar"))
-          and "hashStr('minddeck:'" in gc_js and "MD1." in gc_js and "Cool My Brain " in gc_js and "Cool My Brain 오늘의 3분 한 수" in dp_js
+    check(cat, "manifest.json: name = GamesOnDevice — 설치와 가입 없이, 뇌를 위한 건강한 휴식 · short_name = GamesOnDevice · description 새 슬로건 · 옛 표기 0건",
+          '"name": "GamesOnDevice — 설치와 가입 없이, 뇌를 위한 건강한 휴식"' in man and '"short_name": "GamesOnDevice"' in man
+          and '"description": "설치와 가입 없이, 뇌를 위한 건강한 휴식. ' in man and all(o not in man for o in OLD), "")
+    check(cat, "sw.js: VERSION '20270101a' · 캐시 접두사(minddeck-static-)·시드 해시(minddeck:)·localStorage md:* 키 그대로 · 공유 문구 새 브랜드",
+          "const VERSION = '20270101a';" in sw and "CACHE_PREFIX = 'minddeck-static-';" in sw and "Hey, My Brain!" not in sw
+          and "var BRAND = 'GamesOnDevice';" in site_js and all(k in (site_js + gc_js + (PROJECT / "index.html").read_text(encoding="utf-8")) for k in ("md:theme", "md:stats", "md:bigfont", "md:table-theme", "md:cardback", "md:fourcolor", "md:thumbbar"))
+          and "hashStr('minddeck:'" in gc_js and "MD1." in gc_js and "GamesOnDevice " in gc_js and "GamesOnDevice 오늘의 3분 한 수" in dp_js
           and all(o not in gc_js and o not in dp_js for o in OLD), "")
     readme = (PROJECT / "README.md").read_text(encoding="utf-8")
     credits = (PROJECT / "CREDITS_AND_RIGHTS.md").read_text(encoding="utf-8")
     lic = (PROJECT / "LICENSE").read_text(encoding="utf-8")
-    check(cat, "문서 현행화: README·CREDITS_AND_RIGHTS·LICENSE에 Cool My Brain · 뇌를 위한 건강한 휴식 · 홈 제목/부제 반영",
-          "Cool My Brain" in readme and "뇌를 위한 건강한 휴식" in readme and NH1 in readme and NTAG in readme and NTITLE in readme
-          and "Cool My Brain" in credits and "뇌를 위한 건강한 휴식" in credits and "Cool My Brain" in lic and "Hey, My Brain! — License" not in lic, "")
+    check(cat, "문서 현행화: README·CREDITS_AND_RIGHTS·LICENSE에 GamesOnDevice · 설치와 가입 없이, 뇌를 위한 건강한 휴식 · 홈 제목/부제 반영",
+          "GamesOnDevice" in readme and "설치와 가입 없이, 뇌를 위한 건강한 휴식" in readme and NH1 in readme and NTAG in readme and NTITLE in readme
+          and "GamesOnDevice" in credits and "설치와 가입 없이, 뇌를 위한 건강한 휴식" in credits and "GamesOnDevice" in lic and "Hey, My Brain! — License" not in lic, "")
 
     # ---------- ② 정적: HTML 18개 ----------
     old_bad = [n for n, x in texts.items() if any(o in x for o in OLD)]
     check(cat, "HTML 18개 전수: 옛 브랜드 Hey, My Brain! · 옛 슬로건 잠든 뇌를 깨우다 · 옛 태그라인 0건", not old_bad, str(old_bad))
     brand_bad = [n for n, x in texts.items()
-                 if f"<strong>{NB}</strong>" not in x or f"<small>{NS}</small>" not in x or f"<b>{NB}</b>" not in x
-                 or f'aria-label="{NB} 홈"' not in x or "v=20261231f" not in x or "v=20261227b" in x]
-    check(cat, "HTML 18개 전수: 헤더·사이드바 브랜드 <strong>Cool My Brain</strong> · 부제 <small>뇌를 위한 건강한 휴식</small> · 푸터 · v=20261231f",
+                 if f"<strong>{NB}</strong>" not in x or f"<small>{NL}</small>" not in x or f"<b>{NB}</b>" not in x
+                 or '<span class="header-slogan">' not in x or "설치와 가입 없이,</span> <span class=\"slogan-line\">뇌를 위한 건강한 휴식" not in x
+                 or f'aria-label="{NB} 홈"' not in x or "v=20270101a" not in x or "v=20261227b" in x]
+    check(cat, "HTML 19개 전수: 헤더·사이드바 브랜드 <strong>GamesOnDevice</strong> · 작은 라벨 <small>ON-DEVICE GAMES</small> · 헤더 슬로건 span · 푸터 · v=20270101a",
           not brand_bad, str(brand_bad))
     head_bad, canon_bad = [], []
     for n, x in texts.items():
@@ -11892,7 +11998,7 @@ def test_20261228c_brand(browser):
         tt = m.group(1) if m else ""
         if n == "index.html":
             ok = ok and tt == NTITLE and f'<meta property="og:title" content="{NTITLE}">' in head and f'<meta name="twitter:title" content="{NTITLE}">' in head
-            ok = ok and '"name": "Cool My Brain"' in head and f'<meta name="description" content="{NS}. ' in head
+            ok = ok and '"name": "GamesOnDevice"' in head and f'<meta name="description" content="{NS}. ' in head
             ok = ok and f'<meta property="og:description" content="{NS}. ' in head and f'<meta name="twitter:description" content="{NS}. ' in head
         else:
             ok = ok and tt.endswith(f" | {NB}") and f'<meta property="og:title" content="{tt}">' in head and f'<meta name="twitter:title" content="{tt}">' in head
@@ -11904,16 +12010,16 @@ def test_20261228c_brand(browser):
         want = SITE if n == "index.html" else SITE + n
         if not canon or not ogurl or canon.group(1) != want or ogurl.group(1) != want:
             canon_bad.append(n)
-    check(cat, "18개 HTML <head>: 홈 탭 제목 정확 일치 · 나머지 ‘… | Cool My Brain’ · og:site_name·apple-title = Cool My Brain · og:image:alt = Cool My Brain — 뇌를 위한 건강한 휴식 · 홈/소개/오늘의 3분 한 수 설명 새 슬로건",
+    check(cat, "18개 HTML <head>: 홈 탭 제목 정확 일치 · 나머지 ‘… | GamesOnDevice’ · og:site_name·apple-title = GamesOnDevice · og:image:alt = GamesOnDevice — 설치와 가입 없이, 뇌를 위한 건강한 휴식 · 홈/소개/오늘의 3분 한 수 설명 새 슬로건",
           not head_bad, str(head_bad))
     check(cat, "canonical·og:url은 예전 GitHub Pages URL 그대로 유지(도메인 변경 없음 · coolmybrain.com 0건)",
           not canon_bad and all("coolmybrain.com" not in x for x in texts.values()), str(canon_bad))
     about_txt = texts["about.html"]
-    check(cat, "about.html: H1 ‘Cool My Brain 사이트 소개’ · 새 슬로건·홈 제목 문구 · ‘잠든 머리를 깨워’ 문장 제거",
-          "<h1>Cool My Brain 사이트 소개</h1>" in about_txt and "‘뇌를 위한 건강한 휴식’" in about_txt
+    check(cat, "about.html: H1 ‘GamesOnDevice 사이트 소개’ · 새 슬로건·홈 제목 문구 · ‘잠든 머리를 깨워’ 문장 제거",
+          "<h1>GamesOnDevice 사이트 소개</h1>" in about_txt and "‘설치와 가입 없이, 뇌를 위한 건강한 휴식’" in about_txt
           and "뇌가 좋아하는 똑똑한 쉼표를 찍으시길" in about_txt and "잠든 머리" not in about_txt, "")
     home_txt = texts["index.html"]
-    check(cat, "index.html: 홈 H1 ‘Cool My Brain · 뇌가 좋아하는 똑똑한 쉼표’ · home-tagline ‘부담 없는 한 판, …’ · 2026-12-28 업데이트 소식",
+    check(cat, "index.html: 홈 H1 ‘GamesOnDevice · 뇌가 좋아하는 똑똑한 쉼표’ · home-tagline ‘부담 없는 한 판, …’ · 2026-12-28 업데이트 소식",
           f'<h1 class="home-title">{NB} <span aria-hidden="true">·</span> <em>{NH1}</em></h1>' in home_txt
           and f'<p class="home-tagline">{NTAG}</p>' in home_txt
           and "<b>2026-12-28</b>" in home_txt and "브랜드·문구 새 단장" in home_txt, "")
@@ -11923,44 +12029,45 @@ def test_20261228c_brand(browser):
     page = ctx.new_page(); attach_listeners(page, "brand-20261228c"); page.set_default_timeout(9000)
     goto(page, "index.html", "b28-home-d")
     d = page.evaluate("""() => {
-      const st = document.querySelector('.logo-text strong'), sm = document.querySelector('.logo-text small');
+      const st = document.querySelector('.logo-text strong'), sm = document.querySelector('.logo-text small'), hsEl = document.querySelector('.header-slogan');
       const lg = document.querySelector('.logo').getBoundingClientRect(), nav = document.querySelector('.site-nav').getBoundingClientRect(), ts = document.getElementById('theme-switch').getBoundingClientRect();
       const h1 = document.querySelector('.home-hero h1'), tag = document.querySelector('.home-tagline');
-      const smr = sm ? sm.getBoundingClientRect() : null;
+      const smr = sm ? sm.getBoundingClientRect() : null; const slr = hsEl ? hsEl.getBoundingClientRect() : null;
       let ldn = ''; try { const j = JSON.parse(document.querySelector('script[type="application/ld+json"]').textContent); ldn = j.name || ''; } catch (e) {}
-      return { title: document.title, brand: st ? st.textContent.trim() : '', slogan: sm ? sm.textContent.trim() : '',
-        sloganVis: !!(sm && getComputedStyle(sm).display !== 'none' && smr.width > 0), sloganClip: sm ? sm.scrollWidth > sm.clientWidth + 1 : true,
-        logoRight: Math.round(lg.right), navLeft: Math.round(nav.left), tsRight: Math.round(ts.right), sw: document.documentElement.scrollWidth,
+      return { title: document.title, brand: st ? st.textContent.trim() : '', label: sm ? sm.textContent.trim() : '', labelVis: !!(sm && getComputedStyle(sm).display !== 'none' && smr.width > 0),
+        slogan: hsEl ? hsEl.textContent.replace(/\\s+/g, ' ').trim() : '',
+        sloganVis: !!(hsEl && getComputedStyle(hsEl).display !== 'none' && slr.width > 0), sloganClip: hsEl ? hsEl.scrollWidth > hsEl.clientWidth + 1 : true,
+        logoRight: Math.round(lg.right), sloganLeft: slr ? Math.round(slr.left) : -1, sloganRight: slr ? Math.round(slr.right) : -1, navLeft: Math.round(nav.left), tsRight: Math.round(ts.right), sw: document.documentElement.scrollWidth,
         h1: h1 ? h1.textContent.replace(/\\s+/g, ' ').trim() : '', tag: tag ? tag.textContent.trim() : '',
         ft: (document.querySelector('.site-footer') || {}).textContent || '', mdBrand: window.MD_BRAND || '',
         siteName: (document.querySelector('meta[property="og:site_name"]') || {}).content || '',
         ogAlt: (document.querySelector('meta[property="og:image:alt"]') || {}).content || '', ldName: ldn,
         hasOld: (document.documentElement.outerHTML.indexOf('Hey, My Brain!') !== -1 || document.body.innerText.indexOf('잠든 뇌') !== -1) };
     }""")
-    check(cat, "데스크톱 1440 홈: 탭 제목 ‘Cool My Brain — 뇌를 위한 건강한 휴식 · 무료 카드·두뇌 게임 12종’ · H1 ‘Cool My Brain · 뇌가 좋아하는 똑똑한 쉼표’ · 부제 정확 일치 · 푸터 © 2026 Cool My Brain · JSON-LD WebSite.name · 옛 표기 0건",
-          d["title"] == NTITLE and d["h1"] == f"{NB} · {NH1}" and d["tag"] == NTAG and "© 2026 Cool My Brain" in d["ft"]
+    check(cat, "데스크톱 1440 홈: 탭 제목 ‘GamesOnDevice — 설치와 가입 없이, 뇌를 위한 건강한 휴식 · 무료 카드·두뇌 게임 12종’ · H1 ‘GamesOnDevice · 뇌가 좋아하는 똑똑한 쉼표’ · 부제 정확 일치 · 푸터 © 2027 GamesOnDevice · JSON-LD WebSite.name · 옛 표기 0건",
+          d["title"] == NTITLE and d["h1"] == f"{NB} · {NH1}" and d["tag"] == NTAG and "© 2027 GamesOnDevice" in d["ft"]
           and d["ldName"] == NB and d["siteName"] == NB and d["ogAlt"] == f"{NB} — {NS}" and d["mdBrand"] == NB and not d["hasOld"],
           str({k: d[k] for k in ("title", "h1", "tag", "ldName", "mdBrand", "hasOld")})[:400])
-    check(cat, "데스크톱 헤더: Cool My Brain + 부제 뇌를 위한 건강한 휴식 두 줄 표시 · 잘림 없음 · 메뉴·테마 스위치와 겹침 없음 · 가로 넘침 0",
-          d["brand"] == NB and d["slogan"] == NS and d["sloganVis"] and not d["sloganClip"]
-          and d["logoRight"] <= d["navLeft"] and d["tsRight"] <= 1440 and d["sw"] <= 1441,
-          str({k: d[k] for k in ("brand", "slogan", "sloganVis", "sloganClip", "logoRight", "navLeft", "tsRight", "sw")}))
+    check(cat, "데스크톱 헤더: GamesOnDevice + 작은 라벨 ON-DEVICE GAMES + 슬로건 설치와 가입 없이, 뇌를 위한 건강한 휴식 한 줄 표시 · 잘림 없음 · 메뉴·테마 스위치와 겹침 없음 · 가로 넘침 0",
+          d["brand"] == NB and d["label"] == NL and d["labelVis"] and d["slogan"] == NS and d["sloganVis"] and not d["sloganClip"]
+          and d["logoRight"] <= d["sloganLeft"] and d["sloganRight"] <= d["navLeft"] and d["tsRight"] <= 1440 and d["sw"] <= 1441,
+          str({k: d[k] for k in ("brand", "label", "slogan", "sloganVis", "sloganClip", "logoRight", "sloganLeft", "sloganRight", "navLeft", "tsRight", "sw")}))
     page.screenshot(path=str(PROJECT / "preview-20261228c-brand-home-desktop.png"))
     # 18개 페이지 전부: 헤더·사이드바·푸터·title 일관
     all_bad = []
     for f in html_files:
         goto(page, f.name, "b28-" + f.name)
         x = page.evaluate("""() => {
-          const st = document.querySelector('.logo-text strong'), sm = document.querySelector('.logo-text small'), sb = document.querySelector('.sidebar-brand strong'), ssb = document.querySelector('.sidebar-brand small');
+          const st = document.querySelector('.logo-text strong'), sm = document.querySelector('.logo-text small'), hsEl = document.querySelector('.header-slogan'), sb = document.querySelector('.sidebar-brand strong'), ssb = document.querySelector('.sidebar-brand small');
           const ft = (document.querySelector('.site-footer-bottom') || {}).textContent || '';
-          return { brand: st ? st.textContent.trim() : '', slogan: sm ? sm.textContent.trim() : '', sbb: sb ? sb.textContent.trim() : '', sbs: ssb ? ssb.textContent.trim() : '',
+          return { brand: st ? st.textContent.trim() : '', label: sm ? sm.textContent.trim() : '', slogan: hsEl ? hsEl.textContent.replace(/\\s+/g, ' ').trim() : '', sbb: sb ? sb.textContent.trim() : '', sbs: ssb ? ssb.textContent.trim() : '',
             title: document.title, ft: ft, sw: document.documentElement.scrollWidth, old: document.documentElement.outerHTML.indexOf('Hey, My Brain!') !== -1 || document.body.innerText.indexOf('잠든 뇌') !== -1 }; }""")
-        ok = (x["brand"] == NB and x["slogan"] == NS and x["sbb"] == NB and x["sbs"] == NS and "Cool My Brain" in x["ft"]
+        ok = (x["brand"] == NB and x["label"] == NL and x["slogan"] == NS and x["sbb"] == NB and x["sbs"] == NL and "GamesOnDevice" in x["ft"]
               and x["sw"] <= 1441 and not x["old"]
               and (x["title"] == NTITLE if f.name == "index.html" else x["title"].endswith(f" | {NB}")))
         if not ok:
             all_bad.append((f.name, x))
-    check(cat, "데스크톱 18개 페이지 전수: 헤더·사이드바 브랜드/부제 · 탭 제목 · 푸터 © 2026 Cool My Brain · 옛 표기 0건 · 가로 넘침 0",
+    check(cat, "데스크톱 19개 페이지 전수: 헤더·사이드바 브랜드/작은 라벨·헤더 슬로건 · 탭 제목 · 푸터 © 2027 GamesOnDevice · 옛 표기 0건 · 가로 넘침 0",
           not all_bad, str(all_bad)[:300])
     ctx.close()
 
@@ -11976,7 +12083,7 @@ def test_20261228c_brand(browser):
                h1: h1.textContent.replace(/\\s+/g, ' ').trim(), h1Clip: h1.scrollWidth > h1.clientWidth + 1, h1Right: Math.round(hr.right), h1H: Math.round(hr.height), h1Font: parseFloat(hs.fontSize),
                tag: tag.textContent.trim(), tagVis: tr.width > 0 && tr.height > 0, tagClip: tag.scrollWidth > tag.clientWidth + 1, tagRight: Math.round(tr.right),
                swW: document.documentElement.scrollWidth }; }""")
-    check(cat, "모바일 390 홈: 헤더 Cool My Brain 한 줄(잘림 없음) · 테마 스위치 화면 안 · 겹침 없음 · H1 ‘Cool My Brain · 뇌가 좋아하는 똑똑한 쉼표’ 두 줄 이내 · 부제 정확 일치 · 가로 넘침 0",
+    check(cat, "모바일 390 홈: 헤더 GamesOnDevice 한 줄(잘림 없음) · 테마 스위치 화면 안 · 겹침 없음 · H1 ‘GamesOnDevice · 뇌가 좋아하는 똑똑한 쉼표’ 두 줄 이내 · 부제 정확 일치 · 가로 넘침 0",
           m["brand"] == NB and m["lines"] == 1 and m["h"] <= 24 and m["logoRight"] <= m["tsLeft"] and m["tsLeft"] >= 0 and m["tsRight"] <= 390
           and m["h1"] == f"{NB} · {NH1}" and not m["h1Clip"] and m["h1Right"] <= 390 and m["h1H"] <= m["h1Font"] * 1.3 * 2 + 6
           and m["tag"] == NTAG and m["tagVis"] and not m["tagClip"] and m["tagRight"] <= 390 and m["swW"] <= 391, str(m)[:400])
@@ -11984,18 +12091,18 @@ def test_20261228c_brand(browser):
     mp.locator("#nav-toggle").tap(); mp.wait_for_timeout(380)
     dr = mp.evaluate("""() => { const b = document.querySelector('.sidebar-brand'); const st = b.querySelector('strong'); const sm = b.querySelector('small');
       const br = b.getBoundingClientRect(), cr = document.querySelector('.sidebar-close').getBoundingClientRect(), sb = document.getElementById('site-sidebar').getBoundingClientRect();
-      return { brand: st.textContent.trim(), slogan: sm.textContent.trim(), sloganVis: getComputedStyle(sm).display !== 'none' && sm.getBoundingClientRect().width > 0,
+      return { brand: st.textContent.trim(), label: sm.textContent.trim(), labelVis: getComputedStyle(sm).display !== 'none' && sm.getBoundingClientRect().width > 0,
                clip: b.scrollWidth > b.clientWidth + 1 || (sm && sm.scrollWidth > sm.clientWidth + 1), right: Math.round(br.right), closeLeft: Math.round(cr.left), sideRight: Math.round(sb.right), sw: document.documentElement.scrollWidth }; }""")
-    check(cat, "모바일 드로어 사이드바: Cool My Brain + 뇌를 위한 건강한 휴식 두 줄 표시 · 닫기 버튼과 겹침·잘림 없음",
-          dr["brand"] == NB and dr["slogan"] == NS and dr["sloganVis"] and not dr["clip"] and dr["right"] <= dr["closeLeft"] and dr["sideRight"] <= 390 and dr["sw"] <= 391, str(dr))
+    check(cat, "모바일 드로어 사이드바: GamesOnDevice + 작은 라벨 ON-DEVICE GAMES 두 줄 표시 · 닫기 버튼과 겹침·잘림 없음",
+          dr["brand"] == NB and dr["label"] == NL and dr["labelVis"] and not dr["clip"] and dr["right"] <= dr["closeLeft"] and dr["sideRight"] <= 390 and dr["sw"] <= 391, str(dr))
     mp.locator("#sidebar-close").tap(); mp.wait_for_timeout(300)
     goto(mp, "free-cells.html", "b28-free-cells-m")
-    mf = mp.evaluate("""() => { const st = document.querySelector('.logo-text strong'), sm = document.querySelector('.logo-text small'); const lg = document.querySelector('.logo').getBoundingClientRect(), ts = document.getElementById('theme-switch').getBoundingClientRect();
-      return { brand: st.textContent.trim(), lines: st.getClientRects().length, slogan: sm.textContent.trim(), logoRight: Math.round(lg.right), tsLeft: Math.round(ts.left), tsRight: Math.round(ts.right),
+    mf = mp.evaluate("""() => { const st = document.querySelector('.logo-text strong'), sm = document.querySelector('.logo-text small'), hsEl = document.querySelector('.header-slogan'); const lg = document.querySelector('.logo').getBoundingClientRect(), ts = document.getElementById('theme-switch').getBoundingClientRect();
+      return { brand: st.textContent.trim(), lines: st.getClientRects().length, label: sm.textContent.trim(), labelVis: getComputedStyle(sm).display !== 'none', sloganVis: getComputedStyle(hsEl).display !== 'none', logoRight: Math.round(lg.right), tsLeft: Math.round(ts.left), tsRight: Math.round(ts.right),
                title: document.title, ft: document.querySelector('.site-footer-bottom').textContent.trim(), sw: document.documentElement.scrollWidth }; }""")
-    check(cat, "모바일 390 게임 페이지(프리셀): 헤더 Cool My Brain 한 줄 · 탭 제목 ‘프리셀 | Cool My Brain’ · 푸터 © 2026 Cool My Brain · 가로 넘침 0",
-          mf["brand"] == NB and mf["lines"] == 1 and mf["slogan"] == NS and mf["logoRight"] <= mf["tsLeft"] and mf["tsRight"] <= 390
-          and mf["title"] == "프리셀 (빈칸 카드 옮기기) — 뇌를 위한 건강한 휴식 | Cool My Brain" and "© 2026 Cool My Brain" in mf["ft"] and mf["sw"] <= 391, str(mf))
+    check(cat, "모바일 390 게임 페이지(프리셀): 헤더 GamesOnDevice 한 줄 · 라벨·슬로건 숨김 · 탭 제목 ‘프리셀 … | GamesOnDevice’ · 푸터 © 2027 GamesOnDevice · 가로 넘침 0",
+          mf["brand"] == NB and mf["lines"] == 1 and mf["label"] == NL and not mf["labelVis"] and not mf["sloganVis"] and mf["logoRight"] <= mf["tsLeft"] and mf["tsRight"] <= 390
+          and mf["title"] == "프리셀 (빈칸 카드 옮기기) — 설치와 가입 없이, 뇌를 위한 건강한 휴식 | GamesOnDevice" and "© 2027 GamesOnDevice" in mf["ft"] and mf["sw"] <= 391, str(mf))
     mctx.close()
     hb = []
     for vw in (360, 430):
@@ -12015,10 +12122,10 @@ def test_20261228c_brand(browser):
     dctx = browser.new_context(viewport={"width": 1440, "height": 900}, color_scheme="dark")
     dp = dctx.new_page(); attach_listeners(dp, "brand-20261228c-dark"); dp.set_default_timeout(9000)
     goto(dp, "index.html", "b28-dark")
-    dk = dp.evaluate("""() => { const st = document.querySelector('.logo-text strong'), sm = document.querySelector('.logo-text small'), h1 = document.querySelector('.home-hero h1');
-      const cs = getComputedStyle(h1); return { theme: document.documentElement.dataset.theme, brand: st.textContent.trim(), slogan: sm.textContent.trim(), sloganClip: sm.scrollWidth > sm.clientWidth + 1, h1Clip: h1.scrollWidth > h1.clientWidth + 1, h1Color: cs.color, tag: document.querySelector('.home-tagline').textContent.trim() }; }""")
-    check(cat, "다크 모드 홈: 브랜드·부제·H1·부제 잘림 없음 · 색상 적용",
-          dk["theme"] == "dark" and dk["brand"] == NB and dk["slogan"] == NS and not dk["sloganClip"] and not dk["h1Clip"] and dk["tag"] == NTAG, str(dk))
+    dk = dp.evaluate("""() => { const st = document.querySelector('.logo-text strong'), sm = document.querySelector('.logo-text small'), hsEl = document.querySelector('.header-slogan'), h1 = document.querySelector('.home-hero h1');
+      const cs = getComputedStyle(h1); return { theme: document.documentElement.dataset.theme, brand: st.textContent.trim(), label: sm.textContent.trim(), slogan: hsEl.textContent.replace(/\\s+/g, ' ').trim(), sloganClip: hsEl.scrollWidth > hsEl.clientWidth + 1, h1Clip: h1.scrollWidth > h1.clientWidth + 1, h1Color: cs.color, tag: document.querySelector('.home-tagline').textContent.trim() }; }""")
+    check(cat, "다크 모드 홈: 브랜드·작은 라벨·헤더 슬로건·H1·부제 잘림 없음 · 색상 적용",
+          dk["theme"] == "dark" and dk["brand"] == NB and dk["label"] == NL and dk["slogan"] == NS and not dk["sloganClip"] and not dk["h1Clip"] and dk["tag"] == NTAG, str(dk))
     dctx.close()
 
 
@@ -12053,8 +12160,8 @@ def test_20261228c_counter(browser):
     secret_leak = [f for f in ["assets/games-common.js", "js/daily-puzzle.js", "privacy.html"] if "CMB_STATS_KEY" in (PROJECT / f).read_text(encoding="utf-8", errors="ignore")]
     if re.search(r"key=[A-Za-z0-9_\-]{16,}", readme_t) or re.search(r"\$?CMB_STATS_KEY\s*=\s*\S{8,}", readme_t):
         secret_leak.append("README.md")
-    check(cat, "sw.js VERSION '20261231f' · 18개 HTML 캐시 버전 v=20261231f · 공개 파일에 비밀 값(통계 키 값·API 토큰) 0건",
-          "const VERSION = '20261231f';" in sw and all("v=20261231f" in f.read_text(encoding="utf-8") for f in sorted(PROJECT.glob("*.html")))
+    check(cat, "sw.js VERSION '20270101a' · 18개 HTML 캐시 버전 v=20270101a · 공개 파일에 비밀 값(통계 키 값·API 토큰) 0건",
+          "const VERSION = '20270101a';" in sw and all("v=20270101a" in f.read_text(encoding="utf-8") for f in sorted(PROJECT.glob("*.html")))
           and not secret_leak, str(secret_leak))
     # 브라우저: 로컬(127.0.0.1 · http)에서는 trackGameUse 가 즉시 반환해 요청을 보내지 않고 예외도 없음
     ctx = browser.new_context(viewport={"width": 1440, "height": 900})
@@ -12091,8 +12198,8 @@ def test_20261228c_p0p1(browser):
     texts = {f.name: f.read_text(encoding="utf-8") for f in html_files}
 
     # ---------- P0-3 슬로건 통일 · P0-4 개인정보 · P0-6 광고 문구 (정적) ----------
-    SLOGAN = "뇌를 위한 건강한 휴식"
-    HOME_TITLE = "Cool My Brain — 뇌를 위한 건강한 휴식 · 무료 카드·두뇌 게임 12종"
+    SLOGAN = "설치와 가입 없이, 뇌를 위한 건강한 휴식"
+    HOME_TITLE = "GamesOnDevice — 설치와 가입 없이, 뇌를 위한 건강한 휴식 · 무료 카드·두뇌 게임 12종"
     title_bad, og_bad = [], []
     for name, t in texts.items():
         mt = re.search(r"<title>(.*?)</title>", t, re.S)
@@ -12100,14 +12207,14 @@ def test_20261228c_p0p1(browser):
         if name == "index.html":
             if tt != HOME_TITLE: title_bad.append((name, tt[:60]))
         else:
-            if SLOGAN not in tt or "Cool My Brain" not in tt: title_bad.append((name, tt[:60]))
+            if SLOGAN not in tt or "GamesOnDevice" not in tt: title_bad.append((name, tt[:60]))
         og = re.search(r'property="og:title" content="([^"]*)"', t)
         if not og or SLOGAN not in og.group(1): og_bad.append(name)
-    check(cat, "P0-3 전 페이지 <title>·og:title 에 대표 슬로건 ‘뇌를 위한 건강한 휴식’ (홈은 정확 문구 · H1 ‘뇌가 좋아하는 똑똑한 쉼표’는 홈 전용)",
+    check(cat, "P0-3 전 페이지 <title>·og:title 에 대표 슬로건 ‘설치와 가입 없이, 뇌를 위한 건강한 휴식’ (홈은 정확 문구 · H1 ‘뇌가 좋아하는 똑똑한 쉼표’는 홈 전용)",
           not title_bad and not og_bad and "뇌가 좋아하는 똑똑한 쉼표" in texts["index.html"] and "똑똑한 휴식" not in "".join(texts.values()),
           str((title_bad[:3], og_bad[:3])))
-    check(cat, "P0-3 상단 로고 부제·사이드바 부제·소개·업데이트 소식 모두 대표 슬로건",
-          all(f"<small>{SLOGAN}</small>" in t for t in texts.values()) and SLOGAN in texts["about.html"] and SLOGAN in texts["index.html"])
+    check(cat, "P0-3 상단 로고 슬로건·작은 라벨·소개·업데이트 소식 반영",
+          all('<small>ON-DEVICE GAMES</small>' in t and '<span class="header-slogan">' in t and SLOGAN in t for t in texts.values()) and SLOGAN in texts["about.html"] and SLOGAN in texts["index.html"])
     priv = texts["privacy.html"]
     check(cat, "P0-4 개인정보: 게임 기록 미전송 + 게임 식별자 하나만 익명 집계로 모순 없음 · 광고 ‘현재 없음/도입 시 사전 안내’",
           "게임 기록(점수·시간·입력 내용·설정)은 서버로 보내지 않고 브라우저에만 저장합니다" in priv
@@ -12374,16 +12481,16 @@ def test_20261228d_rename(browser):
           'rel="canonical" href="https://feelandbe-creator.github.io/cool-my-brain/sum-island.html"' in cs
           and 'property="og:url" content="https://feelandbe-creator.github.io/cool-my-brain/sum-island.html"' in cs
           and '"url": "https://feelandbe-creator.github.io/cool-my-brain/sum-island.html"' in cs
-          and "<title>크로스 섬 (합 맞추기) — 뇌를 위한 건강한 휴식 | Cool My Brain</title>" in cs and "<h1>크로스 섬<span class=\"gb-sub\"> (합 맞추기)</span></h1>" in cs and 'href="sum-island.html"' in cs
+          and "<title>크로스 섬 (합 맞추기) — 설치와 가입 없이, 뇌를 위한 건강한 휴식 | GamesOnDevice</title>" in cs and "<h1>크로스 섬<span class=\"gb-sub\"> (합 맞추기)</span></h1>" in cs and 'href="sum-island.html"' in cs
           and 'href="sum-island.html"' in gd and 'href="sum-island.html"' in idx)
     check(cat, "logic-grid.html: 제목/H1 ‘로직 그리드 (칸 칠해 그림 찾기)’(영문 병기 없음) · aria-label ‘로직 그리드 퍼즐’ · data-page logic-grid",
-          "<title>로직 그리드 (칸 칠해 그림 찾기) — 뇌를 위한 건강한 휴식 | Cool My Brain</title>" in lg and "<h1>로직 그리드<span class=\"gb-sub\"> (칸 칠해 그림 찾기)</span></h1>" in lg and 'aria-label="로직 그리드 퍼즐"' in lg
+          "<title>로직 그리드 (칸 칠해 그림 찾기) — 설치와 가입 없이, 뇌를 위한 건강한 휴식 | GamesOnDevice</title>" in lg and "<h1>로직 그리드<span class=\"gb-sub\"> (칸 칠해 그림 찾기)</span></h1>" in lg and 'aria-label="로직 그리드 퍼즐"' in lg
           and "gb-en" not in lg.split("game-bar")[1][:600] and 'data-page="logic-grid"' in lg)
     check(cat, "mine-field.html: 제목/H1 ‘지뢰찾기 (숫자로 지뢰 찾기)’ · data-page mine-field · 새 판 단추 #ms-new(순환 화살표) · 웃는 얼굴 단추·faceHappy 0건 · 레이더 아이콘",
-          "<title>지뢰찾기 (숫자로 지뢰 찾기) — 뇌를 위한 건강한 휴식 | Cool My Brain</title>" in mf and "<h1>지뢰찾기<span class=\"gb-sub\"> (숫자로 지뢰 찾기)</span></h1>" in mf and 'data-page="mine-field"' in mf
+          "<title>지뢰찾기 (숫자로 지뢰 찾기) — 설치와 가입 없이, 뇌를 위한 건강한 휴식 | GamesOnDevice</title>" in mf and "<h1>지뢰찾기<span class=\"gb-sub\"> (숫자로 지뢰 찾기)</span></h1>" in mf and 'data-page="mine-field"' in mf
           and 'id="ms-new"' in mf and ("ms-" + "face") not in mf and "faceHappy" not in mf and 'class="ms-new' in mf)
     check(cat, "free-cells.html: 제목/H1 ‘프리셀 (빈칸 카드 옮기기)’ · data-page free-cells · 영문 병기 없음",
-          "<title>프리셀 (빈칸 카드 옮기기) — 뇌를 위한 건강한 휴식 | Cool My Brain</title>" in fc and "<h1>프리셀<span class=\"gb-sub\"> (빈칸 카드 옮기기)</span></h1>" in fc and 'data-page="free-cells"' in fc
+          "<title>프리셀 (빈칸 카드 옮기기) — 설치와 가입 없이, 뇌를 위한 건강한 휴식 | GamesOnDevice</title>" in fc and "<h1>프리셀<span class=\"gb-sub\"> (빈칸 카드 옮기기)</span></h1>" in fc and 'data-page="free-cells"' in fc
           and "gb-en" not in fc.split("game-bar")[1][:600])
     check(cat, "18개 HTML 사이드바·링크: sum-island.html · logic-grid.html · 지뢰찾기 · 프리셀 · 홈 카드/오늘의 도전/가이드/소개/개인정보",
           all('href="sum-island.html"' in t and 'href="logic-grid.html"' in t and 'href="mine-field.html"' in t and 'href="free-cells.html"' in t for t in texts.values())
@@ -12398,8 +12505,8 @@ def test_20261228d_rename(browser):
           and "logic-grid.html" in idx and "sum-island.html" in idx and "mine-field.html" in idx and "free-cells.html" in idx)
     sw = (ROOT / "sw.js").read_text(encoding="utf-8"); sm = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
     man = (ROOT / "manifest.json").read_text(encoding="utf-8")
-    check(cat, "sw.js·sitemap.xml·manifest.json: 새 주소 프리캐시/등재 · VERSION '20261231f' · 설명 ‘로직 그리드’",
-          "'sum-island.html'" in sw and "'logic-grid.html'" in sw and "'mine-field.html'" in sw and "'free-cells.html'" in sw and "const VERSION = '20261231f';" in sw
+    check(cat, "sw.js·sitemap.xml·manifest.json: 새 주소 프리캐시/등재 · VERSION '20270101a' · 설명 ‘로직 그리드’",
+          "'sum-island.html'" in sw and "'logic-grid.html'" in sw and "'mine-field.html'" in sw and "'free-cells.html'" in sw and "const VERSION = '20270101a';" in sw
           and "sum-island.html</loc>" in sm and "logic-grid.html</loc>" in sm and "mine-field.html</loc>" in sm and "free-cells.html</loc>" in sm and "로직 그리드" in man)
     gcom = (ROOT / "assets/games-common.js").read_text(encoding="utf-8"); kjs = (ROOT / "js/sum-island.js").read_text(encoding="utf-8")
     njs = (ROOT / "js/logic-grid.js").read_text(encoding="utf-8"); mjs = (ROOT / "js/mine-field.js").read_text(encoding="utf-8")
@@ -12481,7 +12588,7 @@ def test_20261228d_steering(browser):
     check(cat, "기억력 게임 명칭: ‘기억력 카드 (뒤집어 짝 찾기)’로 통일 — HTML 18개·manifest에 ‘(Memory)’/‘Memory(’ 0건 · memory.html 제목/H1 · 홈 카드",
           all("(Memory)" not in t and "Memory(" not in t for t in texts.values())
           and "(Memory)" not in (ROOT / "manifest.json").read_text(encoding="utf-8")
-          and "<title>기억력 카드 (뒤집어 짝 찾기) — 뇌를 위한 건강한 휴식 | Cool My Brain</title>" in texts["memory.html"]
+          and "<title>기억력 카드 (뒤집어 짝 찾기) — 설치와 가입 없이, 뇌를 위한 건강한 휴식 | GamesOnDevice</title>" in texts["memory.html"]
           and "<h1>기억력 카드<span class=\"gb-sub\"> (뒤집어 짝 찾기)</span></h1>" in texts["memory.html"]
           and ">기억력 카드</a>" in texts["index.html"])
     man = (ROOT / "manifest.json").read_text(encoding="utf-8")
@@ -12493,7 +12600,7 @@ def test_20261228d_steering(browser):
           and "테이블 테마 4종" not in bp)
     dp = texts["daily-puzzle.html"]
     check(cat, "오늘의 3분 한 수: 제목·설명·안내에 사천성 포함 (스도쿠 · 오목 · 사천성)",
-          "<title>오늘의 3분 한 수 (스도쿠 · 오목 · 사천성) — 뇌를 위한 건강한 휴식 | Cool My Brain</title>" in dp
+          "<title>오늘의 3분 한 수 (스도쿠 · 오목 · 사천성) — 설치와 가입 없이, 뇌를 위한 건강한 휴식 | GamesOnDevice</title>" in dp
           and "사천성 ‘3분 10쌍’" in dp and "사천성 ‘3분 10쌍 찾기’" in dp)
     check(cat, "privacy.html IP 문장: ‘이용 횟수 집계 요청의 본문에는 게임 식별자만 포함합니다. 통신 과정에서 IP 주소와 HTTP 헤더 등이 서버에 전달될 수 있으나 별도로 저장·기록하지 않습니다.’",
           "이용 횟수 집계 요청의 본문에는 게임 식별자만 포함합니다. 통신 과정에서 IP 주소와 HTTP 헤더 등이 서버에 전달될 수 있으나 별도로 저장·기록하지 않습니다." in priv)
@@ -12667,12 +12774,12 @@ def test_20261229d_rename_docs(browser):
     cs = (ROOT / "sum-island.html").read_text(encoding="utf-8"); lg = (ROOT / "logic-grid.html").read_text(encoding="utf-8")
     sw = (ROOT / "sw.js").read_text(encoding="utf-8"); bp = (ROOT / "tools/build_pages.py").read_text(encoding="utf-8")
     check(cat, "sum-island.html: js/sum-island-puzzles.js + js/sum-island.js · logic-grid.html: js/logic-grid.js · HTML 18개에 옛 스크립트 경로 0건",
-          'src="js/sum-island-puzzles.js?v=20261231f"' in cs and 'src="js/sum-island.js?v=20261231f"' in cs and 'src="js/logic-grid.js?v=20261231f"' in lg
-          and 'src="js/mine-field-pool.js?v=20261231f"' in (ROOT / "mine-field.html").read_text(encoding="utf-8") and 'src="js/free-cells.js?v=20261231f"' in (ROOT / "free-cells.html").read_text(encoding="utf-8")
+          'src="js/sum-island-puzzles.js?v=20270101a"' in cs and 'src="js/sum-island.js?v=20270101a"' in cs and 'src="js/logic-grid.js?v=20270101a"' in lg
+          and 'src="js/mine-field-pool.js?v=20270101a"' in (ROOT / "mine-field.html").read_text(encoding="utf-8") and 'src="js/free-cells.js?v=20270101a"' in (ROOT / "free-cells.html").read_text(encoding="utf-8")
           and not any(t in f.read_text(encoding="utf-8") for f in ROOT.glob("*.html") for t in ("js/" + "ka" "kuro.js", "js/" + "non" "ogram.js")))
-    check(cat, "sw.js 프리캐시: 새 파일명 포함 · VERSION 20261231f · sitemap·manifest·og-cover를 build_pages.py가 재생성",
+    check(cat, "sw.js 프리캐시: 새 파일명 포함 · VERSION 20270101a · sitemap·manifest·og-cover를 build_pages.py가 재생성",
           "js/sum-island.js" in sw and "js/sum-island-puzzles.js" in sw and "js/logic-grid.js" in sw and "js/mine-field.js" in sw and "js/mine-field-pool.js" in sw and "js/free-cells.js" in sw
-          and "const VERSION = '20261231f';" in sw and 'VERSION = "20261231f"' in bp and "def build_sitemap()" in bp and "def build_sw()" in bp and "def build_manifest()" in bp and "def build_og()" in bp)
+          and "const VERSION = '20270101a';" in sw and 'VERSION = "20270101a"' in bp and "def build_sitemap()" in bp and "def build_sw()" in bp and "def build_manifest()" in bp and "def build_og()" in bp)
     lic = (ROOT / "LICENSE").read_text(encoding="utf-8"); cred = (ROOT / "CREDITS_AND_RIGHTS.md").read_text(encoding="utf-8")
     check(cat, "LICENSE: 새 주소·파일명(크로스 섬 sum-island.html·js/sum-island.js·js/sum-island-puzzles.js, 로직 그리드 logic-grid.html·js/logic-grid.js, 지뢰찾기 mine-field.html, 프리셀 free-cells.html) 기재 · 중립 ID 명시",
           "sum-island.html" in lic and "js/sum-island.js" in lic and "js/sum-island-puzzles.js" in lic and "logic-grid.html" in lic and "js/logic-grid.js" in lic
@@ -12680,8 +12787,8 @@ def test_20261229d_rename_docs(browser):
     check(cat, "권리 문서 표현: 명칭 변경만으로 권리 문제가 해결됐다고 표현하지 않음 · 상표권 법적 보증 아님 · 전문가 검토 안내",
           "모두 해결되었다는 뜻은 아닙니다" in lic and "법적으로 확인하거나 보증하지 않으며" in lic
           and "모두 해결되었다는 뜻은 아닙니다" in cred and "법적으로 확인·보증하지 않았으므로" in cred)
-    check(cat, "CREDITS_AND_RIGHTS.md: 기준일 2026-12-29 · 새 4항 · 도안 106종 자체 생성·검증 기록 · 로고/OG/파비콘 제작 경위(제작자·도구·글꼴 LiberationSerif-Bold.ttf·NotoSansCJKkr-Regular.ttf)",
-          "기준일: 2026-12-29" in cred and "## 4. 명칭 · 파일명 · 내부 식별자" in cred and "tools/build_logic_grid_daily.py" in cred
+    check(cat, "CREDITS_AND_RIGHTS.md: 기준일 2027-01-01 · 새 4항 · 도안 106종 자체 생성·검증 기록 · 로고/OG/파비콘 제작 경위(제작자·도구·글꼴 LiberationSerif-Bold.ttf·NotoSansCJKkr-Regular.ttf)",
+          "기준일: 2027-01-01" in cred and "## 4. 명칭 · 파일명 · 내부 식별자" in cred and "tools/build_logic_grid_daily.py" in cred
           and "도안 106종은 `tools/build_logic_grid_daily.py`로 자체 생성·검증" in cred
           and "## 부록: 로고 · 파비콘 · OG 이미지 제작 경위" in cred and "LiberationSerif-Bold.ttf" in cred and "NotoSansCJKkr-Regular.ttf" in cred
           and "tools/make_icons.py" in cred and "tools/make_og.py" in cred and "J·Q·K" in cred and "Web Audio API" in cred)
@@ -12889,7 +12996,7 @@ def test_20261229f_imitation_fix(browser):
           delays: Array.from(new Set(cs.map(c => c.transitionDelay.split(',')[0]))),
           durs: Array.from(new Set(cs.map(c => c.transitionDuration.split(',')[0]))),
           tr: els.length ? els[0].style.transition : '' }; }""")
-    check(cat, "스파이더 새 판 54장(20261231f): 시차 0(모든 카드 동시 출발) · 560ms 짧게 · 천천히 감속하는 이징",
+    check(cat, "스파이더 새 판 54장(20270101a): 시차 0(모든 카드 동시 출발) · 560ms 짧게 · 천천히 감속하는 이징",
           ini["n"] == 54 and ini["dealing"] and ini["delays"] == ["0s"] and ini["durs"] == ["0.56s"]
           and "560ms" in ini["tr"] and "cubic-bezier(0.22, 0.61, 0.36, 1)" in ini["tr"], str(ini))
     page.wait_for_function("() => !window.__mdTest.dealing() && document.querySelectorAll('.deal-fly').length === 0", timeout=5000)
@@ -13241,11 +13348,11 @@ def _f_contrast(a, b):
 
 
 def test_20261231f_p0p2(browser):
-    """20261231f — 2026-12-30 라이브 모바일 폭 점검 지시서 P0~P2 회귀 테스트.
+    """20270101a — 2026-12-30 라이브 모바일 폭 점검 지시서 P0~P2 회귀 테스트.
     P0-1 홈 히어로 대비·자동 다크 방지 / P0-2 테이블 테마 7종(오목 포함) / P0-3 카드 뒷면 기본값·SW 버전 정합
     P1-4 헤더 겹침 0 / P1-5 이어하기 토스트가 보드 안 가림 / P1-6 스도쿠 골격 선렌더
     P1-7 지뢰찾기 고급 모바일 한 화면 / P1-8 판 번호 범위 / P2-9 업데이트 문구 / P2-10 아이콘 톤 / P2-11 난이도·배치·종류 수 라벨."""
-    cat = "20261231f P0~P2 완성도"
+    cat = "20270101a P0~P2 완성도"
     root = PROJECT
     css = (root / "assets" / "styles.css").read_text(encoding="utf-8")
     gcom = (root / "assets" / "games-common.js").read_text(encoding="utf-8")
@@ -13303,8 +13410,8 @@ def test_20261231f_p0p2(browser):
               b3["bg"] == "rgb(15, 29, 58)" and b3["cb"] == "classic" and b3["btn"] == "true", str(b3))
         ctx.close()
     check(cat, "P0-3 SW: 프리캐시가 HTML 이 요청하는 ?v=버전 주소와 같고 · 정적 자산은 주소 그대로(ignoreSearch 없이) 찾아 옛 CSS·JS 가 섞이지 않음",
-          "'assets/styles.css?v=20261231f'" in sw and "'assets/games-common.js?v=20261231f'" in sw and "'js/klondike.js?v=20261231f'" in sw
-          and "'assets/site.js?v=20261231f'" in sw and "'manifest.json?v=20261231f'" in sw)
+          "'assets/styles.css?v=20270101a'" in sw and "'assets/games-common.js?v=20270101a'" in sw and "'js/klondike.js?v=20270101a'" in sw
+          and "'assets/site.js?v=20270101a'" in sw and "'manifest.json?v=20270101a'" in sw)
     check(cat, "P0-3 SW: 정적 자산 조회 caches.match(req) — 네비게이션 오프라인 대체에만 ignoreSearch 유지",
           sw.count("ignoreSearch: true") == 1 and "caches.match(req).then((cached)" in sw)
 
@@ -13328,7 +13435,7 @@ def test_20261231f_p0p2(browser):
     check(cat, "P1-4 12종 모바일 390: 헤더(65px)가 제목·툴바·통계 줄을 가리지 않음 · 시간·수 값 잘림 0 · --header-measured=실제 높이 · scroll-padding ≥ 헤더 높이", not bad_hdr, str(bad_hdr[:3]))
     ctx.close()
 
-    # ---------- P1-5 이어하기 토스트(20261231f): 화면 맨 위 슬림 바 · 보드/엄지 조작 바와 겹침 0 ----------
+    # ---------- P1-5 이어하기 토스트(20270101a): 화면 맨 위 슬림 바 · 보드/엄지 조작 바와 겹침 0 ----------
     bad_toast = []
     for gid, sel in [("klondike", "#stockPile, .stock-pile, .stock"), ("spider", ".sp-stock, .stock-pile, #stock")]:
         ctx = browser.new_context(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True, device_scale_factor=2)
@@ -13348,7 +13455,7 @@ def test_20261231f_p0p2(browser):
         after = pg.evaluate("() => ({ show: document.getElementById('toast').classList.contains('show'), cls: document.getElementById('toast').className, tb: getComputedStyle(document.getElementById('thumbBar')).display, open: document.body.classList.contains('toast-open') })")
         if after["show"] or "toast-top" in after["cls"] or after["tb"] != "flex" or after["open"]: bad_toast.append((gid, "after", after))
         ctx.close()
-    check(cat, "P1-5 이어하기 토스트(20261231f): 화면 맨 위 슬림 바(toast-top · 높이 ≤40px · 1.6초 안 자동 소멸) · 게임판·엄지 조작 바와 겹침 0 · 엄지 바는 그대로 유지", not bad_toast, str(bad_toast[:3]))
+    check(cat, "P1-5 이어하기 토스트(20270101a): 화면 맨 위 슬림 바(toast-top · 높이 ≤40px · 1.6초 안 자동 소멸) · 게임판·엄지 조작 바와 겹침 0 · 엄지 바는 그대로 유지", not bad_toast, str(bad_toast[:3]))
     check(cat, "P1-5 games-common.js: lift 토스트는 .toast-top + 1.2~1.6초 · CSS에 #toast.toast-top(화면 맨 위) 규칙 · 엄지 바 숨김 규칙 제거",
           "classList.toggle('toast-top', lift)" in gcom and "Math.max(1200, Math.min(1600" in gcom and "#toast.toast-top" in css and ".toast-open .thumb-bar" not in css)
 
@@ -13466,8 +13573,8 @@ def test_20261231f_p0p2(browser):
 
 
 def test_20261231f_rights_extra(browser):
-    """20261231f — 권리 보완(지시서 합류분): 자산 제작 기록 · 라이선스 고지 표 · 상표 문구 · 스도쿠 차별화 · 금지어 grep."""
-    cat = "20261231f 권리 보완"
+    """20270101a — 권리 보완(지시서 합류분): 자산 제작 기록 · 라이선스 고지 표 · 상표 문구 · 스도쿠 차별화 · 금지어 grep."""
+    cat = "20270101a 권리 보완"
     root = PROJECT
     css = (root / "assets" / "styles.css").read_text(encoding="utf-8")
     ap = root / "docs" / "asset-provenance.md"
@@ -13475,7 +13582,7 @@ def test_20261231f_rights_extra(browser):
     check(cat, "① 자산 제작 기록 docs/asset-provenance.md: 18묶음(이미지·아이콘 6 · 카드 3 · 패 2 · 퍼즐·시드 4 · 기타 3) · 기록 없음 0건 · 카드 뒷면은 자체 코드 SVG assets/card-back-octagram.svg(이전 card-back-gwimyeonwa.svg 제거 기록 포함)",
           ap.exists() and "| **합계** | **18** | **18** | **0** |" in ap_txt and "기록 없음" in ap_txt
           and all(k in ap_txt for k in ("assets/favicon.svg", "assets/card-back-octagram.svg", "assets/card-back-octagram-hanji.svg", "js/mahjong.js", "js/logic-grid.js", "tools/build_logic_grid_daily.py", "tools/build_sum_island_puzzles.py", "tools/build_noguess_pool.py", "tools/build_verified_pools.py"))
-          and "v=20261231f" in ap_txt and "9f259c23e7b2cf6212176276c70009fb9a82c9843df2ca2f31908950ca659e8a" in ap_txt and "제거" in ap_txt,
+          and "v=20270101a" in ap_txt and "9f259c23e7b2cf6212176276c70009fb9a82c9843df2ca2f31908950ca659e8a" in ap_txt and "제거" in ap_txt,
           "")
     check(cat, "⑧ 카드 앞면·뒷면('팔각 별·나침반' 자체 코드 SVG)·마작 패 도안의 제작 방식과 원본 경로가 기록 · 도안 교체 0건",
           "코드로 직접 작성한 자체 SVG" in ap_txt and "사진을 다시 그린 자체 SVG" in ap_txt and "교체 0" in ap_txt and "js/mahjong.js" in ap_txt and "assets/games-common.js" in ap_txt)
@@ -13511,7 +13618,7 @@ def test_20261231f_rights_extra(browser):
     # ⑪ Coolmath Games 구분: 'Cool' 단독 강조 0건
     home = (root / "index.html").read_text(encoding="utf-8")
     solo = re.findall(r"<(?:em|b|strong|span)[^>]*>\s*Cool\s*</(?:em|b|strong|span)>", home)
-    check(cat, "⑪ 홈·전 페이지: ‘Cool’ 단독 강조 표현 0건(브랜드 이름은 항상 ‘Cool My Brain’ 통째로) · 페이지에 ‘Coolmath’ 문자열 0건",
+    check(cat, "⑪ 홈·전 페이지: ‘Cool’ 단독 강조 표현 0건(브랜드 이름은 항상 ‘GamesOnDevice’ 통째로) · 페이지에 ‘Coolmath’ 문자열 0건",
           not solo and all(">Cool<" not in (root / f.name).read_text(encoding="utf-8") for f in root.glob("*.html"))
           and not any("coolmath" in (root / f.name).read_text(encoding="utf-8").lower() for f in root.glob("*.html")))
     # ⑩ 스도쿠 차별화(정적)
@@ -13542,14 +13649,14 @@ def test_20261231f_rights_extra(browser):
 
 
 def test_20261231f_credits(browser):
-    """20261231f — 출처·권리 안내 페이지(credits.html) 신설 · 링크 정리 회귀 테스트.
+    """20270101a — 출처·권리 안내 페이지(credits.html) 신설 · 링크 정리 회귀 테스트.
     ① 정적: credits.html 존재 · canonical·og·title·data-page · 본문에 내부 기술 기록(파일 경로·캐시 버전·해시) 없음
     ② about.html ‘출처·권리 안내’ → 같은 탭에서 여는 credits.html · GitHub 상세 문서 직행은 credits.html 하단 1곳뿐
     ③ 사이트 전체 HTML·JS: 저장소·CREDITS_AND_RIGHTS.md 직행 링크는 credits.html 하단 외부 문서 링크 하나만 · 사이드바 ‘출처·권리 안내’ 링크 모든 페이지
-    ④ sitemap.xml·sw.js 프리캐시에 credits.html · ?v=20261231f 버전 주소
+    ④ sitemap.xml·sw.js 프리캐시에 credits.html · ?v=20270101a 버전 주소
     ⑤ 브라우저(390): about 링크 클릭 → 같은 탭에서 credits.html · 하단 외부 문서 링크 클릭 → 새 탭으로 GitHub 문서 · 원래 탭은 credits.html 유지
     ⑥ 문구: 직접 만든 자산 · 외부 라이브러리 0종 · Mulberry32 · Web Audio API · 시스템 글꼴 · 상표 비제휴 · 문의 · 새 탭 접근성(aria-label)."""
-    cat = "20261231f 출처·권리 안내 페이지"
+    cat = "20270101a 출처·권리 안내 페이지"
     root = PROJECT
     import html as _htmllib
     cred_txt = (root / "credits.html").read_text(encoding="utf-8")
@@ -13567,22 +13674,22 @@ def test_20261231f_credits(browser):
     visible = re.sub(r"<style.*?</style>", " ", visible, flags=re.S)
     visible = _htmllib.unescape(re.sub(r"<[^>]+>", " ", visible))
     visible = re.sub(r"\s+", " ", visible).strip()
-    check(cat, "① credits.html 존재 · 19번째 HTML · data-page=\"credits\" · v=20261231f(manifest·apple-touch-icon·favicon·stylesheet·site.js·games-common.js)",
+    check(cat, "① credits.html 존재 · 19번째 HTML · data-page=\"credits\" · v=20270101a(manifest·apple-touch-icon·favicon·stylesheet·site.js·games-common.js)",
           len(html_files) == 19 and "credits.html" in texts and 'data-page="credits"' in cred_txt
-          and "v=20261231f" in cred_txt and "v=20261230f" not in cred_txt
-          and f'href="manifest.json?v=20261231f"' in cred_txt and f'href="assets/styles.css?v=20261231f"' in cred_txt
-          and f'src="assets/site.js?v=20261231f"' in cred_txt and f'src="assets/games-common.js?v=20261231f"' in cred_txt
+          and "v=20270101a" in cred_txt and "v=20261230f" not in cred_txt
+          and f'href="manifest.json?v=20270101a"' in cred_txt and f'href="assets/styles.css?v=20270101a"' in cred_txt
+          and f'src="assets/site.js?v=20270101a"' in cred_txt and f'src="assets/games-common.js?v=20270101a"' in cred_txt
           and "--font" not in cred_txt and 'name="viewport"' in cred_txt)
-    check(cat, "① credits.html <head>: title ‘출처·권리 안내 — 뇌를 위한 건강한 휴식 | Cool My Brain’ · canonical·og:url = …/cool-my-brain/credits.html · og:title·og:description·og:image·twitter card",
-          "<title>출처·권리 안내 — 뇌를 위한 건강한 휴식 | Cool My Brain</title>" in cred_txt
+    check(cat, "① credits.html <head>: title ‘출처·권리 안내 — 설치와 가입 없이, 뇌를 위한 건강한 휴식 | GamesOnDevice’ · canonical·og:url = …/cool-my-brain/credits.html · og:title·og:description·og:image·twitter card",
+          "<title>출처·권리 안내 — 설치와 가입 없이, 뇌를 위한 건강한 휴식 | GamesOnDevice</title>" in cred_txt
           and '<link rel="canonical" href="https://feelandbe-creator.github.io/cool-my-brain/credits.html">' in cred_txt
           and '<meta property="og:url" content="https://feelandbe-creator.github.io/cool-my-brain/credits.html">' in cred_txt
-          and '<meta property="og:title" content="출처·권리 안내 — 뇌를 위한 건강한 휴식 | Cool My Brain">' in cred_txt
+          and '<meta property="og:title" content="출처·권리 안내 — 설치와 가입 없이, 뇌를 위한 건강한 휴식 | GamesOnDevice">' in cred_txt
           and '<meta property="og:description"' in cred_txt and 'property="og:image" content="https://feelandbe-creator.github.io/cool-my-brain/assets/og-cover.png"' in cred_txt
           and 'name="twitter:card" content="summary_large_image"' in cred_txt and '<meta name="description"' in cred_txt)
-    internal_leaks = [w for w in ("CREDITS_AND_RIGHTS", "assets/", "js/", "docs/", "tools/", "?v=", "20261231f", "blob/main", ".md", "커밋", "해시", "commit")
+    internal_leaks = [w for w in ("CREDITS_AND_RIGHTS", "assets/", "js/", "docs/", "tools/", "?v=", "20270101a", "blob/main", ".md", "커밋", "해시", "commit")
                       if w in visible]
-    check(cat, "① credits.html 본문(보이는 글)에 내부 기술 기록 0건 — 파일 경로(assets/·js/·docs/·tools/) · 캐시 버전(?v=·20261231f) · 커밋/해시 · .md 문서 이름 없음",
+    check(cat, "① credits.html 본문(보이는 글)에 내부 기술 기록 0건 — 파일 경로(assets/·js/·docs/·tools/) · 캐시 버전(?v=·20270101a) · 커밋/해시 · .md 문서 이름 없음",
           not internal_leaks, str(internal_leaks))
     check(cat, "① credits.html 본문 구성: 같은 레이아웃(헤더·사이드바·푸터·prose-card·테마 스위치 2개·data-theme 스크립트·skip-link) · h1 ‘출처·권리 안내’ · breadcrumb 홈 › 출처·권리 안내",
           "<h1>출처·권리 안내</h1>" in cred_txt and '<span class="cur">출처·권리 안내</span>' in cred_txt
@@ -13596,10 +13703,10 @@ def test_20261231f_credits(browser):
     check(cat, "⑥ 문구 2 — 라이브러리·글꼴·라이선스: 외부 라이브러리 0종 · CDN 미사용 · Mulberry32(공개 알고리즘·bryc/code PRNGs.md·Public domain 표기) · Web Audio API(브라우저 내장) · 시스템 글꼴(파일 미배포) · Playwright(Apache-2.0)·Pillow(HPND) 개발용 · GitHub Pages 호스팅 · about.html#license 안내",
           all(k in visible for k in ("외부 라이브러리는", "0종", "CDN", "Mulberry32", "bryc/code", "PRNGs", "Public domain", "Web Audio API", "브라우저에 내장된 표준", "시스템 글꼴", "Pretendard", "글꼴 파일을 배포하거나 내려받지 않으며", "Playwright", "Apache-2.0", "Pillow", "HPND", "GitHub Pages"))
           and 'href="about.html#license"' in cred_txt and 'id="license"' in cred_txt and 'id="trademark"' in cred_txt)
-    check(cat, "⑥ 문구 3 — 상표 비제휴(카카오톡·Chrome·Safari·Edge·Firefox·Google·GitHub·Cloudflare 최소 표기 · 제휴·후원·보증 관계가 없습니다) · 전통 놀이 일반 명칭 12종 · 문의(contact.html · j2doc@naver.com) · 최종 업데이트 2026년 12월 31일",
+    check(cat, "⑥ 문구 3 — 상표 비제휴(카카오톡·Chrome·Safari·Edge·Firefox·Google·GitHub·Cloudflare 최소 표기 · 제휴·후원·보증 관계가 없습니다) · 전통 놀이 일반 명칭 12종 · 문의(contact.html · j2doc@naver.com) · 최종 업데이트 2027년 1월 1일",
           "제휴·후원·보증 관계가 없습니다" in visible and all(k in visible for k in ("카카오톡", "Chrome", "Safari", "Edge", "Firefox", "Google", "GitHub", "Cloudflare"))
           and all(k in visible for k in ("프리셀", "클론다이크", "스파이더", "피라미드", "스도쿠", "지뢰찾기", "마작 솔리테어", "사천성", "오목", "크로스 섬", "로직 그리드", "기억력 카드", "일반 명칭"))
-          and 'href="contact.html"' in cred_txt and 'mailto:j2doc@naver.com' in cred_txt and "최종 업데이트: 2026년 12월 31일" in visible
+          and 'href="contact.html"' in cred_txt and 'mailto:j2doc@naver.com' in cred_txt and "최종 업데이트: 2027년 1월 1일" in visible
           and "한의원" not in cred_txt)
 
     # ---------- ② about 링크 · 외부 문서 링크 1곳 ----------
@@ -13614,7 +13721,7 @@ def test_20261231f_credits(browser):
           and cred_txt.count('target="_blank"') == 1 and cred_txt.count(EXT_URL) == 1)
     check(cat, "③ 외부 문서 링크는 본문 맨 아래(문의 다음 · 최종 업데이트 앞 credits-external 블록)에 1곳 · 안내 문구 ‘새 탭에서 열리며, 사이트 밖(GitHub)으로 이동합니다’",
           'class="credits-external"' in cred_txt and cred_txt.index('class="credits-external"') > cred_txt.index("<h2>문의</h2>")
-          and cred_txt.index('class="credits-external"') < cred_txt.index("최종 업데이트: 2026년 12월 31일")
+          and cred_txt.index('class="credits-external"') < cred_txt.index("최종 업데이트: 2027년 1월 1일")
           and "새 탭에서 열리며, 사이트 밖(GitHub)으로 이동합니다" in cred_txt)
 
     # ---------- ③ 전수: 다른 페이지·JS에 직행 링크 잔존 0건 ----------
@@ -13630,16 +13737,16 @@ def test_20261231f_credits(browser):
           not side_bad and not side_cur
           and all(t.count('<nav class="site-footer-links" aria-label="사이트 안내">') == 1 and "site-footer-links" in t for t in texts.values())
           and all('href="privacy.html">개인정보처리방침</a>\n      </nav>' in t for t in texts.values()))
-    check(cat, "③ build_pages.py: VERSION 20261231f · PAGE_FILE credits · sidebar 링크 · build_credits() · build_all 등록 · GitHub 상세 링크는 build_credits() 안에만 1곳",
-          'VERSION = "20261231f"' in bp and '"credits": "credits.html"' in bp and "def build_credits():" in bp
+    check(cat, "③ build_pages.py: VERSION 20270101a · PAGE_FILE credits · sidebar 링크 · build_credits() · build_all 등록 · GitHub 상세 링크는 build_credits() 안에만 1곳",
+          'VERSION = "20270101a"' in bp and '"credits": "credits.html"' in bp and "def build_credits():" in bp
           and '<a class="side-link" href="credits.html"' in bp and '"credits.html": build_credits(),' in bp
           and bp.count("blob/main/CREDITS_AND_RIGHTS.md") == 1 and "blob/main/CREDITS_AND_RIGHTS.md" in bp.split("def build_credits():")[1].split("def build_contact():")[0])
 
     # ---------- ④ sitemap · sw.js ----------
-    check(cat, "④ sitemap.xml: credits.html 등재(우선순위 0.5) · URL 19개 · lastmod 2026-12-31 · sw.js 프리캐시에 'credits.html' 추가 · 정적 자산 '?v=20261231f' · VERSION '20261231f'",
-          f"<loc>https://feelandbe-creator.github.io/cool-my-brain/credits.html</loc><lastmod>2026-12-31</lastmod><changefreq>monthly</changefreq><priority>0.5</priority>" in sm
-          and sm.count("<url>") == 19 and sm.count("<lastmod>2026-12-31</lastmod>") == 19
-          and "'credits.html'" in sw and "const VERSION = '20261231f';" in sw and "'assets/styles.css?v=20261231f'" in sw and "'js/klondike.js?v=20261231f'" in sw
+    check(cat, "④ sitemap.xml: credits.html 등재(우선순위 0.5) · URL 19개 · lastmod 2027-01-01 · sw.js 프리캐시에 'credits.html' 추가 · 정적 자산 '?v=20270101a' · VERSION '20270101a'",
+          f"<loc>https://feelandbe-creator.github.io/cool-my-brain/credits.html</loc><lastmod>2027-01-01</lastmod><changefreq>monthly</changefreq><priority>0.5</priority>" in sm
+          and sm.count("<url>") == 19 and sm.count("<lastmod>2027-01-01</lastmod>") == 19
+          and "'credits.html'" in sw and "const VERSION = '20270101a';" in sw and "'assets/styles.css?v=20270101a'" in sw and "'js/klondike.js?v=20270101a'" in sw
           and sw.count("'credits.html'") == 1 and "ignoreSearch: true" in sw)
 
     # ---------- ⑤ 브라우저 390: about → 같은 탭 credits · 외부 문서 → 새 탭 ----------
@@ -13652,16 +13759,16 @@ def test_20261231f_credits(browser):
     check(cat, "⑤ about.html 본문 ‘출처·권리 안내’ 링크: 글자 그대로 · target 없음(같은 탭) · 390px에서 보이고 누를 수 있는 크기",
           al_info is not None and al_info["text"] == "출처·권리 안내" and al_info["target"] is None and al_info["w"] >= 40 and al_info["h"] >= 14, str(al_info))
     al.scroll_into_view_if_needed(); pg.wait_for_timeout(150)
-    pg.screenshot(path=str(PROJECT / "preview-20261231f-about-credits-link-m390.png"))
+    pg.screenshot(path=str(PROJECT / "preview-20270101a-about-credits-link-m390.png"))
     al.click(); pg.wait_for_timeout(600)
     after = pg.evaluate("""() => ({ url: location.href, pages: 1, h1: (document.querySelector('h1') || {}).textContent || '', title: document.title,
         cur: (document.querySelector('.side-link[aria-current="page"]') || {}).textContent || '', theme: document.documentElement.dataset.theme, sw: document.documentElement.scrollWidth,
         footer: (document.querySelector('.site-footer-bottom') || {}).textContent || '' })""")
     check(cat, "⑤ ‘출처·권리 안내’ 클릭 → 같은 탭(페이지 1개)에서 credits.html 열림 · h1 ‘출처·권리 안내’ · 탭 제목 · 사이드바 현재 페이지 표시 · 가로 넘침 0",
           after["url"].endswith("/cool-my-brain/credits.html") and len(ctx.pages) == 1
-          and after["h1"].strip() == "출처·권리 안내" and after["title"] == "출처·권리 안내 — 뇌를 위한 건강한 휴식 | Cool My Brain"
-          and after["cur"].strip() == "출처·권리 안내" and after["theme"] in ("light", "dark") and after["sw"] <= 391 and "Cool My Brain" in after["footer"], str(after))
-    pg.screenshot(path=str(PROJECT / "preview-20261231f-credits-m390.png"), full_page=True)
+          and after["h1"].strip() == "출처·권리 안내" and after["title"] == "출처·권리 안내 — 설치와 가입 없이, 뇌를 위한 건강한 휴식 | GamesOnDevice"
+          and after["cur"].strip() == "출처·권리 안내" and after["theme"] in ("light", "dark") and after["sw"] <= 391 and "GamesOnDevice" in after["footer"], str(after))
+    pg.screenshot(path=str(PROJECT / "preview-20270101a-credits-m390.png"), full_page=True)
     extl = pg.locator("a.ext-link")
     ext_info = pg.evaluate("""() => { const a = document.querySelector('a.ext-link'); if (!a) return null; const r = a.getBoundingClientRect(); const ic = a.querySelector('svg');
         const cs = getComputedStyle(a); return { text: a.textContent.trim(), target: a.getAttribute('target'), rel: a.getAttribute('rel'), href: a.getAttribute('href'),
@@ -13674,7 +13781,7 @@ def test_20261231f_credits(browser):
           and ext_info["w"] >= 100 and ext_info["h"] >= 20 and ext_info["bottom"] <= ext_info["docH"]
           and "새 탭에서 열리며, 사이트 밖(GitHub)으로 이동합니다" in ext_info["note"], str(ext_info))
     extl.scroll_into_view_if_needed(); pg.wait_for_timeout(200)
-    pg.screenshot(path=str(PROJECT / "preview-20261231f-credits-external-link-m390.png"))
+    pg.screenshot(path=str(PROJECT / "preview-20270101a-credits-external-link-m390.png"))
     pop = None
     try:
         with ctx.expect_page(timeout=8000) as pi:
@@ -13709,7 +13816,7 @@ def test_20261231f_credits(browser):
     check(cat, "⑤ 다크 테마(기기 설정 다크) credits.html: theme dark · 본문 배경 rgb(11,18,32) · 가로 넘침 0 · 외부 문서 링크 색 지정됨",
           dk["theme"] == "dark" and dk["bg"] == "rgb(11, 18, 32)" and dk["sw"] <= 391 and dk["link"].startswith("rgb("), str(dk))
     p2.locator("a.ext-link").scroll_into_view_if_needed(); p2.wait_for_timeout(150)
-    p2.screenshot(path=str(PROJECT / "preview-20261231f-credits-m390-dark.png"))
+    p2.screenshot(path=str(PROJECT / "preview-20270101a-credits-m390-dark.png"))
     ctx2.close()
     ctx3 = browser.new_context(viewport={"width": 1440, "height": 900})
     p3 = ctx3.new_page(); attach_listeners(p3, "credits-d"); p3.set_default_timeout(9000)
@@ -13718,19 +13825,19 @@ def test_20261231f_credits(browser):
         sideCur: (document.querySelector('.side-link[aria-current="page"]') || {}).textContent || '' })""")
     check(cat, "⑤ 데스크톱 1440 credits.html: 가로 넘침 0 · h1 ‘출처·권리 안내’ · 사이드바 ‘안내’ 묶음 = 사이트 소개·출처·권리 안내·문의·개인정보처리방침 · 현재 페이지 강조",
           dt["sw"] <= 1441 and dt["h1"] == "출처·권리 안내" and dt["side"] == "사이트 소개|출처·권리 안내|문의|개인정보처리방침" and dt["sideCur"] == "출처·권리 안내", str(dt))
-    p3.screenshot(path=str(PROJECT / "preview-20261231f-credits-d1440.png"), full_page=True)
+    p3.screenshot(path=str(PROJECT / "preview-20270101a-credits-d1440.png"), full_page=True)
     ctx3.close()
 
 
 def test_20261231f_card_glyph_colors(browser):
-    """20261231f — 프리셀 빈칸 슬롯에 놓인 카드의 무늬(모서리 무늬·가운데 핍)가 회색·연분홍으로 바래던 문제 수정 + 52장 전수 색 점검.
+    """20270101a — 프리셀 빈칸 슬롯에 놓인 카드의 무늬(모서리 무늬·가운데 핍)가 회색·연분홍으로 바래던 문제 수정 + 52장 전수 색 점검.
     원인: `.slot svg { width: 40%; height: 40%; opacity: 0.72; }`(빈칸·파운데이션 슬롯의 무늬 워터마크용)가 `.slot.slot-free` 안에 들어온
           카드의 무늬 SVG(모서리 무늬 `<i><svg>`, 가운데 핍 `<svg>`)에도 적용되어 무늬만 불투명도 0.72(크림 바탕 위에서 회색·연분홍)로 보였습니다.
           숫자(랭크)는 HTML 글자라 그대로 검정/빨강 → "클로버 4·6 무늬가 회색" 증상.
     수정: `.slot > svg`(슬롯의 직접 자식 워터마크만)로 한정.
     점검: ① CSS 규칙 ② 프리셀 다크(6♣·6♦·4♣ 빈칸 · 사용자 화면과 같은 판 #73961) 실측 ③ 5개 게임(프리셀·클론다이크·스파이더·피라미드·기억력) × 라이트/다크 × 52장(A~K × ♠♥♦♣) 전수
           ④ 홈 미리보기 무늬 색(검정 #1e293b · 빨강 #c8283c) ⑤ 슬롯 워터마크(직접 자식 svg)는 종전대로 opacity 0.72."""
-    cat = "20261231f 카드 무늬 색(프리셀 빈칸 회색 무늬 수정)"
+    cat = "20270101a 카드 무늬 색(프리셀 빈칸 회색 무늬 수정)"
     css = (PROJECT / "assets" / "styles.css").read_text(encoding="utf-8")
     check(cat, "① CSS: 슬롯 무늬 워터마크 규칙이 직접 자식만 대상으로 한정 — `.slot > svg { width: 40%; height: 40%; opacity: 0.72; }` · 넓은 `.slot svg {` 규칙 0건",
           ".slot > svg { width: 40%; height: 40%; opacity: 0.72; }" in css and ".slot svg {" not in css
@@ -13781,7 +13888,7 @@ def test_20261231f_card_glyph_colors(browser):
     check(cat, "② 슬롯 무늬 워터마크(파운데이션 빈칸의 직접 자식 svg)는 종전대로 opacity 0.72 · 카드 폭의 40% — 규칙 한정 후에도 워터마크 유지",
           fc["wm"] and fc["wm"]["op"] == "0.72" and fc["slotW"] > 60 and abs(fc["wm"]["w"] / fc["slotW"] - 0.40) <= 0.05,
           str({"wm": fc["wm"], "slotW": fc["slotW"]}))
-    shot(pg, "20261231f-fc-dark-73961")
+    shot(pg, "20270101a-fc-dark-73961")
     ctx.close()
 
     # ---------- ③ 52장 전수 점검 (5개 게임 × 라이트/다크 × 슬롯/열/파운데이션 호스트) ----------
@@ -13884,10 +13991,10 @@ def test_20261231f_card_glyph_colors(browser):
 
 
 # =========================================================================
-# 20261231f · 카드 뒷면 해금 조건 상향(5승·7일 연속·15승·30승) + 해금 축하 토스트 [바로 적용] 버튼
+# 20270101a · 카드 뒷면 해금 조건 상향(5승·7일 연속·15승·30승) + 해금 축하 토스트 [바로 적용] 버튼
 # =========================================================================
 def test_20261231f_cardback_unlock_apply(browser):
-    """20261231f — 카드 뒷면 해금 조건 상향 + 해금 축하 토스트 [바로 적용] 버튼 회귀 테스트.
+    """20270101a — 카드 뒷면 해금 조건 상향 + 해금 축하 토스트 [바로 적용] 버튼 회귀 테스트.
     ① 소스: BACK_UNLOCK 5/7/15/30 · THEME_UNLOCK 유지 · 해금 토스트 4500ms · .bt-apply CSS(버튼만 pointer-events:auto)
     ② 0승: 잠긴 카드 뒷면 스와치 힌트 4종(누적 5승 · 7일 연속 · 누적 15승 · 누적 30승)
     ③ 4승까지 카드 뒷면 잠김 · 자동 변경 없음 → 5승에 해금 + 토스트(+ [바로 적용] 버튼) 등장, 누르기 전에는 여전히 classic
@@ -13897,7 +14004,7 @@ def test_20261231f_cardback_unlock_apply(browser):
     ⑦ 7일 연속(다크 에메랄드 카드 뒷면): 6일째 잠김 → 7일째 해금 토스트 → [바로 적용]으로 emerald 적용
     ⑧ 모바일 390px: 해금 토스트·[바로 적용] 버튼이 잘리지 않고 화면 안에 들어옴 · 클릭 시 적용
     """
-    cat = "20261231f 카드 뒷면 해금 조건·[바로 적용]"
+    cat = "20270101a 카드 뒷면 해금 조건·[바로 적용]"
     gcom = (PROJECT / "assets" / "games-common.js").read_text(encoding="utf-8")
     css = (PROJECT / "assets" / "styles.css").read_text(encoding="utf-8")
     bk = gcom[gcom.find("var BACK_UNLOCK = {"):gcom.find("var UNLOCK_KEY")]
@@ -13963,9 +14070,9 @@ def test_20261231f_cardback_unlock_apply(browser):
           and ht["btnRect"] and ht["btnRect"]["w"] >= 60 and ht["btnRect"]["h"] >= 34 and ht["btnRect"]["l"] >= 0 and ht["btnRect"]["r"] <= 1440 and ht["btnRect"]["l"] >= ht["toastRect"]["l"] and ht["btnRect"]["r"] <= ht["toastRect"]["r"], str(ht))
     check(cat, "④ 토스트 표시 시간이 넉넉함(4500ms 설정 — 남은 시간 3000~4500ms) · 누르기 전에는 자동 변경 없음(cardback classic · tableTheme green · md:cardback 없음 — 해금 목록에만 저장)",
           3000 <= ht["hideIn"] <= 4500 and ht["cb"] == "classic" and ht["tt"] == "green" and ht["storeCb"] in (None, "null") and "hanji" in ht["u"], str({k: ht[k] for k in ("hideIn", "cb", "tt", "storeCb", "u")}))
-    shot(p, "20261231f-unlock-toast-apply-desktop")
+    shot(p, "20270101a-unlock-toast-apply-desktop")
     p.wait_for_timeout(300)
-    p.screenshot(path=str(PROJECT / "preview-20261231f-unlock-toast-apply-desktop.png"))
+    p.screenshot(path=str(PROJECT / "preview-20270101a-unlock-toast-apply-desktop.png"))
     p.locator("#badgeToast .bt-apply").click(); p.wait_for_timeout(240)
     ap = p.evaluate("""() => { const t = document.getElementById('badgeToast'); const b = t ? t.querySelector('.bt-apply') : null;
         return { cb: document.documentElement.dataset.cardback, storeCb: localStorage.getItem('md:cardback'), bb: document.body ? document.documentElement.getAttribute('data-cardback') : '',
@@ -13979,7 +14086,7 @@ def test_20261231f_cardback_unlock_apply(browser):
     sw2 = p.evaluate("""() => { const b = document.querySelector('.back-swatch[data-cardback="hanji"]'); const lk = b.querySelector('.sw-lock'); return { checked: b.getAttribute('aria-checked'), locked: b.classList.contains('locked'), lockHidden: lk ? lk.hidden : null }; }""")
     check(cat, "④ 설정 스와치도 즉시 동기화: 한지 아이보리 aria-checked=true · 잠금 표시 사라짐(.locked 없음 · .sw-lock 숨김)",
           sw2["checked"] == "true" and (not sw2["locked"]) and sw2["lockHidden"], str(sw2))
-    shot(p, "20261231f-unlock-toast-applied-settings")
+    shot(p, "20270101a-unlock-toast-applied-settings")
     p.keyboard.press("Escape"); p.wait_for_timeout(120)
     c1.close()
 
@@ -14079,7 +14186,7 @@ def test_20261231f_cardback_unlock_apply(browser):
           got_m and m1["show"] and m1["unlock"] == "hanji" and m1["tr"] and m1["br"] and m1["tr"]["l"] >= 0 and m1["tr"]["r"] <= 390 and m1["tr"]["t"] >= 0 and m1["tr"]["b"] <= 200
           and m1["tr"]["w"] >= 300 and m1["br"]["r"] <= m1["tr"]["r"] and m1["br"]["l"] >= m1["tr"]["l"] and m1["br"]["t"] >= m1["tr"]["t"] and m1["br"]["b"] <= m1["tr"]["b"]
           and m1["br"]["w"] >= 60 and 33 <= m1["br"]["h"] <= 40 and m1["txtR"] <= m1["br"]["l"] + 1 and m1["btn"] == "바로 적용" and m1["sw"] <= 390, str(m1))
-    shot(p5, "20261231f-unlock-toast-apply-m390")
+    shot(p5, "20270101a-unlock-toast-apply-m390")
     p5.locator("#badgeToast .bt-apply").tap(); p5.wait_for_timeout(260)
     m2 = p5.evaluate("() => ({ cb: document.documentElement.dataset.cardback, store: localStorage.getItem('md:cardback'), toast: document.getElementById('toast').textContent })")
     check(cat, "⑧ 모바일에서 [바로 적용] 탭 → 카드 뒷면 ‘한지 아이보리’ 적용(dataset.cardback=hanji) · #toast ‘적용했어요!’",
@@ -14088,7 +14195,7 @@ def test_20261231f_cardback_unlock_apply(browser):
 
 
 # =========================================================================
-# 20261231f · 홈 게임 카드 "미니 플레이" 모션 — 두 동작 개편(프리셀·클론다이크·스파이더·피라미드·스도쿠)
+# 20270101a · 홈 게임 카드 "미니 플레이" 모션 — 두 동작 개편(프리셀·클론다이크·스파이더·피라미드·스도쿠)
 #   + 기억력 카드 수정(정적 화면에 같은 카드 중복 오픈 0 · 차례로 뒤집어 짝 → 링·체크·별 → 사라짐)
 #   · 평소 정적 · PC 마우스 오버 때만 · reduced-motion 존중 · 기존 6종(20261231d)은 그대로
 # =========================================================================
@@ -14108,7 +14215,7 @@ _MOTION_EXPECT = {
 }
 _MOTION_DUR = {"free-cells": "3.0s", "klondike": "3.2s", "spider": "3.0s", "pyramid": "3.2s", "sudoku": "3.0s", "mine-field": "2.6s",
                "mahjong": "2.4s", "shisensho": "2.6s", "gomoku": "2.8s", "sum-island": "2.6s", "logic-grid": "2.6s", "memory": "3.0s"}
-_MOTION_TWO_MOVE = ["free-cells", "klondike", "spider", "pyramid", "sudoku", "memory"]      # 20261231f 두 동작으로 다시 만든 6종 (2.8~3.4초)
+_MOTION_TWO_MOVE = ["free-cells", "klondike", "spider", "pyramid", "sudoku", "memory"]      # 20270101a 두 동작으로 다시 만든 6종 (2.8~3.4초)
 _MOTION_KEEP = ["mine-field", "mahjong", "shisensho", "gomoku", "sum-island", "logic-grid"]  # 20261231d 그대로 (2.4~2.8초)
 # 12종 "성공·완성" 피날레 — 반짝이 별(-sp)이 가장 밝은 순간(초)과, 실제로 움직임을 재는 표본 요소·최소 변화량
 _MOTION_STAR_T = {"free-cells": 1.53, "klondike": 1.66, "spider": 1.53, "pyramid": 1.95, "sudoku": 0.90, "mine-field": 1.04,
@@ -14151,7 +14258,7 @@ def _mo_sample(page, gid, times_ms, sels):
 
 
 def _mo_probe2(page, gid, times_ms, sels):
-    """20261231f 두 동작 검증용 — 표본마다 요소 중심(x,y)·opacity·transform을 읽고, 미리보기 배율(scale=svg폭/320)을 함께 돌려줍니다."""
+    """20270101a 두 동작 검증용 — 표본마다 요소 중심(x,y)·opacity·transform을 읽고, 미리보기 배율(scale=svg폭/320)을 함께 돌려줍니다."""
     return page.evaluate("""([g, times, sels]) => {
         const card = document.querySelector(`.game-card[data-game-card="${g}"]`);
         const svg = card.querySelector('.gc-preview-svg');
@@ -14223,7 +14330,7 @@ def _memory_static_faces(body):
 
 
 def test_20261231f_home_motion(browser):
-    """20261231f — 홈 게임 카드 "미니 플레이" 모션: 두 동작 개편(프리셀·클론다이크·스파이더·피라미드·스도쿠) + 기억력 카드 수정 회귀 테스트.
+    """20270101a — 홈 게임 카드 "미니 플레이" 모션: 두 동작 개편(프리셀·클론다이크·스파이더·피라미드·스도쿠) + 기억력 카드 수정 회귀 테스트.
     ① 소스: 12종 .gc-mo 조각·순수 CSS/SVG(외부 이미지·GIF·스크립트·SMIL 0) · CSS 키프레임/hover 규칙은 hover:hover+pointer:fine 안에서만 · 두 동작 6종 2.8~3.4초·기존 6종 2.4~2.8초 · reduced-motion 정지
        + 스도쿠 보드 완성 줄 검증(행·열·3×3 중복 0, 가운데 줄 8칸 채움 + 마지막 빈칸의 답 = 6)
        + 기억력 카드 정적 화면 중복 오픈 0건(열린 앞면은 서로 다른 4장, 뒤집을 두 장은 같은 9♣ 짝)
@@ -14232,14 +14339,14 @@ def test_20261231f_home_motion(browser):
     ③ 두 동작 실측(프리셀 J♥→빈칸→3♣ 착 / 클론다이크 3♦→4♠ 위→2♠ 착 / 스파이더 3♠→4♠ 위→2♠ 착 / 피라미드 6♥ 선택→7♦ 선택→함께 제거 / 스도쿠 6 딱→한 줄 스윕 / 기억력 카드 차례로 뒤집기→짝 체크→사라짐)
     ④ prefers-reduced-motion: reduce → hover 해도 정지 · 모바일 390(터치) 정적
     """
-    cat = "20261231f 홈 카드 두 동작 모션·스도쿠/기억력 수정"
+    cat = "20270101a 홈 카드 두 동작 모션·스도쿠/기억력 수정"
     bp = (PROJECT / "tools" / "build_pages.py").read_text(encoding="utf-8")
     css = (PROJECT / "assets" / "styles.css").read_text(encoding="utf-8")
     home = (PROJECT / "index.html").read_text(encoding="utf-8")
     svgs = re.findall(r'<svg class="gc-preview-svg" viewBox="0 0 320 184"[^>]*>(.*?)</svg>', home, re.S)
     order = ["free-cells", "klondike", "spider", "pyramid", "sudoku", "mine-field", "mahjong", "shisensho", "gomoku", "sum-island", "logic-grid", "memory"]
     body_by = {g: svgs[i] for i, g in enumerate(order)}
-    mblock = css[css.find("20261231f · 홈 게임 카드 12종"):]
+    mblock = css[css.find("20270101a · 홈 게임 카드 12종"):]
     hover_at = mblock.find("@media (hover: hover) and (pointer: fine) {")
     m_pre = mblock[:hover_at]
     m_hover = mblock[hover_at:]
@@ -14357,7 +14464,7 @@ def test_20261231f_home_motion(browser):
           pre["cards"] == 12 and pre["n"] == n_expected and pre["running"] == 0 and pre["names"] == ["none"] and len(pre["svgs"]) == 12
           and all(abs(x - 0) <= 0.01 for x in pre["hid"]) and "matrix(0" in pre["frontTf"].replace(" ", "")
           and all(abs(s["ratio"] - 1.739) <= 0.03 and s["w"] > 100 for s in pre["svgs"]) and pre["sw"] <= 1440, str(pre)[:420])
-    shot(p, "20261231f-home-games-desktop")
+    shot(p, "20270101a-home-games-desktop")
     hov_bad = []
     for g in order:
         card = p.locator(f'.game-card[data-game-card="{g}"]')
@@ -14505,7 +14612,7 @@ def test_20261231f_home_motion(browser):
         p.evaluate("""([g, ms]) => { const c = document.querySelector(`.game-card[data-game-card="${g}"]`);
             c.getAnimations({subtree:true}).filter(a => a.animationName).forEach(a => { a.pause(); a.currentTime = ms; }); }""", [g, tms])
         p.wait_for_timeout(40)
-        card.locator(".gc-preview").screenshot(path=str(PROJECT / f"preview-20261231f-home-hover-{g}.png"))
+        card.locator(".gc-preview").screenshot(path=str(PROJECT / f"preview-20270101a-home-hover-{g}.png"))
     c1.close()
 
     # ---------- ④ prefers-reduced-motion: reduce ----------
@@ -14533,16 +14640,16 @@ def test_20261231f_home_motion(browser):
     check(cat, "⑤ 모바일 390 터치: .gc-mo %d개 모두 animation-name none(정적) · 12장 카드·미리보기 비율 유지 · 가로 넘침 0(scrollWidth 390)" % n_expected,
           mo["cards"] == 12 and mo["n"] == n_expected and mo["anims"] == ["none"] and len(mo["svgs"]) == 12 and all(abs(r - 1.739) <= 0.05 for r in mo["svgs"]) and mo["sw"] <= 390, str(mo))
     p3.locator("#games").scroll_into_view_if_needed(); p3.wait_for_timeout(200)
-    p3.screenshot(path=str(PROJECT / "preview-20261231f-home-games-m390.png"))
+    p3.screenshot(path=str(PROJECT / "preview-20270101a-home-games-m390.png"))
     c3.close()
 
 
 def test_20261231f_sudoku_dark_and_erase(browser):
-    """20261231f — ① 스도쿠 다크 모드 칸 색 구분(선 굵기는 그대로, 색·명도로 구분) ② 키패드 '지우기' 버튼 한 줄 표시.
+    """20270101a — ① 스도쿠 다크 모드 칸 색 구분(선 굵기는 그대로, 색·명도로 구분) ② 키패드 '지우기' 버튼 한 줄 표시.
     · 다크: 일반 칸 < 3×3 교차 박스(은은한 톤) < 연관 행·열·박스(밝은 남청) < 같은 숫자(틸) < 선택 칸(호박 + 황금 테두리)의 배경 명도 차이를 실측
     · 고정(given)·사용자 입력(user)·오류(conflict/wrong) 숫자 대비 확보 · 1px 칸 선/2px 박스 선 굵기는 그대로(색만 바꿈) · 라이트 모드는 기존 그대로
     · 키패드 지우기: white-space nowrap · 텍스트가 한 줄(1줄) · 버튼 밖으로 넘침 없음 — 데스크톱 1440·1250·모바일 390"""
-    cat = "20261231f 스도쿠 다크 색 구분·지우기 버튼"
+    cat = "20270101a 스도쿠 다크 색 구분·지우기 버튼"
     css = (PROJECT / "assets" / "styles.css").read_text(encoding="utf-8")
     js = (PROJECT / "js" / "sudoku.js").read_text(encoding="utf-8")
     dark_rules = [':root[data-theme="dark"] .s-cell { background: #131b2c;', ':root[data-theme="dark"] .s-cell.box-a { background: #1c2a45; }',
@@ -14594,7 +14701,7 @@ def test_20261231f_sudoku_dark_and_erase(browser):
         ctx.close()
         return info, light_sel
 
-    d, lsel = run(1440, 900, False, "preview-20261231f-sudoku-dark-d1440.png", dsf=1)
+    d, lsel = run(1440, 900, False, "preview-20270101a-sudoku-dark-d1440.png", dsf=1)
     lum = lambda s: _dc_lum(_dc_rgb(s))
     bg_sel, bg_peer, bg_same, bg_plain, bg_chk = d["sel"]["bg"], d["peer"]["bg"], d["same"]["bg"], d["plain"]["bg"], d["chk"]["bg"]
     cr_peer_plain = _dc_ratio(bg_peer, bg_plain); cr_same_plain = _dc_ratio(bg_same, bg_plain); cr_sel_plain = _dc_ratio(bg_sel, bg_plain)
@@ -14621,11 +14728,11 @@ def test_20261231f_sudoku_dark_and_erase(browser):
     check(cat, "② 데스크톱 1440 지우기 버튼: 글자 '지우기' 한 줄(%d줄) · 버튼 %dpx 안에 넘침 없음(scrollWidth %d ≤ %d, scrollHeight %d ≤ %d) · 가로 넘침 0" % (d["erase"]["lines"], d["erase"]["w"], d["erase"]["sw"], d["erase"]["cw"], d["erase"]["sh"], d["erase"]["ch"]),
           d["erase"]["text"] == "지우기" and d["erase"]["lines"] == 1 and d["erase"]["sw"] <= d["erase"]["cw"] and d["erase"]["sh"] <= d["erase"]["ch"] and d["erase"]["h"] <= 56 and d["sw"] <= 1440, str(d["erase"]))
 
-    d2, _ = run(1250, 800, False, "preview-20261231f-sudoku-dark-d1250.png", dsf=1)
+    d2, _ = run(1250, 800, False, "preview-20270101a-sudoku-dark-d1250.png", dsf=1)
     check(cat, "② 데스크톱 1250(사용자 창과 비슷한 폭) 다크·지우기: 선택/연관/같은 숫자 배경 구분 유지 · 지우기 한 줄(%d줄) · 넘침 없음(%d ≤ %d)" % (d2["erase"]["lines"], d2["erase"]["sw"], d2["erase"]["cw"]),
           d2["sel"]["bg"] == "rgb(145, 91, 7)" and d2["peer"]["bg"] == "rgb(36, 80, 138)" and d2["same"]["bg"] == "rgb(15, 111, 104)"
           and d2["erase"]["lines"] == 1 and d2["erase"]["sw"] <= d2["erase"]["cw"] and d2["erase"]["sh"] <= d2["erase"]["ch"] and d2["sw"] <= 1250, str(d2["erase"]))
-    m, lsel_m = run(390, 844, True, "preview-20261231f-sudoku-dark-m390.png", dsf=2)
+    m, lsel_m = run(390, 844, True, "preview-20270101a-sudoku-dark-m390.png", dsf=2)
     check(cat, "② 모바일 390 다크: 선택/연관/같은 숫자 배경 구분 유지 · 지우기 한 줄(%d줄, %dpx) · 가로 넘침 0(scrollWidth %d) · 라이트 복귀 정상" % (m["erase"]["lines"], m["erase"]["w"], m["sw"]),
           m["sel"]["bg"] == "rgb(145, 91, 7)" and m["peer"]["bg"] == "rgb(36, 80, 138)" and m["same"]["bg"] == "rgb(15, 111, 104)"
           and m["erase"]["lines"] == 1 and m["erase"]["sw"] <= m["erase"]["cw"] and m["erase"]["sh"] <= m["erase"]["ch"] and m["sw"] <= 390
@@ -14637,14 +14744,14 @@ def test_20261231f_sudoku_dark_and_erase(browser):
 
 
 def test_20261231f_before_domain(browser):
-    """20261231f — 도메인 이전 전 수정 지시문 1·2·3·5·6번 회귀 테스트.
+    """20270101a — 도메인 이전 전 수정 지시문 1·2·3·5·6번 회귀 테스트.
     P0-1 저장 기록 이전 안내 — 백업 파일(.json)에 이어하기 판 포함 · 소개 페이지/설정 노출 · 홈 도메인 이전 배너 슬롯(hidden)
     P0-2 복원 토스트가 보드를 가림 → 화면 맨 위 슬림 바(마작·오목·지뢰찾기 3종 × 모바일 390 · 데스크톱 1440 · 겹침 0)
     P0-3 고정 헤더가 도구줄을 가림 → 도구줄을 헤더 아래 붙박이 고정(오목·로직 그리드 × 모바일·데스크톱 · 겹침 0)
     P1-5 오늘의 도전과 복원 판 표시 — 이전 판 복원 배지 · 도전 버튼 상태 구분
     P1-6 스파이더 초기 배분 — 최종 자리 윤곽 유지 + 짧고 깔끔한 560ms 애니메이션
     """
-    cat = "20261231f 도메인 이전 전 수정(1·2·3·5·6)"
+    cat = "20270101a 도메인 이전 전 수정(1·2·3·5·6)"
     root = PROJECT
     home_txt = (root / "index.html").read_text(encoding="utf-8")
     about_txt = (root / "about.html").read_text(encoding="utf-8")
@@ -14706,7 +14813,7 @@ def test_20261231f_before_domain(browser):
     ctx.close()
 
     # ================= P0-1 · 백업 파일(.json) 내보내기 → 다른 컨텍스트(다른 localStorage) 불러오기 실측 =================
-    bak_path = str(PROJECT / "test" / "_tmp_backup_20261231f.json")
+    bak_path = str(PROJECT / "test" / "_tmp_backup_20270101a.json")
     ctxA = browser.new_context(viewport={"width": 1440, "height": 900})
     pA = ctxA.new_page(); attach_listeners(pA, "f-bk-a"); pA.set_default_timeout(9000)
     goto(pA, "gomoku.html", "f-bk-a"); pA.wait_for_timeout(700)
@@ -14800,7 +14907,7 @@ def test_20261231f_before_domain(browser):
             ok = (t["show"] and "toast-top" in t["cls"] and "이어서" in t["txt"] and t["h"] <= 40 and t["top"] <= 12 and t["ovBoard"] is False and t["ovThumb"] is False
                   and 0 < t["hideIn"] <= 1600 and (not mob or t["thumbDisp"] == "flex"))
             if not ok: bad_t.append((gid, vw, t))
-            pg.screenshot(path=str(PROJECT / f"preview-20261231f-toast-{gid}-{vw}.png"))
+            pg.screenshot(path=str(PROJECT / f"preview-20270101a-toast-{gid}-{vw}.png"))
             pg.wait_for_timeout(1800)
             after = pg.evaluate("() => ({ show: document.getElementById('toast').classList.contains('show'), cls: document.getElementById('toast').className, open: document.body.classList.contains('toast-open') })")
             if after["show"] or "toast-top" in after["cls"] or after["open"]: bad_t.append((gid, vw, "after", after))
@@ -14845,7 +14952,7 @@ def test_20261231f_before_domain(browser):
     d1 = pg.evaluate("""() => ({ badge: document.getElementById('dailyBadge').textContent, cls: document.getElementById('dailyBadge').className, hidden: document.getElementById('dailyBadge').hidden,
         pressed: document.getElementById('btn-daily').getAttribute('aria-pressed'), ds: document.getElementById('btn-daily').dataset.dailyState, title: document.getElementById('btn-daily').title,
         msg: document.getElementById('status-msg').textContent, mode: document.getElementById('stat-mode').textContent })""")
-    pg.screenshot(path=str(PROJECT / "preview-20261231f-daily-past-gomoku-1440.png"), full_page=True)
+    pg.screenshot(path=str(PROJECT / "preview-20270101a-daily-past-gomoku-1440.png"), full_page=True)
     pg.locator("#btn-daily").click(); pg.wait_for_timeout(700)
     d2 = pg.evaluate("""() => ({ badge: document.getElementById('dailyBadge').textContent, cls: document.getElementById('dailyBadge').className, pressed: document.getElementById('btn-daily').getAttribute('aria-pressed'), ds: document.getElementById('btn-daily').dataset.dailyState, mode: document.getElementById('stat-mode').textContent })""")
     check(cat, f"P1-5 오목(과거 {ylab} 도전 복원): ‘이전 판 복원 · {ylab} 도전’ 배지(past) · 오늘의 도전 버튼은 비활성(aria-pressed=false · data-daily-state=past · 점선 테두리 · 안내 title) · 상태 줄 ‘이어서 두기’ · 복원 전 지난 날짜 판은 ‘이전 판 · {ylab} 도전’",
@@ -14864,7 +14971,7 @@ def test_20261231f_before_domain(browser):
     dm = pg.evaluate("""() => { const bd = document.getElementById('dailyBadge'); const r = bd.getBoundingClientRect(); const tb = document.getElementById('thumbBar').getBoundingClientRect(); const b = document.getElementById('msBoard').getBoundingClientRect();
         return { badge: bd.textContent, cls: bd.className, hidden: bd.hidden, top: Math.round(r.top), bottom: Math.round(r.bottom), rectW: Math.round(r.width), boardB: Math.round(b.bottom), thumbT: Math.round(tb.top), vh: innerHeight,
                  pressed: document.getElementById('btn-daily').getAttribute('aria-pressed'), ds: document.getElementById('btn-daily').dataset.dailyState, sw: document.documentElement.scrollWidth }; }""")
-    pg.screenshot(path=str(PROJECT / "preview-20261231f-daily-past-mine-field-390.png"))
+    pg.screenshot(path=str(PROJECT / "preview-20270101a-daily-past-mine-field-390.png"))
     check(cat, f"P1-5 모바일 390 지뢰찾기(과거 {ylab} 도전 복원): ‘이전 판 복원 · {ylab} 도전’ 배지가 보드 아래 상태 줄에 보임(보드·엄지 바와 겹침 0) · 도전 버튼 비활성 상태",
           dm["badge"] == ("이전 판 복원 · " + ylab + " 도전") and "past" in dm["cls"] and not dm["hidden"] and dm["top"] >= dm["boardB"] and dm["bottom"] <= dm["thumbT"]
           and dm["bottom"] <= dm["vh"] and dm["pressed"] == "false" and dm["ds"] == "past" and dm["rectW"] > 80, str(dm))
@@ -14904,7 +15011,7 @@ def test_20261231f_before_domain(browser):
         except Exception as eS:
             bad_sp.append((vw, "wait", str(eS)[:80]))
         pg.wait_for_timeout(40)
-        pg.screenshot(path=str(PROJECT / f"preview-20261231f-spider-dealing-{vw}.png"))
+        pg.screenshot(path=str(PROJECT / f"preview-20270101a-spider-dealing-{vw}.png"))
         sp = pg.evaluate("() => window.__dealSnap || {n: 0}")
         ok = (sp.get("n") == 54 and sp.get("dealing") and sp.get("cols") == 10 and sp.get("maxAbsTx", 99) <= 1 and -26 <= sp.get("minTy", -99) and sp.get("maxTy", 99) <= 0
               and sp.get("minOp", 0) >= 0.3 and sp.get("inColAll") and sp.get("durs") == ["0.56s"] and sp.get("delays") == ["0s"])
@@ -14984,6 +15091,9 @@ def main():
 
             if want("test_20261225f_logo"):
                 test_20261225f_logo(browser)
+
+            if want("test_20270101a_gamesondevice"):
+                test_20270101a_gamesondevice(browser)
 
             if want("test_20261227a_new_games"):
                 test_20261227a_new_games(browser)

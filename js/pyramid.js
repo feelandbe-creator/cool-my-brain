@@ -1,5 +1,5 @@
 // =========================================================================
-// Cool My Brain — 피라미드
+// GamesOnDevice — 피라미드
 //  · 28장을 7줄 피라미드(맨 위 1장 → 맨 아래 7장)로 깔고, 남은 24장은 덱(스톡)에 둡니다.
 //  · 열린 두 카드의 숫자 합이 13이면 두 장을 함께 없애고, K(13)는 한 장으로 없앱니다.
 //    (A=1, J=11, Q=12, K=13 → Q+A, J+2, 10+3, 9+4, 8+5, 7+6, K 단독)
@@ -927,7 +927,7 @@
   if (!didInit) {
     var saved = MD.get(SAVE_KEY, null);
     if (saved && restoreFromSave(saved)) {
-      state._restored = true; // 20261231f · 자동 저장에서 이어 연 판(이전 판 복원 배지)
+      state._restored = true; // 20270101a · 자동 저장에서 이어 연 판(이전 판 복원 배지)
       updateStats();
       setMsg('이어서 하기 — 자동 저장해 둔 판을 불러왔습니다. (이동 ' + state.moves + '수 · 남은 카드 ' +
         (state.pyramid.filter(Boolean).length + state.stock.length + state.waste.length) + '장)');

@@ -1,5 +1,5 @@
 // =========================================================================
-// Cool My Brain — 스파이더
+// GamesOnDevice — 스파이더
 // 한 종류(쉬움) · 두 종류(보통) · 네 종류(어려움) / 클릭 · 드래그 · Undo · 힌트 · 자동 세트 제거
 // =========================================================================
 (function () {
@@ -60,7 +60,7 @@
   var SET_SWEEP_STAGGER_MS = 14;      // ② 걷어가기 카드 간 시차
   var setSweepBusy = false;           // 2단계 연출 동안 입력을 잠급니다
   var setSweepTimers = [];
-  // 20261231f · 새 게임 초기 54장: 카드는 처음부터 제 열의 최종 자리(윤곽)에 보이고, 살짝 위로 뜬 모습에서
+  // 20270101a · 새 게임 초기 54장: 카드는 처음부터 제 열의 최종 자리(윤곽)에 보이고, 살짝 위로 뜬 모습에서
   //   짧고 깔끔하게(560ms) 제자리로 내려앉습니다 — 느린 기기에서도 한쪽에 포개진 깨진 화면처럼 보이지 않습니다.
   var INITIAL_FLY_MS = 560;
   var INITIAL_STAGGER_MS = 0;  // 열마다 시간차 0 — 순차 지연 없음
@@ -553,7 +553,7 @@
     dealing = true;
     var dur = INITIAL_FLY_MS, stagger = INITIAL_STAGGER_MS;
     var ease = DEAL_EASE;
-    // 20261231f · 카드를 덱 자리로 몰아넣지 않고 제 열의 최종 자리에서 살짝 위로 띄운 상태(반투명·조금 작게)로 출발시킵니다.
+    // 20270101a · 카드를 덱 자리로 몰아넣지 않고 제 열의 최종 자리에서 살짝 위로 띄운 상태(반투명·조금 작게)로 출발시킵니다.
     //   → 배분 중에도 10열의 최종 윤곽이 그대로 보이고, 짧게 제자리로 내려앉습니다(게임 규칙·저장 형식 무변경).
     for (var k = 0; k < items.length; k++) {
       var node = items[k].el;
@@ -1364,7 +1364,7 @@
   if (!didInit) {
     var savedGame = MD.get(SAVE_KEY, null);
     if (savedGame && restoreFromObject(savedGame)) {
-      state._restored = true; // 20261231f · 자동 저장에서 이어 연 판(이전 판 복원 배지)
+      state._restored = true; // 20270101a · 자동 저장에서 이어 연 판(이전 판 복원 배지)
       stats();
       var snote = progressInfo() ? progressInfo().note : '';
       setMsg('이어서 하기 — 자동 저장해 둔 판을 불러왔습니다' + (snote ? ' (' + snote + ')' : '') + '.');

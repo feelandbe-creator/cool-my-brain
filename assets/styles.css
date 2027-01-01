@@ -1,5 +1,5 @@
 /* =========================================================================
-   Cool My Brain — 고전 카드·두뇌 게임 스타일시트
+   GamesOnDevice — 고전 카드·두뇌 게임 스타일시트
    외부 폰트 · CDN · 외부 이미지 없음. 모든 카드와 아이콘은 CSS/SVG로 직접 그립니다.
    ========================================================================= */
 
@@ -65,7 +65,7 @@
   --back-edge: rgba(10, 18, 38, 0.40);
   --drop-gold: #fde047;
 
-  /* 지뢰찾기 — Cool My Brain 자체 소프트 팔레트 (숫자 1~8) */
+  /* 지뢰찾기 — GamesOnDevice 자체 소프트 팔레트 (숫자 1~8) */
   --ms-grid: #cfe0d6;
   --ms-hidden: #f6fbf8;
   --ms-hidden-hover: #e6f5ec;
@@ -221,7 +221,16 @@ a { color: inherit; }
 :root[data-theme="dark"] .logo-mark { box-shadow: 0 0 0 1px rgba(190, 242, 210, 0.24), 0 6px 16px rgba(0, 0, 0, 0.45); }
 .logo-text { display: flex; flex-direction: column; line-height: 1.15; min-width: 0; white-space: nowrap; }
 .logo-text strong { font-size: 18px; font-weight: 800; letter-spacing: -0.02em; color: var(--ink-strong); white-space: nowrap; overflow-wrap: normal; }
-.logo-text small { font-size: 10.5px; font-weight: 700; color: var(--muted); letter-spacing: 0.02em; }
+.logo-text small { font-size: 10.5px; font-weight: 800; color: var(--brand-text); letter-spacing: 0.08em; text-transform: uppercase; margin-top: 1px; }
+
+/* 상단 헤더 슬로건 — 로고 바로 우측에 은은한 회색 한 줄 텍스트(세로 구분선 포함) — WorkOnDevice와 같은 구조 */
+.header-slogan {
+  display: block; flex: 0 1 auto; min-width: 0; margin-left: 2px; padding-left: 14px;
+  border-left: 1px solid #d7e0ec;
+  font-size: 13px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.35;
+  color: #64748b; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+:root[data-theme="dark"] .header-slogan { color: #94a3b8; border-left-color: #334155; }
 
 .site-nav { display: flex; align-items: center; gap: 2px; margin-left: 12px; }
 .site-nav a {
@@ -352,7 +361,7 @@ a { color: inherit; }
   .sidebar-brand { display: flex; align-items: center; gap: 10px; text-decoration: none; min-width: 0; }
   .sidebar-brand-text { display: flex; flex-direction: column; line-height: 1.15; min-width: 0; white-space: nowrap; }
   .sidebar-brand strong { font-size: 16px; font-weight: 800; color: var(--ink-strong); white-space: nowrap; }
-  .sidebar-brand small { font-size: 10.5px; font-weight: 700; color: var(--muted); letter-spacing: 0.02em; white-space: nowrap; }
+  .sidebar-brand small { font-size: 10.5px; font-weight: 800; color: var(--brand-text); letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap; }
   .sidebar-close {
     flex: none; width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--line-strong);
     background: transparent; color: var(--ink-2); font-size: 15px; line-height: 1; cursor: pointer;
@@ -1414,7 +1423,9 @@ a { color: inherit; }
 @media (max-width: 959px) {
   .wrap { padding: 0 16px; }
   .site-header-inner { padding: 10px 14px; gap: 10px; }
+  /* 모바일 헤더: 부제(작은 라벨)와 슬로건을 숨기고 로고 + 단어표기 + 테마 스위치 + 메뉴 버튼만 한 줄에 남깁니다(WorkOnDevice와 동일 규칙). */
   .logo-text small { display: none; }
+  .header-slogan { display: none; }
   .logo-mark { width: 36px; height: 36px; border-radius: 11px; }
   .logo-text strong { font-size: 17px; }
   .site-footer-inner { padding: 11px 16px 12px; }
@@ -2305,7 +2316,7 @@ details[open] > summary .gf-hint::after { content: " ▴"; }
 }
 
 /* =========================================================================
-   Cool My Brain 1단계 (20261223c)
+   GamesOnDevice 1단계 (20261223c)
    · 4색 카드(♠검 ♥빨 ♦파 ♣초) · 모바일 엄지 조작 바 · 오터치 방지 확인 창
    · 기록 백업·복원 모달 · 오늘의 도전 공유 · 지난 도전 달력
    ========================================================================= */
@@ -2462,7 +2473,7 @@ body[data-page="klondike"] .sp-autoonly { display: flex !important; }
 .game-board.free-cells, .game-board.klondike, .game-board.spider { overflow: hidden; }
 
 /* =========================================================================
-   Cool My Brain 2단계 (20261223d)
+   GamesOnDevice 2단계 (20261223d)
    · 지뢰찾기: 추측 없는 판 토글 · 확정 지뢰 힌트
    · 한 판 되짚기(복기) 공통 패널 · 오목 패착/대안 · 마작·사천성 고립/죽은 짝
    ========================================================================= */
@@ -3744,7 +3755,7 @@ body.tut-active .game-toolbar:has(.tut-target) { opacity: 1; }
 .guides-all-list a:hover { text-decoration: underline; }
 
 /* =========================================================================
-   20261225h · 🏆 Cool My Brain 도파민 보상 4종 + 백업 파일(.json) 통합
+   20261225h · 🏆 GamesOnDevice 도파민 보상 4종 + 백업 파일(.json) 통합
    — 두뇌 점수·티어 · 보상 해금 테마/카드 뒷면 · 로직 그리드 그림 도감 · 직전 기록 추월 · 실시간 페이스
    ========================================================================= */
 
@@ -4068,7 +4079,7 @@ body.tut-active .game-toolbar:has(.tut-target) { opacity: 1; }
 #toast.show { transform: translate(-50%, 0); }
 html[data-thumbbar="on"] body[data-tab="play"] #toast { bottom: calc(72px + env(safe-area-inset-bottom, 0px)); }
 body.hint-open #toast { bottom: calc(92px + env(safe-area-inset-bottom, 0px)); }
-/* 20261231f · 이어하기·불러오기 토스트(#toast.toast-top)는 게임판·엄지 조작 바와 겹치지 않도록 화면 맨 위 슬림 바로 띄웁니다.
+/* 20270101a · 이어하기·불러오기 토스트(#toast.toast-top)는 게임판·엄지 조작 바와 겹치지 않도록 화면 맨 위 슬림 바로 띄웁니다.
    → 엄지 조작 바를 내리지 않아도 되므로 .toast-open 으로 thumb-bar 를 숨기던 규칙은 없앴습니다. */
 .badge-toast { top: 8px; z-index: 331; padding: 6px 14px 6px 9px; }
 .badge-toast .bt-ico { width: 32px; height: 32px; border-radius: 10px; }
@@ -4439,7 +4450,7 @@ html:not([data-game-ready="1"]) .kk-info b { visibility: hidden; }
 .license-table code { font-size: 12px; }
 
 /* =========================================================================
-   20261231f · 홈 게임 카드 12종 "미니 플레이" 모션 — 두 동작 개편(프리셀·클론다이크·스파이더·피라미드·스도쿠) + 기억력 카드 수정
+   20270101a · 홈 게임 카드 12종 "미니 플레이" 모션 — 두 동작 개편(프리셀·클론다이크·스파이더·피라미드·스도쿠) + 기억력 카드 수정
    · 평소(비호버 · 터치 기기)에는 완전 정적 — 아래 @media (hover: hover) and (pointer: fine) 안에서만
      .game-card:hover / :focus-visible 일 때 2.4~3.2초 루프로 미니 플레이 장면이 재생됩니다.
    · 20261231e 다시 만든 6종(프리셀 3.0s · 클론다이크 3.2s · 스파이더 3.0s · 피라미드 3.2s · 스도쿠 3.0s · 기억력 카드 3.0s)은
@@ -5100,7 +5111,7 @@ html:not([data-game-ready="1"]) .kk-info b { visibility: hidden; }
 }
 
 /* =========================================================================
-   20261231f · 도메인 이전 전 수정 (P0-1 · P0-2 · P0-3 · P1-5 · P1-6)
+   20270101a · 도메인 이전 전 수정 (P0-1 · P0-2 · P0-3 · P1-5 · P1-6)
    ========================================================================= */
 
 /* P0-2 · 복원·불러오기 토스트는 화면 맨 위 슬림 바 — 게임판·엄지 조작 바와 1px도 겹치지 않습니다.

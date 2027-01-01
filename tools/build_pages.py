@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Cool My Brain — 정적 HTML 페이지 생성 스크립트 (공통 레이아웃 + 게임별 본문)
+"""GamesOnDevice — 정적 HTML 페이지 생성 스크립트 (공통 레이아웃 + 게임별 본문)
 
 실행: python3 projects/classic-games/tools/build_pages.py
 출력: projects/classic-games/*.html
@@ -11,15 +11,16 @@ from pathlib import Path
 from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parent.parent
-BRAND = "Cool My Brain"
-SLOGAN = "뇌를 위한 건강한 휴식"
+BRAND = "GamesOnDevice"
+LABEL = "ON-DEVICE GAMES"
+SLOGAN = "설치와 가입 없이, 뇌를 위한 건강한 휴식"
 HOME_H1 = "뇌가 좋아하는 똑똑한 쉼표"
 SITE = "https://feelandbe-creator.github.io/cool-my-brain/"
-VERSION = "20261231f"
+VERSION = "20270101a"
 MAIL = "j2doc@naver.com"
 MAIL_SUBJECT = quote(BRAND + " 문의")
 OG_IMAGE = SITE + "assets/og-cover.png"
-DESC_SITE = "뇌를 위한 건강한 휴식. 프리셀·클론다이크·스파이더·피라미드 카드 게임, 스도쿠, 지뢰찾기, 마작 솔리테어, 사천성, 오목, 크로스 섬, 로직 그리드, 기억력 카드까지 12종을 설치 없이 브라우저에서 무료로 즐기는 고전 카드·두뇌 게임 사이트입니다."
+DESC_SITE = "설치와 가입 없이, 뇌를 위한 건강한 휴식. 프리셀·클론다이크·스파이더·피라미드 카드 게임, 스도쿠, 지뢰찾기, 마작 솔리테어, 사천성, 오목, 크로스 섬, 로직 그리드, 기억력 카드까지 12종을 설치 없이 브라우저에서 무료로 즐기는 고전 카드·두뇌 게임 사이트입니다."
 
 # ---------------------------------------------------------------------------
 # SVG 아이콘 (전부 직접 작성 · 외부 이미지 없음)
@@ -32,57 +33,55 @@ def svg(inner, size=24, stroke=True, extra=""):
 
 
 # ---------------------------------------------------------------------------
-# 브랜드 로고 마크 (20261230d · 딥그린 둥근 사각 + 아이보리 타일 + 초록 스페이드 + 금빛 스파클)
+# 브랜드 로고 마크 (20270101a · 로고 1안 딥그린 클래식 — 금빛 4각 별 스파클 제거)
 #  favicon.svg·웹앱 아이콘과 같은 도안을 128×128 인라인 SVG로 재구성합니다:
-#  딥그린 둥근 사각 배경(#276c4d→#0e332a) 위에 아이보리 둥근 사각 타일,
-#  타일 가운데 초록 스페이드, 타일 우측 위 작은 금빛 4각 별(스파클).
+#  딥그린 둥근 사각 배경(#236f4f→#16543c→#0b2e24) 위에 아이보리 둥근 사각 타일,
+#  타일 가운데 초록 스페이드(금빛 별·노란 반짝임 없음).
 #  헤더와 사이드바 두 곳에 들어가므로 그라데이션·필터 id에 자리별 접미사(sfx)를 붙여
 #  한 문서 안에서 id가 겹치지 않게 합니다.
 # ---------------------------------------------------------------------------
 def logo_mark(sfx):
-    """20261230d 브랜드 아이콘(딥그린 둥근 사각 + 아이보리 타일 + 초록 스페이드 + 금빛 스파클) 인라인 SVG — 헤더·사이드바용."""
+    """20270101a 브랜드 아이콘(로고 1안 · 딥그린 클래식 — 금빛 4각 별 스파클 제거) 인라인 SVG — 헤더·사이드바용.
+
+    assets/favicon.svg 와 같은 128×128 도안(딥그린 둥근 사각 배경 · 아이보리 둥근 사각 타일 · 초록 스페이드)을
+    헤더·사이드바 두 곳에 넣으므로 그라데이션·필터 id에 자리별 접미사(sfx)를 붙여 id가 겹치지 않게 합니다.
+    """
     p = f"hmb-logo-{sfx}"
     return (
         f'<svg class="logo-svg" viewBox="0 0 128 128" width="40" height="40" aria-hidden="true" focusable="false">'
         f'  <defs>'
         f'    <linearGradient id="{p}-bg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="128" y2="128">'
-        f'      <stop offset="0%" stop-color="#276c4d"/>'
-        f'      <stop offset="100%" stop-color="#0e332a"/>'
+        f'      <stop offset="0" stop-color="#236f4f"/>'
+        f'      <stop offset="0.55" stop-color="#16543c"/>'
+        f'      <stop offset="1" stop-color="#0b2e24"/>'
         f'    </linearGradient>'
-        f'    <linearGradient id="{p}-rim" gradientUnits="userSpaceOnUse" x1="0" y1="25.6" x2="0" y2="102.4">'
-        f'      <stop offset="0%" stop-color="#f8f2e4"/>'
-        f'      <stop offset="48%" stop-color="#efe7d2"/>'
-        f'      <stop offset="100%" stop-color="#cbb898"/>'
+        f'    <linearGradient id="{p}-rim" gradientUnits="userSpaceOnUse" x1="0" y1="24" x2="0" y2="104">'
+        f'      <stop offset="0" stop-color="#fbf6e9"/>'
+        f'      <stop offset="0.5" stop-color="#f0e7d2"/>'
+        f'      <stop offset="1" stop-color="#cdb894"/>'
         f'    </linearGradient>'
-        f'    <linearGradient id="{p}-face" gradientUnits="userSpaceOnUse" x1="29.2" y1="29.2" x2="53.6" y2="98.8">'
-        f'      <stop offset="0%" stop-color="#fefcf6"/>'
-        f'      <stop offset="48%" stop-color="#f7f0e2"/>'
-        f'      <stop offset="100%" stop-color="#eee6d2"/>'
+        f'    <linearGradient id="{p}-face" gradientUnits="userSpaceOnUse" x1="30" y1="28" x2="92" y2="100">'
+        f'      <stop offset="0" stop-color="#fffdf7"/>'
+        f'      <stop offset="0.5" stop-color="#f9f2e3"/>'
+        f'      <stop offset="1" stop-color="#eee2c8"/>'
         f'    </linearGradient>'
-        f'    <linearGradient id="{p}-spade" gradientUnits="userSpaceOnUse" x1="0" y1="44.4" x2="0" y2="83.6">'
-        f'      <stop offset="0%" stop-color="#4b916d"/>'
-        f'      <stop offset="30%" stop-color="#2e7a56"/>'
-        f'      <stop offset="56%" stop-color="#1f5f44"/>'
-        f'      <stop offset="100%" stop-color="#16452f"/>'
+        f'    <linearGradient id="{p}-spade" gradientUnits="userSpaceOnUse" x1="0" y1="42" x2="0" y2="85">'
+        f'      <stop offset="0" stop-color="#3f9068"/>'
+        f'      <stop offset="0.32" stop-color="#2a7753"/>'
+        f'      <stop offset="0.62" stop-color="#1e5c41"/>'
+        f'      <stop offset="1" stop-color="#133f2c"/>'
         f'    </linearGradient>'
-        f'    <linearGradient id="{p}-spark" gradientUnits="userSpaceOnUse" x1="0" y1="42.8" x2="0" y2="53.2">'
-        f'      <stop offset="0%" stop-color="#fae9ae"/>'
-        f'      <stop offset="55%" stop-color="#ecd086"/>'
-        f'      <stop offset="100%" stop-color="#c99e52"/>'
-        f'    </linearGradient>'
-        f'    <filter id="{p}-shadow" x="-20%" y="-20%" width="140%" height="145%">'
-        f'      <feDropShadow dx="0" dy="1.7" stdDeviation="1.7" flood-color="#041d15" flood-opacity="0.5"/>'
+        f'    <filter id="{p}-shadow" x="-15%" y="-15%" width="130%" height="140%">'
+        f'      <feDropShadow dx="0" dy="1.9" stdDeviation="1.9" flood-color="#03170f" flood-opacity="0.46"/>'
         f'    </filter>'
         f'  </defs>'
         f'  <rect width="128" height="128" rx="28" fill="url(#{p}-bg)"/>'
         f'  <g filter="url(#{p}-shadow)">'
-        f'    <rect x="25.6" y="25.6" width="76.8" height="76.8" rx="12.2" fill="url(#{p}-rim)"/>'
-        f'    <rect x="29.2" y="29.2" width="69.6" height="69.6" rx="8.9" fill="url(#{p}-face)" stroke="#fffdf7" stroke-width="1" stroke-opacity="0.9"/>'
+        f'    <rect x="24" y="24" width="80" height="80" rx="14.5" fill="url(#{p}-rim)"/>'
+        f'    <rect x="27.8" y="27.8" width="72.4" height="72.4" rx="10.4" fill="url(#{p}-face)" stroke="#fffdf8" stroke-width="1.1" stroke-opacity="0.92"/>'
         f'  </g>'
-        f'  <path d="M64 44.4 C60 48.8 46.8 55.6 46.8 66 C46.8 71.4 51 75.4 56.2 75.4 C59 75.4 61.4 74.2 63 72.4 C62.6 76.6 60.8 79.8 57.8 81.6 C57 82.1 57.4 83.6 58.4 83.6 H69.6 C70.6 83.6 71 82.1 70.2 81.6 C67.2 79.8 65.4 76.6 65 72.4 C66.6 74.2 69 75.4 71.8 75.4 C77 75.4 81.2 71.4 81.2 66 C81.2 55.6 68 48.8 64 44.4 Z" fill="url(#{p}-spade)" stroke="#17422f" stroke-width="0.9" stroke-linejoin="round"/>'
-        f'  <path d="M62.4 48.2 C58.8 51.6 51 56.6 49.2 62.6" fill="none" stroke="#a7d3b9" stroke-width="1.2" stroke-linecap="round" opacity="0.5"/>'
-        f'  <path d="M61.9 77 C61.2 79.2 60.2 80.9 58.9 82.2" fill="none" stroke="#5da07d" stroke-width="0.8" stroke-linecap="round" opacity="0.45"/>'
-        f'  <path d="M77.6 42.8 C78.2 46 79.6 47.4 82.8 48 C79.6 48.6 78.2 50 77.6 53.2 C77 50 75.6 48.6 72.4 48 C75.6 47.4 77 46 77.6 42.8 Z" fill="url(#{p}-spark)" stroke="#c79c50" stroke-width="0.35" stroke-linejoin="round"/>'
+        f'  <path d="M64 42.4 C60.6 46.6 45.8 54.2 45.8 65.2 C45.8 71.2 50.4 75.4 56.0 75.4 C59.0 75.4 61.2 74.2 62.6 72.2 C62.6 76.8 60.6 80.2 57.2 82.0 C56.4 82.5 56.8 84.4 58.0 84.4 H70.0 C71.2 84.4 71.6 82.5 70.8 82.0 C67.4 80.2 65.4 76.8 65.4 72.2 C66.8 74.2 69.0 75.4 72.0 75.4 C77.6 75.4 82.2 71.2 82.2 65.2 C82.2 54.2 67.4 46.6 64 42.4 Z" fill="url(#{p}-spade)" stroke="#123a2a" stroke-width="1" stroke-linejoin="round"/>'
+        f'  <path d="M61.6 47.4 C57.4 51.4 49.6 57.0 48.2 63.4" fill="none" stroke="#a9d6bd" stroke-width="1.3" stroke-linecap="round" opacity="0.42"/>'
         f'</svg>'
     )
 
@@ -482,8 +481,9 @@ def header(page):
     <div class="site-header-inner">
       <a class="logo" href="index.html" aria-label="{BRAND} 홈">
         <span class="logo-mark">{logo_mark('h')}</span>
-        <span class="logo-text"><strong>{BRAND}</strong><small>{SLOGAN}</small></span>
+        <span class="logo-text"><strong>{BRAND}</strong><small>{LABEL}</small></span>
       </a>
+      <span class="header-slogan"><span class="slogan-line">설치와 가입 없이,</span> <span class="slogan-line">뇌를 위한 건강한 휴식</span></span>
       <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-sidebar" aria-label="메뉴 열기"><span></span></button>
       <nav class="site-nav" id="site-nav" aria-label="주요 메뉴">{nav}</nav>
       <div class="theme-switch" id="theme-switch" role="radiogroup" aria-label="화면 테마">
@@ -496,7 +496,7 @@ def header(page):
   <div class="sidebar-backdrop" id="sidebar-backdrop" hidden></div>
   <aside class="sidebar" id="site-sidebar" aria-label="게임 메뉴">
     <div class="sidebar-head">
-      <a class="sidebar-brand" href="index.html" aria-label="{BRAND} 홈"><span class="logo-mark">{logo_mark('s')}</span><span class="sidebar-brand-text"><strong>{BRAND}</strong><small>{SLOGAN}</small></span></a>
+      <a class="sidebar-brand" href="index.html" aria-label="{BRAND} 홈"><span class="logo-mark">{logo_mark('s')}</span><span class="sidebar-brand-text"><strong>{BRAND}</strong><small>{LABEL}</small></span></a>
       <button type="button" class="sidebar-close" id="sidebar-close" aria-label="메뉴 닫기">{ui('close', 14)}</button>
     </div>
     <nav class="side-nav" aria-label="전체 메뉴">
@@ -3259,7 +3259,7 @@ def build_home():
     <section class="home-hero" aria-label="{BRAND} 시작">
       <div class="wrap">
         <h1 class="home-title">{BRAND} <span aria-hidden="true">·</span> <em>{HOME_H1}</em></h1>
-        <p class="home-tagline">부담 없는 한 판, 가볍게 머리를 식히며 쉬어 가는 12종 게임.</p>
+        <p class="home-tagline">설치와 가입 없이, 뇌를 위한 건강한 휴식. 이 기기에서 바로 시작하는 무료 클래식 게임 12종. 기록은 내 브라우저에만 저장돼요.</p>
         <div class="hero-actions">
           <a class="btn primary hero-main-cta" id="btn-3min" href="daily-puzzle.html">{ui('bolt', 16)} 오늘의 3분 한 수 시작</a>
           <button type="button" class="btn hero-sub-cta" id="btn-today-daily" aria-expanded="false" aria-controls="todayDailyMenu">{ui('calendar', 16)} 오늘의 도전</button>
@@ -3309,6 +3309,7 @@ def build_home():
               <span class="ud-arrow" aria-hidden="true">{ui('next', 14)}</span>
             </summary>
             <ul class="update-list">
+              <li><b>2027-01-01</b><span>브랜드 새 단장 — 사이트 이름을 <b>GamesOnDevice</b>로 바꾸고, 슬로건을 ‘설치와 가입 없이, 뇌를 위한 건강한 휴식’으로 새로 다듬었어요. 아이콘은 더 단정해진 딥그린 클래식 도안으로, 홈 제목은 ‘GamesOnDevice · 뇌가 좋아하는 똑똑한 쉼표’로 맞췄어요.</span></li>
               <li><b>2026-12-31</b><span>도메인 이전 전 손질 — 이어서 하던 판까지 함께 담는 <b>백업 파일(.json)</b>을 소개 페이지와 화면·테마 설정에서 쉽게 찾을 수 있게 했어요(기록·해금과 이어서 하던 판까지 백업 파일로 내보내고, 다른 기기·브라우저에서 불러오면 그대로 복원). 저장해 둔 판을 이어 여는 안내와 공유 판 안내는 게임판·엄지 조작 바를 가리지 않는 화면 맨 위 슬림 바로 짧게 바꿨고, 스크롤해도 새 판·무르기·힌트 도구줄이 고정 헤더 아래에 붙어 있도록 했어요. 오늘의 도전과 지난 날짜 판을 이어 푸는 경우를 ‘오늘의 도전’·‘이전 판 복원’ 배지로 나눠 보여 주고, 스파이더 새 판은 카드가 한쪽에 겹치지 않고 최종 자리 윤곽이 보인 채 짧게 자리 잡아요.</span></li>
               <li><b>2026-12-31</b><span>두 동작 모션과 스도쿠 다크 색 구분 — 홈 게임 카드의 프리셀·클론다이크·스파이더·피라미드·스도쿠·기억력 카드 미리보기를 <b>두 동작</b> 장면으로 다시 만들었어요. 프리셀은 J♥를 빈칸으로 치운 뒤 3♣가 그 자리에 착!, 클론다이크는 3♦를 4♠ 위에 올린 뒤 2♠가 그 위에 착!, 스파이더는 3♠에 이어 2♠가 차례로 착! 붙어요. 피라미드는 6♥·7♦를 차례로 선택한 뒤 함께 사라지고, 스도쿠는 8칸이 채워진 가운데 줄의 마지막 빈칸에 6이 딱! 채워지며 한 줄 전체에 초록·금빛 완성 빛이 쓸려요. 기억력 카드는 같은 카드가 두 장씩 열려 보이던 화면 오류를 고쳐, 평소에는 서로 다른 카드만 보이고 마우스를 올리면 두 장이 차례로 뒤집혀 짝을 맞춰 사라져요. 스도쿠 다크 모드에서는 선 굵기는 그대로 두고 색으로 칸 구분을 또렷하게 했고(선택 칸·연관 칸·같은 숫자·3×3 박스), 키패드 ‘지우기’ 버튼이 세로로 찌그러지던 문제도 고쳤어요.</span></li>
               <li><b>2026-12-31</b><span>홈 카드 미니 플레이 모션 — 홈 게임 카드 12종에 마우스를 올리면 각 게임의 성공·완성 장면이 2.4~2.8초 동안 재생돼요. 클론다이크 카드가 호를 그리며 착! 놓이기, 프리셀 카드가 빈칸으로 쭉! 옮겨지기, 피라미드·마작·사천성이 짝을 맞춰 반짝이며 지워지기, 스도쿠 빈칸에 숫자가 딱! 채워지며 축하 링이 퍼지기, 지뢰찾기 빈칸이 물결처럼 싹! 열리기, 오목 5번째 돌이 놓이며 5목 완성·승리 링, 크로스 섬 두 칸 채우기, 기억력 카드 뒤집어 짝 맞추기, 로직 그리드가 하트 그림을 완성하는 장면까지 담았어요. 평소와 휴대폰에서는 가만히 있고, 마우스를 올렸을 때만 움직이며 움직임을 줄이는 설정에서는 멈춰요.</span></li>
@@ -3318,7 +3319,7 @@ def build_home():
               <li><b>2026-12-29</b><span>표시명 통일 — 12종 게임 이름을 한국어 이름과 짧은 부제로 통일했어요(예: 프리셀 <em>(빈칸 카드 옮기기)</em>, 스도쿠 <em>(숫자 채우기)</em>, 기억력 카드 <em>(뒤집어 짝 찾기)</em>). 영어 이름 병기는 쓰지 않고, 홈 목록·게임 제목·설명·공략까지 같은 이름으로 맞췄어요.</span></li>
               <li><b>2026-12-29</b><span>이름·주소 정리 — 크로스 섬은 <code>sum-island.html</code>, 로직 그리드는 <code>logic-grid.html</code>, 지뢰찾기는 <code>mine-field.html</code>, 프리셀은 <code>free-cells.html</code>로 주소를 다듬고 게임 이름은 한글만 쓰도록 정리했어요. 크로스 섬·로직 그리드·지뢰찾기·프리셀은 새 주소와 새 기록으로 시작하며, 지뢰찾기 화면도 자체 디자인(레이더 아이콘·소프트 타일)으로 새로 꾸몄어요.</span></li>
               <li><b>2026-12-28</b><span>전면 점검 반영 — 탭 제목·상단 부제·소개·업데이트 소식의 대표 슬로건을 ‘뇌를 위한 건강한 휴식’으로 하나로 맞추고, 홈 제목의 ‘뇌가 좋아하는 똑똑한 쉼표’는 홈 전용 표현으로 남겼어요. 크로스 섬 퍼즐 뱅크를 새로 준비해 모든 퍼즐의 정답이 하나뿐임을 확인했고, 힌트는 확정된 칸만 정답을 알려 주며 후보가 여럿이면 후보만 좁혀 안내해요. 로직 그리드 힌트는 칠할 칸과 X 칸을 다른 색으로 구분하고, 스파이더·클론다이크·지뢰찾기·오목 등 자잘한 불편도 함께 고쳤어요.</span></li>
-              <li><b>2026-12-28</b><span>브랜드·문구 새 단장 — 사이트 이름을 ‘Cool My Brain’, 슬로건을 ‘뇌를 위한 건강한 휴식’으로 바꾸고 홈 제목은 ‘뇌가 좋아하는 똑똑한 쉼표’로, 홈 부제와 소개 문구도 새로 다듬었어요. 게임에 들어가면 멈췄던 판을 자동으로 이어서 엽니다.</span></li>
+              <li><b>2026-12-28</b><span>브랜드·문구 새 단장 — 대표 슬로건을 ‘뇌를 위한 건강한 휴식’으로 바꾸고 홈 제목은 ‘뇌가 좋아하는 똑똑한 쉼표’로, 홈 부제와 소개 문구도 새로 다듬었어요. 게임에 들어가면 멈췄던 판을 자동으로 이어서 엽니다.</span></li>
               <li><b>2026-12-26</b><span>새 게임 — <b>크로스 섬</b>과 <b>기억력 카드</b>를 새로 넣었어요. 크로스 섬은 입문 5×5·보통 7×7·어려움 9×9(유일해·논리 풀이 검증), 기억력 카드는 쉬움 4×3·보통 4×4·어려움 6×4이며 둘 다 단계별 풀이 힌트 (3단계)·배우기 튜토리얼·오늘의 도전·자동 저장을 갖췄어요.</span></li>
               <li><b>2026-12-26</b><span>뮤즈 점검 반영 — 힌트 안내를 보드 아래 안내바로 내리고 토스트는 화면 아래에 작게 띄워 게임판을 가리지 않게 했어요. 문구·조사(을/를·이/가) 전수 교정, 스파이더 힌트 품질 개선, 피라미드 수 세기 정확성 점검, 스도쿠 ‘지우기’ 중복 정리, 모바일 지뢰찾기·사천성 칸 확대(줌·가로 스크롤), 큰 보드 모드(기본 켜짐)·보드 줌·전체화면·왼손잡이 모드, 판 번호·카카오톡 공유 버튼, 12종 ‘배우기’ 초보자 눈높이 개편을 담았어요.</span></li>
               <li><b>2026-12-25</b><span>도파민 보상 4종 — 🧠 플레이 점수·티어 승급(브론즈→실버→골드→플래티넘→마스터), 승리·연속 달성으로 여는 카드 뒷면·보드 테마 12종 해금, 로직 그리드 완성 그림 도감(106종), 직전 기록을 넘어서면 ‘신기록 갱신!’ 쉼표 배지·보드 반짝임·실시간 페이스 비교까지 더했어요. 기록 백업에 플레이 점수·해금 테마·도감을 모두 담고, 백업 파일(.json) 저장·불러오기도 추가했어요.</span></li>
@@ -3356,8 +3357,8 @@ def build_about():
       <div class="article-section">
         <div class="prose">
           <div class="prose-card">
-            <h2>{BRAND}을 만든 이유</h2>
-            <p>사이트 이름 ‘{BRAND}’과 슬로건 ‘{SLOGAN}’에는 하루 몇 분, 부담 없는 한 판으로 머리를 가볍게 식히며 뇌가 좋아하는 똑똑한 쉼표를 찍으시길 바라는 마음을 담았어요. 고전 카드 게임과 두뇌 퍼즐은 잠깐 쉬어 가기 좋지만, 광고 팝업이 뜨거나 로그인·설치를 요구하는 곳도 많죠. {BRAND}은 누구나 부담 없이 열어 바로 즐길 수 있도록 아래 원칙으로 만들었어요.</p>
+            <h2>{BRAND}를 만든 이유</h2>
+            <p>사이트 이름 ‘{BRAND}’와 슬로건 ‘{SLOGAN}’에는 하루 몇 분, 부담 없는 한 판으로 머리를 가볍게 식히며 뇌가 좋아하는 똑똑한 쉼표를 찍으시길 바라는 마음을 담았어요. 고전 카드 게임과 두뇌 퍼즐은 잠깐 쉬어 가기 좋지만, 광고 팝업이 뜨거나 로그인·설치를 요구하는 곳도 많죠. {BRAND}는 누구나 부담 없이 열어 바로 즐길 수 있도록 아래 원칙으로 만들었어요.</p>
             <ul>
               <li><b>단계별 풀이 힌트 (3단계)</b> — 막히면 ‘힌트’를 눌러 <b>① 살펴볼 자리 → ② 풀이 근거 → ③ 바로 놓기</b> 순서로 차근차근 안내해요. 확정된 칸은 3단계에서 바로 실행되고, 논리로 확정되지 않으면 답을 단정하지 않고 후보만 좁혀 안내합니다. 다음에 같은 상황을 스스로 풀 수 있게 돕는 힌트예요.</li>
               <li><b>로그인·설치 없이 바로</b> — 페이지를 열면 바로 게임이 시작돼요. 계정도, 입력할 정보도 필요 없고, 게임을 가리는 팝업·전면 광고·하트 제한도 없어요. 지금은 광고를 붙이지 않았고, 운영을 위한 배너 광고는 앞으로도 게임판 바깥에만 조용히 붙일 예정이에요(붙이는 시점에 이 안내와 개인정보처리방침을 실제 상태에 맞게 갱신합니다).</li>
@@ -3430,11 +3431,11 @@ def build_about():
             <p>사이트의 코드·그래픽·문구·효과음은 자체 작성이며, 자산마다의 제작 방식·제작일·원본 경로는 <a href="credits.html">출처·권리 안내</a>와 그 아래 ‘상세 제작·권리 기록(외부 문서)’에 기록했습니다.</p>
 
             <h2 id="trademark">상표 안내</h2>
-            <p>‘Cool My Brain’은 이 사이트의 이름입니다. 페이지 안내에 쓰인 카카오톡 · Chrome · Safari · Edge · Firefox · Google · GitHub · Cloudflare 같은 이름은 기능(공유 방법·지원 브라우저·호스팅)을 설명하기 위한 최소한의 표기이며, 해당 회사들과 이 사이트는 <b>제휴·후원·보증 관계가 없습니다</b>. 게임 이름(프리셀·클론다이크·스파이더·피라미드·스도쿠·지뢰찾기·마작 솔리테어·사천성·오목·크로스 섬·로직 그리드·기억력 카드)은 전통 놀이의 규칙을 가리키는 일반 명칭으로만 씁니다.</p>
+            <p>‘{BRAND}’는 이 사이트의 이름입니다. 페이지 안내에 쓰인 카카오톡 · Chrome · Safari · Edge · Firefox · Google · GitHub · Cloudflare 같은 이름은 기능(공유 방법·지원 브라우저·호스팅)을 설명하기 위한 최소한의 표기이며, 해당 회사들과 이 사이트는 <b>제휴·후원·보증 관계가 없습니다</b>. 게임 이름(프리셀·클론다이크·스파이더·피라미드·스도쿠·지뢰찾기·마작 솔리테어·사천성·오목·크로스 섬·로직 그리드·기억력 카드)은 전통 놀이의 규칙을 가리키는 일반 명칭으로만 씁니다.</p>
 
             <h2>문의</h2>
             <p>버그 신고, 기능 제안, 기타 문의는 <a href="contact.html">문의 페이지</a> 또는 <a href="mailto:{MAIL}">{MAIL}</a>로 보내 주세요.</p>
-            <p class="prose-meta">최종 업데이트: 2026년 12월 31일</p>
+            <p class="prose-meta">최종 업데이트: 2027년 1월 1일</p>
           </div>
         </div>
       </div>
@@ -3453,7 +3454,7 @@ def build_privacy():
           <span class="game-title-ico">{ICONS['note']}</span>
           <div>
             <h1>개인정보처리방침</h1>
-            <p class="game-lead">{BRAND}은 회원가입 없이 쓰는 무료 게임 사이트이고, 게임 기록은 서버로 보내지 않습니다. 서버로 보내는 것은 게임별 이용 횟수를 세는 게임 식별자 하나뿐입니다.</p>
+            <p class="game-lead">{BRAND}는 회원가입 없이 쓰는 무료 게임 사이트이고, 게임 기록은 서버로 보내지 않습니다. 서버로 보내는 것은 게임별 이용 횟수를 세는 게임 식별자 하나뿐입니다.</p>
           </div>
         </div>
       </div>
@@ -3464,7 +3465,7 @@ def build_privacy():
           <div class="prose-card">
             <p class="prose-meta">시행일: 2026년 12월 28일 (최종 수정일: 2026년 12월 28일)</p>
             <h2>1. 수집하는 개인정보와 서버로 보내는 것</h2>
-            <p>{BRAND}은 회원가입 절차가 없으며, 이름·이메일·전화번호·주소 등 이용자를 식별할 수 있는 개인정보를 수집하지 않습니다. 게임은 모두 이용자의 브라우저 안에서 실행되며, 게임 기록(점수·시간·입력 내용·설정)은 서버로 보내지 않고 브라우저에만 저장합니다.</p>
+            <p>{BRAND}는 회원가입 절차가 없으며, 이름·이메일·전화번호·주소 등 이용자를 식별할 수 있는 개인정보를 수집하지 않습니다. 게임은 모두 이용자의 브라우저 안에서 실행되며, 게임 기록(점수·시간·입력 내용·설정)은 서버로 보내지 않고 브라우저에만 저장합니다.</p>
             <p>서버로 보내는 정보는 <b>게임 식별자 하나뿐</b>입니다 — 어떤 게임이 얼마나 이용되는지 알기 위해, 게임을 시작할 때(그 판의 첫 수) <b>게임 식별자 하나(예: sum-island, logic-grid)</b>만 자체 Cloudflare Worker(익명 카운터)로 보내 횟수를 1 늘립니다. 이용 횟수 집계 요청의 본문에는 게임 식별자만 포함합니다. 통신 과정에서 IP 주소와 HTTP 헤더 등이 서버에 전달될 수 있으나 별도로 저장·기록하지 않습니다. 집계 저장소에는 게임별 숫자만 쌓입니다.</p>
             <p>이용자가 직접 문의 이메일({MAIL})을 보낸 경우, 그 주소와 문의 내용은 답변 목적으로만 처리하고 답변에 필요한 기간 동안만 보관하며 다른 용도로 저장하거나 제3자에게 제공하지 않습니다.</p>
             <h2>2. 브라우저에 저장되는 정보</h2>
@@ -3479,11 +3480,11 @@ def build_privacy():
             <h2>3. 서비스 워커와 오프라인 캐시</h2>
             <p>오프라인에서도 게임을 이용할 수 있도록 서비스 워커가 페이지·스타일시트·스크립트·아이콘 파일을 브라우저 캐시에 저장합니다. 캐시에는 개인정보가 포함되지 않으며, 브라우저의 사이트 데이터 삭제로 언제든 제거할 수 있습니다.</p>
             <h2>4. 쿠키 · 광고 · 분석 도구</h2>
-            <p>현재 {BRAND}은 쿠키를 사용하지 않으며, Google Analytics 같은 제3자 방문 통계 분석 도구도 사용하지 않습니다. 게임별 이용 횟수만 1항에서 안내한 대로 게임 식별자 하나를 익명으로 집계합니다.</p>
+            <p>현재 {BRAND}는 쿠키를 사용하지 않으며, Google Analytics 같은 제3자 방문 통계 분석 도구도 사용하지 않습니다. 게임별 이용 횟수만 1항에서 안내한 대로 게임 식별자 하나를 익명으로 집계합니다.</p>
             <p>지금은 광고를 게재하지 않습니다. 운영을 위해 추후 Google AdSense 등 제3자 광고를 도입할 경우, Google 등 광고 사업자가 쿠키를 사용해 광고를 게재할 수 있습니다. 이 경우 광고를 붙이기 전에 이 방침과 사이트 안내를 실제 상태에 맞게 갱신해 안내하며, 이용자는 브라우저 설정이나 <a href="https://adssettings.google.com" rel="noopener noreferrer" target="_blank">Google 광고 설정</a>에서 맞춤 광고를 거부할 수 있습니다.</p>
             <p>페이지 안내에 쓰인 Google · GitHub · Cloudflare 같은 제3자 이름은 기능(통계·호스팅)을 설명하기 위한 표기이며, 해당 회사들과 이 사이트는 제휴·후원·보증 관계가 없습니다.</p>
             <h2>5. 제3자 제공 및 위탁</h2>
-            <p>{BRAND}은 이용자의 개인정보를 수집하지 않으므로 제3자에게 제공하거나 처리를 위탁하지 않습니다. 사이트는 GitHub Pages의 정적 호스팅을 이용하므로 페이지 접속 시 GitHub의 서버가 접속 로그(IP 주소, 브라우저 정보 등)를 GitHub의 정책에 따라 처리할 수 있습니다. 게임별 익명 이용 횟수는 Cloudflare Workers와 그 저장소(KV)에 게임 식별자별 숫자만 집계하며, IP 주소·쿠키·기기 식별 정보는 저장·기록하지 않습니다.</p>
+            <p>{BRAND}는 이용자의 개인정보를 수집하지 않으므로 제3자에게 제공하거나 처리를 위탁하지 않습니다. 사이트는 GitHub Pages의 정적 호스팅을 이용하므로 페이지 접속 시 GitHub의 서버가 접속 로그(IP 주소, 브라우저 정보 등)를 GitHub의 정책에 따라 처리할 수 있습니다. 게임별 익명 이용 횟수는 Cloudflare Workers와 그 저장소(KV)에 게임 식별자별 숫자만 집계하며, IP 주소·쿠키·기기 식별 정보는 저장·기록하지 않습니다.</p>
             <h2>6. 이용자의 권리</h2>
             <p>이용자는 브라우저 설정에서 사이트 데이터(로컬 저장소·캐시)를 언제든지 삭제할 수 있으며, 삭제 시 게임 기록과 설정이 함께 초기화됩니다.</p>
             <h2>7. 문의처</h2>
@@ -3531,7 +3532,7 @@ def build_credits():
               <li><b>트럼프 카드 앞면</b> — ♠♥♦♣ 네 무늬 52장과 J·Q·K 인물 그림까지, 모두 코드로 그린 도형(벡터) 그림입니다. 카드 그림을 담은 이미지 파일은 쓰지 않습니다.</li>
               <li><b>카드 뒷면 ‘팔각 별·나침반’</b> — 여덟 갈래 별과 나침반 눈금, 동심원 두 겹과 겹친 사각형을 도형으로 조합해 직접 그린 그림입니다. 카드 뒷면 테마 5종은 모두 이 도형을 바탕으로 색과 테두리만 바꿔 씁니다.</li>
               <li><b>마작 솔리테어 패와 사천성 패</b> — 만수·통수·삭수·바람·삼원·화패·계절까지 마작 패 42종과 사천성 패 36종을, 전통 문양을 단순한 도형으로 새로 그렸습니다.</li>
-              <li><b>아이콘과 로고</b> — 홈 화면 아이콘(딥그린 둥근 사각 위의 아이보리 타일·초록 스페이드·금빛 별), 게임별 아이콘, 홈의 작은 게임판 미리보기 그림, 대표 이미지까지 모두 직접 그렸습니다.</li>
+              <li><b>아이콘과 로고</b> — 홈 화면 아이콘(딥그린 둥근 사각 위의 아이보리 타일·초록 스페이드), 게임별 아이콘, 홈의 작은 게임판 미리보기 그림, 대표 이미지까지 모두 직접 그렸습니다.</li>
               <li><b>게임 코드와 문제</b> — 12종 게임의 규칙 판정, 힌트, 오목 AI, 카드 섞기를 직접 짰습니다. 스도쿠 문제, 크로스 섬 퍼즐, 로직 그리드 그림 도안, 지뢰찾기의 ‘추측 없는 판’, 카드 게임 판은 사이트 안의 자체 생성기로 만들고, 답이 하나뿐인지·논리만으로 풀리는지 미리 검증한 것만 냅니다.</li>
               <li><b>효과음과 집중 사운드</b> — 카드 소리, 바둑돌 소리, 승리음, 빗소리, 화이트노이즈를 브라우저의 Web Audio 기능으로 그때그때 합성합니다. 녹음 파일이나 음원은 쓰지 않습니다.</li>
               <li><b>설명 문구</b> — 규칙·공략·FAQ·힌트·튜토리얼 글은 모두 이 사이트를 위해 새로 썼습니다. 게임 규칙 자체는 오래전부터 전해 온 전통 놀이의 규칙을 따랐습니다.</li>
@@ -3550,7 +3551,7 @@ def build_credits():
             <p>이름·버전·출처·라이선스를 표로 정리한 전체 목록은 <a href="about.html#license">사이트 소개 · 라이선스 고지</a>에서 볼 수 있습니다.</p>
 
             <h2 id="trademark">상표와 제휴 관계</h2>
-            <p>‘{BRAND}’과 슬로건 ‘{SLOGAN}’은 이 사이트의 이름입니다. 페이지 안내에 나오는 카카오톡 · Chrome · Safari · Edge · Firefox · Google · GitHub · Cloudflare 같은 이름은 공유 방법·지원 브라우저·호스팅 같은 기능을 설명하기 위한 최소한의 표기이며, 해당 회사들과 이 사이트는 <b>제휴·후원·보증 관계가 없습니다</b>.</p>
+            <p>‘{BRAND}’와 슬로건 ‘{SLOGAN}’은 이 사이트의 이름입니다. 페이지 안내에 나오는 카카오톡 · Chrome · Safari · Edge · Firefox · Google · GitHub · Cloudflare 같은 이름은 공유 방법·지원 브라우저·호스팅 같은 기능을 설명하기 위한 최소한의 표기이며, 해당 회사들과 이 사이트는 <b>제휴·후원·보증 관계가 없습니다</b>.</p>
 
             <h2>권리와 이용</h2>
             <p>사이트의 코드·그림·문구·효과음은 운영자가 직접 만들었으며, 권리 고지는 운영자가 실제로 가진 권리에 한해 적용됩니다. 공개 알고리즘과 제3자 자료, 법이 허용하는 이용에 대해서는 사이트가 독점권을 주장하지 않습니다.</p>
@@ -3563,7 +3564,7 @@ def build_credits():
               <p><a class="ext-link" href="https://github.com/feelandbe-creator/cool-my-brain/blob/main/CREDITS_AND_RIGHTS.md" target="_blank" rel="noopener noreferrer">상세 제작·권리 기록(외부 문서)<svg class="ui-svg ext-ico" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="새 탭에서 열림"><path d="M13.4 5.4h5.2v5.2"/><path d="m18.6 5.4-7.4 7.4"/><path d="M10.6 6.6H6.8a1.6 1.6 0 0 0-1.6 1.6v9a1.6 1.6 0 0 0 1.6 1.6h9a1.6 1.6 0 0 0 1.6-1.6v-3.8"/></svg></a></p>
               <p class="prose-meta">자산별 제작 경위와 확인 기록을 더 자세히 남긴 원문 문서입니다. 새 탭에서 열리며, 사이트 밖(GitHub)으로 이동합니다.</p>
             </div>
-            <p class="prose-meta">최종 업데이트: 2026년 12월 31일</p>
+            <p class="prose-meta">최종 업데이트: 2027년 1월 1일</p>
           </div>
         </div>
       </div>
@@ -3890,7 +3891,7 @@ def build_sitemap():
         ("pyramid.html", "weekly", "0.9"), ("logic-grid.html", "daily", "0.9"), ("memory.html", "weekly", "0.9"),
         ("about.html", "monthly", "0.5"), ("credits.html", "monthly", "0.5"), ("contact.html", "monthly", "0.5"), ("privacy.html", "monthly", "0.4"),
     ]
-    lastmod = "2026-12-31"
+    lastmod = "2027-01-01"
     rows = "\n".join(
         f'  <url><loc>{SITE}{f}</loc><lastmod>{lastmod}</lastmod><changefreq>{cf}</changefreq><priority>{pr}</priority></url>'
         for f, cf, pr in order)
@@ -3925,7 +3926,7 @@ def build_sw():
                  "assets/favicon.svg"]
     files = ",\n".join(f"  '{f}'" for f in precache)
     return f"""// =========================================================================
-// Cool My Brain — Service Worker (PWA 오프라인 실행)
+// GamesOnDevice — Service Worker (PWA 오프라인 실행)
 // · 설치 시 HTML 19종 · CSS · JS · 아이콘 · OG 이미지를 모두 미리 캐시합니다.
 // · HTML 내비게이션: network-first → 오프라인이면 캐시로 엽니다.
 // · CSS·JS·이미지: cache-first + 백그라운드 갱신 (stale-while-revalidate)

@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Cool My Brain — OG 대표 이미지(1200×630) 생성 (PIL)
+"""GamesOnDevice — OG 대표 이미지(1200×630) 생성 (PIL)
 
-- 브랜드: Cool My Brain
-- 슬로건: 뇌를 위한 건강한 휴식
+- 브랜드: GamesOnDevice
+- 슬로건: 설치와 가입 없이, 뇌를 위한 건강한 휴식
 - 자체 작성 도형과 글꼴 렌더링 (외부 이미지 없음 · 시스템 글꼴 사용)
 실행: python3 projects/classic-games/tools/make_og.py
 출력: projects/classic-games/assets/og-cover.png
@@ -19,11 +19,12 @@ W, H = 1200, 630
 SANS = "/usr/share/fonts/pickle-hwp/NotoSansCJKkr-Regular.ttf"
 SERIF_BOLD = "/usr/share/fonts/truetype/liberation/LiberationSerif-Bold.ttf"
 
-BRAND = "Cool My Brain"
-SLOGAN = "뇌를 위한 건강한 휴식"
-SUBLINE = "뇌를 위한 건강한 휴식 · 고전 카드·두뇌 게임 12종 · 무료"
+BRAND = "GamesOnDevice"
+SLOGAN = "설치와 가입 없이, 뇌를 위한 건강한 휴식"
+SUBLINE = "설치와 가입 없이, 뇌를 위한 건강한 휴식 · 고전 카드·두뇌 게임 12종 · 무료"
 HEAD1_A, HEAD1_B = "뇌가 좋아하는 ", "똑똑한 쉼표"
-HEAD2 = "부담 없는 한 판, 가볍게 머리를 식히며 쉬어 가는 12종 게임."
+HEAD2_A = "설치와 가입 없이, 뇌를 위한 건강한 휴식."
+HEAD2_B = "이 기기에서 바로 시작하는 무료 클래식 게임 12종. 기록은 내 브라우저에만 저장돼요."
 FEATURES = "큰 글씨 · 단계별 풀이 힌트 (3단계) · 가입 없이 바로 · 설치 없이 브라우저에서"
 GAMES_ROW1 = ["프리셀", "클론다이크", "스파이더", "피라미드", "스도쿠", "로직 그리드"]
 GAMES_ROW2 = ["지뢰찾기", "마작 솔리테어", "사천성", "오목", "크로스 섬", "기억력 카드"]
@@ -76,7 +77,7 @@ def chips(draw, labels, x0, y0):
 
 
 def paste_brand_icon(img, x, y, size, radius):
-    """브랜드 아이콘(assets/icon-192.png, 딥그린 둥근 사각 + 흰 스페이드)을 둥근 모서리로 합성합니다."""
+    """브랜드 아이콘(assets/icon-192.png, 딥그린 둥근 사각 + 아이보리 타일 + 초록 스페이드)을 둥근 모서리로 합성합니다."""
     if not ICON.exists():
         return
     ic = Image.open(ICON).convert("RGBA").resize((size, size), Image.LANCZOS)
@@ -114,10 +115,12 @@ def main():
     text_bold(d, (x + w1, 168), HEAD1_B, f_h, (255, 214, 74), stroke=2)
 
     f_h2 = font(SANS, 34)
-    text_bold(d, (64, 272), HEAD2, f_h2, (224, 242, 232), stroke=1)
+    text_bold(d, (64, 262), HEAD2_A, f_h2, (224, 242, 232), stroke=1)
+    f_h3 = font(SANS, 28)
+    text_bold(d, (64, 306), HEAD2_B, f_h3, (224, 242, 232), stroke=1)
 
     f_ft = font(SANS, 22)
-    d.text((64, 336), FEATURES, font=f_ft, fill=(170, 214, 192))
+    d.text((64, 352), FEATURES, font=f_ft, fill=(170, 214, 192))
 
     # 게임 칩 9종 (2줄)
     chips(d, GAMES_ROW1, 62, 452)

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Cool My Brain — 크로스 섬  sum-island.js
+   GamesOnDevice — 크로스 섬  sum-island.js
    2026-12-26 (v=20261226b) · 퍼즐 뱅크: js/sum-island-puzzles.js (tools/build_sum_island_puzzles.py 로
    유일해·논리 풀이 가능성 사전 검증)
    · 입문 5×5 · 보통 7×7 · 어려움 9×9 / 숫자 패드 1~9 · 지우기 · 메모(후보) · 키보드 입력
