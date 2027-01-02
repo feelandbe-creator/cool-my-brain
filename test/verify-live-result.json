@@ -1,12 +1,60 @@
 {
   "url": "https://feelandbe-creator.github.io/cool-my-brain/",
-  "passed": 1654,
+  "branchUrl": "http://127.0.0.1:8821/ (로컬 http.server, 검증 중 종료)",
+  "runAtKst": "2027-01-02 20:29:25 KST",
+  "branchVersion": "20270102c",
+  "liveVersionObserved": "20270102b",
+  "liveSwVersion": "20270102b",
+  "targetCommit": "3136bdc679c34d4809e7061c7f49daaec93b0999",
+  "targetCommitSubject": "3136bdc Merge pull request #2 from feelandbe-creator/rights-followup-gamesondevice-20270102",
+  "command": "LD_LIBRARY_PATH=... PYTHONPATH=/workspace/.build-tools/pylib PLAYWRIGHT_BROWSERS_PATH=/workspace/.build-tools/pw python3 /workspace/work/cmb_final_check/verify_live_20270102c.py",
+  "passed": 49,
   "failed": 0,
-  "total": 1654,
+  "skipped": 0,
+  "failures": [],
+  "skippedDetail": [],
   "consoleErrors": [],
   "failedRequests": [],
   "externalRequests": [],
-  "failures": [],
-  "timestamp": "2026-12-27 22:05:00",
-  "note": "(2026-12-29 v=20261229e: 새 주소 cool-my-brain 기준으로 URL 표기 갱신 — 아래 검증 내용은 v=20261227a 구 주소 시점 기록) verify_live.py 한 번 실행은 셸 300초 제한을 넘어, main() 본문을 섹션 경계 기준 구간 26개(S01~S26)로 나눠 같은 코드를 이어 실행하고 결과를 합산(전 구간 100% 통과 · 콘솔 에러 0). 각 구간은 앞부분 HTTP 상태 검사 45건을 함께 다시 실행하므로 합계(total)에는 그 중복 45×25건이 포함되어 있습니다(고유 검사 약 529건). v=20261227a 라이브 검증(커밋 7a40e7a): 12종 게임 상단 툴바 [게임 선택] 버튼과 공통 선택 창(#gamePicker) 제거 → 글씨만 있는 [홈] 링크(<a id=\"btn-game-home\" href=\"index.html\">)로 교체 · 데스크톱 1440·모바일 390 12종에서 겹침 0·가로 넘침 0·한 줄 정렬 확인 · [홈] 클릭/탭 시 index.html 이동 · 공통 JS/CSS의 GAME_PICK_LIST·gp-* 정리 · 캐시 버전 v=20261227a 반영 포함."
+  "details": {
+    "liveVersionObserved": "20270102b",
+    "liveSwVersion": "20270102b",
+    "liveCreditsState": "v=20270102b(구 문장)",
+    "liveGuidesState": "v=20270102b(옛 게임 선택 안내)",
+    "network": {
+      "local": {
+        "unexpectedRequests": [],
+        "workerRequests": 0
+      },
+      "live": {
+        "expectedWorkerRequests": 1,
+        "workerResponses": [
+          {
+            "tag": "live-ctx",
+            "event": "response",
+            "status": 200,
+            "url": "https://cmb-game-counter.feelandbe.workers.dev/api/count"
+          },
+          {
+            "tag": "live-des",
+            "event": "response",
+            "status": 200,
+            "url": "https://cmb-game-counter.feelandbe.workers.dev/api/count"
+          }
+        ],
+        "workerFailed": [],
+        "otherExternalHosts": [],
+        "allFailedRequests": [],
+        "consoleErrors": []
+      }
+    }
+  },
+  "note": "단일 실행(분할 아님, 중복 0). 로컬 서버는 이번 브랜치(v=20270102c), 라이브는 PR 머지 전 v=20270102b 상태를 각각 확인한 기록이며, 라이브가 20270102c로 배포 완료된 것이 아님. 모바일은 Playwright 모의 뷰포트(390×844·320×640)이며 iPhone Safari 실기기 미검증. 화면 사본은 저장소에 커밋하지 않음. Worker 서버 내부 로그 보관 여부는 클라이언트 검사로 확인하지 않음. 정적·회귀 전수는 test/verify.py 22개 묶음 분할 합산 2,210/2,210(중복 0, test/verify-result.json).",
+  "staticSuite": {
+    "total": 2210,
+    "passed": 2210,
+    "failed": 0,
+    "bundles": 22,
+    "note": "test/verify.py 분할 합산(중복 0), 위 브랜치 로컬 서버 대상"
+  }
 }

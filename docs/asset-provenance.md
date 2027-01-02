@@ -1,6 +1,6 @@
 # 자산 제작 기록 (asset provenance) — GamesOnDevice
 
-기준일: 2027-01-02 · 캐시 버전 `20270102b` · 배포 `https://feelandbe-creator.github.io/cool-my-brain/` · 저장소 `feelandbe-creator/cool-my-brain`
+기준일: 2027-01-02 · 캐시 버전 `20270102c` · 배포 `https://feelandbe-creator.github.io/cool-my-brain/` · 저장소 `feelandbe-creator/cool-my-brain`
 
 이 문서는 사이트에 들어 있는 **이미지·아이콘·카드 그림·패 도안·퍼즐 도안·샘플 파일**이 어떻게 만들어졌는지(자체 SVG / 사진을 다시 그린 자체 SVG / 생성 스크립트 후 검증 / 코드로 직접 작성), 언제 만들어졌는지, 원본이 어디 있는지를 자산마다 기록합니다. 기록이 없는 자산은 `'기록 없음'`으로 적습니다 — **현재 기록 없음: 0건**.
 
@@ -115,3 +115,5 @@
 - 2027-01-02 `v=20270102a`: 새 자산 없음 — 공개 권리 안내 문구 완화(`credits.html` 2문장 · `about.html` 같은 문장 1곳). `assets/og-cover.png` 제작 글꼴 두 파일의 경로·버전·라이선스(SIL OFL 1.1) 표기를 위 §1 OG 행에 보강하고 재현 렌더 일치를 확인했습니다.
 
 - 2027-01-02 `v=20270102b`: `docs/asset-provenance.md` §1을 **현재 배포 파일 기준**으로 전면 갱신했습니다 — `assets/favicon.svg`(2,704 bytes · SHA-256 `c0145d90…`)·`icon-192.png`·`icon-512.png`·`apple-touch-icon.png`·`tools/icon-source-1024.png`·`assets/og-cover.png`의 크기·해시·제작일(2027-01-01 `v=20270101a`)·파생 관계를 적고, ‘금빛 4각 별’ 도안은 날짜가 붙은 변경 이력(2026-12-30 `v=20261230d`)으로만 남겼습니다. §2-1에 카드 뒷면 활성 자산 `card-back-octagram*.svg` 5종의 참조(`styles.css`·`sw.js` 캐시)·사진 기반 이전 자산 참조 0건 확인을 추가했습니다. 새 이미지 자산은 없습니다.
+
+- 2027-01-02 `v=20270102c`: 새 자산 없음 — 문구 수정(출처 안내 검증 범위·공략 안내 2건)과 상표 조회 기록 보완, 라이브 검증 기록 갱신에 따른 캐시 버전만 올렸습니다. 자산 파일·해시는 `v=20270102b`와 동일합니다.

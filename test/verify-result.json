@@ -1,12 +1,13 @@
 {
-  "passed": 2205,
+  "passed": 2210,
   "failed": 0,
-  "total": 2205,
+  "total": 2210,
   "consoleErrors": [],
   "failedRequests": [],
   "externalRequests": [],
   "failures": [],
-  "timestamp": "2027-01-02 14:53:09",
-  "version": "20270102b",
-  "bundles": "전수(14개 묶음 분할 실행 합산 · 94개 테스트 함수 · 신규 test_20270102b_review_followup 포함)"
+  "timestamp": "2027-01-02 21:28:12",
+  "version": "20270102c",
+  "bundles": "전수(22개 묶음 분할 실행 합산 · MD_ONLY 82개 이름 전수 · 중복 0(묶음 간 같은 검사 없음) · 신규 test_20270102c_final_review 5항목 포함 · v=20270102b 2,205 + 신규 5 = 2,210)",
+  "note": "브랜치 로컬 서버(127.0.0.1) 대상 정적·회귀 검사. 로그: /workspace/work/cmb_final_check/logs/B*.log"
 }
