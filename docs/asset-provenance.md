@@ -1,6 +1,6 @@
 # 자산 제작 기록 (asset provenance) — GamesOnDevice
 
-기준일: 2027-01-01 · 캐시 버전 `20270101b` · 배포 `https://feelandbe-creator.github.io/cool-my-brain/` · 저장소 `feelandbe-creator/cool-my-brain`
+기준일: 2027-01-02 · 캐시 버전 `20270102a` · 배포 `https://feelandbe-creator.github.io/cool-my-brain/` · 저장소 `feelandbe-creator/cool-my-brain`
 
 이 문서는 사이트에 들어 있는 **이미지·아이콘·카드 그림·패 도안·퍼즐 도안·샘플 파일**이 어떻게 만들어졌는지(자체 SVG / 사진을 다시 그린 자체 SVG / 생성 스크립트 후 검증 / 코드로 직접 작성), 언제 만들어졌는지, 원본이 어디 있는지를 자산마다 기록합니다. 기록이 없는 자산은 `'기록 없음'`으로 적습니다 — **현재 기록 없음: 0건**.
 
@@ -28,7 +28,7 @@
 | PWA 아이콘 512 | `assets/icon-512.png` | 위와 같음 | 2026-12-30 (`v=20261230d`) | `tools/make_icons.py` ← `assets/favicon.svg` |
 | 홈 화면 아이콘 | `assets/apple-touch-icon.png` (180×180) | 위와 같음 | 2026-12-30 (`v=20261230d`) | `tools/make_icons.py` ← `assets/favicon.svg` |
 | 아이콘 원본(고해상도) | `tools/icon-source-1024.png` | 자체 SVG를 1024×1024로 렌더 | 2026-12-30 (`v=20261230d`) | `assets/favicon.svg` |
-| OG 대표 이미지 | `assets/og-cover.png` (1200×630) | **자체 생성 스크립트**(Pillow) — 제목·슬로건 글자와 자체 아이콘을 조판 | 2026-12-30 | `tools/make_og.py` |
+| OG 대표 이미지 | `assets/og-cover.png` (1200×630) | **자체 생성 스크립트**(Pillow) — 제목·슬로건 글자와 자체 아이콘을 조판. 글자 렌더 글꼴은 `LiberationSerif-Bold.ttf`(Liberation Serif Bold 2.1.5 · SIL OFL 1.1 · `/usr/share/fonts/truetype/liberation/`)와 `NotoSansCJKkr-Regular.ttf`(Noto Sans CJK KR Regular 2.004 · SIL OFL 1.1 · `/usr/share/fonts/pickle-hwp/`) 두 파일이며, 글꼴 파일은 저장소·사이트에 배포하지 않음. 2027-01-02에 `tools/make_og.py` 재실행 결과가 배포 PNG와 바이트 동일함을 확인(164,759 bytes · SHA-256 `99e21640…`). dpkg 패키지 버전·Noto 파일 설치 출처는 미확인([CREDITS_AND_RIGHTS.md](../CREDITS_AND_RIGHTS.md) 부록 참고) | 2026-12-30 (2027-01-01 `v=20270101a` 문구 갱신) | `tools/make_og.py` |
 
 ## 2. 카드 그림
 
@@ -101,4 +101,7 @@
 - 2026-12-31 `v=20261231f`: 새 자산 없음 — 도메인 이전 전 수정(1·2·3·5·6). 백업 파일(.json)에 이어하기 판 포함(새 파일 없음 · 기존 localStorage `md:<게임>:save` 값 그대로), 복원 토스트 상단 슬림 바(CSS `#toast.toast-top`), 도구줄 고정(CSS sticky + `::before`), 이전 판 복원 배지(자체 CSS 배지), 스파이더 초기 배분은 기존 자체 카드·CSS 전환만 사용. 외부 이미지·스크립트·폰트·라이브러리 0. 아이콘(4번)은 변경하지 않음.
 
 - 2027-01-01 `v=20270101a`: 브랜드 전환(`Cool My Brain` → `GamesOnDevice`, 슬로건 `설치와 가입 없이, 뇌를 위한 건강한 휴식`)과 함께 **로고 1안(딥그린 클래식 계승 — 금빛 4각 별 스파클 제거)** 자산을 다시 만들었습니다. `assets/favicon.svg`(128×128 SVG: 딥그린 둥근 사각 배경 `#236f4f→#16543c→#0b2e24` · 아이보리 둥근 사각 타일 `#fbf6e9/#f0e7d2/#cdb894`·`#fffdf7/#f9f2e3/#eee2c8` · 초록 스페이드 `#3f9068→#2a7753→#1e5c41→#133f2c` · 왼쪽 어깨 광택 `#a9d6bd`) · `tools/icon-source-1024.png` · `assets/icon-512.png` · `assets/icon-192.png` · `assets/apple-touch-icon.png` · `assets/og-cover.png`(문구 2줄 갱신)를 새로 생성했습니다. 2026-12-30 `v=20261230d` 도안의 금빛 스파클(`#fae9ae→#c99e52`, 경로 `M77.6 42.8 …`)과 `spark` 그라데이션은 제거했습니다. 외부 이미지·AI 이미지·타 브랜드 트레이싱은 새로 들이지 않았습니다(로고 1안은 2027-01-01 `deliverables/god-brand-proposals/logo-1.svg` 시안을 기반으로 손으로 쓴 SVG 경로만 사용).
+
+- 2027-01-02 `v=20270102a`: 새 자산 없음 — 공개 권리 안내 문구 완화(`credits.html` 2문장 · `about.html` 같은 문장 1곳). `assets/og-cover.png` 제작 글꼴 두 파일의 경로·버전·라이선스(SIL OFL 1.1) 표기를 위 §1 OG 행에 보강하고 재현 렌더 일치를 확인했습니다.
+
 

@@ -16,7 +16,7 @@ LABEL = "ON-DEVICE GAMES"
 SLOGAN = "설치와 가입 없이, 뇌를 위한 건강한 휴식"
 HOME_H1 = "뇌가 좋아하는 똑똑한 쉼표"
 SITE = "https://feelandbe-creator.github.io/cool-my-brain/"
-VERSION = "20270101b"
+VERSION = "20270102a"
 MAIL = "j2doc@naver.com"
 MAIL_SUBJECT = quote(BRAND + " 문의")
 OG_IMAGE = SITE + "assets/og-cover.png"
@@ -3431,11 +3431,11 @@ def build_about():
             <p>사이트의 코드·그래픽·문구·효과음은 자체 작성이며, 자산마다의 제작 방식·제작일·원본 경로는 <a href="credits.html">출처·권리 안내</a>와 그 아래 ‘상세 제작·권리 기록(외부 문서)’에 기록했습니다.</p>
 
             <h2 id="trademark">상표 안내</h2>
-            <p>‘{BRAND}’는 이 사이트의 이름입니다. 페이지 안내에 쓰인 카카오톡 · Chrome · Safari · Edge · Firefox · Google · GitHub · Cloudflare 같은 이름은 기능(공유 방법·지원 브라우저·호스팅)을 설명하기 위한 최소한의 표기이며, 해당 회사들과 이 사이트는 <b>제휴·후원·보증 관계가 없습니다</b>. 게임 이름(프리셀·클론다이크·스파이더·피라미드·스도쿠·지뢰찾기·마작 솔리테어·사천성·오목·크로스 섬·로직 그리드·기억력 카드)은 전통 놀이의 규칙을 가리키는 일반 명칭으로만 씁니다.</p>
+            <p>‘{BRAND}’는 이 사이트의 이름입니다. 페이지 안내에 쓰인 카카오톡 · Chrome · Safari · Edge · Firefox · Google · GitHub · Cloudflare 같은 이름은 기능(공유 방법·지원 브라우저·호스팅)을 설명하기 위한 최소한의 표기이며, 해당 회사들과 이 사이트는 <b>제휴·후원·보증 관계가 없습니다</b>. 게임 이름(프리셀·클론다이크·스파이더·피라미드·스도쿠·지뢰찾기·마작 솔리테어·사천성·오목·크로스 섬·로직 그리드·기억력 카드)은 전통 놀이의 규칙을 가리키는 이름으로만 씁니다. 일부 이름은 나라에 따라 상표로 등록돼 있을 수 있으며, 해당 권리자와 이 사이트는 제휴·후원·보증 관계가 없습니다.</p>
 
             <h2>문의</h2>
             <p>버그 신고, 기능 제안, 기타 문의는 <a href="contact.html">문의 페이지</a> 또는 <a href="mailto:{MAIL}">{MAIL}</a>로 보내 주세요.</p>
-            <p class="prose-meta">최종 업데이트: 2027년 1월 1일</p>
+            <p class="prose-meta">최종 업데이트: 2027년 1월 2일</p>
           </div>
         </div>
       </div>
@@ -3520,7 +3520,7 @@ def build_credits():
           <div class="prose-card">
             <h2>한눈에 보기</h2>
             <ul>
-              <li><b>그림·카드·패·소리·코드</b> — 모두 이 사이트를 위해 직접 만들었습니다. 다른 게임의 그림·코드·문제를 가져오지 않았습니다.</li>
+              <li><b>그림·카드·패·소리·코드</b> — 이 사이트를 위해 만들었고, 제작 기록을 남기고 있습니다. 다른 게임의 그림·코드·문제를 그대로 가져오지 않도록 점검했습니다.</li>
               <li><b>라이브러리</b> — 사이트를 실행하는 데 필요한 외부 라이브러리는 0종입니다. 인터넷의 다른 곳에서 스크립트·글꼴·이미지를 불러오지 않습니다.</li>
               <li><b>글꼴</b> — 기기에 이미 설치된 시스템 글꼴을 이름으로 지정해 씁니다. 글꼴 파일은 배포하지 않습니다.</li>
               <li><b>제휴 관계</b> — 페이지에 나오는 다른 회사 이름은 기능을 설명하기 위한 표기일 뿐, 그 회사들과 제휴·후원·보증 관계가 없습니다.</li>
@@ -3537,7 +3537,7 @@ def build_credits():
               <li><b>효과음과 집중 사운드</b> — 카드 소리, 바둑돌 소리, 승리음, 빗소리, 화이트노이즈를 브라우저의 Web Audio 기능으로 그때그때 합성합니다. 녹음 파일이나 음원은 쓰지 않습니다.</li>
               <li><b>설명 문구</b> — 규칙·공략·FAQ·힌트·튜토리얼 글은 모두 이 사이트를 위해 새로 썼습니다. 게임 규칙 자체는 오래전부터 전해 온 전통 놀이의 규칙을 따랐습니다.</li>
             </ul>
-            <p>게임 이름(프리셀·클론다이크·스파이더·피라미드·스도쿠·지뢰찾기·마작 솔리테어·사천성·오목·크로스 섬·로직 그리드·기억력 카드)은 전통 놀이의 규칙을 가리키는 일반 명칭으로만 씁니다.</p>
+            <p>게임 이름(프리셀·클론다이크·스파이더·피라미드·스도쿠·지뢰찾기·마작 솔리테어·사천성·오목·크로스 섬·로직 그리드·기억력 카드)은 전통 놀이의 규칙을 가리키는 이름으로만 씁니다. 일부 이름은 나라에 따라 상표로 등록돼 있을 수 있으며, 해당 권리자와 이 사이트는 제휴·후원·보증 관계가 없습니다.</p>
 
             <h2 id="license">라이브러리·글꼴과 라이선스</h2>
             <p>사이트를 실행하는 데 필요한 외부 라이브러리는 <b>0종</b>이며, 다른 곳의 CDN이나 외부 글꼴·이미지를 불러오지 않습니다.</p>
@@ -3564,7 +3564,7 @@ def build_credits():
               <p><a class="ext-link" href="https://github.com/feelandbe-creator/cool-my-brain/blob/main/CREDITS_AND_RIGHTS.md" target="_blank" rel="noopener noreferrer">상세 제작·권리 기록(외부 문서)<svg class="ui-svg ext-ico" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="새 탭에서 열림"><path d="M13.4 5.4h5.2v5.2"/><path d="m18.6 5.4-7.4 7.4"/><path d="M10.6 6.6H6.8a1.6 1.6 0 0 0-1.6 1.6v9a1.6 1.6 0 0 0 1.6 1.6h9a1.6 1.6 0 0 0 1.6-1.6v-3.8"/></svg></a></p>
               <p class="prose-meta">자산별 제작 경위와 확인 기록을 더 자세히 남긴 원문 문서입니다. 새 탭에서 열리며, 사이트 밖(GitHub)으로 이동합니다.</p>
             </div>
-            <p class="prose-meta">최종 업데이트: 2027년 1월 1일</p>
+            <p class="prose-meta">최종 업데이트: 2027년 1월 2일</p>
           </div>
         </div>
       </div>
@@ -3891,7 +3891,7 @@ def build_sitemap():
         ("pyramid.html", "weekly", "0.9"), ("logic-grid.html", "daily", "0.9"), ("memory.html", "weekly", "0.9"),
         ("about.html", "monthly", "0.5"), ("credits.html", "monthly", "0.5"), ("contact.html", "monthly", "0.5"), ("privacy.html", "monthly", "0.4"),
     ]
-    lastmod = "2027-01-01"
+    lastmod = "2027-01-02"
     rows = "\n".join(
         f'  <url><loc>{SITE}{f}</loc><lastmod>{lastmod}</lastmod><changefreq>{cf}</changefreq><priority>{pr}</priority></url>'
         for f, cf, pr in order)

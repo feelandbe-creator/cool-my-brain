@@ -1,6 +1,6 @@
 # GamesOnDevice — 출처 · 라이선스 · 권리 정리 (CREDITS_AND_RIGHTS)
 
-기준일: 2027-01-01 · 대상: `projects/classic-games/` (배포: `https://feelandbe-creator.github.io/cool-my-brain/` · 저장소 `https://github.com/feelandbe-creator/cool-my-brain`) · 캐시 버전 `20270101b`
+기준일: 2027-01-02 · 대상: `projects/classic-games/` (배포: `https://feelandbe-creator.github.io/cool-my-brain/` · 저장소 `https://github.com/feelandbe-creator/cool-my-brain`) · 캐시 버전 `20270102a`
 저장소 라이선스: 루트 `LICENSE` 파일 (사이트 콘텐츠 — 무단 복제·재배포 금지 · 게임 규칙·아이디어와 구체적 표현(코드·그래픽·문구)은 구분되며 권리 범위 및 공개 알고리즘은 아래 추가 검토 참고)
 브랜드 · 슬로건: **GamesOnDevice** · **설치와 가입 없이, 뇌를 위한 건강한 휴식** (2027-01-01 이전 이름 `Cool My Brain`(2026-12-28~) · `Hey, My Brain!`(2026-12-24~28) · `잠든 뇌를 깨우다.`(2026-12-24~28)에서 교체. 주소는 아직 GitHub Pages URL 그대로 사용)
 운영 원칙: **사이트의 코드·그래픽·효과음을 관리**하고, 외부 CDN·폰트·이미지·라이브러리를 불러오지 않습니다. 사이트는 자체 작성한 코드와 그림(SVG·CSS·생성 PNG)을 사용합니다.
@@ -145,10 +145,11 @@
 - **favicon.svg**: 2027-01-01 v=20270101a 운영자(정준 님) 확정 로고 1안(딥그린 클래식 계승) — 딥그린 둥근 사각 배경(`#236f4f→#16543c→#0b2e24`, rx=28) 위에 **아이보리 둥근 사각 타일**(바깥 림 `#fbf6e9→#f0e7d2→#cdb894`, 안쪽 면 `#fffdf7→#f9f2e3→#eee2c8`, x=24·80 정사각 · rx 14.5/10.4), 타일 가운데 **초록 스페이드**(`#3f9068→#2a7753→#1e5c41→#133f2c`, 테두리 `#123a2a`, 경로 `M64 42.4 …`), 왼쪽 어깨 은은한 광택(`#a9d6bd`). 2026-12-30 d안에 있던 **금빛 4각 별(스파클)**과 그와 관련된 노란 요소(`#fae9ae→#c99e52`, `spark` 그라데이션, 경로 `M77.6 42.8 …`)는 모두 제거 — 을 자체 SVG(128×128, 전부 직접 쓴 경로·그라데이션, 래스터·외부 링크 없음)로 작성해 `assets/favicon.svg`에 반영했습니다. 헤더·사이드바의 인라인 브랜드 로고도 같은 도안을 `tools/build_pages.py`의 `logo_mark()`가 128×128 인라인 SVG(그라데이션·필터 id에 지점별 접미사 `hmb-logo-{h,s}-*`)로 재구성한 것입니다. (2026-12-25 시안 3안 · 2026-12-30a 뇌 + 스페이드 두 카드 v2 도안 · 2026-12-30b 단순 흰 스페이드 도안은 교체)
 - **PWA 아이콘**(`assets/icon-192.png` · `icon-512.png` · `apple-touch-icon.png`): 위 아이콘 SVG(아이보리 타일 + 초록 스페이드 — 금빛 별 없음)를 Chromium 캔버스로 1024×1024 PNG(`tools/icon-source-1024.png`, 둥근 사각 바깥 모서리는 같은 대각선 배경 그라데이션 `#236f4f→#0b2e24`로 이어 채운 불투명 이미지)로 렌더한 뒤 `tools/make_icons.py`가 Python Pillow `LANCZOS`로 각 크기로 리샘플링합니다.
 - **OG 대표 이미지**(`assets/og-cover.png`, 1200×630): `tools/make_og.py`가 Python Pillow(PIL)로 배경·도형·글자를 렌더링합니다. 왼쪽 위와 오른쪽 아래에 새 브랜드 아이콘(아이보리 타일 + 초록 스페이드 — 금빛 별 없음, `assets/icon-192.png`)을 합성하고, 글자는 빌드 환경에 설치된 다음 두 글꼴 파일로만 래스터화합니다.
-  - `LiberationSerif-Bold.ttf` — 영문 브랜드명 `GamesOnDevice` (경로: `/usr/share/fonts/truetype/liberation/LiberationSerif-Bold.ttf`)
-  - `NotoSansCJKkr-Regular.ttf` — 한글 슬로건·게임 이름 (경로: `/usr/share/fonts/pickle-hwp/NotoSansCJKkr-Regular.ttf`)
-  - 두 글꼴 파일은 저장소와 사이트에 배포하지 않고 이미지 생성에만 쓰며, `tools/build_pages.py`가 2027-01-01 v=20270101a로 `assets/og-cover.png`를 다시 생성했습니다.
-- **한계**: 위 두 글꼴 파일의 배포처·패키지 버전·라이선스 사본은 아직 확보하지 못했습니다. 파일명만으로 적용 라이선스나 상업 이용 허용을 단정하지 않으며, 확인 전에는 §1의 OG 이미지 '상업 이용 가능' 표기를 권리 확인 완료로 해석하면 안 됩니다.
+  - `LiberationSerif-Bold.ttf` — 영문 브랜드명 `GamesOnDevice` (경로: `/usr/share/fonts/truetype/liberation/LiberationSerif-Bold.ttf`, 370,196 bytes, SHA-256 `443a4dbd694b6e4689925947b456e0532e10b19c90fa32eb39ea6c2cd9db9ebd`) — 글꼴 내부 이름표: Liberation Serif Bold · Version 2.1.5 · 저작권 `Digitized data copyright (c) 2010 Google Corporation. Copyright (c) 2012 Red Hat, Inc.` · 라이선스 표기 `Licensed under the SIL Open Font License, Version 1.1`(SIL OFL 1.1). 같은 환경의 `/usr/share/doc/fonts-liberation/copyright`(Debian 저작권 파일, 5,756 bytes, SHA-256 `f32df582a2aab128c07b2f7e36e7b928dc5f6bd82657b905c04f91459f9e5cf9`)에 `Upstream-Name: Liberation Fonts` · `Source: https://github.com/liberationfonts` · `License: SIL-OFL-1.1`이 적혀 있습니다.
+  - `NotoSansCJKkr-Regular.ttf` — 한글 슬로건·게임 이름 (경로: `/usr/share/fonts/pickle-hwp/NotoSansCJKkr-Regular.ttf`, 21,344,376 bytes, SHA-256 `d647a4085dfcad33750b052f2dcc1a218981bcfabfce8017ab270937d02e3639`) — 글꼴 내부 이름표: Noto Sans CJK KR Regular · Version 2.004 · 저작권 `© 2014-2021 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'.` · 디자이너 Ryoko Nishizuka · Paul D. Hunt · Sandoll Communications · 라이선스 표기 SIL Open Font License 1.1. 같은 폴더의 `/usr/share/fonts/pickle-hwp/OFL.txt`(4,301 bytes, SHA-256 `6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2`)가 SIL OFL 1.1 전문입니다.
+  - **사용 확인(2027-01-02)**: `tools/make_og.py`는 글꼴 경로 두 개를 상수(`SERIF_BOLD` · `SANS`)로 지정해 Pillow `ImageFont.truetype`으로 불러옵니다. 이 작업 공간에서 `tools/make_og.py`를 다시 실행(Pillow 13.0.0)한 결과가 저장소의 `assets/og-cover.png`(164,759 bytes, SHA-256 `99e21640f2caa27155507319f0ba2ae6bfe1c6b9da33b6ea4f6c9671f17c02ec`)와 바이트 단위로 같았습니다 — 배포 중인 OG 이미지가 위 두 글꼴 파일로 렌더된 것임을 재현으로 확인했습니다.
+  - 두 글꼴 파일은 저장소와 사이트에 배포하지 않고 이미지 생성에만 씁니다. `tools/build_pages.py`가 2027-01-01 v=20270101a로 `assets/og-cover.png`를 다시 생성했고, 2027-01-02 v=20270102a 재빌드에서도 같은 파일(바이트 동일)이 다시 생성됐습니다.
+- **미확인 · 한계**: ① 이 작업 공간에는 dpkg 데이터베이스(`/var/lib/dpkg`)가 없어 `dpkg -S`로 두 파일의 패키지 이름·패키지 버전을 확인하지 못했습니다(미확인). ② Liberation 파일은 Debian 표준 경로(`/usr/share/fonts/truetype/liberation/`)와 `fonts-liberation` 저작권 파일이 함께 있으나, 패키지로 설치된 버전은 미확인입니다. ③ Noto 파일은 배포판 표준 경로가 아닌 `/usr/share/fonts/pickle-hwp/` 폴더에 있으며, 이 폴더에 어느 경로로·무엇으로 설치됐는지(다운로드 출처·설치 시각·설치 스크립트)는 폴더의 파일(OFL.txt 포함)과 글꼴 이름표에서 확인되지 않아 미확인입니다. ④ 2027-01-01 v=20270101a 당시 이미지를 만든 기계·환경은 별도 기록이 없으나, 위 재현 일치로 같은 글꼴 파일이 쓰였음을 확인했습니다. ⑤ 이 항목은 파일 이름표·동봉 라이선스 문서·재현 렌더에 근거한 사실 기록이며 법률 자문이 아닙니다. §1의 OG 이미지 ‘상업 이용 가능’ 표기는 이 확인만으로 권리 검토가 끝났다는 뜻이 아닙니다.
 
 ## 2026-12-29 v=20261229f — 모방 이슈 전수 점검·반영
 
@@ -225,7 +226,7 @@
 - **자산 제작 기록**: `docs/asset-provenance.md`를 새로 만들어 이미지·아이콘 파일 6종, 카드 그림(앞면·뒷면 귀면와 자체 SVG) 3묶음, 마작·사천성 패 도안 2묶음, 퍼즐·시드 뱅크 4묶음, 기타(효과음·글꼴·홈 미리보기 SVG) 3묶음 — 합계 18묶음의 제작 방식(자체 SVG · 사진을 다시 그린 자체 SVG · 생성 스크립트 후 검증 · 코드 직접 작성), 제작일, 원본 파일 경로를 적었습니다. 기록 없음 0건.
   - 로직 그리드 도안 106종은 손으로 직접 입력 29종(입문 5×5 8 · 보통 10×10 기본 13 · 어려움 15×15 8, 2026-12-25 직접 입력)과 생성 스크립트 77종(보통 무늬 14~90, `tools/build_logic_grid_daily.py`, 2026-12-26)으로 나눠 기록했고, 다시 그려 교체한 도안은 0종입니다.
 - **라이선스 고지 최종 대조**: `about.html`의 `#license` 절에 이름·버전·출처·라이선스·고지 위치 표(6행)를 두었습니다 — Mulberry32(공개 알고리즘, bryc/code PRNGs.md 참고 구현, Public domain 표기) · Web Audio API(브라우저 내장 표준) · 글꼴(파일 배포 없음, 시스템 글꼴 스택 이름만 지정) · Playwright(Apache-2.0, 개발·검증용) · Pillow(HPND, 로컬 도구) · GitHub Pages(호스팅 약관). 사이트 실행에 필요한 외부 라이브러리는 0종이며 누락 0건입니다.
-- **상표 사용 문구**: `about.html`의 `#trademark` 절과 `privacy.html`에 제3자 이름(카카오톡 · Chrome · Safari · Edge · Firefox · Google · GitHub · Cloudflare)은 기능 설명 목적의 최소 표기이고 해당 회사들과 제휴·후원·보증 관계가 없다는 문구를 두었습니다. 게임 이름은 전통 놀이의 일반 명칭으로만 씁니다.
+- **상표 사용 문구**: `about.html`의 `#trademark` 절과 `privacy.html`에 제3자 이름(카카오톡 · Chrome · Safari · Edge · Firefox · Google · GitHub · Cloudflare)은 기능 설명 목적의 최소 표기이고 해당 회사들과 제휴·후원·보증 관계가 없다는 문구를 두었습니다. 게임 이름은 전통 놀이의 일반 명칭으로만 씁니다. *(2027-01-02 `v=20270102a`에서 이 문장을 “전통 놀이의 규칙을 가리키는 이름으로만 씁니다. 일부 이름은 나라에 따라 상표로 등록돼 있을 수 있으며…”로 완화 — 문서 끝 2027-01-02 항목 참고)*
 - **스도쿠 레이아웃 차별화**: 다른 숫자 퍼즐 사이트와 달리 황금색 선택 강조(+ 같은 숫자·같은 줄은 옅은 황금/모래색), 3×3 상자(박스)별 3색으로 묶은 큰 숫자 알약 키패드, 키패드 위 ‘큰 숫자 키패드 · 막히면 힌트 — 한국어로 차근차근 설명해 드려요’ 안내 문구를 두었습니다(색·모양 두 가지 이상 변경).
 - **금지어·옛 이름 재확인**: 외부 퍼즐·게임의 영문 이름 8종(목록은 `test/verify.py`의 금지어 검사에만 있음) 저장소 전체 grep 0건 · 배포 HTML 18개 옛 브랜드명 0건. 내부 기술 키(`md:` 저장 접두사 · `minddeck-static-` 캐시 접두사 · `minddeck:` 시드 해시 · 백업 파일 `app` 값)만 호환을 위해 유지합니다.
 
@@ -296,4 +297,14 @@
 - **표시 문구 전수 교체**: 19개 HTML의 표시 문구(`Cool My Brain` → `GamesOnDevice`)와 공유 문구(`js/*.js`·`assets/games-common.js`·`assets/site.js`·`js/daily-puzzle.js`), `manifest.json`(`name`·`short_name`·`description`), `sw.js`(VERSION `20270101a`), `robots.txt`, `LICENSE`를 갱신했습니다. 게임 규칙·`localStorage` `md:*` 키·백업 `.json`/MD1. 코드 형식·카드 뒷면(팔각 별·나침반)·`canonical`·`sitemap.xml` URL·저장소 이름(`feelandbe-creator/cool-my-brain`)·캐시 접두사(`minddeck-static-`)는 변경하지 않았습니다. 과거 이름(`Cool My Brain` · `Hey, My Brain!` · `잠든 뇌를 깨우다.`)은 이 문서와 README의 이력 기록에만 남아 있습니다.
 - **검증**: `test/verify.py`의 브랜드·로고·아이콘 회귀 테스트를 새 문구·도안 기준으로 갱신하고 `test_20270101a_gamesondevice`(정적·헤더 1440/390·게임 페이지·금빛 픽셀 0)를 추가했습니다. 전수 결과 **2,199 / 2,199 통과**(49개 묶음 분할 실행 합산 · 93개 테스트 함수 · 콘솔 에러 0 · 실패 요청 0 · 외부 요청 0)를 `test/verify-result.json`에 기록했습니다.
 - **남은 제한**: 도메인(`gamesondevice.com`) 구매·연결·DNS·Cloudflare·AdSense·저장소 이름 변경은 이번 작업 범위 밖으로 하지 않았습니다.
+
+## 2027-01-02 v=20270102a — 공개 권리 안내 문구 완화 2곳 · OG 글꼴 출처 확인 · Sudoku 상표 주의 대조
+
+- **문구 완화(지시 2곳)**: 공개 `credits.html`의 ‘한눈에 보기’ 첫 항목과 게임 이름 문장을 다음처럼 바꿨습니다(`tools/build_pages.py` `build_credits()` 템플릿 수정 후 19개 HTML 재빌드).
+  - 첫 항목: (전) `그림·카드·패·소리·코드 — 모두 이 사이트를 위해 직접 만들었습니다. 다른 게임의 그림·코드·문제를 가져오지 않았습니다.` → (후) `그림·카드·패·소리·코드 — 이 사이트를 위해 만들었고, 제작 기록을 남기고 있습니다. 다른 게임의 그림·코드·문제를 그대로 가져오지 않도록 점검했습니다.`
+  - 게임 이름 문장: (전) `게임 이름(…12종…)은 전통 놀이의 규칙을 가리키는 일반 명칭으로만 씁니다.` → (후) `게임 이름(…12종…)은 전통 놀이의 규칙을 가리키는 이름으로만 씁니다. 일부 이름은 나라에 따라 상표로 등록돼 있을 수 있으며, 해당 권리자와 이 사이트는 제휴·후원·보증 관계가 없습니다.`
+  - 같은 게임 이름 문장이 `about.html`의 `#trademark` 절에도 글자 그대로 있어, 같은 새 문장으로 함께 바꿨습니다(`tools/build_pages.py` about 템플릿). 이 두 문장 외의 다른 단정 문장은 바꾸지 않았고 목록으로만 정리했습니다.
+  - 두 페이지의 ‘최종 업데이트’를 2027년 1월 2일로, `sitemap.xml` lastmod를 2027-01-02로, 캐시 버전·`sw.js` VERSION을 `20270102a`로 올렸습니다. 게임 코드·그림·규칙·canonical·sitemap URL·저장소 이름은 바꾸지 않았습니다.
+- **OG 글꼴 출처 확인**: 위 부록 ‘OG 대표 이미지’의 두 글꼴 파일(Liberation Serif Bold 2.1.5 · Noto Sans CJK KR Regular 2.004 — 둘 다 이름표에 SIL OFL 1.1 표기)의 실제 경로·크기·SHA-256·이름표 저작권·라이선스 문서 위치를 확인해 부록에 적었고, 현재 `assets/og-cover.png`가 이 두 글꼴 파일로 재현 렌더한 결과와 바이트 단위로 같음을 확인했습니다. dpkg 패키지 버전과 Noto 파일의 설치 경로·출처는 미확인으로 적었습니다.
+- **Sudoku 상표 주의 대조**: 이 문서 ‘추가 검토 및 정정 — 2026-12-29’의 “Sudoku를 모든 국가에서 권리 제한 없는 일반 명칭으로 단정하지 않습니다”와 §2 스도쿠 행의 “국가별 상표 상태는 추가 검토 참고”에 비추어, 공개 `credits.html`·`about.html`의 옛 “일반 명칭으로만 씁니다” 문장이 어긋났는데 이번 완화 문장으로 맞췄습니다. `privacy.html`에는 게임 이름의 명칭·상표에 관한 문장이 없어(제3자 회사 이름 비제휴 문장만 있음) 어긋남이 없고, `LICENSE` §3도 같은 주의(Nikoli의 일본 Sudoku 등록상표 안내·국가별 등록 상태 별도 확인)를 담고 있습니다.
 
