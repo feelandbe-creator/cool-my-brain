@@ -1,12 +1,12 @@
 {
-  "passed": 2199,
+  "passed": 2205,
   "failed": 0,
-  "total": 2199,
+  "total": 2205,
   "consoleErrors": [],
   "failedRequests": [],
   "externalRequests": [],
   "failures": [],
-  "timestamp": "2027-01-02 12:58:52",
-  "version": "20270102a",
-  "bundles": "전수(묶음별 분할 실행 합산 · 49묶음)"
+  "timestamp": "2027-01-02 14:53:09",
+  "version": "20270102b",
+  "bundles": "전수(14개 묶음 분할 실행 합산 · 94개 테스트 함수 · 신규 test_20270102b_review_followup 포함)"
 }
