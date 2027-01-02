@@ -1,60 +1,391 @@
 {
   "url": "https://feelandbe-creator.github.io/cool-my-brain/",
-  "branchUrl": "http://127.0.0.1:8821/ (로컬 http.server, 검증 중 종료)",
-  "runAtKst": "2027-01-02 20:29:25 KST",
-  "branchVersion": "20270102c",
-  "liveVersionObserved": "20270102b",
-  "liveSwVersion": "20270102b",
-  "targetCommit": "3136bdc679c34d4809e7061c7f49daaec93b0999",
-  "targetCommitSubject": "3136bdc Merge pull request #2 from feelandbe-creator/rights-followup-gamesondevice-20270102",
-  "command": "LD_LIBRARY_PATH=... PYTHONPATH=/workspace/.build-tools/pylib PLAYWRIGHT_BROWSERS_PATH=/workspace/.build-tools/pw python3 /workspace/work/cmb_final_check/verify_live_20270102c.py",
-  "passed": 49,
+  "runAtKst": "2027-01-02 22:00:29 KST",
+  "deployVersion": "20270102c",
+  "liveVersionObserved": "20270102c",
+  "liveSwVersion": "20270102c",
+  "pagesBuild": {
+    "id": "1531830504",
+    "status": "built",
+    "commit": "d54b802c1ab4fd8dc46fa63a1248cbcbbc4b295f",
+    "createdAtUtc": "2027-01-02T12:30:47Z",
+    "updatedAtUtc": "2027-01-02T12:31:08Z",
+    "updatedAtKst": "2027-01-02 21:31:08 KST"
+  },
+  "targetCommit": "d54b802c1ab4fd8dc46fa63a1248cbcbbc4b295f",
+  "targetCommitSubject": "d54b802 Merge pull request #3 from feelandbe-creator/final-review-followup-20270102",
+  "command": "LD_LIBRARY_PATH=/workspace/.build-tools/sysroot/usr/lib/x86_64-linux-gnu PYTHONPATH=/workspace/.build-tools/pylib PLAYWRIGHT_BROWSERS_PATH=/workspace/.build-tools/pw python3 /workspace/work/cmb-live-verify-20270102c/verify_live.py",
+  "passed": 34,
   "failed": 0,
   "skipped": 0,
   "failures": [],
   "skippedDetail": [],
   "consoleErrors": [],
-  "failedRequests": [],
+  "pageErrors": [],
+  "failedRequests": [
+    {
+      "tag": "live-games",
+      "url": "https://cmb-game-counter.feelandbe.workers.dev/api/count",
+      "err": "net::ERR_ABORTED"
+    },
+    {
+      "tag": "live-games",
+      "url": "https://cmb-game-counter.feelandbe.workers.dev/api/count",
+      "err": "net::ERR_ABORTED"
+    }
+  ],
+  "httpErrors": [],
   "externalRequests": [],
   "details": {
-    "liveVersionObserved": "20270102b",
-    "liveSwVersion": "20270102b",
-    "liveCreditsState": "v=20270102b(구 문장)",
-    "liveGuidesState": "v=20270102b(옛 게임 선택 안내)",
-    "network": {
-      "local": {
-        "unexpectedRequests": [],
-        "workerRequests": 0
+    "pages": {
+      "index.html": {
+        "status": 200,
+        "bytes": 441721
       },
-      "live": {
-        "expectedWorkerRequests": 1,
-        "workerResponses": [
-          {
-            "tag": "live-ctx",
-            "event": "response",
-            "status": 200,
-            "url": "https://cmb-game-counter.feelandbe.workers.dev/api/count"
-          },
-          {
-            "tag": "live-des",
-            "event": "response",
-            "status": 200,
-            "url": "https://cmb-game-counter.feelandbe.workers.dev/api/count"
-          }
-        ],
-        "workerFailed": [],
-        "otherExternalHosts": [],
-        "allFailedRequests": [],
-        "consoleErrors": []
+      "about.html": {
+        "status": 200,
+        "bytes": 24671
+      },
+      "privacy.html": {
+        "status": 200,
+        "bytes": 17455
+      },
+      "contact.html": {
+        "status": 200,
+        "bytes": 18472
+      },
+      "credits.html": {
+        "status": 200,
+        "bytes": 19628
+      },
+      "daily-puzzle.html": {
+        "status": 200,
+        "bytes": 25512
+      },
+      "guides.html": {
+        "status": 200,
+        "bytes": 21438
+      },
+      "free-cells.html": {
+        "status": 200,
+        "bytes": 54069
+      },
+      "klondike.html": {
+        "status": 200,
+        "bytes": 53937
+      },
+      "spider.html": {
+        "status": 200,
+        "bytes": 51339
+      },
+      "pyramid.html": {
+        "status": 200,
+        "bytes": 48528
+      },
+      "sudoku.html": {
+        "status": 200,
+        "bytes": 56902
+      },
+      "mine-field.html": {
+        "status": 200,
+        "bytes": 50084
+      },
+      "mahjong.html": {
+        "status": 200,
+        "bytes": 51472
+      },
+      "shisensho.html": {
+        "status": 200,
+        "bytes": 50965
+      },
+      "gomoku.html": {
+        "status": 200,
+        "bytes": 50466
+      },
+      "sum-island.html": {
+        "status": 200,
+        "bytes": 46519
+      },
+      "logic-grid.html": {
+        "status": 200,
+        "bytes": 48098
+      },
+      "memory.html": {
+        "status": 200,
+        "bytes": 46242
       }
+    },
+    "versionRefs": {
+      "v_20270102c": 131,
+      "v_20270102b": 0,
+      "pagesWithoutCurrentVer": []
+    },
+    "swVersion": "20270102c",
+    "swPrecache": {
+      "v_c": 23,
+      "v_b": 0
+    },
+    "credits": {
+      "missing": [],
+      "oldSentencePresent": false
+    },
+    "about": {
+      "pyramidNote": true,
+      "scopeNote": true,
+      "oldSentencePresent": false
+    },
+    "guides": {
+      "newNote": true,
+      "oldGameSelectCount": 0,
+      "oldNameNote": false
+    },
+    "gamesInit": {
+      "free-cells": {
+        "mdTest": true,
+        "guideFaq": true,
+        "newBtn": true
+      },
+      "klondike": {
+        "mdTest": true,
+        "guideFaq": true,
+        "newBtn": true
+      },
+      "spider": {
+        "mdTest": true,
+        "guideFaq": true,
+        "newBtn": true
+      },
+      "pyramid": {
+        "mdTest": true,
+        "guideFaq": true,
+        "newBtn": true
+      },
+      "sudoku": {
+        "mdTest": true,
+        "guideFaq": true,
+        "newBtn": true
+      },
+      "mine-field": {
+        "mdTest": true,
+        "guideFaq": true,
+        "newBtn": true
+      },
+      "mahjong": {
+        "mdTest": true,
+        "guideFaq": true,
+        "newBtn": true
+      },
+      "shisensho": {
+        "mdTest": true,
+        "guideFaq": true,
+        "newBtn": true
+      },
+      "gomoku": {
+        "mdTest": true,
+        "guideFaq": true,
+        "newBtn": true
+      },
+      "sum-island": {
+        "mdTest": true,
+        "guideFaq": true,
+        "newBtn": true
+      },
+      "logic-grid": {
+        "mdTest": true,
+        "guideFaq": true,
+        "newBtn": true
+      },
+      "memory": {
+        "mdTest": true,
+        "guideFaq": true,
+        "newBtn": true
+      }
+    },
+    "mobile": {
+      "390": {
+        "overflow": [],
+        "toolbarOverlap": []
+      },
+      "320": {
+        "overflow": [],
+        "toolbarOverlap": []
+      }
+    },
+    "swOffline": {
+      "ready": "activating",
+      "caches": {
+        "minddeck-static-20270102c": 52
+      },
+      "offlineHome": {
+        "title": "GamesOnDevice — 설치 없는 무료 게임 12종",
+        "hasH1": true,
+        "links": 47
+      },
+      "offlineGame": {
+        "md": "object",
+        "btnNew": true,
+        "cards": 52
+      }
+    },
+    "network": {
+      "workerRequests": [
+        {
+          "tag": "live-games",
+          "event": "request",
+          "method": "POST",
+          "url": "https://cmb-game-counter.feelandbe.workers.dev/api/count",
+          "rtype": "ping"
+        },
+        {
+          "tag": "live-games",
+          "event": "request",
+          "method": "POST",
+          "url": "https://cmb-game-counter.feelandbe.workers.dev/api/count",
+          "rtype": "ping"
+        },
+        {
+          "tag": "live-games",
+          "event": "request",
+          "method": "POST",
+          "url": "https://cmb-game-counter.feelandbe.workers.dev/api/count",
+          "rtype": "ping"
+        },
+        {
+          "tag": "live-games",
+          "event": "request",
+          "method": "POST",
+          "url": "https://cmb-game-counter.feelandbe.workers.dev/api/count",
+          "rtype": "ping"
+        },
+        {
+          "tag": "live-games",
+          "event": "request",
+          "method": "POST",
+          "url": "https://cmb-game-counter.feelandbe.workers.dev/api/count",
+          "rtype": "ping"
+        },
+        {
+          "tag": "live-games",
+          "event": "request",
+          "method": "POST",
+          "url": "https://cmb-game-counter.feelandbe.workers.dev/api/count",
+          "rtype": "ping"
+        },
+        {
+          "tag": "live-games",
+          "event": "request",
+          "method": "POST",
+          "url": "https://cmb-game-counter.feelandbe.workers.dev/api/count",
+          "rtype": "ping"
+        },
+        {
+          "tag": "live-games",
+          "event": "request",
+          "method": "POST",
+          "url": "https://cmb-game-counter.feelandbe.workers.dev/api/count",
+          "rtype": "ping"
+        },
+        {
+          "tag": "live-m390",
+          "event": "request",
+          "method": "POST",
+          "url": "https://cmb-game-counter.feelandbe.workers.dev/api/count",
+          "rtype": "ping"
+        },
+        {
+          "tag": "live-m320",
+          "event": "request",
+          "method": "POST",
+          "url": "https://cmb-game-counter.feelandbe.workers.dev/api/count",
+          "rtype": "ping"
+        },
+        {
+          "tag": "live-net",
+          "event": "request",
+          "method": "POST",
+          "url": "https://cmb-game-counter.feelandbe.workers.dev/api/count",
+          "rtype": "ping"
+        }
+      ],
+      "workerRequestCount": 11,
+      "workerResponses": [
+        {
+          "tag": "live-games",
+          "event": "response",
+          "status": 200,
+          "url": "https://cmb-game-counter.feelandbe.workers.dev/api/count"
+        },
+        {
+          "tag": "live-games",
+          "event": "response",
+          "status": 200,
+          "url": "https://cmb-game-counter.feelandbe.workers.dev/api/count"
+        },
+        {
+          "tag": "live-games",
+          "event": "response",
+          "status": 200,
+          "url": "https://cmb-game-counter.feelandbe.workers.dev/api/count"
+        },
+        {
+          "tag": "live-games",
+          "event": "response",
+          "status": 200,
+          "url": "https://cmb-game-counter.feelandbe.workers.dev/api/count"
+        },
+        {
+          "tag": "live-games",
+          "event": "response",
+          "status": 200,
+          "url": "https://cmb-game-counter.feelandbe.workers.dev/api/count"
+        },
+        {
+          "tag": "live-games",
+          "event": "response",
+          "status": 200,
+          "url": "https://cmb-game-counter.feelandbe.workers.dev/api/count"
+        },
+        {
+          "tag": "live-m390",
+          "event": "response",
+          "status": 200,
+          "url": "https://cmb-game-counter.feelandbe.workers.dev/api/count"
+        },
+        {
+          "tag": "live-m320",
+          "event": "response",
+          "status": 200,
+          "url": "https://cmb-game-counter.feelandbe.workers.dev/api/count"
+        },
+        {
+          "tag": "live-net",
+          "event": "response",
+          "status": 200,
+          "url": "https://cmb-game-counter.feelandbe.workers.dev/api/count"
+        }
+      ],
+      "workerResponse200": 9,
+      "workerAbortedByTestNavigation": [
+        {
+          "tag": "live-games",
+          "url": "https://cmb-game-counter.feelandbe.workers.dev/api/count",
+          "err": "net::ERR_ABORTED"
+        },
+        {
+          "tag": "live-games",
+          "url": "https://cmb-game-counter.feelandbe.workers.dev/api/count",
+          "err": "net::ERR_ABORTED"
+        }
+      ],
+      "workerOtherFailures": [],
+      "workerHttpErrors": [],
+      "otherExternalHosts": [],
+      "otherExternalRequests": [],
+      "nonWorkerFailedRequests": [],
+      "httpErrors": [],
+      "consoleErrors": [],
+      "pageErrors": []
     }
   },
-  "note": "단일 실행(분할 아님, 중복 0). 로컬 서버는 이번 브랜치(v=20270102c), 라이브는 PR 머지 전 v=20270102b 상태를 각각 확인한 기록이며, 라이브가 20270102c로 배포 완료된 것이 아님. 모바일은 Playwright 모의 뷰포트(390×844·320×640)이며 iPhone Safari 실기기 미검증. 화면 사본은 저장소에 커밋하지 않음. Worker 서버 내부 로그 보관 여부는 클라이언트 검사로 확인하지 않음. 정적·회귀 전수는 test/verify.py 22개 묶음 분할 합산 2,210/2,210(중복 0, test/verify-result.json).",
-  "staticSuite": {
-    "total": 2210,
-    "passed": 2210,
-    "failed": 0,
-    "bundles": 22,
-    "note": "test/verify.py 분할 합산(중복 0), 위 브랜치 로컬 서버 대상"
-  }
+  "note": "실 라이브 https://feelandbe-creator.github.io/cool-my-brain/ (v=20270102c, 커밋 d54b802, GitHub Pages build 1531830504 built) 대상 단일 실행. Playwright Chromium headless, ?test=1 검증 훅 사용(대표 동작). 모바일은 모의 뷰포트(390×844·320×640)이며 iPhone Safari 실기기 미검증. 화면 사본은 저장소에 커밋하지 않음. Worker 서버 내부 로그 보관 여부는 클라이언트 검사로 확인하지 않음(미확인). 오프라인 재진입은 같은 브라우저 컨텍스트에서 서비스워커 등록·캐시 후 offline 전환으로 실측. Worker 카운터는 sendBeacon(ping) POST로 전송되며, 검증 중 일부 요청은 테스트가 응답 전 다음 페이지로 이동해 브라우저가 ERR_ABORTED로 끊었습니다(응답이 관찰된 요청은 전부 200)."
 }
