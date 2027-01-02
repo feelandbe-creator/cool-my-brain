@@ -265,8 +265,8 @@
       placed = {};
       paint();
       if (live) live.textContent = forbiddenOn
-        ? '가운데 교차점(●)에 흑을 두면 가로와 세로에 열린 3이 두 개(3-3) 만들어져요. 금수 규칙가 켜져 있으면 둘 수 없습니다.'
-        : '금수 규칙가 꺼져 있는 자유 오목이에요. 가운데 교차점(●)을 눌러 보세요.';
+        ? '가운데 교차점(●)에 흑을 두면 가로와 세로에 열린 3이 두 개(3-3) 만들어져요. 금수 규칙이 켜져 있으면 둘 수 없습니다.'
+        : '금수 규칙이 꺼져 있는 자유 오목이에요. 가운데 교차점(●)을 눌러 보세요.';
     }
     if (gridEl) gridEl.addEventListener('click', function (e) {
       var b = e.target.closest ? e.target.closest('.gd-go-pt') : null;
@@ -276,7 +276,7 @@
       if (r === center && c === center) {
         if (forbiddenOn) {
           b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake');
-          if (live) live.textContent = '금수예요 — 금수 규칙에서 흑은 3-3(이중 삼) 자리에 둘 수 없습니다. 한 수로 열린 3을 두 개 만들기 때문이에요. (자유 오목에서는 둘 수 있어요 — 금수 규칙를 꺼 보세요.)';
+          if (live) live.textContent = '금수예요 — 금수 규칙에서 흑은 3-3(이중 삼) 자리에 둘 수 없습니다. 한 수로 열린 3을 두 개 만들기 때문이에요. (자유 오목에서는 둘 수 있어요 — 금수 규칙을 꺼 보세요.)';
         } else {
           placed[center + ',' + center] = 1;
           paint();
